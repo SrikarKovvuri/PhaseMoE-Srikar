@@ -42,4 +42,4 @@ jobs:
       - name: Check token-count dispatch and benchmark sources
         run: |
           python -m unittest adaptive_execution.test_policy
-          python -m ruff check adaptive_execution block_study direct_indexed metadata_fusion
+          python -m ruff check adaptive_execution block_study direct_indexed metadata_fusion production_baseline

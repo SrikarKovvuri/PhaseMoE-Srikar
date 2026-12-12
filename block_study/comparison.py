@@ -1,6 +1,7 @@
 """Compare frozen full-block strategies on changing device inputs and held-out routes."""
 
 import argparse
+import hashlib
 import random
 from functools import partial
 from pathlib import Path
@@ -16,6 +17,7 @@ from workloads import describe, fingerprint, real_routes
 from direct_indexed.backend import prepare as direct
 from direct_indexed.experiments import pick_tuning
 from metadata_fusion.fused import prepare as fused
+from phasemoe.reference import ExpertWeights
 from phasemoe.routing import Routing
 
 SIZES = (1, 2, 3, 4, 6, 8, 12, 16, 24, 32, 48, 64, 96, 128, 192, 256, 384, 512, 1024, 2048)
@@ -87,12 +89,19 @@ def main():
         type=Path,
         help="Replay first and last layers of every recorded greedy decode step",
     )
+    p.add_argument(
+        "--snapshot", type=Path, help="Verified checkpoint for real-weight decode replay"
+    )
+    p.add_argument("--decode-io", type=Path, help="Captured BF16 layer inputs and native outputs")
     args = p.parse_args()
     training = args.mode == "train"
     bt = load(ROOT / "block_study/raw/tune.json.gz")
     dt = load(ROOT / "direct_indexed/frozen.json")
     policy = load(args.policy) if args.policy else None
     decoded = {}
+    records = {}
+    if bool(args.snapshot) != bool(args.decode_io) or (args.snapshot and not args.decode):
+        p.error("Real-weight replay requires --decode, --decode-io and --snapshot together")
     if args.decode:
         capture = load(args.decode)
         if training or args.cases or capture["num_experts"] != 64 or capture["top_k"] != 8:
@@ -105,10 +114,38 @@ def main():
                 decoded[key] = Routing(
                     torch.tensor(layer["expert_ids"]), torch.tensor(layer["weights"]), 64
                 ).validate()
+                records[key] = (step["decode_step"], layer)
         if not decoded:
             p.error("The decode capture contains no steps")
     with runfile(args.output, "full-block " + args.mode) as d:
-        w = weights()
+        if args.snapshot:
+            from safetensors.torch import load_file
+
+            from production_baseline.real_inputs import load_layer_weights
+
+            io_hash = hashlib.sha256(args.decode_io.read_bytes()).hexdigest()
+            if capture["block_io"]["sha256"] != io_hash:
+                raise ValueError("The supplied BF16 tensor archive differs from the capture record")
+            captured_io = load_file(str(args.decode_io))
+            real_weights = {
+                layer: ExpertWeights(**load_layer_weights(args.snapshot, layer, device="cuda"))
+                for layer in sorted({rec["layer"] for _, rec in records.values()})
+            }
+            d["real_capture"] = {
+                "model": capture["model"],
+                "revision": capture["revision"],
+                "trace_sha256": hashlib.sha256(args.decode.read_bytes()).hexdigest(),
+                "io_sha256": io_hash,
+                "loader_lf_sha256": hashlib.sha256(
+                    (ROOT / "production_baseline/real_inputs.py")
+                    .read_bytes()
+                    .replace(b"\r\n", b"\n")
+                ).hexdigest(),
+                "weight_source": "Checkpoint expert tensors of the corresponding layer",
+                "timed_route_weights": "Original FP32 selected softmax probabilities",
+            }
+        else:
+            w = weights()
         d["policy"] = policy
         d["choices"] = {"direct": dt, "fused": load(ROOT / "metadata_fusion/frozen.json")}
         for seed in args.seeds or ((101, 202, 303) if training else (0, 11, 22)):
@@ -122,7 +159,27 @@ def main():
                 cfg = cfg_for(bt, t)
                 cpus = [cpu_route(t, name, k, decoded) for k in (seed, seed + 97)]
                 rs = [c.to("cuda") for c in cpus]
-                xs = [inputs(t, k) for k in (seed, seed + 97)]
+                native_output = None
+                native_check = None
+                if args.snapshot:
+                    step, layer = records[name]
+                    number = layer["layer"]
+                    w = real_weights[number]
+                    key = f"step_{step}_layer_{number}"
+                    captured_input = captured_io[key + "_input"].to("cuda")
+                    native_output = captured_io[key + "_output"].to("cuda")
+                    xs = [captured_input, captured_input]
+                    native_route = Routing(
+                        rs[0].expert_ids,
+                        torch.tensor(layer["weights_as_used_by_transformers"], device="cuda"),
+                        64,
+                    )
+                    native_check = errors(
+                        moe_triton(captured_input, w, native_route, strategy="grouped"),
+                        native_output,
+                    )
+                else:
+                    xs = [inputs(t, k) for k in (seed, seed + 97)]
                 r = cpus[0].to("cuda")
                 x = xs[0].clone()
                 methods = plans(x, w, r, cfg, dt, t <= 32 or "/" in name)
@@ -140,7 +197,7 @@ def main():
                 def change(j):
                     set_input(x, r, xs, rs, j % 2)
 
-                for j in (0, 1):
+                for j in (0,) if native_output is not None else (0, 1):
                     change(j)
                     original = moe_triton(x, w, r, strategy="grouped")
                     rounded = independent_reference(x, w, r, rounded=True)
@@ -149,6 +206,8 @@ def main():
                     for k, b in methods.items():
                         funcs["graph_" + k]()
                         result = numerical(b, original, rounded, math_ref)
+                        if native_output is not None:
+                            result["transformers_cpu_output"] = errors(b.out, native_output)
                         if not result["original"]["passed"] or not result["staged"]["passed"]:
                             raise RuntimeError((name, t, seed, k, result))
                         checks[str(j)][k] = result
@@ -187,6 +246,7 @@ def main():
                         first_call_us=first,
                         timing=timing,
                         checks=checks,
+                        native_probabilities_grouped_vs_transformers=native_check,
                         direct_logical_down_weight_visits=t * 8,
                         total_unique_weight_bytes=describe(cpus[0])["active_experts"] * 12 * 2**20,
                     )

@@ -106,4 +106,10 @@ Nsight Compute 2025.1.1 connected to the grouped T=8 process. The NVIDIA driver 
 $PY production_baseline/profile_counters.py --ncu /path/to/ncu --output /tmp/olmoe-counters.json
 ```
 
+### Focused single-token tile follow-up
 
+The independent narrow-tile study qualified a T=1 gate tile with N=32. With the checkpoint downloads paused, 64 paired rounds per new seed compared this candidate to public vLLM, the matched adapter and the earlier research kernels. Against the adapter, the narrow path gained **1.218–1.265× in eager event time** and 1.208–1.259× in synchronized wall time. Its graph gain was 1.011–1.028× by events and 1.019–1.042× by wall time. The graph comparison against F ranged from 0.974× to 1.013× by events. The graph results again fall below the 5% all-trial threshold. [Raw T=1 measurements](raw/t1_narrow_confirmation.json.gz), [frozen tile](../direct_indexed/narrow-selected.json).
+
+```bash
+$RT production_baseline/compare.py --wheel "$SITE" --include-research --public-api --config-dir production_baseline/configs --narrow-direct direct_indexed/narrow-selected.json --tokens 1 --seeds 907 1009 1103 --repetitions 64 --output /tmp/olmoe-narrow.json.gz
+```
