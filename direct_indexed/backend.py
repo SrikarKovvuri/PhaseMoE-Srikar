@@ -1,4 +1,6 @@
 """One routing assignment owns each direct BF16 matrix tile."""
+# The historical kernel package is selected by block_runtime's bootstrap.
+# ruff: noqa: E402, E741
 
 import sys
 from functools import partial
@@ -17,10 +19,22 @@ from phasemoe.triton_backend import _combine, _down, _gate_up
 
 
 @triton.jit
-def _direct_gate_up(X, Gate, Up, Ids, PackedAssignments, Hidden,
-                    H: tl.constexpr, I: tl.constexpr, TOP_K: tl.constexpr,
-                    BM: tl.constexpr, BN: tl.constexpr, BK: tl.constexpr,
-                    PACKED: tl.constexpr, COLUMNS_FIRST: tl.constexpr):
+def _direct_gate_up(
+    X,
+    Gate,
+    Up,
+    Ids,
+    PackedAssignments,
+    Hidden,
+    H: tl.constexpr,
+    I: tl.constexpr,
+    TOP_K: tl.constexpr,
+    BM: tl.constexpr,
+    BN: tl.constexpr,
+    BK: tl.constexpr,
+    PACKED: tl.constexpr,
+    COLUMNS_FIRST: tl.constexpr,
+):
     if COLUMNS_FIRST:
         row = tl.program_id(1)
         column_tile = tl.program_id(0)
@@ -41,7 +55,7 @@ def _direct_gate_up(X, Gate, Up, Ids, PackedAssignments, Hidden,
     for k in range(tl.cdiv(H, BK)):
         kk = k * BK + ks
         values = tl.load(X + token * H + kk, kk < H, 0)
-        a = tl.where(rs[:, None] == 0, values[None, :], 0.)
+        a = tl.where(rs[:, None] == 0, values[None, :], 0.0)
         address = expert * H * I + kk[:, None] * I + ns[None, :]
         mask = (kk[:, None] < H) & (ns[None, :] < I)
         g = tl.load(Gate + address, mask, 0)
@@ -51,14 +65,28 @@ def _direct_gate_up(X, Gate, Up, Ids, PackedAssignments, Hidden,
     gv = gate.to(X.dtype.element_ty).to(tl.float32)
     uv = up.to(X.dtype.element_ty).to(tl.float32)
     value = (gv * tl.sigmoid(gv)) * uv
-    tl.store(Hidden + (row + rs[:, None]) * I + ns[None, :], value,
-             (rs[:, None] == 0) & (ns[None, :] < I))
+    tl.store(
+        Hidden + (row + rs[:, None]) * I + ns[None, :],
+        value,
+        (rs[:, None] == 0) & (ns[None, :] < I),
+    )
 
 
 @triton.jit
-def _direct_down(Hidden, Down, Ids, PackedAssignments, Projected,
-                 I: tl.constexpr, H: tl.constexpr, BM: tl.constexpr, BN: tl.constexpr,
-                 BK: tl.constexpr, PACKED: tl.constexpr, COLUMNS_FIRST: tl.constexpr):
+def _direct_down(
+    Hidden,
+    Down,
+    Ids,
+    PackedAssignments,
+    Projected,
+    I: tl.constexpr,
+    H: tl.constexpr,
+    BM: tl.constexpr,
+    BN: tl.constexpr,
+    BK: tl.constexpr,
+    PACKED: tl.constexpr,
+    COLUMNS_FIRST: tl.constexpr,
+):
     if COLUMNS_FIRST:
         row = tl.program_id(1)
         column_tile = tl.program_id(0)
@@ -77,17 +105,24 @@ def _direct_down(Hidden, Down, Ids, PackedAssignments, Projected,
     for k in range(tl.cdiv(I, BK)):
         kk = k * BK + ks
         values = tl.load(Hidden + row * I + kk, kk < I, 0)
-        a = tl.where(rs[:, None] == 0, values[None, :], 0.)
-        b = tl.load(Down + expert * I * H + kk[:, None] * H + ns[None, :],
-                    (kk[:, None] < I) & (ns[None, :] < H), 0)
+        a = tl.where(rs[:, None] == 0, values[None, :], 0.0)
+        b = tl.load(
+            Down + expert * I * H + kk[:, None] * H + ns[None, :],
+            (kk[:, None] < I) & (ns[None, :] < H),
+            0,
+        )
         acc += tl.dot(a.to(Hidden.dtype.element_ty), b, input_precision="ieee")
-    tl.store(Projected + (row + rs[:, None]) * H + ns[None, :], acc,
-             (rs[:, None] == 0) & (ns[None, :] < H))
+    tl.store(
+        Projected + (row + rs[:, None]) * H + ns[None, :],
+        acc,
+        (rs[:, None] == 0) & (ns[None, :] < H),
+    )
 
 
 @triton.jit
-def _ordered_combine(Projected, Weights, Out, H: tl.constexpr, TOP_K: tl.constexpr,
-                     BN: tl.constexpr):
+def _ordered_combine(
+    Projected, Weights, Out, H: tl.constexpr, TOP_K: tl.constexpr, BN: tl.constexpr
+):
     token = tl.program_id(0)
     ns = tl.program_id(1) * BN + tl.arange(0, BN)
     result = tl.full((BN,), 0, tl.float32)
@@ -135,7 +170,12 @@ def prepare(x, weights, route, cfg, variant="D5", *, tuning=None, guards=False, 
     t, h = x.shape
     e, i, _ = weights.down.shape
     k = route.top_k
-    if (e, k) != (64, 8) or route.num_tokens != t or x.dtype != torch.bfloat16 or x.device.type != "cuda":
+    if (
+        (e, k) != (64, 8)
+        or route.num_tokens != t
+        or x.dtype != torch.bfloat16
+        or x.device.type != "cuda"
+    ):
         raise ValueError("Requires BF16 CUDA OLMoE activations and 64 experts with top-8 routing")
     if t < 1 or (variant == "D2" and t != 1):
         raise ValueError("Requires positive T; the D2 packed lookup control requires T=1")
@@ -166,9 +206,24 @@ def prepare(x, weights, route, cfg, variant="D5", *, tuning=None, guards=False, 
     assignment = inverse = counts = ids  # Unused pointers disappear in constexpr specializations.
     if variant in ("D0", "D1", "D2"):
         pack = TorchPack(ids, cfg.block_m)
-        assignment, inverse, counts = pack.packed.assignment_ids, pack.packed.inverse, pack.packed.counts
-        workspace.extend([assignment, inverse, counts, pack.packed.offsets, pack.ends,
-                          pack.temp, pack.values, pack.arange, pack.ones])
+        assignment, inverse, counts = (
+            pack.packed.assignment_ids,
+            pack.packed.inverse,
+            pack.packed.counts,
+        )
+        workspace.extend(
+            [
+                assignment,
+                inverse,
+                counts,
+                pack.packed.offsets,
+                pack.ends,
+                pack.temp,
+                pack.values,
+                pack.arange,
+                pack.ones,
+            ]
+        )
         plan.metadata = pack.run
     elif variant == "D3":
         inverse = torch.arange(a, device=x.device, dtype=torch.long)
@@ -178,10 +233,42 @@ def prepare(x, weights, route, cfg, variant="D5", *, tuning=None, guards=False, 
     if variant in ("D0", "D1"):
         cap = triton.cdiv(a, m) + e - 1 if variant == "D0" else safe_capacity(t, k, e, m)
         plan.capacity = cap
-        plan.gate = partial(_gate_up[(cap, triton.cdiv(i, n))], x, weights.gate, weights.up, assignment,
-                            pack.packed.offsets, pack.ends, plan.hidden, h, i, e, k, e, m, n, step, **opts)
-        plan.down = partial(_down[(cap, triton.cdiv(h, n))], plan.hidden, weights.down, pack.packed.offsets,
-                            pack.ends, plan.proj, h, i, e, e, 0, m, n, step, **opts)
+        plan.gate = partial(
+            _gate_up[(cap, triton.cdiv(i, n))],
+            x,
+            weights.gate,
+            weights.up,
+            assignment,
+            pack.packed.offsets,
+            pack.ends,
+            plan.hidden,
+            h,
+            i,
+            e,
+            k,
+            e,
+            m,
+            n,
+            step,
+            **opts,
+        )
+        plan.down = partial(
+            _down[(cap, triton.cdiv(h, n))],
+            plan.hidden,
+            weights.down,
+            pack.packed.offsets,
+            pack.ends,
+            plan.proj,
+            h,
+            i,
+            e,
+            e,
+            0,
+            m,
+            n,
+            step,
+            **opts,
+        )
     else:
         tile = {"n": n, "k": step, "columns_first": False, "warps": cfg.num_warps}
         tune = tuning or {}
@@ -189,21 +276,73 @@ def prepare(x, weights, route, cfg, variant="D5", *, tuning=None, guards=False, 
         packed = variant == "D2"
         plan.capacity = a
         direct_m = 16 if variant == "D5" else m
-        plan.gate = partial(_direct_gate_up[_grid(a, i, g)], x, weights.gate, weights.up, ids, assignment,
-                            plan.hidden, h, i, k, direct_m, g["n"], g["k"], packed, g["columns_first"],
-                            num_warps=g["warps"])
-        plan.down = partial(_direct_down[_grid(a, h, d)], plan.hidden, weights.down, ids, assignment,
-                            plan.proj, i, h, direct_m, d["n"], d["k"], packed, d["columns_first"],
-                            num_warps=d["warps"])
+        plan.gate = partial(
+            _direct_gate_up[_grid(a, i, g)],
+            x,
+            weights.gate,
+            weights.up,
+            ids,
+            assignment,
+            plan.hidden,
+            h,
+            i,
+            k,
+            direct_m,
+            g["n"],
+            g["k"],
+            packed,
+            g["columns_first"],
+            num_warps=g["warps"],
+        )
+        plan.down = partial(
+            _direct_down[_grid(a, h, d)],
+            plan.hidden,
+            weights.down,
+            ids,
+            assignment,
+            plan.proj,
+            i,
+            h,
+            direct_m,
+            d["n"],
+            d["k"],
+            packed,
+            d["columns_first"],
+            num_warps=d["warps"],
+        )
     if variant in ("D4", "D5"):
         cn = (tuning or {}).get("combine_n", cfg.combine_n)
         cw = 4 if variant == "D5" else cfg.num_warps
-        plan.combine = partial(_ordered_combine[(t, triton.cdiv(h, cn))], plan.proj, route.weights, plan.out,
-                               h, k, cn, num_warps=cw)
+        plan.combine = partial(
+            _ordered_combine[(t, triton.cdiv(h, cn))],
+            plan.proj,
+            route.weights,
+            plan.out,
+            h,
+            k,
+            cn,
+            num_warps=cw,
+        )
     else:
-        plan.combine = partial(_combine[(t, triton.cdiv(h, cfg.combine_n))], plan.hidden, weights.down,
-                               plan.proj, ids, route.weights, inverse, counts, plan.out,
-                               h, i, k, 0, False, cfg.combine_n, cfg.combine_k, **opts)
+        plan.combine = partial(
+            _combine[(t, triton.cdiv(h, cfg.combine_n))],
+            plan.hidden,
+            weights.down,
+            plan.proj,
+            ids,
+            route.weights,
+            inverse,
+            counts,
+            plan.out,
+            h,
+            i,
+            k,
+            0,
+            False,
+            cfg.combine_n,
+            cfg.combine_k,
+            **opts,
+        )
     if variant in ("D3", "D4", "D5"):
         plan.run = plan.compute
     plan.workspace_bytes = sum(z.untyped_storage().nbytes() for z in workspace)
