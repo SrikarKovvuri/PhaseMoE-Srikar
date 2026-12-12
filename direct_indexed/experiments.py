@@ -229,7 +229,7 @@ def train(data, freeze_path):
                 order = list(zip(gs, ds, cs))
                 orders.append(order)
                 for g, d, c in order:
-                    # Queue an entire prior block to keep the GPU busy as stage markers are submitted.
+                    # Queue a prior block so the GPU stays busy while stage events are submitted.
                     plans[0].run()
                     marks[0].record()
                     plans[g].gate()
