@@ -1,0 +1,20 @@
+{
+  "version": "NVIDIA (R) Nsight Compute Command Line Profiler\nCopyright (c) 2018-2025 NVIDIA Corporation\nVersion 2025.1.1.0 (build 35528883) (public-release)",
+  "command": [
+    "/tmp/phasemoe-ncu/opt/nvidia/nsight-compute/2025.1.1/ncu",
+    "--profile-from-start",
+    "off",
+    "--kernel-name",
+    "regex:^_(gate_up|down|combine)$",
+    "--launch-count",
+    "3",
+    "--csv",
+    "--metrics",
+    "dram__bytes_read.sum,dram__bytes_write.sum,lts__t_sector_hit_rate.pct,sm__warps_active.avg.pct_of_peak_sustained_active",
+    "/home/skovvuri/phasemoe-venv/bin/python",
+    "/mnt/c/Users/Srikars Den/OneDrive/Desktop/hpml/moe-kernel ifnerence/production_baseline/counter_probe.py"
+  ],
+  "returncode": 1,
+  "stdout": "==PROF== Connected to process 82604 (/usr/bin/python3.12)\n==ERROR== ERR_NVGPUCTRPERM - The user does not have permission to access NVIDIA GPU Performance Counters on the target device 0. For instructions on enabling permissions and to get more information see https://developer.nvidia.com/ERR_NVGPUCTRPERM\n==PROF== Disconnected from process 82604\n",
+  "stderr": ""
+}

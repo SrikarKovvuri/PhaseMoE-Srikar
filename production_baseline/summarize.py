@@ -29,6 +29,15 @@ def main():
             print(" | ".join([str(t),mode]+[display(name) for name in ("B","F","D","upstream","public_api","staged")]+
                              [ratio("B"),f"{min(rb):.3f}–{max(rb):.3f}",ratio("F"),ratio("D")]))
     first = run["rows"][0]
+    if "P" in first["timing"]["samples_us"]:
+        print("Policy confirmation: tokens, mode, adapter / policy ratios on individual held-out trials")
+        for t,trials in sorted(rows.items()):
+            for prefix in ("","graph_"):
+                ratios = []
+                for trial in trials:
+                    samples = trial["timing"]["samples_us"]
+                    ratios.append(median(samples[prefix+"staged"]["event"])/median(samples[prefix+"P"]["event"]))
+                print(t,prefix or "eager",[round(ratio,4) for ratio in ratios])
     print("Profile counts",{name:len(seq) for name,seq in first["kernel_sequence"].items()})
     for name in ("upstream","staged"):
         checks = [check[name] for row in run["rows"] for check in row["checks"]]

@@ -44,6 +44,8 @@ The shipped vLLM 0.11.2 wheel had no device-specific BF16 configuration for the 
 
 Stock vLLM weights down-projection accumulators before the BF16 store. PhaseMoE multiplies each rounded BF16 projected assignment by its weight during FP32 combination. Stock passed tolerance while differing in roughly 60–65% of BF16 output elements. The contract-matched adapter matched the baseline bit-for-bit in all 30 comparisons. At one token, F's three eager event speedups over this adapter ranged from 1.119× to 1.454×. The graph range was 1.042×–1.101×, below the required 1.05× in one trial. At T=8/32 the graph times were within about 2%. At T=128/512 the tuned adapter won. [Public API and contract-matched measurements](../production_baseline/README.md)
 
+Three further independent trials (37/53/71) timed the actual host-dispatched policy beside the tuned adapter and stock public API. At T=1, adapter/P was **1.127–1.143× in eager wall time** and **1.023–1.054× in graph wall time**. The graph event ratio was only **1.024–1.049×**. No tested size cleared the all-trials graph threshold over production. At T=128/512 the tuned adapter was consistently faster than P. [Fresh paired samples](../production_baseline/raw/policy_confirmation.json.gz)
+
 ## Numerical contract
 
 All **1,296** primary held-out output checks matched the original grouped computation bit-for-bit, passed the staged BF16 comparison, and passed the independent unrounded FP32 criteria at the standard input scale. B and F also matched each other exactly on every graph input state. [Complete primary record](raw/confirm.json.gz)
@@ -53,5 +55,7 @@ Preparation tests independently verify stable packed order, its inverse, per-exp
 ## Reproduction and scope
 
 The Windows driver recorded software power limiting in 252/322 samples and software thermal slowdown in 11/322 samples during the sampled portion of the primary run. Hardware thermal slowdown appeared in zero samples. Core clocks spanned 390–1,890 MHz, memory clocks 6,001–8,001 MHz and temperatures 57.8–69.2 °C. Host-side checkpoint download and disk activity overlapped some timings. The GPU measurements were serialized within this study. The samples cannot assign a particular slowdown to an individual paired round. [Throttle flags and free memory](raw/confirm-power.csv) · [Full-run telemetry](raw/confirm.json.telemetry.csv)
+
+Nsight Compute 2025.1.1 attached to the WSL process, but the driver denied access to hardware counters with `ERR_NVGPUCTRPERM`. The footprint and achieved-throughput discussion uses analytical bytes and measured elapsed time. Actual DRAM reads, L2 hits, Tensor Core utilization and hardware occupancy remain unmeasured. [Counter command and driver response](../production_baseline/raw/nsight_compute.json)
 
 Use the published frozen tables for replication. Refit from the training records alone to reproduce threshold selection. Raw rounds include the paired order, device-event, synchronized-wall and CPU-submit intervals. Medians and trial ranges below refer to paired within-trial ratios unless otherwise specified. Device timings here characterize one mobile GPU, one precision/layout contract and a supplied-routing block. They cannot establish end-to-end token throughput or performance on datacenter GPUs. [Reproduction commands](REPRODUCE.md) · [GPU snapshot](raw/device.txt)
