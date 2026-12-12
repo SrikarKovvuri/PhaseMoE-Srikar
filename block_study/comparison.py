@@ -61,6 +61,9 @@ def main():
     p.add_argument("mode",choices=["train","confirm"])
     p.add_argument("--output",type=Path,required=True)
     p.add_argument("--policy",type=Path)
+    p.add_argument("--cases",type=Path,help="JSON list of [T, route family] pairs for independent follow-up")
+    p.add_argument("--seeds",type=int,nargs="+")
+    p.add_argument("--rounds",type=int)
     args=p.parse_args()
     training=args.mode=="train"
     bt=load(ROOT/"block_study/raw/tune.json.gz")
@@ -70,8 +73,8 @@ def main():
         w=weights()
         d["policy"]=policy
         d["choices"]={"direct":dt,"fused":load(ROOT/"metadata_fusion/frozen.json")}
-        for seed in ((101,202,303) if training else (0,11,22)):
-            grid=cases(training)
+        for seed in (args.seeds or ((101,202,303) if training else (0,11,22))):
+            grid=load(args.cases) if args.cases else cases(training)
             random.Random(seed).shuffle(grid)
             for t,name in grid:
                 cfg=cfg_for(bt,t)
@@ -107,7 +110,8 @@ def main():
                         funcs[prefix+"P"]=dispatch
                 fixed="/" in name
                 change(0)
-                timing=paired(funcs,seed+t,n=(12 if training else 24) if t<=128 else (5 if training else 10),
+                default_rounds=(12 if training else 24) if t<=128 else (5 if training else 10)
+                timing=paired(funcs,seed+t,n=args.rounds or default_rounds,
                               warm=4,before=None if fixed else change)
                 d["rows"].append(dict(seed=seed,t=t,kind=name,routing="fixed trace" if fixed else "alternating",
                      route_sha=[fingerprint(c) for c in cpus],occupancy=[describe(c) for c in cpus],

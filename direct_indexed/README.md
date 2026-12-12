@@ -6,7 +6,7 @@ The three trials saved 90–95 µs each (1.175–1.184×). Eliminating route
 preparation accounted for the largest measured step. Changing just the grouped
 grid capacity saved 15–31 µs. The cross-workload study compares D5 with the
 tuned grouped baseline and tests where repeated experts change the result.
-[Complete-block study](../block_study/README.md)
+[Complete-block study](../block_study/REPORT.md)
 
 ## One-token measurements
 

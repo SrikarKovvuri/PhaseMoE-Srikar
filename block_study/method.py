@@ -5,6 +5,7 @@ import json
 import platform
 import random
 import subprocess
+import sys
 import time
 from contextlib import contextmanager
 from pathlib import Path
@@ -73,7 +74,7 @@ def runfile(path,kind):
     path.parent.mkdir(exist_ok=True,parents=True)
     if path.exists(): raise FileExistsError(path)
     setup()
-    data={"kind":kind,"git":subprocess.check_output(["git","rev-parse","HEAD"],cwd=ROOT,text=True).strip(),
+    data={"kind":kind,"argv":sys.argv,"git":subprocess.check_output(["git","rev-parse","HEAD"],cwd=ROOT,text=True).strip(),
           "source_lf_sha256":{p.relative_to(ROOT).as_posix():hashlib.sha256(p.read_bytes().replace(b"\r\n",b"\n")).hexdigest()
               for folder in ("block_study","direct_indexed","metadata_fusion","adaptive_execution") for p in (ROOT/folder).glob("*.py")},
           "gpu_before":telemetry(),"platform":platform.platform(),"device":torch.cuda.get_device_name(),
