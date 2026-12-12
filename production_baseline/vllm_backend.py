@@ -28,7 +28,8 @@ def load_published(wheel):
     lines = source.read_text().splitlines(keepends=True)
     names = {"fused_moe_kernel", "write_zeros_to_output", "invoke_fused_moe_kernel", "get_default_config"}
     # Triton JIT reads a physical source file. Preserve full decorator/function text.
-    code = ["from typing import Any\nimport torch, triton, triton.language as tl\n",
+    code = [line for line in lines[:8] if line.startswith("# SPDX-")]
+    code += ["from typing import Any\nimport torch, triton, triton.language as tl\n",
             "def vllm_is_batch_invariant(): return False\n"]
     for node in ast.parse("".join(lines)).body:
         if isinstance(node, ast.FunctionDef) and node.name in names:

@@ -39,12 +39,17 @@ class PublicAPI:
 @torch.inference_mode()
 def run(args):
     module = load_published(args.wheel)
+    if args.policy and not args.include_research:
+        raise ValueError("--policy requires --include-research")
+    policy = load(args.policy) if args.policy else None
     if args.config_dir:
         module.config_dir = args.config_dir.resolve()
         os.environ["VLLM_TUNED_CONFIG_FOLDER"] = str(module.config_dir)
     trained = load(ROOT / "block_study/raw/tune.json.gz")
     with runfile(args.output, "published vLLM BF16 kernels versus grouped PhaseMoE") as data:
         data["upstream_fused_moe_sha256"] = SHA256
+        data["arguments"] = sys.argv[1:]
+        data["policy"] = policy
         data["source_lf_sha256"].update({
             str(p.relative_to(ROOT)): hashlib.sha256(p.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
             for p in HERE.glob("*.py")})
@@ -75,6 +80,12 @@ def run(args):
                     first[name] = init_call(plan.run)
                     funcs[name] = plan.run
                     funcs["graph_" + name] = graph(plan.run)
+                if policy:
+                    from adaptive_execution.policy import choose
+                    for prefix,mode in (("","eager"),("graph_","graph")):
+                        def dispatch(pre=prefix,rule=policy[mode]["rule"]):
+                            return funcs[pre+choose(t,rule)]()
+                        funcs[prefix+"P"] = dispatch
                 def change(j):
                     set_input(x,r,xs,rs,j%2)
                 checks = []
@@ -92,6 +103,14 @@ def run(args):
                             raise RuntimeError("Upstream harness differs from the public vLLM entry point")
                         if name not in ("upstream","public_api") and not row[name]["staged_reference"]["passed"]:
                             raise RuntimeError((name,t,seed,j,row[name]))
+                    if policy:
+                        for prefix,mode in (("","eager"),("graph_","graph")):
+                            funcs[prefix+"P"]()
+                            selected = choose(t,policy[mode]["rule"])
+                            passed = errors(methods[selected].out,ref)
+                            if not passed["passed"]:
+                                raise RuntimeError(("policy",mode,t,j,passed))
+                            row[prefix+"P"] = {"selected":selected,"staged_reference":passed}
                     checks.append(row)
                 times = paired(funcs,seed+t,n=args.repetitions,warm=5,before=change)
                 upstream = methods["upstream"]
@@ -113,4 +132,5 @@ if __name__ == "__main__":
     p.add_argument("--include-research",action="store_true",help="Include frozen F and small-shape D5 in the same rounds")
     p.add_argument("--public-api",action="store_true",help="Also validate and time the full vLLM installation's fused_experts")
     p.add_argument("--config-dir",type=Path,help="Frozen native-format vLLM config directory from tune.py")
+    p.add_argument("--policy",type=Path,help="Include the trained host dispatcher in each paired round")
     run(p.parse_args())
