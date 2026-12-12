@@ -149,8 +149,11 @@ def main():
                         g = capture(fn, 1)
                         for pattern in pool:
                             ids.copy_(pattern)
-                            for v in tensors(data):
-                                v.fill_(-73)
+                            for index, value in enumerate(tensors(data)):
+                                # Torch's control initializes offset zero once by contract.
+                                # All other positions and all fused outputs are overwritten.
+                                target = value[1:] if name == "torch_out" and index == 3 else value
+                                target.fill_(-73)
                             g.replay()
                             validate(ids, 16, data)
                         verified[name] = len(pool)
