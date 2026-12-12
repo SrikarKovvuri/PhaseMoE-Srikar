@@ -1,0 +1,56 @@
+{
+  "python": "3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]",
+  "torch": "2.9.0+cu128",
+  "cuda": "12.8",
+  "cuda_tool_paths": {
+    "nvcc": null,
+    "compute-sanitizer": null,
+    "nsys": null,
+    "ncu": null,
+    "nvidia-smi": "/usr/lib/wsl/lib/nvidia-smi"
+  },
+  "cuda_visible_devices": "",
+  "packages": {
+    "vllm": "0.11.2",
+    "sglang": "0.5.6",
+    "sgl-kernel": null,
+    "flashinfer-python": null,
+    "triton": "3.5.0",
+    "transformers": "4.46.3"
+  },
+  "api_import": {
+    "vllm.model_executor.layers.fused_moe.fused_moe": "ModuleNotFoundError(\"No module named 'zmq'\")",
+    "sglang.srt.layers.moe.fused_moe_triton.layer": "ModuleNotFoundError(\"No module named 'pybase64'\")"
+  },
+  "published_configs": {
+    "1": {
+      "BLOCK_SIZE_M": 16,
+      "BLOCK_SIZE_N": 32,
+      "BLOCK_SIZE_K": 64,
+      "GROUP_SIZE_M": 1,
+      "SPLIT_K": 1
+    },
+    "128": {
+      "BLOCK_SIZE_M": 64,
+      "BLOCK_SIZE_N": 64,
+      "BLOCK_SIZE_K": 32,
+      "GROUP_SIZE_M": 8,
+      "SPLIT_K": 1
+    }
+  },
+  "native_operators": [
+    "_C::silu_and_mul(Tensor($0! -> ) result, Tensor input) -> ()",
+    "_moe_C::moe_align_block_size(Tensor topk_ids, int num_experts, int block_size, Tensor($0! -> ) sorted_token_ids, Tensor($1! -> ) experts_ids, Tensor($2! -> ) num_tokens_post_pad) -> ()",
+    "_moe_C::moe_sum(Tensor input, Tensor($0! -> ) output) -> ()"
+  ],
+  "upstream_sources": {
+    "vllm/model_executor/layers/fused_moe/fused_moe.py": "fc914838b21bee49cb91322840aeeabc5334975f7d2d3aadc7c92f133193b829",
+    "sglang/srt/layers/moe/fused_moe_triton/fused_moe_triton_kernels.py": "97975759653c33d735ac549012b87ac5eaee263daa2eaebab09f35d81352b3d4"
+  },
+  "rounding_example": {
+    "fp32_down": 1.003999948501587,
+    "fp32_route_weight": 0.30000001192092896,
+    "weight_then_round": 0.30078125,
+    "round_then_weight_then_final_round": 0.302734375
+  }
+}

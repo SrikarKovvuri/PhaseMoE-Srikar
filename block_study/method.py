@@ -87,7 +87,8 @@ def runfile(path, kind):
                 p.read_bytes().replace(b"\r\n", b"\n")
             ).hexdigest()
             for folder in ("block_study", "direct_indexed", "metadata_fusion", "adaptive_execution")
-            for p in (ROOT / folder).glob("*.py")
+            for p in (ROOT / folder).iterdir()
+            if p.suffix in {".cu", ".py"}
         },
         "gpu_before": telemetry(),
         "platform": platform.platform(),
