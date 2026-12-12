@@ -13,6 +13,8 @@ python block_study/evaluate.py runs/block-replay/confirm.json.gz runs/block-repl
 python block_study/close_cases.py runs/block-replay/confirm.json.gz runs/block-replay/close.json
 python block_study/comparison.py confirm --cases runs/block-replay/close.json --seeds 37 53 --rounds 60 --policy adaptive_execution/frozen.json --output runs/block-replay/extra.json.gz
 python block_study/diagnostics.py --output runs/block-replay/cache.json.gz
+python block_study/profile_guarded.py --output runs/block-replay/guarded.json.gz
+compute-sanitizer --tool memcheck --error-exitcode 91 --target-processes all --log-file runs/block-replay/memcheck.log python block_study/sanitizer_smoke.py
 ```
 
 The confirmation command uses the published token policy so a replication tests the same decision. Pass the newly fitted policy explicitly to evaluate an independent retraining. The comparison binds the accounting block's frozen grouped tiles from `block_study/raw/tune.json.gz`, direct tiles from `direct_indexed/frozen.json`, and metadata kernels from `metadata_fusion/frozen.json`. An edited kernel or different torch/Triton release is a new implementation even if tile names match.

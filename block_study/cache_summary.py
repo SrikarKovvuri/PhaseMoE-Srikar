@@ -3,7 +3,7 @@
 import argparse
 import gzip
 import json
-from collections import Counter
+from collections import Counter, defaultdict
 from itertools import product
 from math import isfinite
 from pathlib import Path
@@ -80,11 +80,12 @@ def ratios(times, t, numerator, denominator, clock):
 
 def profile_section(profiles, choices):
     lines = [
-        "## One-call kernel census",
+        "## Original one-call kernel census",
         "",
         "Each cell counts device kernel activities observed by CUPTI after warm-up. "
         "The graph rows count constituent GPU kernels inside a replay. "
-        "CUDA memsets, memory copies, and host API calls have separate trace categories.",
+        "A copy helper called `memcpy32_post` is itself recorded in the kernel category. "
+        "Ordinary memory-copy and memset activities and host API calls have separate categories.",
         "",
         "| Profile | " + " | ".join(f"T={t}" for t in TOKENS) + " |",
         "|---|" + "---:|" * len(TOKENS),
@@ -151,6 +152,97 @@ def profile_section(profiles, choices):
             f"{profiles[str(t)]['B0']['additional_peak_bytes']:,} bytes at T={t}" for t in TOKENS
         )
         + ". These increments exclude previously allocated weights, workspaces and graph pools.",
+    ]
+    return lines
+
+
+def guarded_section(run, choices):
+    if run["kind"] != "guarded kernel census" or run["status"] != "complete":
+        raise ValueError("Incomplete guarded census")
+    counts, helper_names = defaultdict(list), set()
+    rows = {row["t"]: row for row in run["rows"]}
+    if set(rows) != {1, 128}:
+        raise ValueError("Missing guarded cases")
+    for t, row in rows.items():
+        events = row["events"]
+        for item in row["schedule"]:
+            tag, key = item["tag"], item["method"]
+            markers = [
+                e
+                for e in events
+                if e["name"] in ("_profile_guard_open", "_profile_guard_close")
+                and e["grid"][0] == tag
+            ]
+            if [e["name"] for e in markers] != ["_profile_guard_open", "_profile_guard_close"]:
+                raise ValueError(f"Missing or reordered device markers for T={t} tag={tag}")
+            opened, closed = markers
+            inside = [e for e in events if opened["ts_us"] < e["ts_us"] < closed["ts_us"]]
+            if any(e["name"].startswith("_profile_guard") for e in inside):
+                raise ValueError(f"Nested markers for T={t} tag={tag}")
+            if any(e["ts_us"] + e["dur_us"] > closed["ts_us"] + 0.1 for e in inside):
+                raise ValueError(f"Activity crossed the closing marker for T={t} tag={tag}")
+            kernels = [e["name"] for e in inside if e["cat"] == "kernel"]
+            helpers = [name for name in kernels if name.startswith(("memcpy", "memset"))]
+            helper_names.update(helpers)
+            names = [name for name in kernels if name not in helpers]
+            copies = sum(e["cat"] != "kernel" for e in inside)
+            counts[t, key].append((len(names), len(helpers), copies))
+            if key in ("B0", "B", "graph_B", "F", "graph_F", "B3", "B4"):
+                if names[-3:] != ["_gate_up", "_down", "_combine"]:
+                    raise ValueError(f"Unexpected grouped compute sequence for T={t} {key}")
+            if key in ("D", "graph_D") and names != [
+                "_direct_gate_up",
+                "_direct_down",
+                "_ordered_combine",
+            ]:
+                raise ValueError(f"Unexpected direct compute sequence for T={t} {key}")
+            if key == "metadata_F":
+                variant = choices[str(t)]
+                expected = {
+                    "block": ["_block"],
+                    "warp": ["pack_warp"],
+                    "two": ["_chunk", "_finish"],
+                    "three": ["_chunk", "_prefix", "_scatter"],
+                }
+                prefix = next(p for p in expected if variant.startswith(p))
+                if names != expected[prefix]:
+                    raise ValueError(f"Guarded metadata disagrees with {variant}")
+    lines = [
+        "## Guarded follow-up",
+        "",
+        "A second capture places each invocation between open and close kernels on the "
+        "execution stream. Each marker's grid dimension identifies its call. Four shuffled "
+        "repetitions exercised every arm at T=1 and T=128. The table lists algorithm kernels, "
+        "copy-helper kernels and separate memory activities per call in that order. "
+        "All four counts agreed for each listed method.",
+        "",
+        "| Method | T=1 | T=128 |",
+        "|---|---:|---:|",
+    ]
+    for k, name in NAMES.items():
+        cells = []
+        for t in (1, 128):
+            if t == 128 and k in ("D", "graph_D"):
+                cells.append("—")
+                continue
+            trial_counts = counts[t, k]
+            if len(trial_counts) != 4 or len(set(trial_counts)) != 1:
+                raise ValueError(f"Missing or inconsistent guarded repetitions for T={t} {k}")
+            cells.append(" / ".join(map(str, trial_counts[0])))
+        lines.append(f"| {name} | " + " | ".join(cells) + " |")
+    helpers = ", ".join(f"`{name}`" for name in sorted(helper_names)) or "none"
+    graph_b, graph_helpers, _ = counts[1, "graph_B"][0]
+    meta, _, _ = counts[128, "metadata_F"][0]
+    lines += [
+        "",
+        f"The observed copy-helper kernel names were {helpers}. "
+        f"At T=1 graph B has {graph_b} algorithm kernels and {graph_helpers} copy-helper "
+        f"kernels. At T=128 the guarded trace verifies all {meta} kernels from the frozen "
+        "metadata implementation and all three precomputed grouped stages, beginning with "
+        "`_gate_up`. Profiling and latency use separate runs.",
+        "",
+        "The [guarded raw data](raw/guarded.json.gz) retain the marker grid, call "
+        "schedule and all recorded kernel, memcpy and memset activities.",
     ]
     return lines
 
@@ -227,6 +319,7 @@ def cache_sections(times):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--input", type=Path, default=BASE / "raw/cache.json.gz")
+    parser.add_argument("--guarded", type=Path, default=BASE / "raw/guarded.json.gz")
     parser.add_argument("--output", type=Path, default=BASE / "CACHE.md")
     args = parser.parse_args()
     with gzip.open(args.input, "rt") as stream:
@@ -243,6 +336,10 @@ def main():
     ]
     frozen = json.loads((BASE.parent / "metadata_fusion/frozen.json").read_text())
     lines.extend(profile_section(data["profiles"], frozen["choices"]))
+    with gzip.open(args.guarded, "rt") as stream:
+        guard = json.load(stream)
+    lines.append("")
+    lines.extend(guarded_section(guard, frozen["choices"]))
     lines.append("")
     lines.extend(cache_sections(times))
     lines += [
@@ -251,7 +348,9 @@ def main():
         "",
         "```sh",
         "python block_study/diagnostics.py --output runs/cache.json.gz",
-        "python block_study/cache_summary.py --input runs/cache.json.gz --output runs/CACHE.md",
+        "python block_study/profile_guarded.py --output runs/guarded.json.gz",
+        "python block_study/cache_summary.py --input runs/cache.json.gz "
+        "--guarded runs/guarded.json.gz --output runs/CACHE.md",
         "```",
         "",
         "The [raw result](raw/cache.json.gz) includes each profiled kernel name, launch grid, "
