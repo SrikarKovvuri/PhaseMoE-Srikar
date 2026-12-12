@@ -28,6 +28,18 @@ one grouped down GEMM with precomputed exact-count buckets on two synthetic mixe
 and six first-layer prefill routes. One launch finished sooner in every mixed
 trial, including when each bucket used its own tuned tile.
 
+The [complete expert-block study](block_study/REPORT.md) measures routing preparation,
+direct assignment indexing, and token-count dispatch on the local RTX 4060 Laptop.
+Each approach has its own implementation, frozen configurations and measurements:
+
+- [Fused metadata preparation](metadata_fusion/README.md)
+- [Direct-indexed expert execution](direct_indexed/README.md)
+- [Token-count dispatch](adaptive_execution/README.md)
+
+The study also includes [controlled grouped-GEMM scaling](block_study/SCALING.md),
+a [matched and tuned vLLM comparison](production_baseline/README.md), and
+[commands for reproducing the measurements](block_study/REPRODUCE.md).
+
 ## What is implemented
 
 - OLMoE-1B-7B dimensions: 64 experts, top-8 routing, hidden width 2048,

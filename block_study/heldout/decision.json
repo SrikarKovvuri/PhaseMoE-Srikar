@@ -1,0 +1,218 @@
+{
+  "correctness": {
+    "checks": 1296,
+    "bitwise_original": 1296,
+    "math_failures": 0
+  },
+  "sizes": [
+    1,
+    2,
+    3,
+    4,
+    6,
+    8,
+    12,
+    16,
+    24,
+    32,
+    48,
+    64,
+    87,
+    88,
+    93,
+    96,
+    128,
+    192,
+    256,
+    384,
+    512,
+    1024,
+    2048
+  ],
+  "seeds": [
+    0,
+    11,
+    22
+  ],
+  "workloads": 82,
+  "eager_event": {
+    "all": {
+      "rows": 246,
+      "fixed": {
+        "B": 1.0,
+        "F": 0.8471667003679116
+      },
+      "measured_policy": 0.8485028309727082,
+      "best_fixed_over_P": 0.998425308017812,
+      "B0_over_P": 1.3576466827433509,
+      "oracle": 0.8435035025727587,
+      "P_over_oracle": 1.005926861459023,
+      "descriptive_T_oracle": 0.8460995730188748,
+      "descriptive_route_oracle": 0.8445874126967456,
+      "T_oracle_over_route_oracle": 1.0017904130459403,
+      "repeatable_P_win_counts": {
+        "1.05": 64,
+        "1.1": 44,
+        "1.25": 16
+      },
+      "repeatable_P_slowdowns": 0
+    },
+    "shared_direct_domain": {
+      "rows": 156,
+      "fixed": {
+        "B": 1.0,
+        "F": 0.7937254110461697,
+        "D": 2.7870428146136303
+      },
+      "measured_policy": 0.792127516789971,
+      "best_fixed_over_P": 1.0020172184684026,
+      "B0_over_P": 1.494295372325357,
+      "oracle": 0.7879488299076595,
+      "P_over_oracle": 1.0053032465100573,
+      "descriptive_T_oracle": 0.7920426333034579,
+      "descriptive_route_oracle": 0.789658072795485,
+      "T_oracle_over_route_oracle": 1.0030197380234855,
+      "repeatable_P_win_counts": {
+        "1.05": 52,
+        "1.1": 42,
+        "1.25": 16
+      },
+      "repeatable_P_slowdowns": 0
+    }
+  },
+  "eager_wall": {
+    "all": {
+      "rows": 246,
+      "fixed": {
+        "B": 1.0,
+        "F": 0.8539239025352431
+      },
+      "measured_policy": 0.8543592580079011,
+      "best_fixed_over_P": 0.9994904304382759,
+      "B0_over_P": 1.3407016382083472,
+      "oracle": 0.8496950460755907,
+      "P_over_oracle": 1.0054892775400452,
+      "descriptive_T_oracle": 0.8524157230717142,
+      "descriptive_route_oracle": 0.8509587031932552,
+      "T_oracle_over_route_oracle": 1.001712209855768,
+      "repeatable_P_win_counts": {
+        "1.05": 63,
+        "1.1": 43,
+        "1.25": 15
+      },
+      "repeatable_P_slowdowns": 0
+    },
+    "shared_direct_domain": {
+      "rows": 156,
+      "fixed": {
+        "B": 1.0,
+        "F": 0.8036063639523291,
+        "D": 2.721681404188693
+      },
+      "measured_policy": 0.8002838811506466,
+      "best_fixed_over_P": 1.0041516302901232,
+      "B0_over_P": 1.466924431795586,
+      "oracle": 0.796937782612108,
+      "P_over_oracle": 1.0041986948185229,
+      "descriptive_T_oracle": 0.801228080952149,
+      "descriptive_route_oracle": 0.7989304726822712,
+      "T_oracle_over_route_oracle": 1.0028758550943289,
+      "repeatable_P_win_counts": {
+        "1.05": 52,
+        "1.1": 41,
+        "1.25": 15
+      },
+      "repeatable_P_slowdowns": 0
+    }
+  },
+  "graph_event": {
+    "all": {
+      "rows": 246,
+      "fixed": {
+        "B": 1.0,
+        "F": 0.9455863751072724
+      },
+      "measured_policy": 0.9484562428410043,
+      "best_fixed_over_P": 0.9969741695988679,
+      "B0_over_P": 1.483704318891087,
+      "oracle": 0.9443432506650019,
+      "P_over_oracle": 1.0043553995574237,
+      "descriptive_T_oracle": 0.9455863751072723,
+      "descriptive_route_oracle": 0.9449947991917118,
+      "T_oracle_over_route_oracle": 1.0006260097050972,
+      "repeatable_P_win_counts": {
+        "1.05": 24,
+        "1.1": 6,
+        "1.25": 0
+      },
+      "repeatable_P_slowdowns": 0
+    },
+    "shared_direct_domain": {
+      "rows": 156,
+      "fixed": {
+        "B": 1.0,
+        "F": 0.9323439608360415,
+        "D": 3.4395681033077854
+      },
+      "measured_policy": 0.935752250446983,
+      "best_fixed_over_P": 0.9963577008665345,
+      "B0_over_P": 1.6585760408044836,
+      "oracle": 0.9308330855217918,
+      "P_over_oracle": 1.0052846906730155,
+      "descriptive_T_oracle": 0.9323439608360417,
+      "descriptive_route_oracle": 0.9315713395544675,
+      "T_oracle_over_route_oracle": 1.0008293742505472,
+      "repeatable_P_win_counts": {
+        "1.05": 22,
+        "1.1": 6,
+        "1.25": 0
+      },
+      "repeatable_P_slowdowns": 0
+    }
+  },
+  "graph_wall": {
+    "all": {
+      "rows": 246,
+      "fixed": {
+        "B": 1.0,
+        "F": 0.9486969601065456
+      },
+      "measured_policy": 0.95047933472631,
+      "best_fixed_over_P": 0.9981247623650044,
+      "B0_over_P": 1.4496487724769433,
+      "oracle": 0.9465666700535267,
+      "P_over_oracle": 1.0041335331113677,
+      "descriptive_T_oracle": 0.9486969601065456,
+      "descriptive_route_oracle": 0.947747061188919,
+      "T_oracle_over_route_oracle": 1.001002270496555,
+      "repeatable_P_win_counts": {
+        "1.05": 19,
+        "1.1": 7,
+        "1.25": 0
+      },
+      "repeatable_P_slowdowns": 0
+    },
+    "shared_direct_domain": {
+      "rows": 156,
+      "fixed": {
+        "B": 1.0,
+        "F": 0.937265009305874,
+        "D": 3.3049436150056115
+      },
+      "measured_policy": 0.9391747552021293,
+      "best_fixed_over_P": 0.997966570240866,
+      "B0_over_P": 1.6054787412057798,
+      "oracle": 0.9344242743105686,
+      "P_over_oracle": 1.0050838586091588,
+      "descriptive_T_oracle": 0.9372650093058741,
+      "descriptive_route_oracle": 0.935913160102294,
+      "T_oracle_over_route_oracle": 1.001444417346832,
+      "repeatable_P_win_counts": {
+        "1.05": 16,
+        "1.1": 7,
+        "1.25": 0
+      },
+      "repeatable_P_slowdowns": 0
+    }
+  }
+}
