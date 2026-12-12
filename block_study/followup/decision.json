@@ -1,0 +1,202 @@
+{
+  "correctness": {
+    "checks": 80,
+    "bitwise_original": 80,
+    "math_failures": 0
+  },
+  "sizes": [
+    2,
+    4,
+    12,
+    16,
+    96,
+    256,
+    384,
+    1024
+  ],
+  "seeds": [
+    37,
+    53
+  ],
+  "workloads": 8,
+  "eager_event": {
+    "all": {
+      "rows": 16,
+      "fixed": {
+        "B": 1.0,
+        "F": 0.8676720191444062
+      },
+      "measured_policy": 0.8714327386525145,
+      "best_fixed_over_P": 0.9956844408738609,
+      "B0_over_P": 1.2897645377307927,
+      "oracle": 0.8646592855343005,
+      "P_over_oracle": 1.0078336672392623,
+      "descriptive_T_oracle": 0.8646592855343005,
+      "descriptive_route_oracle": 0.8646592855343005,
+      "T_oracle_over_route_oracle": 1.0,
+      "repeatable_P_win_counts": {
+        "1.05": 6,
+        "1.1": 4,
+        "1.25": 1
+      },
+      "repeatable_P_slowdowns": 0
+    },
+    "shared_direct_domain": {
+      "rows": 8,
+      "fixed": {
+        "B": 1.0,
+        "F": 0.79312655627049,
+        "D": 1.6754497208453747
+      },
+      "measured_policy": 0.7978686119136783,
+      "best_fixed_over_P": 0.9940565958199377,
+      "B0_over_P": 1.470953649744151,
+      "oracle": 0.7871010890502788,
+      "P_over_oracle": 1.0136799745460798,
+      "descriptive_T_oracle": 0.7871010890502788,
+      "descriptive_route_oracle": 0.7871010890502788,
+      "T_oracle_over_route_oracle": 1.0,
+      "repeatable_P_win_counts": {
+        "1.05": 4,
+        "1.1": 3,
+        "1.25": 1
+      },
+      "repeatable_P_slowdowns": 0
+    }
+  },
+  "eager_wall": {
+    "all": {
+      "rows": 16,
+      "fixed": {
+        "B": 1.0,
+        "F": 0.8700036777654275
+      },
+      "measured_policy": 0.8754075234253976,
+      "best_fixed_over_P": 0.9938270513842224,
+      "B0_over_P": 1.2707833363306666,
+      "oracle": 0.8673952123293526,
+      "P_over_oracle": 1.009237209269957,
+      "descriptive_T_oracle": 0.8673952123293526,
+      "descriptive_route_oracle": 0.8673952123293526,
+      "T_oracle_over_route_oracle": 1.0,
+      "repeatable_P_win_counts": {
+        "1.05": 6,
+        "1.1": 4,
+        "1.25": 1
+      },
+      "repeatable_P_slowdowns": 0
+    },
+    "shared_direct_domain": {
+      "rows": 8,
+      "fixed": {
+        "B": 1.0,
+        "F": 0.7969668558252336,
+        "D": 1.6066742666966545
+      },
+      "measured_policy": 0.8049820509794239,
+      "best_fixed_over_P": 0.9900430138231802,
+      "B0_over_P": 1.4322709018992814,
+      "oracle": 0.7917499249530837,
+      "P_over_oracle": 1.01671250682736,
+      "descriptive_T_oracle": 0.7917499249530837,
+      "descriptive_route_oracle": 0.7917499249530837,
+      "T_oracle_over_route_oracle": 1.0,
+      "repeatable_P_win_counts": {
+        "1.05": 4,
+        "1.1": 3,
+        "1.25": 1
+      },
+      "repeatable_P_slowdowns": 0
+    }
+  },
+  "graph_event": {
+    "all": {
+      "rows": 16,
+      "fixed": {
+        "B": 1.0,
+        "F": 0.9577941815719915
+      },
+      "measured_policy": 0.9589769392474554,
+      "best_fixed_over_P": 0.9987666463842269,
+      "B0_over_P": 1.3936287953880686,
+      "oracle": 0.9569687615458534,
+      "P_over_oracle": 1.0020984778002138,
+      "descriptive_T_oracle": 0.9569687615458533,
+      "descriptive_route_oracle": 0.9569687615458533,
+      "T_oracle_over_route_oracle": 1.0,
+      "repeatable_P_win_counts": {
+        "1.05": 1,
+        "1.1": 1,
+        "1.25": 0
+      },
+      "repeatable_P_slowdowns": 0
+    },
+    "shared_direct_domain": {
+      "rows": 8,
+      "fixed": {
+        "B": 1.0,
+        "F": 0.9451053623110145,
+        "D": 2.089804714779287
+      },
+      "measured_policy": 0.9486125263770497,
+      "best_fixed_over_P": 0.9963028486673797,
+      "B0_over_P": 1.6242879888955268,
+      "oracle": 0.9434545222587385,
+      "P_over_oracle": 1.0054671465307754,
+      "descriptive_T_oracle": 0.9434545222587384,
+      "descriptive_route_oracle": 0.9434545222587384,
+      "T_oracle_over_route_oracle": 1.0,
+      "repeatable_P_win_counts": {
+        "1.05": 1,
+        "1.1": 1,
+        "1.25": 0
+      },
+      "repeatable_P_slowdowns": 0
+    }
+  },
+  "graph_wall": {
+    "all": {
+      "rows": 16,
+      "fixed": {
+        "B": 1.0,
+        "F": 0.9623003138488503
+      },
+      "measured_policy": 0.9627803749467114,
+      "best_fixed_over_P": 0.9995013804701953,
+      "B0_over_P": 1.3694339266356874,
+      "oracle": 0.9611361951494991,
+      "P_over_oracle": 1.0017106626568741,
+      "descriptive_T_oracle": 0.961136195149499,
+      "descriptive_route_oracle": 0.961136195149499,
+      "T_oracle_over_route_oracle": 1.0,
+      "repeatable_P_win_counts": {
+        "1.05": 2,
+        "1.1": 0,
+        "1.25": 0
+      },
+      "repeatable_P_slowdowns": 0
+    },
+    "shared_direct_domain": {
+      "rows": 8,
+      "fixed": {
+        "B": 1.0,
+        "F": 0.9555126836638606,
+        "D": 1.9809274453248105
+      },
+      "measured_policy": 0.956405243047119,
+      "best_fixed_over_P": 0.9990667560746376,
+      "B0_over_P": 1.5778285132645942,
+      "oracle": 0.953184446265158,
+      "P_over_oracle": 1.0033789858768478,
+      "descriptive_T_oracle": 0.953184446265158,
+      "descriptive_route_oracle": 0.953184446265158,
+      "T_oracle_over_route_oracle": 1.0,
+      "repeatable_P_win_counts": {
+        "1.05": 1,
+        "1.1": 0,
+        "1.25": 0
+      },
+      "repeatable_P_slowdowns": 0
+    }
+  }
+}
