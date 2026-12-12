@@ -39,3 +39,44 @@ The tested vLLM version groups assignment indices by expert, pads to the M tile,
 A histogram over 64 expert IDs and an exclusive scan determine the start of each segment. A stable counting sort additionally needs each assignment’s rank among preceding assignments to that expert. Warp ballots and population counts can compute these ranks locally; a multi-block version also needs preceding block counts. CUB documents shared-memory histogram and scan primitives. CUTLASS distinguishes cooperative device-side searches for grouped tiles from host-precomputed schedules. Dynamic routes require charging for whichever schedule construction runs per inference. [CUDA warp vote primitives](https://docs.nvidia.com/cuda/archive/12.6.1/cuda-c-programming-guide/index.html#warp-vote-functions), [NVIDIA CUB primitives](https://nvidia.github.io/cccl/cub/), [CUTLASS grouped schedulers](https://docs.nvidia.com/cutlass/latest/media/docs/cpp/grouped_scheduler.html).
 
 Direct assignment-indexed execution trades the grouping step for repeated expert weight accesses and less reuse. Later vLLM implementations also expose a small-batch path with naive expert-block assignment. PhaseMoE’s contribution here is its independently implemented staging, schedules and matched measurements on this GPU. Histogram/scan packing, direct expert indexing and shape-dependent backend selection are established techniques. [vLLM expert-assignment implementation](https://docs.vllm.ai/en/stable/api/vllm/model_executor/layers/fused_moe/fused_moe/).
+
+## Held-out RTX 4060 results
+
+The initial comparison used vLLM’s shipped fallback because version 0.11.2 has no tuning file for this GPU. At T=128, the median paired graph ratio of the staged adapter latency to B was 2.065×. A separate sweep over nine M/N/K/warp configurations selected 16/128/32 with four warps at that shape. With device-specific tuning the same ratio was **0.908×**. All conclusions below use paired trials from the tuned run. Raw default timings remain available for comparison. [Default run](raw/paired.json.gz), [training](raw/tuning.json.gz), [frozen device table](configs), [confirmation](raw/tuned_confirmation.json.gz).
+
+Each cell gives the median of three trial medians, in GPU-event microseconds per entire supplied-routing block. The published API includes its usual workspace allocations; upstream and staged use preallocated buffers. The stock public API and the stock kernel harness returned identical BF16 outputs for both captured input states in all 15 workloads. Against PhaseMoE, stock vLLM differed in 60.3–65.3% of output elements while passing the declared tolerance. The staged adapter matched B bit-for-bit on all 30 state checks.
+
+| Tokens | Mode | B | F | D5 | vLLM public API | vLLM staged adapter | Adapter / F, trial range |
+|---:|---|---:|---:|---:|---:|---:|---:|
+| 1 | Eager | 1,261 | 647 | 637 | 1,065 | 863 | 1.119–1.454× |
+| 1 | Graph | 614 | 542 | 577 | 590 | 570 | 1.042–1.101× |
+| 8 | Eager | 3,024 | 2,604 | 4,044 | 2,991 | 2,695 | 1.010–1.041× |
+| 8 | Graph | 2,586 | 2,480 | 3,982 | 2,474 | 2,466 | 0.994–1.002× |
+| 32 | Eager | 4,297 | 3,840 | 15,544 | 4,331 | 4,003 | 1.042–1.045× |
+| 32 | Graph | 3,896 | 3,729 | 15,631 | 3,816 | 3,711 | 0.995–1.020× |
+| 128 | Eager | 7,066 | 6,577 | — | 6,817 | 6,279 | 0.952–0.956× |
+| 128 | Graph | 6,587 | 6,387 | — | 6,145 | 6,006 | 0.920–0.940× |
+| 512 | Eager | 14,757 | 14,311 | — | 14,216 | 13,584 | 0.941–0.949× |
+| 512 | Graph | 14,302 | 14,001 | — | 13,512 | 13,315 | 0.942–0.951× |
+
+**The repeatable 5% improvement over the tuned, contract-matched adapter occurs only at T=1 in eager execution** for F and D5. Under graph replay, none of the research methods beat the adapter by 5% in all three trials. At T=8 and 32 the graph results for F and the staged adapter are within about 2% across the individual trials. At T=128 and 512, the tuned adapter is faster. This evidence covers one GPU, one FFN shape, one uniform synthetic routing family and two input states per token count and seed.
+
+Across the two runs, the one-time weight transformation took 96.4 and 150.8 ms. The tuned public API’s first invocations ranged from 0.92 to 537 ms, including any lazy setup or JIT cache loading. These startup measurements precede warmup. The six observed public kernels at T=1 were an int64/int32 copy, a small-batch expert-alignment kernel, two calls to `fused_moe_kernel` with native SwiGLU between them, and a CUDA reduction. B, F and D launched 17, 4 and 3 kernels respectively. The full kernel names, all latency observations, synchronized wall and submission times, and one-second clock/power logs accompany the raw results. [Telemetry](raw/tuned_confirmation.json.telemetry.csv).
+
+### Device-specific tuning and public API reproduction
+
+Train on seeds 101 and 202. Each candidate sees the same complete graph-captured native block. Select by the median of per-trial relative timings across both training seeds. Evaluate on seeds 0, 11 and 22 using separate shuffled paired rounds and alternating inputs. The native API reads the same frozen JSON through `VLLM_TUNED_CONFIG_FOLDER`. Its independent kernel trace and bitwise equality to the preallocated stock harness confirm the actual backend selected.
+
+```bash
+$PY production_baseline/tune.py --wheel "$WHEEL" --config-dir /tmp/olmoe-configs --output /tmp/olmoe-tuning.json.gz
+
+# Fresh Linux environment for the complete public serving package
+python3.12 -m venv /tmp/olmoe-vllm
+RT=/tmp/olmoe-vllm/bin/python
+$RT -m pip install torch==2.9.0 --index-url https://download.pytorch.org/whl/cu128
+$RT -m pip install vllm==0.11.2 transformers==4.57.1 numpy==2.2.6
+SITE=$($RT -c 'import sysconfig; print(sysconfig.get_paths()["purelib"])')
+$RT production_baseline/compare.py --wheel "$SITE" --include-research --public-api --config-dir /tmp/olmoe-configs --output /tmp/olmoe-confirmation.json.gz
+$RT production_baseline/summarize.py /tmp/olmoe-confirmation.json.gz
+```
+
