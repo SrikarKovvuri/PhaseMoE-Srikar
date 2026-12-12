@@ -8,6 +8,10 @@ grid capacity saved 15–31 µs. The cross-workload study compares D5 with the
 tuned grouped baseline and tests where repeated experts change the result.
 [Complete-block study](../block_study/REPORT.md)
 
+[Expert overlap and held-out crossovers](CROSSOVER.md) includes all six
+first-layer prefill traces. The [narrow-tile follow-up](NARROW_TILES.md)
+tests whether N=16 or 32 improves the smallest batches.
+
 ## One-token measurements
 
 All latencies are microseconds per complete expert block, from supplied routing

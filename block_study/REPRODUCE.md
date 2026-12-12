@@ -1,6 +1,6 @@
 # Reproduce the complete-block study
 
-Run from the repository root in Linux or WSL with an NVIDIA CUDA GPU. The recorded system used an RTX 4060 Laptop, PyTorch 2.9.0+cu128, Triton 3.5.0 and driver 621.14. For the native warp preprocessor the Python environment also needs CUDA driver/NVRTC bindings as described in the [metadata experiment](../metadata_fusion/README.md). All commands below use a fresh output directory. The benchmark programs refuse to overwrite raw runs.
+Run from the repository root in Linux or WSL with an NVIDIA CUDA GPU. The recorded system used an RTX 4060 Laptop, PyTorch 2.9.0+cu128, Triton 3.5.0 and driver 621.14. The native warp preprocessor uses the CUDA driver's launch interface and the NVRTC library supplied with the CUDA PyTorch wheel. All commands below use a fresh output directory. The benchmark programs refuse to overwrite raw runs. [Pinned project environment](../requirements/validation-linux.txt) · [Native kernel](../metadata_fusion/warp.cu)
 
 ## Replay the published selections
 
