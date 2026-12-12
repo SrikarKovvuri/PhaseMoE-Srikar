@@ -2,6 +2,7 @@
 
 import argparse
 import csv
+import gzip
 import json
 from collections import defaultdict
 from pathlib import Path
@@ -14,7 +15,9 @@ def main():
     p.add_argument("--frozen", type=Path, required=True)
     p.add_argument("--output", type=Path, required=True)
     args = p.parse_args()
-    data = json.loads(args.confirmation.read_text())
+    opener = gzip.open if args.confirmation.suffix == ".gz" else open
+    with opener(args.confirmation, "rt") as stream:
+        data = json.load(stream)
     if data["status"] != "complete":
         raise ValueError("Incomplete confirmation")
     frozen = json.loads(args.frozen.read_text())

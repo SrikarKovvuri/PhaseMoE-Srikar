@@ -39,3 +39,7 @@ jobs:
         run: |
           python -m ruff check mixed_batch_bucketing
           python -m pytest -q -c mixed_batch_bucketing/pyproject.toml mixed_batch_bucketing/tests
+      - name: Check token-count dispatch and benchmark sources
+        run: |
+          python -m unittest adaptive_execution.test_policy
+          python -m ruff check adaptive_execution block_study direct_indexed metadata_fusion
