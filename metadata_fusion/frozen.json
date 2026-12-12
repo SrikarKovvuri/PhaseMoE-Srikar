@@ -1,0 +1,31 @@
+{
+  "sources": {
+    "fused.py": "459c4fa2a9f3c75f5cad61b5cc55e3241d987d521271ea1fa7967c1b4265609e",
+    "warp.cu": "d3269dde5349dd866c36281badf3737cd2fd1a6bf948d8993be4f2afb9d32c43",
+    "study.py": "ae57b92d0c446f5d71f6094e78e7d6dc2162460ca1da939a7599cbea6fbe4a15",
+    "validate.py": "73f88a718d35f649a099e657d65753daddc7744e7981d89a53570c9f9c5514c8"
+  },
+  "choices": {
+    "96": "two128",
+    "2048": "two256",
+    "256": "two128",
+    "128": "two128",
+    "3": "block2",
+    "2": "block2",
+    "8": "block2",
+    "16": "warp128",
+    "6": "block2",
+    "384": "two128",
+    "32": "warp256",
+    "4": "block2",
+    "24": "warp256",
+    "48": "warp512",
+    "1": "block2",
+    "192": "two128",
+    "64": "warp512",
+    "512": "two128",
+    "12": "warp128",
+    "1024": "two256"
+  },
+  "training_sha256": "706f87ba436556ac1b30ea15374623a48c0816214bf6b2e6806e91ed42eedff3"
+}
