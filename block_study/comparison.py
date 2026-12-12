@@ -46,7 +46,7 @@ def cpu_route(t, name, seed, decoded=None):
         whole = route_for(t, name[7:], seed)
         return Routing(whole.expert_ids[:t], whole.weights[:t], 64)
     r = route_for(t, name, seed)
-    if name in ("min", "max"):
+    if name in ("min", "max", "balanced"):
         ids = torch.randperm(64, generator=torch.Generator().manual_seed(seed + 1200))[r.expert_ids]
         return Routing(ids, r.weights, 64)
     return r
@@ -152,6 +152,10 @@ def main():
                         if not result["original"]["passed"] or not result["staged"]["passed"]:
                             raise RuntimeError((name, t, seed, k, result))
                         checks[str(j)][k] = result
+                    if not torch.equal(methods["B"].out, methods["F"].out):
+                        raise RuntimeError(
+                            ("F changed the identically tiled grouped output", t, name, seed, j)
+                        )
                 if policy:
                     from adaptive_execution.policy import choose
 
