@@ -12,6 +12,13 @@ from phasemoe.routing import PackedRouting
 
 
 @triton.jit
+def _histogram(expert, padding):
+    # Keep histogram inputs in range. Sorting still uses 64 as its trailing sentinel.
+    h = tl.histogram(tl.where(expert < 64, expert, 0), 64)
+    return h - tl.where(tl.arange(0, 64) == 0, padding, 0)
+
+
+@triton.jit
 def _write_bounds(counts, Counts, Offsets, Ends, A: tl.constexpr, BM: tl.constexpr):
     es = tl.arange(0, 64)
     base = tl.cumsum(counts, axis=0) - counts
@@ -26,7 +33,7 @@ def _write_bounds(counts, Counts, Offsets, Ends, A: tl.constexpr, BM: tl.constex
 def _block(Ids, Order, Inv, Counts, Offsets, Ends, A: tl.constexpr, BM: tl.constexpr, B: tl.constexpr):
     i = tl.arange(0, B)
     expert = tl.load(Ids + i, i < A, other=64).to(tl.int32)
-    counts = tl.histogram(expert, 64)
+    counts = _histogram(expert, B - A)
     _write_bounds(counts, Counts, Offsets, Ends, A, BM)
     key = tl.sort(expert * B + i, descending=False)
     slot = key % B
@@ -40,7 +47,7 @@ def _chunk(Ids, Hist, Rank, A: tl.constexpr, B: tl.constexpr, STORE_RANK: tl.con
     i = tl.arange(0, B)
     slot = pid * B + i
     expert = tl.load(Ids + slot, slot < A, other=64).to(tl.int32)
-    h = tl.histogram(expert, 64)
+    h = _histogram(expert, tl.maximum(0, (pid + 1) * B - A))
     tl.store(Hist + pid * 64 + tl.arange(0, 64), h)
     if STORE_RANK:
         start = tl.cumsum(h, 0) - h
