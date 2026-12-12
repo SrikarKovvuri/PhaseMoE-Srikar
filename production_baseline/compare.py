@@ -42,6 +42,7 @@ def run(args):
     if args.policy and not args.include_research:
         raise ValueError("--policy requires --include-research")
     policy = load(args.policy) if args.policy else None
+    narrow = load(args.narrow_direct) if args.narrow_direct else None
     if args.config_dir:
         module.config_dir = args.config_dir.resolve()
         os.environ["VLLM_TUNED_CONFIG_FOLDER"] = str(module.config_dir)
@@ -71,6 +72,12 @@ def run(args):
                     methods = plans(x,w,r,cfg,load(ROOT / "direct_indexed/frozen.json"),t <= 32)
                 else:
                     methods = {"B":Block(x,w,r,cfg)}
+                if narrow is not None:
+                    from direct_indexed.backend import prepare
+                    candidate = narrow[str(t)]
+                    if not candidate["qualified"]:
+                        raise ValueError(f"Unqualified narrow-tile configuration at T={t}")
+                    methods["N"] = prepare(x,w,r,cfg,"D5",tuning=candidate["tuning"])
                 for name,staged in [("upstream",False), ("staged",True)]:
                     methods[name] = PublishedExperts(module,x,fixed_weights,r,staged=staged)
                 if args.public_api:
@@ -133,4 +140,5 @@ if __name__ == "__main__":
     p.add_argument("--public-api",action="store_true",help="Also validate and time the full vLLM installation's fused_experts")
     p.add_argument("--config-dir",type=Path,help="Frozen native-format vLLM config directory from tune.py")
     p.add_argument("--policy",type=Path,help="Include the trained host dispatcher in each paired round")
+    p.add_argument("--narrow-direct",type=Path,help="Compare an independently qualified direct tile from this file")
     run(p.parse_args())

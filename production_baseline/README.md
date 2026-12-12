@@ -80,3 +80,30 @@ $RT production_baseline/compare.py --wheel "$SITE" --include-research --public-a
 $RT production_baseline/summarize.py /tmp/olmoe-confirmation.json.gz
 ```
 
+### Independent dispatcher check
+
+A second held-out experiment added the trained host dispatcher as another measured callable in each paired round. The eight per-token expert IDs, weights and activations changed between two device-buffer states. The actual host decision selected D5 for T=1 in eager mode and F for the other cases here. Both checkpoint-transfer workers were paused during this run; the earlier default and tuned runs had background network and disk I/O. [Fresh paired measurements](raw/policy_confirmation.json.gz), [clock and power samples](raw/policy_confirmation.json.telemetry.csv).
+
+| Tokens | Eager policy, µs | Eager adapter, µs | Adapter / policy across trials | Graph policy, µs | Graph adapter, µs | Adapter / policy across trials |
+|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 640 | 747 | 1.149–1.167× | 547 | 573 | 1.024–1.049× |
+| 8 | 2,771 | 2,833 | 0.998–1.032× | 2,667 | 2,679 | 0.972–1.004× |
+| 32 | 3,966 | 4,194 | 1.036–1.121× | 3,868 | 3,981 | 1.016–1.036× |
+| 128 | 6,760 | 6,388 | 0.934–0.951× | 6,637 | 6,214 | 0.933–0.936× |
+| 512 | 14,131 | 13,493 | 0.948–0.964× | 13,876 | 12,980 | 0.914–0.949× |
+
+Across all three new seeds, only eager T=1 exceeded 1.05× relative to the matched adapter. The range for synchronized wall time at that point was 1.127–1.143×. The native public API’s graph time at T=1 yielded 1.051–1.074× against this policy, under native vLLM rounding. The table uses the staged comparison throughout.
+
+```bash
+$RT production_baseline/compare.py --wheel "$SITE" --include-research --public-api --config-dir production_baseline/configs --policy adaptive_execution/frozen.json --seeds 37 53 71 --repetitions 24 --output /tmp/olmoe-policy.json.gz
+```
+
+### Hardware counter probe
+
+Nsight Compute 2025.1.1 connected to the grouped T=8 process. The NVIDIA driver denied access to device 0’s performance counters with `ERR_NVGPUCTRPERM`. The exact CLI invocation, GPU process response and exit code are saved. Hardware DRAM traffic, L2 hit rate and active-warp percentages are unavailable under this host setting. [Raw counter probe](raw/nsight_compute.json), [NVIDIA’s counter-permissions reference](https://developer.nvidia.com/ERR_NVGPUCTRPERM).
+
+```bash
+$PY production_baseline/profile_counters.py --ncu /path/to/ncu --output /tmp/olmoe-counters.json
+```
+
+
