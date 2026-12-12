@@ -170,7 +170,10 @@ def complete(data, selected, w, grouped, direct, *, training):
                 seed: {m: median(v) for m, v in metrics.items()} for seed, metrics in scores.items()
             }
             entry["graph_D_over_N_training"] = ratios
-            entry["qualified"] = all(v >= 1.01 for m in ratios.values() for v in m.values())
+            changed = any(index != 0 for index in entry["candidate_ids"].values())
+            entry["qualified"] = changed and all(
+                v >= 1.01 for m in ratios.values() for v in m.values()
+            )
         print(f"{'training' if training else 'confirmation'} T={t} complete", flush=True)
 
 

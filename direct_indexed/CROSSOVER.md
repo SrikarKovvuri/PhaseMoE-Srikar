@@ -32,12 +32,6 @@ activations and weights. Synthetic alternating trials use two inputs, so
 occupancy ranges include both routes from each seed. A performance threshold
 of 1.05× requires every trial to reach it.
 
-## Exploratory training
-
-The primary decisions below use the separately captured confirmation runs.
-The training measurements are retained afterwards to show how the
-expectations were formed.
-
 ## Held-out decision
 
 Seeds 0, 11 and 22 covered 246 complete-block rows. D5 participated in 156
@@ -70,8 +64,8 @@ uses min(8T, 64).
 | 32 | 61–64 | 23–25 | 0.09, 0.08 | 0.15, 0.14 | 0.26, 0.24 | 0.27, 0.25 |
 
 Under graph replay, D5 exceeded 1.05× over B on *both* event and synchronized
-wall clocks in every seed for three cases: T=1 random, T=1 maximum and T=3
-minimum. T=2 minimum passed on events alone (1.06–1.14× versus 1.04–1.13×
+wall clocks in every seed for T=1 random, T=1 maximum and T=3 minimum.
+T=2 minimum passed on events alone (1.06–1.14× versus 1.04–1.13×
 on the wall). Its median F/D5 event ratio rounds to 1.05×, but the trial
 range was 1.00–1.05× and the wall range was 0.99–1.04×. T=1 minimum passed
 on wall alone. At T=1 the route families share the same occupancy histogram,
@@ -79,7 +73,7 @@ so these different labels do not establish an overlap effect at one token.
 Absolute latency varied with the laptop state. Pairing within each trial is
 essential.
 
-In eager mode 13 of 52 cells passed both clocks against B: every T=1 family,
+In eager mode 13 of 52 cells passed both clocks against B. They included every T=1 family,
 T=2 minimum/random/skewed, T=3 minimum/random, T=4 minimum/random, and T=6
 and 8 minimum. **None passed against F.** For T=8 disjoint assignments,
 B/D5 eager event and wall speedups both ranged 1.09–1.13×. Against F these
