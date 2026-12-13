@@ -47,3 +47,8 @@ jobs:
         run: |
           python -m ruff check occupancy_cliff
           python -m pytest -q occupancy_cliff/test_routes.py
+      - name: Check router-generated expert schedule contracts
+        run: |
+          python router_generated_schedule/schedule_oracle.py
+          python -m pytest -q router_generated_schedule/test_analysis.py
+          python -m ruff check router_generated_schedule

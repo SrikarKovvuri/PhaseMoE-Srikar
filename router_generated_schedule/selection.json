@@ -1,0 +1,340 @@
+{
+  "rule": "minimum geometric mean of two group median paired graph-event latency ratios",
+  "reference": "default/native",
+  "frozen_sha256": "54cc53302dceb5cfc770376f55be00234e75f2c7db5d49a1f13c06ea24f6de9f",
+  "archive_sha256": "5cd550b6db1dfc9e6b0d08e7438d5421c654fdac06ae898f4f4ab1b1c49203f6",
+  "producer_correctness_sha256": "ac4b41093d4a373ea44e19ab5698f78a6c48e0f8b945c02278653b9bb7a1300e",
+  "training_groups": [
+    0,
+    1
+  ],
+  "choices": {
+    "1": {
+      "native": "tuned/native",
+      "candidate": "tuned/C_parallel",
+      "ranking": [
+        {
+          "tag": "tuned/native",
+          "passed": true,
+          "group_latency_ratios": [
+            0.8234394528740605,
+            0.6656323648194793
+          ],
+          "score": 0.7403431301107744
+        },
+        {
+          "tag": "tuned/C_parallel",
+          "passed": true,
+          "group_latency_ratios": [
+            0.8394224166013279,
+            0.6760909171616301
+          ],
+          "score": 0.7533431300051947
+        },
+        {
+          "tag": "tuned/C",
+          "passed": true,
+          "group_latency_ratios": [
+            0.8889752705177603,
+            0.6782274600333729
+          ],
+          "score": 0.7764840241471431
+        },
+        {
+          "tag": "default/native",
+          "passed": true,
+          "group_latency_ratios": [
+            1.0,
+            1.0
+          ],
+          "score": 1.0
+        }
+      ]
+    },
+    "2": {
+      "native": "tuned/native",
+      "candidate": "tuned/C_parallel",
+      "ranking": [
+        {
+          "tag": "tuned/C_parallel",
+          "passed": true,
+          "group_latency_ratios": [
+            0.6553381990515751,
+            0.5730100493615933
+          ],
+          "score": 0.6127930921502629
+        },
+        {
+          "tag": "tuned/C",
+          "passed": true,
+          "group_latency_ratios": [
+            0.628699302031746,
+            0.6232782538663797
+          ],
+          "score": 0.6259829096527783
+        },
+        {
+          "tag": "tuned/native",
+          "passed": true,
+          "group_latency_ratios": [
+            0.6442074672530463,
+            0.636617340273469
+          ],
+          "score": 0.6404011589519043
+        },
+        {
+          "tag": "default/native",
+          "passed": true,
+          "group_latency_ratios": [
+            1.0,
+            1.0
+          ],
+          "score": 1.0
+        }
+      ]
+    },
+    "3": {
+      "native": "tuned/native",
+      "candidate": "tuned/D_parallel",
+      "ranking": [
+        {
+          "tag": "tuned/D_parallel",
+          "passed": true,
+          "group_latency_ratios": [
+            0.5614471214797015,
+            0.7131520693416444
+          ],
+          "score": 0.6327694497280655
+        },
+        {
+          "tag": "tuned/D",
+          "passed": true,
+          "group_latency_ratios": [
+            0.5661405908044288,
+            0.7178499274319308
+          ],
+          "score": 0.6374982211937769
+        },
+        {
+          "tag": "tuned/C_parallel",
+          "passed": true,
+          "group_latency_ratios": [
+            0.5837905271947947,
+            0.7401687192095929
+          ],
+          "score": 0.6573457893684755
+        },
+        {
+          "tag": "tuned/B",
+          "passed": true,
+          "group_latency_ratios": [
+            0.5816195400043025,
+            0.7434106746958349
+          ],
+          "score": 0.6575577348422568
+        },
+        {
+          "tag": "tuned/C",
+          "passed": true,
+          "group_latency_ratios": [
+            0.6699247241580952,
+            0.7720353589023425
+          ],
+          "score": 0.7191700597584328
+        },
+        {
+          "tag": "tuned/native",
+          "passed": true,
+          "group_latency_ratios": [
+            0.7451972926543141,
+            0.7756189630979957
+          ],
+          "score": 0.7602559775706949
+        },
+        {
+          "tag": "default/native",
+          "passed": true,
+          "group_latency_ratios": [
+            1.0,
+            1.0
+          ],
+          "score": 1.0
+        }
+      ]
+    },
+    "4": {
+      "native": "tuned/native",
+      "candidate": "tuned/D",
+      "ranking": [
+        {
+          "tag": "tuned/D",
+          "passed": true,
+          "group_latency_ratios": [
+            0.6717127865768555,
+            0.5814954331974893
+          ],
+          "score": 0.6249783338763043
+        },
+        {
+          "tag": "tuned/D_parallel",
+          "passed": true,
+          "group_latency_ratios": [
+            0.6767684155548701,
+            0.5777454306903802
+          ],
+          "score": 0.6252998158662728
+        },
+        {
+          "tag": "tuned/C_parallel",
+          "passed": true,
+          "group_latency_ratios": [
+            0.6963013083816911,
+            0.6057239690240572
+          ],
+          "score": 0.6494354410944956
+        },
+        {
+          "tag": "tuned/B",
+          "passed": true,
+          "group_latency_ratios": [
+            0.6985590630816498,
+            0.6043550045676515
+          ],
+          "score": 0.6497520032746993
+        },
+        {
+          "tag": "tuned/C",
+          "passed": true,
+          "group_latency_ratios": [
+            0.7019949908178255,
+            0.6139424451978632
+          ],
+          "score": 0.6564941135907826
+        },
+        {
+          "tag": "tuned/native",
+          "passed": true,
+          "group_latency_ratios": [
+            0.7098529924833408,
+            0.6352021133391217
+          ],
+          "score": 0.6714909686552141
+        },
+        {
+          "tag": "default/native",
+          "passed": true,
+          "group_latency_ratios": [
+            1.0,
+            1.0
+          ],
+          "score": 1.0
+        }
+      ]
+    },
+    "8": {
+      "native": "tuned/native",
+      "candidate": "tuned/P1_parallel",
+      "ranking": [
+        {
+          "tag": "tuned/P1_parallel",
+          "passed": true,
+          "group_latency_ratios": [
+            0.5276998403269737,
+            0.6071896918482236
+          ],
+          "score": 0.5660511491345035
+        },
+        {
+          "tag": "tuned/P0_parallel",
+          "passed": true,
+          "group_latency_ratios": [
+            0.5299659397421145,
+            0.6061659597296578
+          ],
+          "score": 0.5667868316111524
+        },
+        {
+          "tag": "tuned/P1",
+          "passed": true,
+          "group_latency_ratios": [
+            0.5283670127410702,
+            0.6133571429584088
+          ],
+          "score": 0.5692782108673509
+        },
+        {
+          "tag": "tuned/D_parallel",
+          "passed": true,
+          "group_latency_ratios": [
+            0.531001471215688,
+            0.6235792530705011
+          ],
+          "score": 0.5754315778613613
+        },
+        {
+          "tag": "tuned/P0",
+          "passed": true,
+          "group_latency_ratios": [
+            0.531658486278968,
+            0.6263997716024118
+          ],
+          "score": 0.5770881686325144
+        },
+        {
+          "tag": "tuned/D",
+          "passed": true,
+          "group_latency_ratios": [
+            0.5329441042261278,
+            0.6257927952676086
+          ],
+          "score": 0.5775054811039114
+        },
+        {
+          "tag": "tuned/C_parallel",
+          "passed": true,
+          "group_latency_ratios": [
+            0.5429038207653303,
+            0.6501630882590745
+          ],
+          "score": 0.5941178542481602
+        },
+        {
+          "tag": "tuned/C",
+          "passed": true,
+          "group_latency_ratios": [
+            0.5450751677463459,
+            0.6492364396915096
+          ],
+          "score": 0.5948803755982289
+        },
+        {
+          "tag": "tuned/B",
+          "passed": true,
+          "group_latency_ratios": [
+            0.5456902425739918,
+            0.6512867844064394
+          ],
+          "score": 0.5961550497714374
+        },
+        {
+          "tag": "tuned/native",
+          "passed": true,
+          "group_latency_ratios": [
+            0.5527486989419033,
+            0.6667872064791709
+          ],
+          "score": 0.6070961710079119
+        },
+        {
+          "tag": "default/native",
+          "passed": true,
+          "group_latency_ratios": [
+            1.0,
+            1.0
+          ],
+          "score": 1.0
+        }
+      ]
+    }
+  }
+}
