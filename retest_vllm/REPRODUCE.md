@@ -19,3 +19,5 @@ OUT=$(mktemp -d)
 The repository ships the actual new captured states in `inputs/`. To regenerate them independently, run `"$CAP" -m retest_vllm.capture --snapshot "$SNAP" --output "$OUT/inputs"`. Compare the file digest and manifest before measuring. Each layer uses its own original checkpoint projection and expert weights. Production factory and functional entry points receive the same live or graph-padded tensor. Both logits and the 64-way softmax preserve the original rounding and unnormalized top-8 contract; held-out numerical mismatches are counted explicitly.
 
 See each numbered experiment for its benchmark switches, source patches, frozen choices, raw paired trials, and comparisons.
+
+The original-input replication replays only the earlier first greedy token. Its raw `step` parameter varies with group but the old loader always selects that first-step capture. For new inputs, step 0 is prefill and steps 1–4 are successive greedy decode forwards.

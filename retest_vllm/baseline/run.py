@@ -129,7 +129,8 @@ def run(a):
                         t,
                         group == 2 and kind == cases[0],
                     )
-                    d["rows"].append(dict(row, layer=layer, kind=kind, step=step))
+                    captured_step = 0 if "prefill" in kind else (1 if a.old else step)
+                    d["rows"].append(dict(row, layer=layer, kind=kind, step=captured_step))
                     print(layer, kind, group, flush=True)
             if a.old:
                 # Exercise the genuine model factory with the serving capture's executed shape.
