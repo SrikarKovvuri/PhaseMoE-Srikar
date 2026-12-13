@@ -1,0 +1,35 @@
+--- a/vllm/model_executor/layers/fused_moe/fused_moe.py
++++ b/vllm/model_executor/layers/fused_moe/fused_moe.py
+@@ -441,24 +441,17 @@
+     # `a_ptrs` is a block of [BLOCK_SIZE_M, BLOCK_SIZE_K] pointers
+     # `b_ptrs` is a block of [BLOCK_SIZE_K, BLOCK_SIZE_N] pointers
+     offs = tl.arange(0, BLOCK_SIZE_M).to(tl.int64)
+-    num_tokens_post_padded = tl.load(num_tokens_post_padded_ptr)
+-    if pid_m * BLOCK_SIZE_M >= num_tokens_post_padded:
+-        return
+-    if not naive_block_assignment:
+-        offs_token_id = pid_m * BLOCK_SIZE_M + offs
++    tl.static_assert(not naive_block_assignment and not C_IS_SORTED)
++    count = tl.load(num_tokens_post_padded_ptr)
++    offs_token_id = pid_m * BLOCK_SIZE_M + offs
++    if count < 0:
++        offs_token = tl.where(offs == 0, pid_m, num_valid_tokens)
++    else:
++        if pid_m * BLOCK_SIZE_M >= count:
++            return
+         offs_token = tl.load(sorted_token_ids_ptr + offs_token_id)
+-    else:
+-        offs_token = tl.where(
+-            offs == 0,
+-            pid_m,  # first element = pid_m
+-            num_valid_tokens,  # remaining elements = constant
+-        )
+-    # Cast to int64 to prevent overflow in stride*offset products
+-    # (e.g. stride_cm * offs_token can exceed int32 for large token counts)
+     offs_token = offs_token.to(tl.int64)
+-
+     token_mask = offs_token < num_valid_tokens
+-
+     off_experts = tl.load(expert_ids_ptr + pid_m).to(tl.int64)
+     if off_experts == -1:
+         # -----------------------------------------------------------
