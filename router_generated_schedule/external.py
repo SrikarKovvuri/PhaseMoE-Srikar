@@ -7,6 +7,7 @@ import json
 import sys
 import tempfile
 from pathlib import Path
+from statistics import median
 
 import torch
 import torch.nn.functional as F
@@ -20,12 +21,14 @@ from method import paired, runfile  # noqa: E402
 
 
 def sglang_call(w1, w2, router, snapshot):
+    # Model loading ordinarily initializes the quantization registry before its linear layers.
+    import sglang.srt.layers.quantization  # noqa: F401
     from sglang.srt.distributed import init_distributed_environment, initialize_model_parallel
     from sglang.srt.layers.moe.utils import initialize_moe_config
     from sglang.srt.models.olmoe import OlmoeMoE
     from sglang.srt.server_args import ServerArgs, set_global_server_args_for_scheduler
 
-    args = ServerArgs(model_path=str(snapshot), device="cuda", dtype="bfloat16")
+    args = ServerArgs(model_path=str(snapshot), device="cuda", dtype="bfloat16", tp_size=1)
     set_global_server_args_for_scheduler(args)
     initialize_moe_config(args)
     store = tempfile.TemporaryDirectory(prefix="phasemoe-sglang-rank-")
@@ -41,6 +44,8 @@ def sglang_call(w1, w2, router, snapshot):
     block.gate.weight.data = router
     block.experts.w13_weight.data = w1
     block.experts.w2_weight.data = w2
+    for layer in (block.gate, block.experts):
+        layer.quant_method.process_weights_after_loading(layer)
     block.eval()
 
     def sgl(x, diagnostics=False):
@@ -221,6 +226,36 @@ def main():
             }
             for name, fn in run.items()
         }
+        summary = {}
+        for kind in args.kinds:
+            for t in args.tokens:
+                rows = [r for r in raw["rows"] if (r["kind"], r["t"]) == (kind, t)]
+                for name in run:
+                    checks = [r["checks"][name] for r in rows]
+                    entry = dict(
+                        ordered_slots=all(
+                            c["original_order_exact"] and c["alternate_slots_exact"] for c in checks
+                        ),
+                        graph_bitwise=all(
+                            c["replay_bitwise"] and c["alternate_replay_bitwise"] for c in checks
+                        ),
+                        final_fp32=all(
+                            c["final"]["passed"]
+                            and c["graph_final"]["passed"]
+                            and c["alternate_ref"]["passed"]
+                            for c in checks
+                        ),
+                    )
+                    for mode in ("eager", "graph"):
+                        for clock in ("event", "wall"):
+                            times = [
+                                median(r["samples_us"][name + "." + mode][clock]) for r in rows
+                            ]
+                            entry[f"{mode}_{clock}_us"] = dict(
+                                median=median(times), trial_range=[min(times), max(times)]
+                            )
+                    summary[f"{name}/{kind}/T{t}"] = entry
+        raw["summary"] = summary
 
 
 if __name__ == "__main__":

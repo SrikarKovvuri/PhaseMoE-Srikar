@@ -60,7 +60,8 @@ def freeze(primary_path, model_path, frozen_path, choices_path):
         frozen_sha256=digest(frozen_path),
         rounds_per_configuration_per_group=rounds,
         groups=[0, 1],
-        rule="Minimum mean group-normalized median graph-event time over the first matched-budget rounds",
+        rule=("Minimum mean group-normalized median graph-event time "
+              "over the first matched-budget rounds"),
         choices=choices,
     )
 

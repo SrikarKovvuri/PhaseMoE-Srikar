@@ -411,18 +411,29 @@ def markdown(rows, checks, choices):
             f"| {kind} | {t} | {100 * r['removal_fraction']:.2f}% | {r['budget_us']:+.2f} | {pc} |"
         )
     bad = sum(not c["passed"] for c in checks)
+    route_errors = sum(not c["slots_exact"] for c in checks)
+    failures = [
+        f"- {c['kind']} T{c['t']}, group {c['group']}, state {c['state']}, {c['tag']}: "
+        f"max BF16 logit difference {c['logits_max_abs']:.8g}, max selected-weight "
+        f"difference {c['prob_max_abs']:.8g}, exact slot order {c['slots_exact']}."
+        for c in checks if not c["passed"]
+    ]
     lines += [
         "",
         "## Reading the paired data",
         "",
         f"{len(checks)} held-out arm/state checks ran. {bad} failed. "
+        f"{route_errors} checks had a different expert ID or slot order. "
         "An ordered-route or selected-weight failure disqualifies that producer at that T. "
         "A full-block failure disqualifies its method/configuration at that T across captures.",
+        "",
+        *failures,
         "",
         "Ratios and signed deltas are computed within randomized rounds. Each trial contributes "
         "one median to the reported median across trials. The CSV includes the complete paired "
         "trial range and a 95% percentile bootstrap interval obtained by resampling whole trials. "
-        "Five trials yield a coarse interval. Positive deltas give µs saved per block.",
+        "With five clusters the 2.5th and 97.5th percentiles equal the smallest and largest "
+        "trial medians. Positive deltas give µs saved per block.",
         "",
         "The head-to-head selection used only two training groups and complete graph GPU events. "
         "The selected pair is fixed for both clocks, both execution modes and all held-out inputs. "
