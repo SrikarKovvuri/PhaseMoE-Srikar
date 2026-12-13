@@ -60,7 +60,15 @@ def load_x(kind, t, group, device="cuda", capture=CAPTURE, alternate=False):
     else:
         base = 8 * group
         with safe_open(capture, framework="pt", device="cpu") as f:
-            if kind == "decode":
+            if kind == "mixed_decode":
+                if group < 2 or t != 8:
+                    raise ValueError("The remixed follow-up covers held-out T=8 only")
+                # A Latin rectangle across the five held-out templates. Each topic/row
+                # is unique across the five batches; the disjoint requests are reused
+                # from the primary study, with a different batching policy.
+                indices = [8 * (2 + (group - 2 + topic) % 5) + topic for topic in range(8)]
+                x = f.get_tensor("decode")[indices].roll(int(alternate), 0)
+            elif kind == "decode":
                 rows = f.get_tensor("decode")[base : base + 8]
                 # Change every row even when all eight independent requests are in use.
                 x = rows.roll(int(alternate), 0)[:t]

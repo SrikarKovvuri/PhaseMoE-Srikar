@@ -112,7 +112,7 @@ def main():
         "--kinds",
         nargs="+",
         default=["decode", "prefill"],
-        choices=["decode", "prefill", "synthetic", "prior_decode"],
+        choices=["decode", "prefill", "synthetic", "prior_decode", "mixed_decode"],
     )
     p.add_argument("--groups", nargs="+", type=int, choices=range(2, 7), default=list(range(2, 7)))
     p.add_argument("--rounds", type=int)

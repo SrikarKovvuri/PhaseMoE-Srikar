@@ -48,8 +48,8 @@ def observe(fn, states, ref, x):
 
 
 @torch.inference_mode()
-def run(a):
-    w = load_weights(a.snapshot)
+def run(a, weights=None):
+    w = load_weights(a.snapshot) if weights is None else weights
     block = ModelBlock(*w, snapshot=a.snapshot)
     reader = build_packed_invoke()
     table = json.loads(a.frozen.read_text())["choices"]
@@ -74,7 +74,7 @@ def run(a):
         if equal_budget is not None:
             d["budget_choices_sha256"] = digest(a.budget_choices)
             d["budget_training_tags"] = {t: v["tag"] for t, v in equal_budget["choices"].items()}
-        for t in (1, 2, 3, 4, 8):
+        for t in a.sizes:
             with block.context(t):
                 configs = catalog(t)
                 by_method = table[str(t)]
@@ -82,7 +82,7 @@ def run(a):
                 cases = (
                     [(0, "prefill"), (1, "decode")]
                     if a.mode == "train"
-                    else [(group, kind) for group in range(2, 7) for kind in ("decode", "prefill")]
+                    else [(group, kind) for group in range(2, 7) for kind in a.kinds]
                 )
                 for group, kind in cases:
                     states = [load_x(kind, t, group, alternate=b) for b in (False, True)]
@@ -181,6 +181,13 @@ if __name__ == "__main__":
     p.add_argument("--model-choices", type=Path, default=HERE / "model_choices.json")
     p.add_argument("--budget-choices", type=Path)
     p.add_argument("--rounds", default=50, type=int)
+    p.add_argument("--sizes", type=int, nargs="+", default=[1, 2, 3, 4, 8])
+    p.add_argument(
+        "--kinds",
+        nargs="+",
+        choices=["decode", "prefill", "mixed_decode"],
+        default=["decode", "prefill"],
+    )
     a = p.parse_args()
     if a.output.exists() or (a.mode == "train" and a.model_choices.exists()):
         p.error("Supply a fresh output path")
