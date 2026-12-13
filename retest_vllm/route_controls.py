@@ -43,9 +43,13 @@ def bucket_ids(counts):
 
 def layouts():
     for overlap in range(9):
-        yield "overlap", "overlap", overlap, "", [
-            list(range(8)), [i if i < overlap else i + 8 for i in range(8)]
-        ]
+        yield (
+            "overlap",
+            "overlap",
+            overlap,
+            "",
+            [list(range(8)), [i if i < overlap else i + 8 for i in range(8)]],
+        )
     for n in range(17):
         flat = list(range(32)) * 2
         for i in range(n):
@@ -71,7 +75,7 @@ def layouts():
         ("single_token", [list(range(8))]),
         ("all_shared", [list(range(8)) for _ in range(8)]),
         ("disjoint", rows(list(range(64)))),
-        ("four_buckets", bucket_ids([1]*16 + [2]*8 + [4]*4 + [8]*2)),
+        ("four_buckets", bucket_ids([1] * 16 + [2] * 8 + [4] * 4 + [8] * 2)),
     ):
         yield "anchors", case, 0, "", matrix
 
@@ -100,4 +104,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-

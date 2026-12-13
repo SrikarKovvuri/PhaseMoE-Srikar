@@ -106,6 +106,10 @@ def run(a):
         )
         for layer in a.layers:
             w = load_weights(a.snapshot, layer)
+            if not a.old:
+                from .census import census
+
+                d.setdefault("census", []).extend(census(layer, w))
             cases = (
                 (["old_decode", "old_mixed_decode"] if layer == 0 else [])
                 if a.old

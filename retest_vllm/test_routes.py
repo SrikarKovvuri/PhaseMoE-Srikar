@@ -42,6 +42,5 @@ def test_generated_controls():
             elif case == "four_buckets":
                 assert Counter(counts.values()) == {1: 16, 2: 8, 4: 4, 8: 2}
             if level > 0 and family in {"cliff", "cliff_control", "overlap", "singletons"}:
-                prior = matrix[family, case, level-1]
+                prior = matrix[family, case, level - 1]
                 assert sum(i != j for x, y in zip(prior, ids) for i, j in zip(x, y)) == 1
-

@@ -91,7 +91,9 @@ def capture(snapshot, output):
     for layer in LAYERS:
 
         def hook(_module, args, layer_index=layer):
-            save[f"l{layer_index}_s{step}"] = args[0][:, -8 if step == 0 else -1 :].contiguous().clone()
+            save[f"l{layer_index}_s{step}"] = (
+                args[0][:, -8 if step == 0 else -1 :].contiguous().clone()
+            )
 
         handles.append(model.model.layers[layer].mlp.register_forward_pre_hook(hook))
     kv = None
