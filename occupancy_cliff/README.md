@@ -57,7 +57,7 @@ Run from the repository root on Linux/WSL with an NVIDIA GPU. For a fresh enviro
 python3.12 -m venv /tmp/phasemoe-cliff
 RT=/tmp/phasemoe-cliff/bin/python
 "$RT" -m pip install torch==2.9.0 --index-url https://download.pytorch.org/whl/cu128
-"$RT" -m pip install vllm==0.11.2 transformers==4.57.1 numpy==2.2.6 matplotlib pytest
+"$RT" -m pip install vllm==0.11.2 transformers==4.57.1 numpy==2.2.6 matplotlib==3.11.2 pytest
 WHEEL=$("$RT" -c 'from importlib.util import find_spec; from pathlib import Path; print(Path(find_spec("vllm").origin).resolve().parents[1])')
 OUT=$(mktemp -d)
 "$RT" -m pytest -q occupancy_cliff/test_routes.py
