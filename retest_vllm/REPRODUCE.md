@@ -7,12 +7,13 @@ SNAP=/mnt/d/phasemoe-tools/model-ranged
 CAP=/home/skovvuri/phasemoe-venv/bin/python
 RT=/tmp/phasemoe-router-v035/env/bin/python
 export CUDA_HOME=/tmp/phasemoe-audit-toolkit
-export PATH="$CUDA_HOME/bin:/tmp/phasemoe-prod-runtime/bin:$PATH"
+export PATH="/usr/lib/wsl/lib:$CUDA_HOME/bin:/tmp/phasemoe-prod-runtime/bin:$PATH"
 OUT=$(mktemp -d)
 "$CAP" retest_vllm/route_controls.py --seeds 20 --output "$OUT/routes.jsonl"
 "$CAP" -m pytest -q retest_vllm/test_routes.py retest_vllm/test_effects.py
 "$RT" -m retest_vllm.baseline.run --old --snapshot "$SNAP" --output "$OUT/old.json.gz"
 "$RT" -m retest_vllm.baseline.run --layers 0 8 15 --snapshot "$SNAP" --output "$OUT/new.json.gz"
+"$RT" -m retest_vllm.baseline.check_layout "$OUT/old.json.gz" "$OUT/new.json.gz" --out "$OUT/general_sort_layout.json"
 "$CAP" -m retest_vllm.baseline.report "$OUT/old.json.gz" "$OUT/new.json.gz" --out "$OUT/summary"
 ```
 
