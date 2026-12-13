@@ -27,7 +27,7 @@ To refit and confirm the configurations and the complete-strategy choices, run t
 
 ```bash
 "$RT" -m router_generated_schedule.run train --snapshot "$SNAP" --output "$OUT/train.json.gz" --frozen "$OUT/frozen.json"
-"$RT" -m router_generated_schedule.select --snapshot "$SNAP" --frozen "$OUT/frozen.json" --stress "$OUT/producer_checks.json" --output "$OUT/select.json.gz" --selection "$OUT/selection.json"
+"$RT" -m router_generated_schedule.select_strategy --snapshot "$SNAP" --frozen "$OUT/frozen.json" --stress "$OUT/producer_checks.json" --output "$OUT/select.json.gz" --selection "$OUT/selection.json"
 common=(--snapshot "$SNAP" --frozen "$OUT/frozen.json" --selection "$OUT/selection.json")
 "$RT" -m router_generated_schedule.model_compare train "${common[@]}" --output "$OUT/model_train.json.gz" --model-choices "$OUT/model_choices.json"
 "$CAP" -m router_generated_schedule.budget --primary-train "$OUT/train.json.gz" --model-train "$OUT/model_train.json.gz" --frozen "$OUT/frozen.json" --model-choices "$OUT/model_choices.json" --out "$OUT/budget_choices.json"
