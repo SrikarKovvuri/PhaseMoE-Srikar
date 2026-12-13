@@ -43,3 +43,7 @@ jobs:
         run: |
           python -m unittest adaptive_execution.test_policy
           python -m ruff check adaptive_execution block_study direct_indexed metadata_fusion production_baseline
+      - name: Check matched occupancy-cliff workloads
+        run: |
+          python -m ruff check occupancy_cliff
+          python -m pytest -q occupancy_cliff/test_routes.py
