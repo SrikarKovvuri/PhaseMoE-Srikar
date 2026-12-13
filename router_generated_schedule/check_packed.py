@@ -7,10 +7,11 @@ from pathlib import Path
 
 import numpy as np
 import torch
+import torch.nn.functional as F
 import triton
 import triton.language as tl
 
-from .data import fp32_oracle
+from .measure import errors
 from .packed import SOURCE_SHA256, build_packed_invoke, packed_assignment
 from .schedule_oracle import check_grouped, reference_words
 
@@ -81,6 +82,43 @@ def compare(stages, expected):
     return result
 
 
+def fp32_stages(native, ids):
+    """Measure each mathematical prefix and each stage on its actual rounded input."""
+    gate = torch.empty_like(native.gate, dtype=torch.float32)
+    fully_float_down = torch.empty_like(native.down, dtype=torch.float32)
+    rounded_input_down = torch.empty_like(fully_float_down)
+    for expert in ids.unique().tolist():
+        t, slot = torch.where(ids == expert)
+        g = F.linear(native.x[t].float(), native.w1[expert].float())
+        gate[t, slot] = g
+        a, b = g.chunk(2, -1)
+        w = native.w2[expert].float()
+        p = native.probs[t, slot, None]
+        fully_float_down[t, slot] = F.linear(F.silu(a) * b, w) * p
+        rounded_input_down[t, slot] = F.linear(native.act[t * 8 + slot].float(), w) * p
+
+    def swiglu(values):
+        a, b = values.flatten(0, 1).chunk(2, -1)
+        return F.silu(a) * b
+
+    prefixes = dict(
+        gate_up=gate,
+        swiglu=swiglu(gate),
+        weighted_down=fully_float_down,
+        combined=fully_float_down.sum(1),
+    )
+    stage = dict(
+        gate_up=gate,
+        swiglu=swiglu(native.gate.float()),
+        weighted_down=rounded_input_down,
+        combined=native.down.float().sum(1),
+    )
+    return {
+        label: {name: errors(native.tensors()[name], ref) for name, ref in mapping.items()}
+        for label, mapping in (("fp32_from_x", prefixes), ("fp32_on_stage_input", stage))
+    }
+
+
 def run():
     import vllm
 
@@ -141,14 +179,8 @@ def run():
                 tensor.fill_(float("nan"))
             baseline.run()
             expected = baseline.tensors()
-            independent = fp32_oracle(x, w1, w2, probs, ids)
-            rel_l2 = float(
-                torch.linalg.vector_norm(baseline.out.float() - independent)
-                / torch.linalg.vector_norm(independent)
-            )
-            max_abs = float((baseline.out.float() - independent).abs().max())
-            if rel_l2 > 0.01:
-                raise AssertionError(f"Independent FP32 relative L2 error {rel_l2:g}")
+            references = fp32_stages(baseline, ids)
+            full = references["fp32_from_x"]["combined"]
             for tensor in stages.tensors().values():
                 tensor.fill_(float("nan"))
             stages.run()
@@ -168,8 +200,9 @@ def run():
                     active_experts=len(np.unique(ids_np)),
                     eager_bitwise=eager,
                     graph_bitwise=replay,
-                    combined_vs_fp32_rel_l2=rel_l2,
-                    combined_vs_fp32_max_abs=max_abs,
+                    combined_vs_fp32_rel_l2=full["relative_l2"],
+                    combined_vs_fp32_max_abs=full["max_abs"],
+                    stage_errors=references,
                 )
             )
     return summary
@@ -179,9 +212,19 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
-    result = json.dumps(run(), indent=2) + "\n"
+    report = run()
+    result = json.dumps(report, indent=2) + "\n"
     if args.output:
         args.output.parent.mkdir(exist_ok=True, parents=True)
         args.output.write_text(result)
     else:
         print(result)
+    failures = [
+        (r["case"], label, stage)
+        for r in report["checks"]
+        for label, checks in r["stage_errors"].items()
+        for stage, error in checks.items()
+        if not error["passed"]
+    ]
+    if failures:
+        raise SystemExit(f"FP32 stage tolerance failures: {failures}")
