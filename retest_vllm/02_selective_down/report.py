@@ -166,6 +166,8 @@ Separate-versus-fused singleton outputs agreed bitwise in {bitwise["stage"]}/{le
 
 [Per-request ratios](trials.csv) · [Five-trial thresholds](summary.csv) · [Incremental microseconds](interactions.csv) · [Fixed-mix totals](aggregate.csv) · [Stage latency](stage.csv) · [All diagnostic cases](diagnostic.csv)
 
+All 126 [poisoned selector-workspace replays](raw/poison_checks.json) passed with changed routes under graph capture. Eighteen checked the two-token overlap policy's assignment metadata. The other 108 checked the eight-token classifier's singleton flags and heavy tile owners with diversion on and off.
+
 The benchmark's built-in sensor logger could not find nvidia-smi on PATH. An [independent WSL sampler](raw/external_sensors.csv) began during the synthetic screen and covers all training and real-input confirmation timings. The first synthetic screening intervals lack a simultaneous reading from this sampler.
 
 ```bash

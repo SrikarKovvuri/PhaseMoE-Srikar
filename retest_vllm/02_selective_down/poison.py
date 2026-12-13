@@ -24,6 +24,7 @@ def run():
     arr = native.allocate_assignment(ids, cfg)
     # Ambiguous overlap-one boundary is included in the grouped side of the frozen rule.
     mask = 510
+
     def forward():
         return policy._prepare[(1,)](ids, *arr, cfg["BLOCK_SIZE_M"], mask)
 

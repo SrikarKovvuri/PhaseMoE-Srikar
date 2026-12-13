@@ -378,6 +378,8 @@ The development requests selected **always {d["frozen_constant"]}** as the fixed
 
 ## Complete routed blocks
 
+The [sensor-logged confirmation](SENSOR_REPEAT.md) compares independent repeats of the complete real and synthetic measurements with the initial measurements below.
+
 The seven downstream tile configurations were swept for every complete strategy on development prefill/decode. The separately selected complete strategy was `{selected}`. The increment column compares the matched fused direct router with that same projection/selection algorithm generating a grouped schedule. The next two columns use the frozen tuned candidate. All times include allocation, metadata, both expert GEMMs and combine. Ratios use CUDA Graph GPU events. The final column requires 1.05× on every trial against all five unchanged native alternatives and numerical eligibility.
 
 {table}
