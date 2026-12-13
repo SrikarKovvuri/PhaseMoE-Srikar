@@ -24,6 +24,28 @@ def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def verify_independence(heldout, training):
+    train_inputs = defaultdict(set)
+    for row in training:
+        train_inputs[row["kind"], row["t"]].update(row["x_sha256"])
+    seen = defaultdict(set)
+    for row in heldout:
+        if row["kind"] not in ("decode", "prefill"):
+            continue
+        key = row["kind"], row["t"]
+        initial, alternate = row["x_sha256"]
+        if (
+            row["group"] in (0, 1)
+            or initial == alternate
+            or initial in seen[key]
+            or train_inputs[key].intersection((initial, alternate))
+        ):
+            raise ValueError(
+                f"Repeated held-out capture or training overlap at {key}, {row['group']}"
+            )
+        seen[key].add(initial)
+
+
 def resolve(row, tag):
     return row["aliases"].get(tag, tag)
 
@@ -63,7 +85,7 @@ def validate_cases(rows):
             for i, v in enumerate(arm["states"]):
                 if not v["passed"]:
                     downstream.add(key)
-                if not (v["slots_exact"] and v["prob_close"]):
+                if not (v["slots_exact"] and v["prob_close"] and v.get("logits_close", True)):
                     routing.add(key[:2])
                 diagnostics.append(
                     dict(
@@ -75,6 +97,7 @@ def validate_cases(rows):
                         passed=v["passed"],
                         slots_exact=v["slots_exact"],
                         logits_bitwise=v["logits_bitwise"],
+                        logits_close=v.get("logits_close"),
                         prob_close=v["prob_close"],
                         prob_bitwise=v["prob_bitwise"],
                         prob_max_abs=v["prob_max_abs"],
@@ -82,6 +105,9 @@ def validate_cases(rows):
                         rank8_9_min_gap=v["rank8_9_min_gap"],
                         output_bitwise=v["output_bitwise"],
                         schedule=v["schedule"],
+                        native_max_abs=v.get("native_eager", {}).get("max_abs"),
+                        fp32_max_abs=v.get("ref_eager", {}).get("max_abs"),
+                        fp32_relative_l2=v.get("ref_eager", {}).get("relative_l2"),
                     )
                 )
     return downstream, routing, diagnostics
@@ -293,7 +319,9 @@ def markdown(rows, checks, choices):
         "",
         "## Decision",
         "",
-        "Five-trial wins on independent decode and contiguous prefill inputs. "
+        "The production comparator here is the unchanged public vLLM Triton expert operator, "
+        "with the router included. Model-factory and SGLang measurements are separate. "
+        "Five-trial wins on independent decode and contiguous prefill inputs follow. "
         "Each win requires at least 1.05× in every eligible trial.",
         "",
         "| Comparison | Graph event | Graph wall | Eager event | Eager wall |",
@@ -419,10 +447,14 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("archives", nargs="+", type=Path)
     p.add_argument("--selection", type=Path, default=HERE / "selection.json")
+    p.add_argument("--selection-archive", type=Path, default=HERE / "raw/selection.json.gz")
     p.add_argument("--stress", type=Path, default=HERE / "raw/producer_correctness.json")
     p.add_argument("--output", type=Path, required=True)
     args = p.parse_args()
     selected = read(args.selection)
+    selection_hash = digest(args.selection)
+    if digest(args.selection_archive) != selected["archive_sha256"]:
+        raise ValueError("Selection file refers to a different training archive")
     if digest(args.stress) != selected["producer_correctness_sha256"]:
         raise ValueError("Producer correctness evidence changed since the training-only selection")
     raw = []
@@ -430,7 +462,10 @@ def main():
         data = read(path)
         if data["status"] != "complete" or data["frozen_sha256"] != selected["frozen_sha256"]:
             raise ValueError(f"Unfinished archive or unexpected configuration freeze in {path}")
+        if data["selection_sha256"] != selection_hash:
+            raise ValueError(f"Confirmation used a different training-only selection in {path}")
         raw.extend(data["rows"])
+    verify_independence(raw, read(args.selection_archive)["rows"])
     trials, summary, checks = summarize(raw, selected, read(args.stress))
     args.output.mkdir(parents=True, exist_ok=True)
     write_csv(args.output / "paired_trials.csv", trials)

@@ -18,3 +18,15 @@ With the checkpoint's actual vLLM 0.35.0 balanced engine configuration initializ
 ```bash
 python -m router_generated_schedule.check_native_calls --snapshot /path/to/olmoe --output /tmp/native_calls.json.gz
 ```
+
+## Model-selected factory path
+
+The registered OLMoE model factory selected `GateLinear`, `FusedTopKRouter`, `TritonExperts`, and the single-rank `MoEPrepareAndFinalizeNoDPEPModular` implementation. The instrumented run used the same checkpoint-backed engine configuration and genuine layer-zero decode inputs from independent requests in held-out group 2. Each factory trace and its public control received identical weights and activations.
+
+For each T, the seven observed device symbols and grids matched between factory and public calls and between eager and graph factory execution. Both projections selected direct assignment at T=1,2 and grouped at T=3,4,8. Hooks confirmed that the default N64 tile and an explicit N32 override reached **both** modular GEMMs. Eager factory, graph factory, the tile override, and public output all matched bit for bit. The factory's relative L2 error against independent FP32 expert execution was 0.00197–0.00305.
+
+The factory reuses its expert workspace. Its eager calls made six caching allocator requests for the direct path and eight for grouped. Across T=1,2,3,4,8 it requested 4,324, 8,644, 14,596, 19,460 and 38,916 bytes respectively. At T=8 this compares with 432,132 requested bytes in the public control. The live factory graphs requested zero new allocations on replay at all five sizes. Matching GPU launches therefore establish device-work equivalence here, while the distinct eager allocation policies warrant measuring these call boundaries independently. [Raw factory traces, tile overrides and parity checks](raw/factory_calls.json.gz)
+
+```bash
+python -m router_generated_schedule.check_native_calls --factory --snapshot /path/to/olmoe --output /tmp/factory_calls.json.gz
+```

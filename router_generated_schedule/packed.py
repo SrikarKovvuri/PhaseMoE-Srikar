@@ -86,7 +86,7 @@ def patch_sources(path):
             tofile="b/" + SOURCE_PATH,
         )
     )
-    return header + "\n\n".join(bodies), diff
+    return header + "\n\n".join(bodies), diff.replace("\n \n", "\n\n")
 
 
 def build_packed_invoke(native=None, source=None):

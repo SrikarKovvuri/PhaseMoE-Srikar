@@ -121,4 +121,3 @@ def provenance():
                 routing="native fused_topk softmax FP32, top-8, renormalize=False",
                 expert_entry="vllm.model_executor.layers.fused_moe.fused_moe.fused_experts",
                 config_by_live_tokens={str(t): get_config(t) for t in (1, 2, 3, 4, 8)})
-

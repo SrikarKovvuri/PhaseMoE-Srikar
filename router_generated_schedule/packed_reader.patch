@@ -37,7 +37,7 @@
          # -----------------------------------------------------------
          # Write back zeros to the output when the expert is not
 @@ -946,18 +938,10 @@
- 
+
      M = A.size(0)
      num_tokens = C.size(0) * C.size(1) if A_is_sorted else M * top_k
 -    if sorted_token_ids is not None:

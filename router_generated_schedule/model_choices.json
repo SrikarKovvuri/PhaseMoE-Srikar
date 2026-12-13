@@ -1,0 +1,255 @@
+{
+  "training_sha256": "dc02ffd55a946c9f044e4fb5773797b8754e359c7c4b62d594c552c18de89377",
+  "choices": {
+    "1": {
+      "modular_tuned_cfg": {
+        "BLOCK_SIZE_M": 16,
+        "BLOCK_SIZE_N": 128,
+        "BLOCK_SIZE_K": 32,
+        "GROUP_SIZE_M": 1,
+        "SPLIT_K": 1,
+        "num_warps": 4,
+        "num_stages": 2
+      },
+      "best_native": "model_tuned",
+      "best_model_training_tag": "model_4",
+      "ranking": [
+        "model_4",
+        "functional_tuned",
+        "model_3",
+        "model_1",
+        "model_2",
+        "model_6",
+        "model_default",
+        "model_0",
+        "functional_default",
+        "model_5"
+      ],
+      "relative_times": {
+        "model_default": 0.9987874910719603,
+        "model_0": 0.9988566232323336,
+        "model_1": 0.7995172460049261,
+        "model_2": 0.81591459929115,
+        "model_3": 0.7842612317482072,
+        "model_4": 0.7573757160337486,
+        "model_5": 1.023310874092737,
+        "model_6": 0.9029240881206733,
+        "functional_default": 1.0,
+        "functional_tuned": 0.7617353604585596
+      },
+      "correct": {
+        "model_default": true,
+        "model_0": true,
+        "model_1": true,
+        "model_2": true,
+        "model_3": true,
+        "model_4": true,
+        "model_5": true,
+        "model_6": true,
+        "functional_default": true,
+        "functional_tuned": true
+      },
+      "candidate": "tuned/C_parallel"
+    },
+    "2": {
+      "modular_tuned_cfg": {
+        "BLOCK_SIZE_M": 16,
+        "BLOCK_SIZE_N": 128,
+        "BLOCK_SIZE_K": 32,
+        "GROUP_SIZE_M": 1,
+        "SPLIT_K": 1,
+        "num_warps": 4,
+        "num_stages": 2
+      },
+      "best_native": "model_tuned",
+      "best_model_training_tag": "model_4",
+      "ranking": [
+        "model_4",
+        "model_3",
+        "functional_tuned",
+        "model_2",
+        "model_1",
+        "model_6",
+        "model_0",
+        "functional_default",
+        "model_default",
+        "model_5"
+      ],
+      "relative_times": {
+        "model_default": 1.0001865511898465,
+        "model_0": 0.998096566669479,
+        "model_1": 0.7633286705090265,
+        "model_2": 0.7393757607672968,
+        "model_3": 0.7165291655933969,
+        "model_4": 0.6958446132333529,
+        "model_5": 1.0100185276089666,
+        "model_6": 0.7729320174628485,
+        "functional_default": 1.0,
+        "functional_tuned": 0.7259251544564965
+      },
+      "correct": {
+        "model_default": true,
+        "model_0": true,
+        "model_1": true,
+        "model_2": true,
+        "model_3": true,
+        "model_4": true,
+        "model_5": true,
+        "model_6": true,
+        "functional_default": true,
+        "functional_tuned": true
+      },
+      "candidate": "tuned/C_parallel"
+    },
+    "3": {
+      "modular_tuned_cfg": {
+        "BLOCK_SIZE_M": 16,
+        "BLOCK_SIZE_N": 64,
+        "BLOCK_SIZE_K": 64,
+        "GROUP_SIZE_M": 1,
+        "SPLIT_K": 1,
+        "num_warps": 4,
+        "num_stages": 2
+      },
+      "best_native": "model_tuned",
+      "best_model_training_tag": "model_3",
+      "ranking": [
+        "model_3",
+        "model_2",
+        "model_4",
+        "model_6",
+        "functional_tuned",
+        "model_1",
+        "model_5",
+        "functional_default",
+        "model_default",
+        "model_0"
+      ],
+      "relative_times": {
+        "model_default": 1.000689570886294,
+        "model_0": 1.001328711703278,
+        "model_1": 0.7594864230658894,
+        "model_2": 0.7321497422564187,
+        "model_3": 0.6980150857465779,
+        "model_4": 0.7382570924875208,
+        "model_5": 0.9828960036033094,
+        "model_6": 0.7570237938603723,
+        "functional_default": 1.0,
+        "functional_tuned": 0.7581997363991816
+      },
+      "correct": {
+        "model_default": true,
+        "model_0": true,
+        "model_1": true,
+        "model_2": true,
+        "model_3": true,
+        "model_4": true,
+        "model_5": true,
+        "model_6": true,
+        "functional_default": true,
+        "functional_tuned": true
+      },
+      "candidate": "tuned/D_parallel"
+    },
+    "4": {
+      "modular_tuned_cfg": {
+        "BLOCK_SIZE_M": 16,
+        "BLOCK_SIZE_N": 64,
+        "BLOCK_SIZE_K": 64,
+        "GROUP_SIZE_M": 1,
+        "SPLIT_K": 1,
+        "num_warps": 4,
+        "num_stages": 2
+      },
+      "best_native": "model_tuned",
+      "best_model_training_tag": "model_3",
+      "ranking": [
+        "model_3",
+        "functional_tuned",
+        "model_4",
+        "model_2",
+        "model_6",
+        "model_1",
+        "model_5",
+        "functional_default",
+        "model_0",
+        "model_default"
+      ],
+      "relative_times": {
+        "model_default": 1.0007659034897716,
+        "model_0": 1.0002340567918127,
+        "model_1": 0.7387327547580971,
+        "model_2": 0.7074679963246676,
+        "model_3": 0.6684856624302153,
+        "model_4": 0.7002664216037429,
+        "model_5": 0.9690635698760676,
+        "model_6": 0.711747089334449,
+        "functional_default": 1.0,
+        "functional_tuned": 0.6698453421189139
+      },
+      "correct": {
+        "model_default": true,
+        "model_0": true,
+        "model_1": true,
+        "model_2": true,
+        "model_3": true,
+        "model_4": true,
+        "model_5": true,
+        "model_6": true,
+        "functional_default": true,
+        "functional_tuned": true
+      },
+      "candidate": "tuned/D"
+    },
+    "8": {
+      "modular_tuned_cfg": {
+        "BLOCK_SIZE_M": 16,
+        "BLOCK_SIZE_N": 64,
+        "BLOCK_SIZE_K": 64,
+        "GROUP_SIZE_M": 1,
+        "SPLIT_K": 1,
+        "num_warps": 4,
+        "num_stages": 2
+      },
+      "best_native": "functional_tuned",
+      "best_model_training_tag": "model_3",
+      "ranking": [
+        "functional_tuned",
+        "model_3",
+        "model_6",
+        "model_4",
+        "model_2",
+        "model_1",
+        "model_5",
+        "model_0",
+        "functional_default",
+        "model_default"
+      ],
+      "relative_times": {
+        "model_default": 1.0018038002102068,
+        "model_0": 0.9994557880802029,
+        "model_1": 0.7196166431304237,
+        "model_2": 0.6816419738745488,
+        "model_3": 0.632793618960904,
+        "model_4": 0.6704976806059947,
+        "model_5": 0.9087764937857122,
+        "model_6": 0.6624947249032931,
+        "functional_default": 1.0,
+        "functional_tuned": 0.6323905675367429
+      },
+      "correct": {
+        "model_default": true,
+        "model_0": true,
+        "model_1": true,
+        "model_2": true,
+        "model_3": true,
+        "model_4": true,
+        "model_5": true,
+        "model_6": true,
+        "functional_default": true,
+        "functional_tuned": true
+      },
+      "candidate": "tuned/P1_parallel"
+    }
+  }
+}

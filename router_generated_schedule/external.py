@@ -1,9 +1,11 @@
-"""Paired historical vLLM and external SGLang routed-block controls (CUDA 12.8)."""
+"""Eager/graph trials for historical vLLM or independently pinned SGLang on CUDA 12.8."""
 
 import argparse
 import hashlib
 import importlib.metadata as md
+import json
 import sys
+import tempfile
 from pathlib import Path
 
 import torch
@@ -17,13 +19,12 @@ from common import errors  # noqa: E402
 from method import paired, runfile  # noqa: E402
 
 
-def backends(w1, w2, router):
+def sglang_call(w1, w2, router):
     from sglang.srt.layers.moe.fused_moe_triton.fused_moe import fused_experts as sgl_experts
     from sglang.srt.layers.moe.moe_runner import MoeRunnerConfig
     from sglang.srt.layers.moe.topk import StandardTopKOutput
     from sglang.srt.layers.moe.topk import fused_topk as sgl_topk
     from sglang.srt.server_args import ServerArgs, set_global_server_args_for_scheduler
-    from vllm.model_executor.layers.fused_moe.fused_moe import fused_experts, fused_topk
 
     set_global_server_args_for_scheduler(ServerArgs(model_path="unused", device="cuda"))
     scfg = MoeRunnerConfig(num_experts=64, num_local_experts=64, top_k=8, inplace=False)
@@ -34,13 +35,44 @@ def backends(w1, w2, router):
         out = sgl_experts(x, w1, w2, StandardTopKOutput(p, ids, logits), scfg)
         return (logits, p, ids, out) if diagnostics else out
 
+    return sgl
+
+
+def historical_call(w1, w2, router):
+    from vllm.model_executor.layers.fused_moe.fused_moe import fused_experts, fused_topk
+
     def historical(x, diagnostics=False):
         logits = F.linear(x, router)
         p, ids = fused_topk(x, logits, 8, False)[:2]
         out = fused_experts(x, w1, w2, p, ids)
         return (logits, p, ids, out) if diagnostics else out
 
-    return {"sglang_0.5.6": sgl, "vllm_0.11.2": historical}
+    return historical
+
+
+def trace_one(fn, x):
+    from torch.profiler import ProfilerActivity, profile
+
+    fn(x)
+    torch.cuda.synchronize()
+    with profile(activities=[ProfilerActivity.CPU, ProfilerActivity.CUDA]) as prof:
+        fn(x)
+        torch.cuda.synchronize()
+    with tempfile.TemporaryDirectory() as tmp:
+        path = Path(tmp, "trace.json")
+        prof.export_chrome_trace(str(path))
+        events = json.loads(path.read_text())["traceEvents"]
+    return [
+        dict(
+            name=e["name"],
+            duration_us=e["dur"],
+            grid=e["args"].get("grid"),
+            block=e["args"].get("block"),
+            stream=e["args"].get("stream"),
+        )
+        for e in events
+        if e.get("cat") == "kernel"
+    ]
 
 
 @torch.inference_mode()
@@ -48,18 +80,22 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--snapshot", required=True)
     parser.add_argument("--output", required=True)
+    parser.add_argument("--backend", choices=["historical", "sglang"], required=True)
     parser.add_argument("--kinds", nargs="+", default=["decode", "prefill", "synthetic"])
     parser.add_argument("--tokens", nargs="+", type=int, default=[1, 2, 3, 4, 8])
     parser.add_argument("--groups", nargs="+", type=int, default=[2, 3, 4, 5, 6])
     parser.add_argument("--rounds", type=int, default=50)
     args = parser.parse_args()
     w1, w2, router = load_weights(args.snapshot)
-    run = backends(w1, w2, router)
+    if args.backend == "sglang":
+        run = {"sglang_0.5.6": sglang_call(w1, w2, router)}
+        packages = ("sglang", "sgl-kernel", "flashinfer-python", "transformers", "torch")
+    else:
+        run = {"vllm_0.11.2": historical_call(w1, w2, router)}
+        packages = ("vllm", "flashinfer-python", "transformers", "torch")
     with runfile(args.output, "Historical and external routed blocks") as raw:
         raw.update(
-            versions={
-                k: md.version(k) for k in ("vllm", "sglang", "sgl-kernel", "flashinfer-python")
-            },
+            versions={k: md.version(k) for k in packages},
             reported_backends={
                 "sglang_0.5.6": "sglang.fused_moe_triton.fused_experts",
                 "vllm_0.11.2": "vllm.fused_moe.fused_experts (historical)",
@@ -78,7 +114,9 @@ def main():
         for k, kind in enumerate(args.kinds):
             for t in args.tokens:
                 for group in args.groups:
-                    x = load_x(kind, t, group)
+                    original = load_x(kind, t, group)
+                    alternate = load_x(kind, t, group, alternate=True)
+                    x = original.clone()
                     logits = F.linear(x, router)
                     ids0 = logits.float().argsort(dim=-1, descending=True, stable=True)[:, :8]
                     p0 = logits.float().softmax(-1).gather(-1, ids0)
@@ -104,6 +142,21 @@ def main():
                             replay_bitwise=torch.equal(out, eager),
                         )
                         row["checks"][name] = check
+                        x.copy_(alternate)
+                        alt_scores, alt_p, alt_ids, alt_y = fn(x, True)
+                        alt_order = alt_scores.float().argsort(dim=-1, descending=True, stable=True)
+                        alt_ids0 = alt_order[:, :8]
+                        alt_p0 = alt_scores.float().softmax(-1).gather(-1, alt_ids0)
+                        g.replay()
+                        check.update(
+                            alternate_replay_bitwise=torch.equal(out, alt_y),
+                            alternate_slots_exact=torch.equal(alt_ids, alt_ids0),
+                            alternate_prob_close=torch.allclose(
+                                alt_p, alt_p0, rtol=2e-5, atol=2e-6
+                            ),
+                            alternate_ref=errors(out, fp32_oracle(x, w1, w2, alt_p0, alt_ids0)),
+                        )
+                        x.copy_(original)
                         functions[name + ".eager"] = lambda fn=fn: fn(x)
                         functions[name + ".graph"] = g.replay
                         graphs.append((g, out))
@@ -112,6 +165,12 @@ def main():
                     )
                     raw["rows"].append(row)
                 print(f"{kind} T={t} complete", flush=True)
+        raw["kernel_samples_after_timing"] = {
+            name: {
+                str(t): trace_one(fn, load_x(args.kinds[0], t, args.groups[0])) for t in args.tokens
+            }
+            for name, fn in run.items()
+        }
 
 
 if __name__ == "__main__":

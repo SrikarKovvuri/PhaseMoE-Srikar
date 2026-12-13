@@ -72,6 +72,10 @@ def evaluate(args, weights, reader):
     with runfile(args.output, "router schedule " + args.mode) as data:
         info(data, args)
         data["frozen_sha256"] = hashlib.sha256(args.frozen.read_bytes()).hexdigest()
+        selected = json.loads(args.selection.read_text())
+        if selected["frozen_sha256"] != data["frozen_sha256"]:
+            raise ValueError("Training selection refers to a different configuration freeze")
+        data["selection_sha256"] = hashlib.sha256(args.selection.read_bytes()).hexdigest()
         for group in args.groups:
             cases = [
                 (t, kind)
@@ -102,6 +106,7 @@ def main():
     p.add_argument("--snapshot", required=True, type=Path)
     p.add_argument("--output", required=True, type=Path)
     p.add_argument("--frozen", type=Path, default=HERE / "frozen.json")
+    p.add_argument("--selection", type=Path, default=HERE / "selection.json")
     p.add_argument("--sizes", nargs="+", type=int, choices=SIZES, default=SIZES)
     p.add_argument(
         "--kinds",
