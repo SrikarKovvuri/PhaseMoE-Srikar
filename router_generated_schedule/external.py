@@ -256,6 +256,11 @@ def main():
                             )
                     summary[f"{name}/{kind}/T{t}"] = entry
         raw["summary"] = summary
+    if args.backend == "sglang":
+        from sglang.srt.distributed import destroy_distributed_environment, destroy_model_parallel
+
+        destroy_model_parallel()
+        destroy_distributed_environment()
 
 
 if __name__ == "__main__":
