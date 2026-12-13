@@ -102,7 +102,9 @@ def capture(snapshot, output, manifest):
                 held_out_groups=[2, 3, 4, 5, 6],
                 requests_per_group=8,
                 prefill="Last eight adjacent positions of each independent request",
-                decode="One genuinely generated next token per request, native CPU KV-cache forward",
+                decode=(
+                    "One genuinely generated next token per request, native CPU KV-cache forward"
+                ),
                 sha256=hashlib.sha256(output.read_bytes()).hexdigest(),
             ),
             indent=2,
