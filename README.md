@@ -48,13 +48,14 @@ control holds the batch at 512 assignments and varies the number of experts
 that cross the boundary.
 
 The [router-generated schedule experiment](router_generated_schedule/README.md)
-measures the complete router-to-output block against vLLM's model-selected
-and public Triton paths. Building the native grouped schedule inside the
-router saved 42–53 µs on the original high-overlap decode batches. Rebatching
-the same requests across prompt templates brought the scheduling
-gain to 1.031× and the complete tuned candidate to 1.052× on GPU events.
-The report separates this saving from changing the packed reader or the
-direct-execution policy.
+compares the complete routed layer against vLLM. On remixed decode requests
+its tuned packed candidate measured 1.052× by graph events and 1.043× by
+synchronized graph wall time. The [matched vLLM retests](retest_vllm/README.md)
+add the missing standalone schedule builder and evaluate six expert-execution
+ideas. On the original high-overlap T8 decode batches, specializing the
+builder saved 47.1 µs and placing that same builder inside the router saved
+a further 6.7 µs per layer. On the remixed batches the respective savings
+were 38.0 and 0.2 µs. [Builder measurements](retest_vllm/baseline/README.md).
 
 ## What is implemented
 

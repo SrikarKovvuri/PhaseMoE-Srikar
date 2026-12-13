@@ -52,5 +52,7 @@ jobs:
           python router_generated_schedule/schedule_oracle.py
           python -m pytest -q router_generated_schedule/test_analysis.py
           python -m ruff check router_generated_schedule
-      - name: Check paired retest controls
-        run: python -m pytest -q retest_vllm/test_effects.py retest_vllm/test_routes.py
+      - name: Check paired retest controls and summaries
+        run: |
+          python -m ruff check retest_vllm
+          python -m pytest -q retest_vllm

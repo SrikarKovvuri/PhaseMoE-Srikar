@@ -27,6 +27,18 @@ To avoid repeated Windows-to-WSL filesystem reads during the six numbered experi
 
 ```bash
 "$CAP" -m retest_vllm.stage_weights --snapshot "$SNAP" --dest /dev/shm/phasemoe-retest-example --manifest "$OUT/weights.json"
-cmp retest_vllm/inputs/weights.json "$OUT/weights.json"
+python -c 'import json,sys; a,b=sys.argv[1:]; assert json.load(open(a)) == json.load(open(b))' retest_vllm/inputs/weights.json "$OUT/weights.json"
 SNAP=/dev/shm/phasemoe-retest-example
 ```
+
+## Checking the committed measurements
+
+Run these CPU-only checks from the repository root. The archive verifier replays the saved round ordering, checks both clock arrays and hashes each compressed measurement file. A fresh output directory avoids overwriting the committed results.
+
+```bash
+python -m pytest -q retest_vllm
+python -m retest_vllm.verify_archives --out "$OUT/results_manifest.json"
+python -c 'import json,sys; a,b=sys.argv[1:]; assert json.load(open(a)) == json.load(open(b))' retest_vllm/results_manifest.json "$OUT/results_manifest.json"
+```
+
+For GPU reproduction, use the pinned runtime as the `python` executable in each numbered report. Check that `nvidia-smi --query-gpu=clocks.sm,power.draw --format=csv` returns samples in the same WSL shell. The initial two-token run missed those sensors; its frozen real and overlap confirmations were repeated with the driver directory on PATH. The singleton runner's independent WSL sampler covers all development tile tuning and held-out real-input timings. Its early synthetic development screen has partial sensor coverage. The additional Windows sampling file preserves its interrupted final record.
