@@ -1,0 +1,222 @@
+{
+  "vllm": "0.35.0",
+  "torch": "2.14.0+cu132",
+  "triton": "3.8.0",
+  "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "torch_seed": 2107,
+  "route_seed": 2117,
+  "native_source_sha256": "42823bace6b83907529adbe6380ac332862e188a4281565f93b8e6057cdd6d5b",
+  "generated_source_sha256": "1ac429a141392546cf0690201ebf9a299f00974540f933b3959503ecb15a449f",
+  "native_storage": "official _prepare_expert_assignment",
+  "packed_bytes": 256,
+  "checks": [
+    {
+      "case": "shared_8",
+      "config": {
+        "BLOCK_SIZE_M": 16,
+        "BLOCK_SIZE_N": 64,
+        "BLOCK_SIZE_K": 32,
+        "GROUP_SIZE_M": 1,
+        "num_warps": 4,
+        "num_stages": 3
+      },
+      "active_experts": 8,
+      "eager_bitwise": {
+        "gate_up": true,
+        "swiglu": true,
+        "weighted_down": true,
+        "combined": true
+      },
+      "graph_bitwise": {
+        "gate_up": true,
+        "swiglu": true,
+        "weighted_down": true,
+        "combined": true
+      },
+      "combined_vs_fp32_rel_l2": 0.004199639428406954,
+      "combined_vs_fp32_max_abs": 0.005236685276031494
+    },
+    {
+      "case": "disjoint_64",
+      "config": {
+        "BLOCK_SIZE_M": 16,
+        "BLOCK_SIZE_N": 64,
+        "BLOCK_SIZE_K": 32,
+        "GROUP_SIZE_M": 1,
+        "num_warps": 4,
+        "num_stages": 3
+      },
+      "active_experts": 64,
+      "eager_bitwise": {
+        "gate_up": true,
+        "swiglu": true,
+        "weighted_down": true,
+        "combined": true
+      },
+      "graph_bitwise": {
+        "gate_up": true,
+        "swiglu": true,
+        "weighted_down": true,
+        "combined": true
+      },
+      "combined_vs_fp32_rel_l2": 0.004352976102381945,
+      "combined_vs_fp32_max_abs": 0.005122333765029907
+    },
+    {
+      "case": "skewed",
+      "config": {
+        "BLOCK_SIZE_M": 16,
+        "BLOCK_SIZE_N": 64,
+        "BLOCK_SIZE_K": 32,
+        "GROUP_SIZE_M": 1,
+        "num_warps": 4,
+        "num_stages": 3
+      },
+      "active_experts": 29,
+      "eager_bitwise": {
+        "gate_up": true,
+        "swiglu": true,
+        "weighted_down": true,
+        "combined": true
+      },
+      "graph_bitwise": {
+        "gate_up": true,
+        "swiglu": true,
+        "weighted_down": true,
+        "combined": true
+      },
+      "combined_vs_fp32_rel_l2": 0.004276642110198736,
+      "combined_vs_fp32_max_abs": 0.004586458206176758
+    },
+    {
+      "case": "shuffled",
+      "config": {
+        "BLOCK_SIZE_M": 16,
+        "BLOCK_SIZE_N": 64,
+        "BLOCK_SIZE_K": 32,
+        "GROUP_SIZE_M": 1,
+        "num_warps": 4,
+        "num_stages": 3
+      },
+      "active_experts": 42,
+      "eager_bitwise": {
+        "gate_up": true,
+        "swiglu": true,
+        "weighted_down": true,
+        "combined": true
+      },
+      "graph_bitwise": {
+        "gate_up": true,
+        "swiglu": true,
+        "weighted_down": true,
+        "combined": true
+      },
+      "combined_vs_fp32_rel_l2": 0.0042784977704286575,
+      "combined_vs_fp32_max_abs": 0.0052700042724609375
+    },
+    {
+      "case": "shared_8",
+      "config": {
+        "BLOCK_SIZE_M": 32,
+        "BLOCK_SIZE_N": 64,
+        "BLOCK_SIZE_K": 32,
+        "GROUP_SIZE_M": 4,
+        "num_warps": 4,
+        "num_stages": 3
+      },
+      "active_experts": 8,
+      "eager_bitwise": {
+        "gate_up": true,
+        "swiglu": true,
+        "weighted_down": true,
+        "combined": true
+      },
+      "graph_bitwise": {
+        "gate_up": true,
+        "swiglu": true,
+        "weighted_down": true,
+        "combined": true
+      },
+      "combined_vs_fp32_rel_l2": 0.004259423352777958,
+      "combined_vs_fp32_max_abs": 0.004409462213516235
+    },
+    {
+      "case": "disjoint_64",
+      "config": {
+        "BLOCK_SIZE_M": 32,
+        "BLOCK_SIZE_N": 64,
+        "BLOCK_SIZE_K": 32,
+        "GROUP_SIZE_M": 4,
+        "num_warps": 4,
+        "num_stages": 3
+      },
+      "active_experts": 64,
+      "eager_bitwise": {
+        "gate_up": true,
+        "swiglu": true,
+        "weighted_down": true,
+        "combined": true
+      },
+      "graph_bitwise": {
+        "gate_up": true,
+        "swiglu": true,
+        "weighted_down": true,
+        "combined": true
+      },
+      "combined_vs_fp32_rel_l2": 0.0043355608358979225,
+      "combined_vs_fp32_max_abs": 0.005476772785186768
+    },
+    {
+      "case": "skewed",
+      "config": {
+        "BLOCK_SIZE_M": 32,
+        "BLOCK_SIZE_N": 64,
+        "BLOCK_SIZE_K": 32,
+        "GROUP_SIZE_M": 4,
+        "num_warps": 4,
+        "num_stages": 3
+      },
+      "active_experts": 29,
+      "eager_bitwise": {
+        "gate_up": true,
+        "swiglu": true,
+        "weighted_down": true,
+        "combined": true
+      },
+      "graph_bitwise": {
+        "gate_up": true,
+        "swiglu": true,
+        "weighted_down": true,
+        "combined": true
+      },
+      "combined_vs_fp32_rel_l2": 0.004189788829535246,
+      "combined_vs_fp32_max_abs": 0.0048409104347229
+    },
+    {
+      "case": "shuffled",
+      "config": {
+        "BLOCK_SIZE_M": 32,
+        "BLOCK_SIZE_N": 64,
+        "BLOCK_SIZE_K": 32,
+        "GROUP_SIZE_M": 4,
+        "num_warps": 4,
+        "num_stages": 3
+      },
+      "active_experts": 42,
+      "eager_bitwise": {
+        "gate_up": true,
+        "swiglu": true,
+        "weighted_down": true,
+        "combined": true
+      },
+      "graph_bitwise": {
+        "gate_up": true,
+        "swiglu": true,
+        "weighted_down": true,
+        "combined": true
+      },
+      "combined_vs_fp32_rel_l2": 0.004333650227636099,
+      "combined_vs_fp32_max_abs": 0.004613637924194336
+    }
+  ]
+}

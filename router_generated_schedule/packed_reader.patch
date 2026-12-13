@@ -1,0 +1,61 @@
+--- a/vllm/model_executor/layers/fused_moe/fused_moe.py
++++ b/vllm/model_executor/layers/fused_moe/fused_moe.py
+@@ -441,25 +441,17 @@
+     # `a_ptrs` is a block of [BLOCK_SIZE_M, BLOCK_SIZE_K] pointers
+     # `b_ptrs` is a block of [BLOCK_SIZE_K, BLOCK_SIZE_N] pointers
+     offs = tl.arange(0, BLOCK_SIZE_M).to(tl.int64)
+-    num_tokens_post_padded = tl.load(num_tokens_post_padded_ptr)
+-    if pid_m * BLOCK_SIZE_M >= num_tokens_post_padded:
++    tl.static_assert(BLOCK_SIZE_M >= 8)
++    word = tl.load(sorted_token_ids_ptr + pid_m).to(tl.uint32)
++    if word == 0:
+         return
+-    if not naive_block_assignment:
+-        offs_token_id = pid_m * BLOCK_SIZE_M + offs
+-        offs_token = tl.load(sorted_token_ids_ptr + offs_token_id)
+-    else:
+-        offs_token = tl.where(
+-            offs == 0,
+-            pid_m,  # first element = pid_m
+-            num_valid_tokens,  # remaining elements = constant
+-        )
+-    # Cast to int64 to prevent overflow in stride*offset products
+-    # (e.g. stride_cm * offs_token can exceed int32 for large token counts)
+-    offs_token = offs_token.to(tl.int64)
+-
+-    token_mask = offs_token < num_valid_tokens
+-
+-    off_experts = tl.load(expert_ids_ptr + pid_m).to(tl.int64)
++    # The row in this expert's tile is the original token, including holes.
++    # Modulo controls shift width for masked lanes above the eight live tokens.
++    field = (word >> ((offs.to(tl.uint32) % 8) * 4)) & 15
++    token_mask = (offs < 8) & (field != 0)
++    offs_token = tl.where(token_mask, offs * 8 + field.to(tl.int64) - 1, num_valid_tokens)
++    offs_token_id = pid_m * BLOCK_SIZE_M + offs
++    off_experts = pid_m.to(tl.int64)
+     if off_experts == -1:
+         # -----------------------------------------------------------
+         # Write back zeros to the output when the expert is not
+@@ -946,18 +938,10 @@
+ 
+     M = A.size(0)
+     num_tokens = C.size(0) * C.size(1) if A_is_sorted else M * top_k
+-    if sorted_token_ids is not None:
+-        EM = sorted_token_ids.size(0)
+-        if not A_is_sorted and A.size(0) < config["BLOCK_SIZE_M"]:
+-            # optimize for small batch_size.
+-            # We assume that top_ids of each token is unique,
+-            # so num_valid_experts <= batch_size <= BLOCK_SIZE_M,
+-            # and we can skip some invalid blocks.
+-            EM = min(
+-                sorted_token_ids.size(0), A.size(0) * top_k * config["BLOCK_SIZE_M"]
+-            )
+-    else:
+-        EM = num_tokens * config["BLOCK_SIZE_M"]
++    if (num_tokens != 64 or top_k not in (1, 8) or A_is_sorted or C_is_sorted
++            or compute_type != tl.bfloat16 or B.size(0) != 64):
++        raise ValueError("Packed reader requires T=8, top-8, BF16 and unsorted activation buffers")
++    EM = 64 * config["BLOCK_SIZE_M"]
+     grid = lambda META: (
+         triton.cdiv(EM, META["BLOCK_SIZE_M"])
+         * triton.cdiv(B.size(1), META["BLOCK_SIZE_N"]),
