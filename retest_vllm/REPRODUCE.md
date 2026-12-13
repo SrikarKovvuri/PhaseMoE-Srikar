@@ -21,3 +21,11 @@ The repository ships the actual new captured states in `inputs/`. To regenerate 
 See each numbered experiment for its benchmark switches, source patches, frozen choices, raw paired trials, and comparisons.
 
 The original-input replication replays only the earlier first greedy token. Its raw `step` parameter varies with group but the old loader always selects that first-step capture. For new inputs, step 0 is prefill and steps 1–4 are successive greedy decode forwards.
+
+To avoid repeated Windows-to-WSL filesystem reads during the six numbered experiments, the measured runs staged only the three resident MLP weight sets into WSL shared memory. The helper requires a fresh destination. It copies matching model configuration/tokenizer files, reindexes the selected checkpoint tensors and checks each staged tensor's bytes against its original source. The 579 source digests are in [the staging manifest](inputs/weights.json). Use the original full checkpoint for greedy capture. The benchmark can load its layers from either location before timing.
+
+```bash
+"$CAP" -m retest_vllm.stage_weights --snapshot "$SNAP" --dest /dev/shm/phasemoe-retest-example --manifest "$OUT/weights.json"
+cmp retest_vllm/inputs/weights.json "$OUT/weights.json"
+SNAP=/dev/shm/phasemoe-retest-example
+```
