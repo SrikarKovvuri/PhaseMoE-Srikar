@@ -47,6 +47,15 @@ took 41–43% longer across five trials for 6.25% more useful work. A separate
 control holds the batch at 512 assignments and varies the number of experts
 that cross the boundary.
 
+The [router-generated schedule experiment](router_generated_schedule/README.md)
+measures the complete router-to-output block against vLLM's model-selected
+and public Triton paths. Building the native grouped schedule inside the
+router saved 42–53 µs on the original high-overlap decode batches. Rebatching
+the same requests across prompt templates brought the scheduling
+gain to 1.031× and the complete tuned candidate to 1.052× on GPU events.
+The report separates this saving from changing the packed reader or the
+direct-execution policy.
+
 ## What is implemented
 
 - OLMoE-1B-7B dimensions: 64 experts, top-8 routing, hidden width 2048,

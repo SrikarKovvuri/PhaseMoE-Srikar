@@ -41,3 +41,9 @@ common=(--snapshot "$SNAP" --frozen "$OUT/frozen.json" --selection "$OUT/selecti
 ```
 
 For direct replay use the repository's `frozen.json`, `selection.json`, `model_choices.json` and `budget_choices.json` together. The equal-budget native control uses the first 11 rounds per tile and workload with the public tile sweep's scoring rule. For offline analysis, give the report commands the corresponding archives in [raw](raw). The external comparison runs in a separate process after these measurements. [External runtime and command](RUNTIMES.md).
+
+The supplemental analysis verifies the per-request routes against the original capture groups and compares the frozen candidate with all five native controls. To regenerate the report from the checked-in files into a fresh directory, run the following from the repository root.
+
+```bash
+"$CAP" -m router_generated_schedule.analyze_supplement --output "$OUT/supplement-report"
+```
