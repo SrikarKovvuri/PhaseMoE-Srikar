@@ -1,0 +1,49 @@
+{
+  "training_sha256": "ec545a6e8edc6c4412aad2ee83a70d0e7cfce1bb7f27b5f5b4632cd7f0d5052a",
+  "train_seeds": [
+    113,
+    227
+  ],
+  "choices": {
+    "32/17": {
+      "public/block": {
+        "BLOCK_SIZE_M": 32,
+        "BLOCK_SIZE_N": 64,
+        "BLOCK_SIZE_K": 32,
+        "GROUP_SIZE_M": 1,
+        "num_warps": 4,
+        "SPLIT_K": 1,
+        "num_stages": 2
+      },
+      "vllm/down": {
+        "BLOCK_SIZE_M": 32,
+        "BLOCK_SIZE_N": 64,
+        "BLOCK_SIZE_K": 32,
+        "GROUP_SIZE_M": 1,
+        "num_warps": 4,
+        "SPLIT_K": 1,
+        "num_stages": 4
+      }
+    },
+    "32/16": {
+      "public/block": {
+        "BLOCK_SIZE_M": 16,
+        "BLOCK_SIZE_N": 64,
+        "BLOCK_SIZE_K": 64,
+        "GROUP_SIZE_M": 8,
+        "num_warps": 4,
+        "SPLIT_K": 1,
+        "num_stages": 3
+      },
+      "vllm/down": {
+        "BLOCK_SIZE_M": 16,
+        "BLOCK_SIZE_N": 64,
+        "BLOCK_SIZE_K": 32,
+        "GROUP_SIZE_M": 1,
+        "num_warps": 4,
+        "SPLIT_K": 1,
+        "num_stages": 2
+      }
+    }
+  }
+}
