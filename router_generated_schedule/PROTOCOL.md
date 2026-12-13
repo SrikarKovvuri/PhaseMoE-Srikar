@@ -10,4 +10,4 @@ The main contrasts are A/D, C/D, P0/P1 and the strongest correct complete candid
 
 ## Follow-up after the primary functional comparison
 
-Four of five original held-out decode groups generated the same next token in all eight requests. To test sensitivity to that overlap, reuse the same 40 held-out requests in five disjoint eight-token batches. For batch index b=0..4 and topic j=0..7, use request 8×(2+(b+j) mod 5)+j. Keep all tile choices and complete candidate selections frozen. Repeat the functional and model-factory head-to-head comparisons at T=8. Treat these as remixed batches of previously evaluated requests.
+Four of five original held-out decode groups generated the same next token in all eight requests. To test sensitivity to that overlap, reuse the same 40 held-out requests in five disjoint eight-token batches. For batch index b=0..4 and topic j=0..7, use request 8Ã—(2+(b+j) mod 5)+j. Keep all tile choices and complete candidate selections frozen. Repeat the functional and model-factory head-to-head comparisons at T=8. Treat these as remixed batches of previously evaluated requests.
