@@ -40,6 +40,30 @@ def test_boundary_at_fixed_work_and_active_footprint(seed):
     assert torch.equal(mixed.expert_ids, make_route(32, 16, seed, redistributed=True).expert_ids)
 
 
+@pytest.mark.parametrize("pairs", [0, 1, 4, 8, 16])
+def test_partial_crossings_at_fixed_total(pairs):
+    even = make_route(32, 16, seed=73)
+    r = make_route(32, 16, seed=73, crossing_pairs=pairs)
+    assert r.num_tokens == even.num_tokens == 64
+    assert torch.equal(r.weights, even.weights)
+    expected = even.expert_ids.flatten().clone()
+    # The old two-row donor replacement is the final (16-pair) case.
+    expected[480 : 480 + pairs] = even.expert_ids.flatten()[496 : 496 + pairs]
+    assert torch.equal(r.expert_ids.flatten(), expected)
+    if pairs == 16:
+        assert torch.equal(make_route(32, 16, 73, redistributed=True).expert_ids, r.expert_ids)
+    counts = torch.bincount(r.expert_ids.flatten(), minlength=64)
+    assert torch.sum(counts == 15) == torch.sum(counts == 17) == pairs
+    assert torch.sum(counts == 16) == 32 - 2 * pairs
+    assert torch.sum((counts + 15) // 16) == 32 + pairs
+
+
+@pytest.mark.parametrize("pairs", [-1, 17, 1.5])
+def test_invalid_crossing_count(pairs):
+    with pytest.raises(ValueError, match="crossing_pairs"):
+        make_route(32, 16, 73, crossing_pairs=pairs)
+
+
 def test_infeasible_fixed_active_count():
     with pytest.raises(ValueError):
         make_route(8, 16, 3, redistributed=True)
