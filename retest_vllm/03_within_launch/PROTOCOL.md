@@ -1,0 +1,22 @@
+# One-launch specialization at the 16-to-17 boundary
+
+The pinned vLLM 0.35.0 BF16 Triton kernel already loads sorted assignment IDs, a tile owner and the padded row count. Its dense routine uses the same number of tensor-core row lanes for 1 and 16 live assignments. The experiment extracts that routine from the installed hash-checked source, keeps its accumulation, weighting and output casts, and changes how a CTA handles a tile with exactly one live assignment. The second assignment lane of an aligned tile is a padding sentinel precisely when the tile has one active row. The optimization checks that lane on the GPU.
+
+The fixed control executes dense math. The dispatch control tests the second lane and executes the same dense math on both branches; an opaque register-to-register identity on the short branch makes the test observable to the compiler. The short variant runs a one-row BF16-input, FP32-accumulation GEMV followed by the original routing-weight multiplication and BF16 cast for that branch. GEMV changes the order of accumulation. The experiment records stage and block errors, and bitwise equality separately. Only local unquantized grouped BF16, native assignment order and native row-major output are eligible.
+
+A second matched test repeats the 32-expert homogeneous M16/M17 endpoints from the earlier [occupancy cliff study](../../occupancy_cliff/FOCUSED.md). It appends four tokens to the same 64-token prefix (512→544 assignments) and interleaves both sizes and every routine within each round. The earlier adjusted 41.5% cliff used vLLM 0.11.2 with M-dependent tuned tiles. The new mechanism comparison holds M16 tiles fixed on vLLM 0.35.0.
+
+The route-controlled run compares stock, fixed, dispatch and short FC1, FC2 and the complete expert block using actual checkpoint weights. It replays the full cliff and negative-control dose curves on seed 5, plus endpoints and midpoints on the remaining held-out permutations, with 50 paired rounds for endpoints on seeds 5 through 9. Both perturbed inputs in the no-crossing control retain the same tile count. These synthetic blocks start with supplied IDs and weights and cannot show a routing speedup. The existing fused router supports T≤8; the 64-token cliff cannot run that producer. True routed testing at T8 uses native routing or live native-layout router fusion and pays for all preparation and dispatch. The equal-budget complete strategy sweep tests four expert tiles per arm using the new layer-zero development decode and prefill groups. The compact reader is measured as an independent competitor.
+
+Five held-out request groups are measured at layers 0, 8 and 15 for new decode and adjacent prefill. Decode steps 1 through 4 rotate across groups. The older original, remixed and prefill inputs are measured again on layer zero. The five native vLLM controls retain their earlier frozen settings. Positive deltas mean microseconds saved; the interaction is (F0−FX)−(N0−NX) within a randomized round. The fixed workload mix gives equal weight to each new layer/kind/group cell and sums latencies. Per-round ratios and deltas are summarized within group. Independent request counts do not multiply with layer count.
+
+Run from the repository root in the original vLLM environment. The directory supplied for fresh output must have no previous results.
+
+The separate T64 genuine-prefill test flattens the eight captured prompt positions for each of eight requests into a 64-row batch. T64 uses four unchanged controls: functional and model-factory paths with shipped and separately fitted configurations. Each T64 method has the same four-tile budget on development prompt groups. The original T8 five-control set, fitted at T8, is inapplicable here. T64 results report N0/NX and the strongest eligible native comparison. The existing fused and compact routers have no T64 implementation. The raw records retain the factory’s configured CUDA Graph sizes. Exact T64 graph replay is an isolated-block diagnostic whenever that size is absent from the serving capture set. Eager comparisons retain the native dispatch at T64.
+
+```bash
+python -m retest_vllm.03_within_launch.run --snapshot "$SNAP" --out "$OUT/tail"
+python -m retest_vllm.03_within_launch.report --kind tail --raw "$OUT/tail" --out "$OUT/tail/results"
+python -m retest_vllm.03_within_launch.endpoint_transfer --snapshot "$SNAP" --out "$OUT/tail"
+python -m retest_vllm.03_within_launch.endpoint_transfer_report --raw "$OUT/tail" --out "$OUT/tail/results"
+```
