@@ -40,6 +40,13 @@ The study also includes [controlled grouped-GEMM scaling](block_study/SCALING.md
 a [matched and tuned vLLM comparison](production_baseline/README.md), and
 [commands for reproducing the measurements](block_study/REPRODUCE.md).
 
+The [16-to-17 assignment cliff study](occupancy_cliff/README.md) tests how much
+of a row-tile boundary survives production tuning. On the RTX 4060 Laptop,
+the best full-block configuration selected for each shape from 57 candidates
+took 41–43% longer across five trials for 6.25% more useful work. A separate
+control holds the batch at 512 assignments and varies the number of experts
+that cross the boundary.
+
 ## What is implemented
 
 - OLMoE-1B-7B dimensions: 64 experts, top-8 routing, hidden width 2048,
