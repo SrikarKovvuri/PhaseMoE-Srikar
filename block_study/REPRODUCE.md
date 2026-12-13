@@ -19,6 +19,15 @@ compute-sanitizer --tool memcheck --error-exitcode 91 --target-processes all --l
 
 The confirmation command uses the published token policy so a replication tests the same decision. Pass the newly fitted policy explicitly to evaluate an independent retraining. The comparison binds the accounting block's frozen grouped tiles from `block_study/raw/tune.json.gz`, direct tiles from `direct_indexed/frozen.json`, and metadata kernels from `metadata_fusion/frozen.json`. An edited kernel or different torch/Triton release is a new implementation even if tile names match.
 
+## Replay the actual pretrained layers
+
+Use the SHA-verified checkpoint from the [production capture guide](../production_baseline/README.md). The repository includes the four-step route trace and exact BF16 inputs/outputs for layers 0 and 15. Weight file reads, transposition and GPU transfer run once per layer before timing. Five trial seeds change measurement order while preserving the actual model tensors.
+
+```bash
+python block_study/comparison.py confirm --decode production_baseline/raw/decode_routes.json --decode-io production_baseline/raw/decode_io.safetensors --snapshot /path/with/space/olmoe --seeds 0 11 22 37 53 --rounds 64 --policy adaptive_execution/frozen.json --output runs/block-replay/decode.json.gz
+python block_study/evaluate.py runs/block-replay/decode.json.gz runs/block-replay/decode
+```
+
 ## Rebuild the underlying measurements
 
 ```bash

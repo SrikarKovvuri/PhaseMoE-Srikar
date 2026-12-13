@@ -1,0 +1,73 @@
+{
+  "model": "allenai/OLMoE-1B-7B-0924",
+  "revision": "6d84c48581ece794365f2b8e9cfb043c68ade9c5",
+  "checkpoint_bytes": 13838721960,
+  "verified_shards": [
+    {
+      "filename": "model-00001-of-00003.safetensors",
+      "bytes": 4997744872,
+      "sha256": "5e3cff7e367794685c241169072c940d200918617d5e2813f1c387dff52d845e"
+    },
+    {
+      "filename": "model-00002-of-00003.safetensors",
+      "bytes": 4997235176,
+      "sha256": "15ef5c730ee3cfed7199498788cd2faf337203fc74b529625e7502cdd759f4a7"
+    },
+    {
+      "filename": "model-00003-of-00003.safetensors",
+      "bytes": 3843741912,
+      "sha256": "a9abac4ac1b55c9adabac721a02fa39971f103eea9a65c310972b1246de76e04"
+    }
+  ],
+  "digest_verification": "Each completed shard passed local SHA-256 verification against Hugging Face Hub LFS metadata before publication into the snapshot.",
+  "header_dtypes": {
+    "bf16_expert_parameters": 3072,
+    "bf16_other_parameters": 147
+  },
+  "command": "CUDA_VISIBLE_DEVICES= /home/skovvuri/phasemoe-venv/bin/python -u production_baseline/decode_capture.py --snapshot /mnt/d/phasemoe-tools/model-ranged --stream-layers --steps 4 --output production_baseline/raw/decode_routes.json --tensor-output production_baseline/raw/decode_io.safetensors",
+  "environment": {
+    "torch": "2.9.0+cu128",
+    "transformers": "4.46.3",
+    "device": "cpu",
+    "torch_threads": 2,
+    "weights_filesystem": "WSL DrvFS on D: NTFS",
+    "dtype": "bfloat16",
+    "greedy": true,
+    "kv_cache": true,
+    "normalization": "No post-top-k normalization"
+  },
+  "capture_elapsed_seconds_from_console": {
+    "prefill": 387.5,
+    "decode": [
+      64.2,
+      46.7,
+      58.5,
+      55
+    ],
+    "scope": "CPU forward, logits, greedy selection, trace collection. Context only; these are single cold/streamed observations, not serving benchmarks."
+  },
+  "checks": {
+    "greedy_chain": "Every next_token matches the following step's input_token",
+    "generated_token_ids": [
+      326,
+      247,
+      12874,
+      310,
+      4158
+    ],
+    "decode_steps": 4,
+    "layers_per_step": 16,
+    "distinct_experts_each_token": 8,
+    "layer_0_unique_experts": 21,
+    "layer_15_unique_experts": 18,
+    "finite_native_tensors": 16,
+    "tensor_dtype": "BF16",
+    "tensor_shape": [
+      1,
+      2048
+    ],
+    "tensor_artifact_bytes": 66936,
+    "tensor_sha256": "70e01df830cd6194247a57250d2d8348a503aa76138d4cbf0dd366fbcb430934",
+    "stage_loader_offline_check": "All three KV-cached steps, 12 BF16 input/output tensors and every matrix in two small expert banks matched conventional resident Transformers exactly."
+  }
+}

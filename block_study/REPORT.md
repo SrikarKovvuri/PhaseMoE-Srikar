@@ -29,7 +29,7 @@ The predeclared near-threshold follow-up selected eight workloads and added 60 p
 
 ## What was timed
 
-The input is a BF16 token matrix and the top eight distinct expert IDs and original routing probabilities for each token. All 64 experts have BF16 gate, up and down weights with hidden width 2,048 and intermediate width 1,024. Timing ends after the weighted sum in token order. The router, attention and model-level generation are outside these measurements. Synthetic expert weights are used for the timed projections, including route replays.
+The input is a BF16 token matrix and the top eight distinct expert IDs and original routing probabilities for each token. All 64 experts have BF16 gate, up and down weights with hidden width 2,048 and intermediate width 1,024. Timing ends after the weighted sum in token order. The router, attention and model-level generation are outside the GPU block timings. The primary workload panel and first-layer prefill replays use synthetic expert weights. The separate genuine decode replay uses the captured activations and pretrained weights of each measured layer.
 
 B is tuned grouped execution with preallocated workspaces. F changes preparation alone and uses B's exact grouped compute tiles. D5 drops preparation, maps each assignment directly to an expert and uses tuned Tensor Core projections. P makes its choice on the host immediately before submission. Eager comparisons include the complete call. Each graph captures the complete strategy and reuses the same addresses when IDs, probabilities and activations change. B0 is the archived allocating grouped implementation. [Measurement boundaries and commands](REPRODUCE.md)
 
@@ -40,6 +40,19 @@ B is tuned grouped execution with preallocated workspaces. F changes preparation
 - F replaces the preparation chain with one single-block Triton kernel through T=8, one CUDA warp-based kernel at T=12–64, or two hierarchical Triton kernels at the larger trained sizes. Under graph replay with changing routes between replays, T=1 isolated preparation fell from 71.81 to 6.78 µs and T=2048 from 311.04 to 26.88 µs. Isolated repetitions share an input inside a replay. Each end-to-end graph below performs exactly one preparation. [Metadata trials and frozen choices](../metadata_fusion/README.md)
 - D5 beats its default-tile, preallocated one-token D0 control by 90–95 µs in graph event time. Reducing the grid from 64 to eight rows saved 15–31 µs alone. Replacing only the expert lookup in D2 regressed. Dropping packing and changing row ownership in D3 saved 83–86 µs over D2. The combine simplification and tuned D5 tiles saved much less. These increments depend on the preceding variant. [D0–D5 ablation](../direct_indexed/README.md)
 - A follow-up searched 16- and 32-column direct tiles at T=1/2. Only the T=1 gate qualified on training. The frozen 32-column gate beat D5 by 2.2%, 5.5% and 2.2% in graph event time on fresh seeds. Against F, graph wall ratios ranged from 0.970× to 1.009×. Its eager event advantage over F ranged from 1.063× to 1.111×, but its minimum eager wall ratio was 1.048×. The primary policy and configuration retain their original freeze. [Follow-up decisions and raw rounds](../direct_indexed/NARROW_TILES.md)
+
+## Four real autoregressive decode steps
+
+The original pretrained OLMoE generated four consecutive single-token steps with its KV cache on CPU. All 13,838,721,960 checkpoint bytes passed the three published shard hashes. Each GPU benchmark replayed the actual BF16 expert input to layer 0 or 15, its original top-8 route and that layer's full trained expert weights. The panel contains eight distinct layer calls from one prompt. Five trial seeds vary the paired order on each fixed call, with 64 rounds per trial. These are expert-block replays from genuine decoding, and the timings exclude CPU generation. [Capture and provenance](../production_baseline/raw/capture_record.json) · [All eight workload timings](decode/workloads.csv)
+
+| Synchronized wall time | Tuned B | Fused F | Direct D5 | Policy P | B/F speedup | B/P speedup |
+|---|---:|---:|---:|---:|---:|---:|
+| Eager | 891 µs | 582 µs | 509 µs | 511 µs | 1.532× | 1.758× |
+| Graph | 509 µs | 492 µs | 493 µs | 492 µs | 1.034× | 1.032× |
+
+Cells summarize the eight workload medians. Eager P cleared 1.05× over B on all eight calls in all five trials, with individual speedups of 1.335–1.834×. **D5 also beat F by 5% on all five trials for three of these eight eager calls.** Under graphs none of B/F, B/D or B/P cleared 1.05× consistently on any call, and graph F/D was 0.985–1.016× across the trials. These fixed single-token replays further support direct indexing for a known eager decode workload, while grouped fusion remains the simpler choice across the broader primary panel. The production comparison below used seeded synthetic weights on identical routes within each paired round. [Raw decode measurements](raw/decode.json.gz)
+
+All 120 standard PhaseMoE checks across the five trials were bitwise equal to the historical grouped output and passed both independent references. All eight distinct outputs also passed tolerance against the native Transformers BF16 expert-block return captured before the residual. The largest native-output difference was 0.015625, with relative L2 of 0.00418–0.00617. Timed calls used the original FP32 selected probabilities. A separate correctness-only comparison supplying Transformers’ BF16-rounded routing probabilities also passed on all eight states. [Numerical comparisons by step and layer](decode/decision.json)
 
 ## How much a production comparison changes the answer
 
@@ -62,6 +75,8 @@ The Compute Sanitizer target completed its route-mutation and bitwise comparison
 ## Reproduction and scope
 
 The Windows driver recorded software power limiting in 252/322 samples and software thermal slowdown in 11/322 samples during the sampled portion of the primary run. Hardware thermal slowdown appeared in zero samples. Core clocks spanned 390–1,890 MHz, memory clocks 6,001–8,001 MHz and temperatures 57.8–69.2 °C. Host-side checkpoint download and disk activity overlapped some timings. The GPU measurements were serialized within this study. The samples cannot assign a particular slowdown to an individual paired round. [Throttle flags and free memory](raw/confirm-power.csv) · [Full-run telemetry](raw/confirm.json.telemetry.csv)
+
+For uniform T=1, the three primary graph-F wall medians were 1,270, 1,139 and 1,035 µs. Three fresh production-comparison trials with transfer workers paused measured 631, 670 and 612 µs for the same F implementation. The suites also differ in paired competitors, trial order and preceding work. The shift shows why a ratio formed from unmatched absolute numbers would be unreliable here. All speedup claims above use competitors interleaved in the same experiment. [Primary raw data](raw/confirm.json.gz) · [Fresh production raw data](../production_baseline/raw/policy_confirmation.json.gz)
 
 Nsight Compute 2025.1.1 attached to the WSL process, but the driver denied access to hardware counters with `ERR_NVGPUCTRPERM`. The footprint and achieved-throughput discussion uses analytical bytes and measured elapsed time. Actual DRAM reads, L2 hits, Tensor Core utilization and hardware occupancy remain unmeasured. [Counter command and driver response](../production_baseline/raw/nsight_compute.json)
 
