@@ -1,0 +1,2 @@
+# First/last-layer activations for four real decode steps (64 KiB plus header).
+!decode_io.safetensors

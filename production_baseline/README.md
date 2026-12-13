@@ -113,3 +113,17 @@ The independent narrow-tile study qualified a T=1 gate tile with N=32. With the 
 ```bash
 $RT production_baseline/compare.py --wheel "$SITE" --include-research --public-api --config-dir production_baseline/configs --narrow-direct direct_indexed/narrow-selected.json --tokens 1 --seeds 907 1009 1103 --repetitions 64 --output /tmp/olmoe-narrow.json.gz
 ```
+
+## Genuine OLMoE decode capture
+
+The complete pinned BF16 checkpoint generated the continuation ` that a CPU is designed` from the prompt `The main difference between a CPU and a GPU is`. Prefill predicted token 326. Four forward passes then consumed tokens 326, 247, 12874 and 310 with the preceding KV cache; the fourth predicted token 4158. Each pass retained the top-eight route at all 16 layers. The first layer used 21 distinct experts across the four steps, and the last used 18. Each individual row contained eight distinct experts. These are four consecutive single-token steps in one request. [Router values and token IDs](raw/decode_routes.json).
+
+All three original weight shards passed the Hub’s SHA-256 checks. Their headers contain 3,072 expert and 147 other parameters, all BF16. Each 64-expert layer in PhaseMoE’s native transposed layout requires 768 MiB. The loader reads one original layer from the external checkpoint. The captured block tensors are the normalized MoE input and the native expert block return before the residual addition, stored losslessly at layers 0 and 15. There are 16 contiguous, finite BF16 tensors of shape [1, 2048]. The measurement artifact is 66,936 bytes with SHA-256 `70e01df830cd6194247a57250d2d8348a503aa76138d4cbf0dd366fbcb430934`. [Captured block inputs and native outputs](raw/decode_io.safetensors), [weight loader](real_inputs.py).
+
+Transformers 4.46.3 selected experts from FP32 softmax values and cast the selected routing weights to BF16 in the model path. The JSON retains both versions. Its `weights` field holds the FP32 values supplied to PhaseMoE, and `weights_as_used_by_transformers` records the BF16 cast. The generated token chain always came from the original model. The CPU capture used the original Transformers layer implementations with their trained BF16 parameters streamed one layer at a time. An offline regression compared this loader to ordinary resident inference and verified three KV-cached token steps, 12 native BF16 block tensors, and every matrix in two small expert banks exactly.
+
+```bash
+$PY production_baseline/validate_capture.py
+$PY production_baseline/download_ranges.py /path/with/space/olmoe --workers 8
+$PY production_baseline/decode_capture.py --snapshot /path/with/space/olmoe --stream-layers --steps 4 --output /tmp/decode_routes.json --tensor-output /tmp/decode_io.safetensors
+```

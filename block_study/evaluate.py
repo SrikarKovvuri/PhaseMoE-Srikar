@@ -42,6 +42,18 @@ def summarize(run):
     overview["sizes"] = sorted({t for t, _ in grouped})
     overview["seeds"] = sorted({r["seed"] for r in run["rows"]})
     overview["workloads"] = len(grouped)
+    if run.get("real_capture"):
+        overview["capture"] = run["real_capture"]
+        overview["distinct_decode_checks"] = {
+            kind: {
+                "original_vs_math": trials[0]["checks"]["0"]["B"]["math"],
+                "grouped_vs_transformers": trials[0]["checks"]["0"]["B"]["transformers_cpu_output"],
+                "native_weights_grouped_vs_transformers": trials[0][
+                    "native_probabilities_grouped_vs_transformers"
+                ],
+            }
+            for (_, kind), trials in sorted(grouped.items())
+        }
     for mode, pre in (("eager", ""), ("graph", "graph_")):
         for clock in ("event", "wall"):
             values = []
