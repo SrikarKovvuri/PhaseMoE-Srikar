@@ -55,6 +55,13 @@ def run(a):
     table = json.loads(a.frozen.read_text())["choices"]
     previous = json.loads(a.selection.read_text())["choices"]
     comparison = {} if a.mode == "train" else json.loads(a.model_choices.read_text())["choices"]
+    equal_budget = None
+    if a.budget_choices is not None:
+        if a.mode != "confirm":
+            raise ValueError("Equal-budget arm is a held-out control")
+        equal_budget = json.loads(a.budget_choices.read_text())
+        assert equal_budget["model_choices_sha256"] == digest(a.model_choices)
+        assert equal_budget["frozen_sha256"] == digest(a.frozen)
     with runfile(a.output, "model-selected backend " + a.mode) as d:
         info(d, a)
         d.update(
@@ -64,6 +71,9 @@ def run(a):
         )
         if a.mode != "train":
             d["model_choices_sha256"] = digest(a.model_choices)
+        if equal_budget is not None:
+            d["budget_choices_sha256"] = digest(a.budget_choices)
+            d["budget_training_tags"] = {t: v["tag"] for t, v in equal_budget["choices"].items()}
         for t in (1, 2, 3, 4, 8):
             with block.context(t):
                 configs = catalog(t)
@@ -88,6 +98,10 @@ def run(a):
                         configs_now.update({f"model_{i}": cfg for i, cfg in enumerate(configs)})
                     else:
                         configs_now["model_tuned"] = comparison[str(t)]["modular_tuned_cfg"]
+                        if equal_budget is not None:
+                            configs_now["model_equal_budget"] = equal_budget["choices"][str(t)][
+                                "config"
+                            ]
                         arms.update(
                             {m: (m, by_method[m]) for m in methods(t) if m not in ("A", "native")}
                         )
@@ -165,6 +179,7 @@ if __name__ == "__main__":
     p.add_argument("--frozen", type=Path, default=HERE / "frozen.json")
     p.add_argument("--selection", type=Path, default=HERE / "selection.json")
     p.add_argument("--model-choices", type=Path, default=HERE / "model_choices.json")
+    p.add_argument("--budget-choices", type=Path)
     p.add_argument("--rounds", default=50, type=int)
     a = p.parse_args()
     if a.output.exists() or (a.mode == "train" and a.model_choices.exists()):

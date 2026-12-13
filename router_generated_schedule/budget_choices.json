@@ -1,0 +1,164 @@
+{
+  "primary_training_sha256": "8ad33b21820ae3d5e5754e01edd90d78baec26163aa05d5ef5ec5a3ed5836bc9",
+  "model_training_sha256": "dc02ffd55a946c9f044e4fb5773797b8754e359c7c4b62d594c552c18de89377",
+  "model_choices_sha256": "1ec0f59cc93a1282fb6282acffb62a0bde41e224e96b4300a1802090d0c1a699",
+  "frozen_sha256": "54cc53302dceb5cfc770376f55be00234e75f2c7db5d49a1f13c06ea24f6de9f",
+  "rounds_per_configuration_per_group": 11,
+  "groups": [
+    0,
+    1
+  ],
+  "rule": "Minimum mean group-normalized median graph-event time over the first matched-budget rounds",
+  "choices": {
+    "1": {
+      "tag": "model_4",
+      "config": {
+        "BLOCK_SIZE_M": 16,
+        "BLOCK_SIZE_N": 128,
+        "BLOCK_SIZE_K": 32,
+        "GROUP_SIZE_M": 1,
+        "SPLIT_K": 1,
+        "num_warps": 4,
+        "num_stages": 2
+      },
+      "scores": {
+        "model_0": 1.278265407407949,
+        "model_1": 1.028097838551573,
+        "model_2": 1.066047929341634,
+        "model_3": 1.0384426659220314,
+        "model_4": 1.0,
+        "model_5": 1.3130677723961384,
+        "model_6": 1.2059036593893795
+      },
+      "eligible": {
+        "model_0": true,
+        "model_1": true,
+        "model_2": true,
+        "model_3": true,
+        "model_4": true,
+        "model_5": true,
+        "model_6": true
+      }
+    },
+    "2": {
+      "tag": "model_3",
+      "config": {
+        "BLOCK_SIZE_M": 16,
+        "BLOCK_SIZE_N": 64,
+        "BLOCK_SIZE_K": 64,
+        "GROUP_SIZE_M": 1,
+        "SPLIT_K": 1,
+        "num_warps": 4,
+        "num_stages": 2
+      },
+      "scores": {
+        "model_0": 1.3257422562576564,
+        "model_1": 1.0250000118791145,
+        "model_2": 1.025250639642607,
+        "model_3": 1.0040246462472064,
+        "model_4": 1.0207128991767036,
+        "model_5": 1.3305306838826243,
+        "model_6": 1.077140058612448
+      },
+      "eligible": {
+        "model_0": true,
+        "model_1": true,
+        "model_2": true,
+        "model_3": true,
+        "model_4": true,
+        "model_5": true,
+        "model_6": true
+      }
+    },
+    "3": {
+      "tag": "model_1",
+      "config": {
+        "BLOCK_SIZE_M": 16,
+        "BLOCK_SIZE_N": 32,
+        "BLOCK_SIZE_K": 64,
+        "GROUP_SIZE_M": 1,
+        "SPLIT_K": 1,
+        "num_warps": 4,
+        "num_stages": 2
+      },
+      "scores": {
+        "model_0": 1.2867948906807893,
+        "model_1": 1.0057692373706915,
+        "model_2": 1.0147435900306099,
+        "model_3": 1.0065384665326098,
+        "model_4": 1.0705128199387803,
+        "model_5": 1.2658974598923098,
+        "model_6": 1.0694871636436742
+      },
+      "eligible": {
+        "model_0": true,
+        "model_1": true,
+        "model_2": true,
+        "model_3": true,
+        "model_4": true,
+        "model_5": true,
+        "model_6": true
+      }
+    },
+    "4": {
+      "tag": "model_3",
+      "config": {
+        "BLOCK_SIZE_M": 16,
+        "BLOCK_SIZE_N": 64,
+        "BLOCK_SIZE_K": 64,
+        "GROUP_SIZE_M": 1,
+        "SPLIT_K": 1,
+        "num_warps": 4,
+        "num_stages": 2
+      },
+      "scores": {
+        "model_0": 1.3234947348039388,
+        "model_1": 1.013855422404943,
+        "model_2": 1.0276778026469837,
+        "model_3": 1.0135718648082732,
+        "model_4": 1.3587165208788705,
+        "model_5": 1.2758360540712332,
+        "model_6": 1.051658249112731
+      },
+      "eligible": {
+        "model_0": true,
+        "model_1": true,
+        "model_2": true,
+        "model_3": true,
+        "model_4": true,
+        "model_5": true,
+        "model_6": true
+      }
+    },
+    "8": {
+      "tag": "model_3",
+      "config": {
+        "BLOCK_SIZE_M": 16,
+        "BLOCK_SIZE_N": 64,
+        "BLOCK_SIZE_K": 64,
+        "GROUP_SIZE_M": 1,
+        "SPLIT_K": 1,
+        "num_warps": 4,
+        "num_stages": 2
+      },
+      "scores": {
+        "model_0": 1.5929334465232763,
+        "model_1": 1.140832801456265,
+        "model_2": 1.071065074526045,
+        "model_3": 1.0,
+        "model_4": 1.0612750031604445,
+        "model_5": 1.450071267741148,
+        "model_6": 1.0497244245970105
+      },
+      "eligible": {
+        "model_0": true,
+        "model_1": true,
+        "model_2": true,
+        "model_3": true,
+        "model_4": true,
+        "model_5": true,
+        "model_6": true
+      }
+    }
+  }
+}

@@ -30,12 +30,15 @@ To refit and confirm the configurations and the complete-strategy choices, run t
 "$RT" -m router_generated_schedule.select --snapshot "$SNAP" --frozen "$OUT/frozen.json" --stress "$OUT/producer_checks.json" --output "$OUT/select.json.gz" --selection "$OUT/selection.json"
 common=(--snapshot "$SNAP" --frozen "$OUT/frozen.json" --selection "$OUT/selection.json")
 "$RT" -m router_generated_schedule.model_compare train "${common[@]}" --output "$OUT/model_train.json.gz" --model-choices "$OUT/model_choices.json"
+"$CAP" -m router_generated_schedule.budget --primary-train "$OUT/train.json.gz" --model-train "$OUT/model_train.json.gz" --frozen "$OUT/frozen.json" --model-choices "$OUT/model_choices.json" --out "$OUT/budget_choices.json"
 "$RT" -m router_generated_schedule.run confirm "${common[@]}" --output "$OUT/confirm.json.gz"
-"$RT" -m router_generated_schedule.model_compare confirm "${common[@]}" --model-choices "$OUT/model_choices.json" --output "$OUT/model_confirm.json.gz"
+"$RT" -m router_generated_schedule.model_compare confirm "${common[@]}" --model-choices "$OUT/model_choices.json" --budget-choices "$OUT/budget_choices.json" --output "$OUT/model_confirm.json.gz"
 "$RT" -m router_generated_schedule.run profile "${common[@]}" --groups 2 --kinds decode --output "$OUT/method_trace.json.gz"
 "$RT" -m router_generated_schedule.run confirm "${common[@]}" --sizes 1 --kinds prior_decode --output "$OUT/prior_decode.json.gz"
 "$RT" -m router_generated_schedule.analyze "$OUT/confirm.json.gz" --selection "$OUT/selection.json" --stress "$OUT/producer_checks.json" --output "$OUT/results"
 "$RT" -m router_generated_schedule.model_report --raw "$OUT/model_confirm.json.gz" --choices "$OUT/model_choices.json" --out "$OUT/results"
+"$CAP" -m router_generated_schedule.native_sensitivity --raw "$OUT/model_confirm.json.gz" --choices "$OUT/model_choices.json" --out "$OUT/results"
+"$RT" -m router_generated_schedule.trace_report --raw "$OUT/method_trace.json.gz" --out "$OUT/results/method_launches.csv"
 ```
 
-For a direct replay of the published choices, use the repository's `frozen.json`, `selection.json` and `model_choices.json` together. For offline analysis, give the report commands the corresponding archives in [raw](raw). The external comparison runs in a separate process after these measurements. [External runtime and command](RUNTIMES.md).
+For direct replay use the repository's `frozen.json`, `selection.json`, `model_choices.json` and `budget_choices.json` together. The equal-budget native control uses the first 11 rounds per tile and workload with the public tile sweep's scoring rule. For offline analysis, give the report commands the corresponding archives in [raw](raw). The external comparison runs in a separate process after these measurements. [External runtime and command](RUNTIMES.md).

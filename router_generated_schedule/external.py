@@ -19,22 +19,40 @@ from common import errors  # noqa: E402
 from method import paired, runfile  # noqa: E402
 
 
-def sglang_call(w1, w2, router):
-    from sglang.srt.layers.moe.fused_moe_triton.fused_moe import fused_experts as sgl_experts
-    from sglang.srt.layers.moe.moe_runner import MoeRunnerConfig
-    from sglang.srt.layers.moe.topk import StandardTopKOutput
-    from sglang.srt.layers.moe.topk import fused_topk as sgl_topk
+def sglang_call(w1, w2, router, snapshot):
+    from sglang.srt.distributed import init_distributed_environment, initialize_model_parallel
+    from sglang.srt.layers.moe.utils import initialize_moe_config
+    from sglang.srt.models.olmoe import OlmoeMoE
     from sglang.srt.server_args import ServerArgs, set_global_server_args_for_scheduler
 
-    set_global_server_args_for_scheduler(ServerArgs(model_path="unused", device="cuda"))
-    scfg = MoeRunnerConfig(num_experts=64, num_local_experts=64, top_k=8, inplace=False)
+    args = ServerArgs(model_path=str(snapshot), device="cuda", dtype="bfloat16")
+    set_global_server_args_for_scheduler(args)
+    initialize_moe_config(args)
+    store = tempfile.TemporaryDirectory(prefix="phasemoe-sglang-rank-")
+    init_distributed_environment(1, 0, Path(store.name, "rank_store").as_uri(), 0)
+    initialize_model_parallel(1, 1)
+    dtype = torch.get_default_dtype()
+    try:
+        torch.set_default_dtype(torch.bfloat16)
+        with torch.device(w1.device):
+            block = OlmoeMoE(64, 8, 2048, 1024, layer_id=0, prefix="model.layers.0.mlp")
+    finally:
+        torch.set_default_dtype(dtype)
+    block.gate.weight.data = router
+    block.experts.w13_weight.data = w1
+    block.experts.w2_weight.data = w2
+    block.eval()
 
     def sgl(x, diagnostics=False):
-        logits = F.linear(x, router)
-        p, ids = sgl_topk(x, logits, 8, False)[:2]
-        out = sgl_experts(x, w1, w2, StandardTopKOutput(p, ids, logits), scfg)
-        return (logits, p, ids, out) if diagnostics else out
+        if diagnostics:
+            logits, _ = block.gate(x)
+            top = block.topk(x, logits)
+            return logits, top.topk_weights, top.topk_ids, block(x)
+        return block(x)
 
+    sgl.store = store
+    sgl.backend = block.experts.quant_method.runner.runner_backend.value
+    sgl.inplace = block.experts.moe_runner_config.inplace
     return sgl
 
 
@@ -53,16 +71,18 @@ def historical_call(w1, w2, router):
 def trace_one(fn, x):
     from torch.profiler import ProfilerActivity, profile
 
-    fn(x)
+    inp = x.clone()
+    fn(inp)
+    inp.copy_(x)
     torch.cuda.synchronize()
     with profile(activities=[ProfilerActivity.CPU, ProfilerActivity.CUDA]) as prof:
-        fn(x)
+        fn(inp)
         torch.cuda.synchronize()
     with tempfile.TemporaryDirectory() as tmp:
         path = Path(tmp, "trace.json")
         prof.export_chrome_trace(str(path))
         events = json.loads(path.read_text())["traceEvents"]
-    return [
+    kernels = [
         dict(
             name=e["name"],
             duration_us=e["dur"],
@@ -73,6 +93,9 @@ def trace_one(fn, x):
         for e in events
         if e.get("cat") == "kernel"
     ]
+    if not kernels:
+        raise RuntimeError("No CUDA kernels recorded by the external profiler")
+    return kernels
 
 
 @torch.inference_mode()
@@ -88,8 +111,15 @@ def main():
     args = parser.parse_args()
     w1, w2, router = load_weights(args.snapshot)
     if args.backend == "sglang":
-        run = {"sglang_0.5.6": sglang_call(w1, w2, router)}
-        packages = ("sglang", "sgl-kernel", "flashinfer-python", "transformers", "torch")
+        run = {"sglang_0.5.6": sglang_call(w1, w2, router, args.snapshot)}
+        packages = (
+            "sglang",
+            "sgl-kernel",
+            "flashinfer-python",
+            "flashinfer-cubin",
+            "transformers",
+            "torch",
+        )
     else:
         run = {"vllm_0.11.2": historical_call(w1, w2, router)}
         packages = ("vllm", "flashinfer-python", "transformers", "torch")
@@ -97,8 +127,11 @@ def main():
         raw.update(
             versions={k: md.version(k) for k in packages},
             reported_backends={
-                "sglang_0.5.6": "sglang.fused_moe_triton.fused_experts",
-                "vllm_0.11.2": "vllm.fused_moe.fused_experts (historical)",
+                name: dict(
+                    backend=getattr(fn, "backend", "Triton"),
+                    model_inplace=getattr(fn, "inplace", False),
+                )
+                for name, fn in run.items()
             },
             config="Shipped default for each operator; no external configuration override",
             contract="BF16 linear, full softmax top-8 without renormalization, public BF16 experts",
@@ -125,10 +158,13 @@ def main():
                     functions, graphs = {}, []
                     for name, fn in run.items():
                         scores, p, ids, eager = fn(x, True)
+                        eager = eager.clone()
+                        x.copy_(original)
                         g = torch.cuda.CUDAGraph()
                         torch.cuda.synchronize()
                         with torch.cuda.graph(g):
                             out = fn(x)
+                        x.copy_(original)
                         g.replay()
                         check = dict(
                             router_logits_exact=bool(torch.equal(scores, logits)),
@@ -144,9 +180,11 @@ def main():
                         row["checks"][name] = check
                         x.copy_(alternate)
                         alt_scores, alt_p, alt_ids, alt_y = fn(x, True)
+                        alt_y = alt_y.clone()
                         alt_order = alt_scores.float().argsort(dim=-1, descending=True, stable=True)
                         alt_ids0 = alt_order[:, :8]
                         alt_p0 = alt_scores.float().softmax(-1).gather(-1, alt_ids0)
+                        x.copy_(alternate)
                         g.replay()
                         check.update(
                             alternate_replay_bitwise=torch.equal(out, alt_y),
@@ -154,14 +192,26 @@ def main():
                             alternate_prob_close=torch.allclose(
                                 alt_p, alt_p0, rtol=2e-5, atol=2e-6
                             ),
-                            alternate_ref=errors(out, fp32_oracle(x, w1, w2, alt_p0, alt_ids0)),
+                            alternate_ref=errors(
+                                out, fp32_oracle(alternate, w1, w2, alt_p0, alt_ids0)
+                            ),
                         )
                         x.copy_(original)
                         functions[name + ".eager"] = lambda fn=fn: fn(x)
                         functions[name + ".graph"] = g.replay
                         graphs.append((g, out))
+                    for _ in range(6):
+                        for call in functions.values():
+                            x.copy_(original)
+                            call()
                     row.update(
-                        paired(functions, 4931 + k * 100 + t * 7 + group, n=args.rounds, warm=6)
+                        paired(
+                            functions,
+                            4931 + k * 100 + t * 7 + group,
+                            n=args.rounds,
+                            warm=0,
+                            before=lambda j: x.copy_(original),
+                        )
                     )
                     raw["rows"].append(row)
                 print(f"{kind} T={t} complete", flush=True)
