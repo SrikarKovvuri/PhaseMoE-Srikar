@@ -38,6 +38,9 @@ def main():
             for task in ("reduce", "audit"):
                 run("benchmarks.serving." + task, "--root", trial)
     run("profiling.tables")
+    if all((ROOT / f"results/{gpu}/replicate/counters/projections.log").exists()
+           for gpu in ("h100", "l40s")):
+        run("profiling.projections")
     run("correctness.locked")
     run("kernel_tables")
     run("serving_tables")

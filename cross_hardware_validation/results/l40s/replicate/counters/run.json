@@ -1,0 +1,40 @@
+{
+  "ncu": "/usr/local/cuda/bin/ncu",
+  "metrics": [
+    "dram__bytes_read.sum",
+    "dram__bytes_write.sum",
+    "lts__t_sector_hit_rate.pct",
+    "sm__pipe_tensor_cycles_active.avg.pct_of_peak_sustained_active",
+    "sm__warps_active.avg.pct_of_peak_sustained_active",
+    "smsp__warp_issue_stalled_long_scoreboard_per_warp_active.pct",
+    "smsp__warp_issue_stalled_short_scoreboard_per_warp_active.pct"
+  ],
+  "time_limit_s": 100,
+  "probe_exit": 0,
+  "command": [
+    "/usr/local/cuda/bin/ncu",
+    "--clock-control",
+    "none",
+    "--cache-control",
+    "none",
+    "--csv",
+    "--metrics",
+    "dram__bytes_read.sum,dram__bytes_write.sum,lts__t_sector_hit_rate.pct,sm__pipe_tensor_cycles_active.avg.pct_of_peak_sustained_active,sm__warps_active.avg.pct_of_peak_sustained_active,smsp__warp_issue_stalled_long_scoreboard_per_warp_active.pct,smsp__warp_issue_stalled_short_scoreboard_per_warp_active.pct",
+    "--profile-from-start",
+    "off",
+    "--kernel-name",
+    "regex:fused_moe_kernel",
+    "--launch-count",
+    "18",
+    "/usr/local/bin/python",
+    "-m",
+    "cross_hardware_validation.profiling.counters",
+    "--snapshot",
+    "/weights/model",
+    "--out",
+    "/out/l40s/replicate",
+    "--target"
+  ],
+  "target_exit": 0,
+  "elapsed_s": 32.04468928
+}

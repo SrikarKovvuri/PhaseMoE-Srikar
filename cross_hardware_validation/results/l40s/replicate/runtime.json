@@ -1,0 +1,24 @@
+{
+  "device": "NVIDIA L40S",
+  "uuid": "d9a1a542-a2ba-0999-a681-8daeafebc08e",
+  "capability": [
+    8,
+    9
+  ],
+  "sms": 142,
+  "free_total_bytes": [
+    47258599424,
+    47719186432
+  ],
+  "cuda": "13.2",
+  "nvidia_smi": "timestamp, uuid, name, driver_version, memory.total [MiB], memory.free [MiB], clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W], power.limit [W], utilization.gpu [%]\n2026/12/14 20:54:23.349, GPU-d9a1a542-a2ba-0999-a681-8daeafebc08e, NVIDIA L40S, 620.70.10, 46068 MiB, 45501 MiB, 210 MHz, 405 MHz, 29.76, 33.61 W, 350.00 W, 0 %\n",
+  "ncu": "/usr/local/cuda/bin/ncu",
+  "packages": {
+    "torch": "2.14.0+cu132",
+    "vllm": "0.35.0rc1.dev914+g349acd674",
+    "triton": "3.8.0",
+    "transformers": "5.22.0",
+    "flashinfer-python": "0.7.6.post1"
+  },
+  "fused_moe_sha256": "42823bace6b83907529adbe6380ac332862e188a4281565f93b8e6057cdd6d5b"
+}
