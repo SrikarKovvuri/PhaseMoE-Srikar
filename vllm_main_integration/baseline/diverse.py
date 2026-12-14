@@ -1,4 +1,5 @@
 """Capture a second cohort with varied request endings before inspecting confirmation results."""
+
 import argparse
 from pathlib import Path
 
@@ -9,7 +10,7 @@ PROMPTS = [
     "A grocery store marks a twelve dollar apple pie down by half. I would pay",
     "Translate the word 'book' into Spanish. Give the Spanish word only:",
     "She opened the kitchen cupboard and reached for a",
-    'Complete this Python expression to count characters in a string: n =',
+    "Complete this Python expression to count characters in a string: n =",
     "Imagine landing on a beach at sunrise. Describe one sound in six words.",
     "A JSON array starts with what opening punctuation? The opening character is",
     "East and west are opposites. The opposite of north is",
@@ -64,10 +65,10 @@ PROMPTS = [
 ]
 
 if __name__ == "__main__":
-    p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--snapshot",type=Path,required=True)
-    p.add_argument("--output",type=Path,required=True)
-    a=p.parse_args()
-    assert len(set(PROMPTS))==56 and not set(PROMPTS).intersection(original.PROMPTS)
-    original.PROMPTS=PROMPTS
-    original.capture(a.snapshot,a.output)
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--snapshot", type=Path, required=True)
+    p.add_argument("--output", type=Path, required=True)
+    a = p.parse_args()
+    assert len(set(PROMPTS)) == 56 and not set(PROMPTS).intersection(original.PROMPTS)
+    original.PROMPTS = PROMPTS
+    original.capture(a.snapshot, a.output)

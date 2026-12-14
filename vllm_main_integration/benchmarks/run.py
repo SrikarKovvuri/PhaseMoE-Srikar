@@ -2,9 +2,10 @@
 
 import argparse
 import hashlib
-import sys
 import json
 import os
+import sys
+from importlib import import_module
 from importlib.metadata import version
 from pathlib import Path
 from statistics import mean, median
@@ -85,7 +86,16 @@ def train(a, data):
                         if name in CUSTOM:
                             passed.update(route_check(arm, (gold_logits, gold_p, gold_ids)))
                             passed["passed"] &= passed["route_pass"]
-                        eligible[name][idx] &= passed["passed"]
+                        guard_applies = True
+                        if name in {"G", "G_native"}:
+                            module = import_module(
+                                "vllm_main_integration.01_standalone_metadata.small_align"
+                            )
+                            guard_applies = module.supports_small_align(
+                                gold_ids, cfg["BLOCK_SIZE_M"], 64, None, None, False
+                            )
+                        passed["supported_shape_device"] = guard_applies
+                        eligible[name][idx] &= passed["passed"] and guard_applies
                         gates[k] = passed
                     timing = paired(jobs, 7833 + group * 100 + t, a.train_rounds, eager=False)
                     vals = [
@@ -150,7 +160,20 @@ def route_check(arm, truth):
 
 def parser():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("phase", choices=["train", "select", "confirm", "shapes", "overlap", "stress"])
+    p.add_argument(
+        "phase",
+        choices=[
+            "train",
+            "select",
+            "confirm",
+            "external",
+            "shapes",
+            "clock",
+            "overlap",
+            "stress",
+            "matrices",
+        ],
+    )
     p.add_argument("--snapshot", type=Path, required=True)
     p.add_argument(
         "--inputs", type=Path, default=HERE / "baseline" / "inputs" / "states.safetensors"
@@ -178,14 +201,20 @@ def main():
             rounds=a.rounds,
         )
         data["benchmark_lf_sha256"] = {
-            str(p.relative_to(HERE)): hashlib.sha256(p.read_bytes().replace(b"\r\n",b"\n")).hexdigest()
-            for folder in ("benchmarks","01_standalone_metadata","03_two_token_grouping")
-            for p in sorted((HERE/folder).glob("*.py"))
+            str(p.relative_to(HERE)): hashlib.sha256(
+                p.read_bytes().replace(b"\r\n", b"\n")
+            ).hexdigest()
+            for folder in ("benchmarks", "01_standalone_metadata", "03_two_token_grouping")
+            for p in sorted((HERE / folder).glob("*.py"))
         }
         data["python_executable"] = sys.executable
         data["torch_file"] = torch.__file__
         if a.phase == "train":
             train(a, data)
+        elif a.phase == "matrices":
+            from .matrices import run as controlled
+
+            controlled(a, data)
         elif a.phase == "select":
             from .select import select
 

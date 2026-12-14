@@ -241,7 +241,7 @@ def render(raw, processed, stages_path, dest):
         "Bands span routing-label permutations.",
     )
     f = L[
-        (L.workload.isin(["decode", "prefill"]))
+        (L.workload.isin(["decode", "prefill", "external_decode", "external_prefill"]))
         & (L["mode"] == "graph")
         & (L.clock == "event")
         & (L.arm == "A")
@@ -274,22 +274,21 @@ def render(raw, processed, stages_path, dest):
         "09_clocks",
         "Stock shape controls. Both measurements synchronize the same CUDA stream.",
     )
-    fig, ax = panel(
-        "Frozen candidate on fresh requests at each depth", "Strongest native / frozen candidate"
-    )
-    v = fresh[
-        (fresh.contrast == "strongest/frozen")
-        & (fresh["mode"] == "graph")
-        & (fresh.clock == "event")
-    ]
-    for (t, k), g in v.groupby(["live_t", "workload"]):
-        gs = g.groupby("layer").speedup
-        ax.plot(gs.median().index, gs.median(), "o-", label=f"T={t} {k}")
-        ax.fill_between(gs.median().index, gs.min(), gs.max(), alpha=0.08)
-    ax.set_xticks([0, 8, 15])
-    ax.set_xlabel("OLMoE layer")
-    ax.axhline(1.05, color="#777", ls="--")
-    ax.legend(frameon=False, fontsize=8)
+    fig, axes = plt.subplots(1, 2, figsize=(10, 4.3), sharey=True, layout="constrained")
+    fig.suptitle("Frozen candidate on fresh requests at each depth", weight="bold")
+    v = P[(P.contrast == "strongest/frozen") & (P["mode"] == "graph") & (P.clock == "event")]
+    for ax, (prefix, title) in zip(axes, [("", "Templated prompts"), ("external_", "Varied prompts")]):
+        for k in ("decode", "prefill"):
+            for t in (2, 8):
+                g = v[(v.workload == prefix + k) & (v.live_t == t)].groupby("layer").speedup
+                ax.plot(g.median().index, g.median(), "o-", label=f"T={t} {k}")
+                ax.fill_between(g.median().index, g.min(), g.max(), alpha=0.09)
+        ax.set_xticks([0, 8, 15])
+        ax.set(xlabel="OLMoE layer", title=title)
+        ax.axhline(1.05, color="#777", ls="--", linewidth=1)
+        ax.grid(axis="y", alpha=0.2)
+    axes[0].set_ylabel("Strongest native / frozen candidate")
+    axes[1].legend(frameon=False, fontsize=8)
     save(
         fig,
         "10_depth",

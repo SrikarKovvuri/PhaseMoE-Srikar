@@ -161,7 +161,8 @@ class Arm:
             if not module.supports_small_align(
                 ids, bm, experts, expert_map, None, kwargs.get("ignore_invalid_experts", False)
             ):
-                return NATIVE_PREP(ids, config, num_tokens, top_k, experts, expert_map, **kwargs)
+                # This experimental arm always groups. The actual branch's fallback is G_native.
+                return grouped(ids, config)
             desc = allocate_assignment(ids, config)
             module.small_align(ids, bm, *desc)
             return desc

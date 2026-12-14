@@ -64,7 +64,9 @@ def paired(arms, seed, rounds, *, eager=True, cache_fn=None):
                 fn()
     torch.cuda.synchronize()
     orders = []
+    round_start_epoch_s = []
     for _ in range(rounds):
+        round_start_epoch_s.append(time.time())
         order = list(jobs)
         rng.shuffle(order)
         orders.append(["/".join(key) for key in order])
@@ -82,7 +84,12 @@ def paired(arms, seed, rounds, *, eager=True, cache_fn=None):
                 us = (time.perf_counter_ns() - t0) / 1000
                 samples["/".join(key)]["wall"].append(us)
                 samples["/".join(key)]["event"].append(a.elapsed_time(b) * 1000)
-    return dict(orders=orders, samples_us=samples)
+    return dict(
+        orders=orders,
+        samples_us=samples,
+        round_start_epoch_s=round_start_epoch_s,
+        finish_epoch_s=time.time(),
+    )
 
 
 def best(timing):

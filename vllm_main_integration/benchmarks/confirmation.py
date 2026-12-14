@@ -160,7 +160,39 @@ def confirm_case(a, model, states, kind, layer, group, step, cfgs, live, shape=F
             x.copy_(states[0])
             arm.refresh()
         timing = paired(jobs, 1501 + layer * 100 + group * 13 + t, a.rounds)
+    live_prefix = {}
+    if kind == "shape_padded":
+        for name in ("A", "G_native"):
+            records = []
+            for state in states:
+                with model.context(live):
+                    only = Arm(model, state[:live].contiguous(), name, guarded_default(live))
+                    ll, lp, li = only.native_route()
+                    with only.active():
+                        live_out = only.forward().clone()
+                with model.context(t):
+                    padded = Arm(model, state, name, base)
+                    pl, pp, pi = padded.native_route()
+                    with padded.active():
+                        padded_out = padded.forward().clone()
+                err = errors(padded_out[:live], live_out)
+                same_slots = torch.equal(li, pi[:live])
+                prob_close = torch.allclose(lp, pp[:live], rtol=2e-5, atol=2e-6)
+                records.append(
+                    dict(
+                        ordered_slots_exact=same_slots,
+                        probability_close=prob_close,
+                        probability_max_abs=float((lp - pp[:live]).abs().max()),
+                        logits_max_abs=float((ll.float() - pl[:live].float()).abs().max()),
+                        live_output=err,
+                        bitwise_output=torch.equal(padded_out[:live], live_out),
+                        max_padded_output=float(padded_out[live:].abs().max()),
+                        passed=err["passed"] and same_slots and prob_close,
+                    )
+                )
+            live_prefix[name] = records
     return dict(
+        live_prefix=live_prefix,
         kind="external_" + kind if a.phase == "external" else kind,
         layer=layer,
         group=group,
@@ -226,6 +258,9 @@ def evaluate(a, data):
                     for t in ((8,) if k == "old_mixed_decode" else (2, 8))
                     for g in range(2, 7)
                 ]
+        elif a.phase == "clock":
+            # Same method set, permutations, requests, layer, steps and round count as primary.
+            cases = [("decode", t, g) for t in (2, 8) for g in range(2, 7)]
         else:
             cases = [("shape", t, g) for t in SHAPES for g in range(2, 7)]
         for kind, t, group in cases:
