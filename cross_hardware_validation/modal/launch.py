@@ -3,6 +3,7 @@
 import argparse
 import os
 import subprocess
+import sys
 import tempfile
 import time
 import zipfile
@@ -212,7 +213,7 @@ def invoke(stage, seconds, archive, ledger):
         startup_timeout=120,
         scaledown_window=2,
         single_use_containers=True,
-    )(worker(stage, seconds, weights, outputs, cache))
+    )(worker(stage, seconds, weights if prepare else None, outputs, None if prepare else cache))
     entry = ledger.reserve(stage, seconds)
     t = None
     try:
@@ -257,6 +258,10 @@ def pull():
 
 
 def main():
+    if os.name == "nt":
+        # Modal progress output contains characters outside the legacy console code page.
+        sys.stdout.reconfigure(encoding="utf-8")
+        sys.stderr.reconfigure(encoding="utf-8")
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("stage", choices=[*STAGES, "all", "pull", "check"])
     p.add_argument("--seconds", type=int)

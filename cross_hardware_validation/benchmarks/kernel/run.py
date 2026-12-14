@@ -49,7 +49,7 @@ class Study:
             # Never initiate a backend tactic search on a confirmation group,
             # including on a new layer or after resuming a frozen search.
             if snapshot:
-                for n in ((2, 8) if layer == 0 else (2,)):
+                for n in (2, 8) if layer == 0 else (2,):
                     self.bundle.tune_auto(states("templated", "decode", n, 0, layer)[0])
             else:
                 self.bundle.tune_auto(generated(e, t, "uniform", 101, self.basis)[0][0])
