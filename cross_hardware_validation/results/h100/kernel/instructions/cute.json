@@ -1,0 +1,35 @@
+[
+  {
+    "name": "cutlass_wrapper_flashinferfused_moecute_dslhoppercontiguous_gather_grouped_gemm_act_fusionSm90ContiguousGatherGroupedGemmActFusionKernel_object_at__Ptrgmem_Ptrgmem_Ptrgmem_Ptrgmem_.sm_90a.ptx",
+    "symbols": [
+      "kernel_cutlass_kernel_flashinferfused_moecute_dslhoppercontiguous_gather_grouped_gemm_act_fusionSm90ContiguousGatherGroupedGemmActFusionKernel_object_at__tensorptrbf16gmemalign16oi64i641i_0"
+    ],
+    "sha256": "a9cd0821f02d767847008cc7cb6d8dc27934ac9535c8db09833b2f96b41599cc",
+    "counts": {
+      "ld.global.b32": 11,
+      "cp.async.bulk.tensor.3d.shared::cta.global.tile.mbarrier::complete_tx::bytes.L2::cache_hint": 1,
+      "cp.async.cg.shared.global": 8,
+      "cp.async.mbarrier.arrive.noinc.shared.b64": 1,
+      "wgmma.mma_async.sync.aligned.m64n128k16.f32.bf16.bf16": 16,
+      "cp.async.bulk.tensor.2d.global.shared::cta.tile.bulk_group.L2::cache_hint": 4,
+      "cp.async.bulk.commit_group": 4,
+      "cp.async.bulk.wait_group.read": 5
+    }
+  },
+  {
+    "name": "cutlass_wrapper_flashinferfused_moecute_dslhoppercontiguous_grouped_gemm_finalize_fusionSm90ContiguousGroupedGemmFinalizeFusionKernel_object_at__Ptrgmem_Ptrgmem_Ptrgmem_Ptrgmem_Ptr.sm_90a.ptx",
+    "symbols": [
+      "kernel_cutlass_kernel_flashinferfused_moecute_dslhoppercontiguous_grouped_gemm_finalize_fusionSm90ContiguousGroupedGemmFinalizeFusionKernel_object_at__CopyAtom_ThrID10_TVLayoutSrc1819201__0"
+    ],
+    "sha256": "78384fff366a17924428c4d824bdab29d47f067d7816e39fd824804959db0b13",
+    "counts": {
+      "ld.global.b32": 7,
+      "cp.async.bulk.tensor.2d.shared::cluster.global.tile.mbarrier::complete_tx::bytes.multicast::cluster.L2::cache_hint": 1,
+      "cp.async.bulk.tensor.3d.shared::cta.global.tile.mbarrier::complete_tx::bytes.L2::cache_hint": 1,
+      "wgmma.mma_async.sync.aligned.m64n64k16.f32.bf16.bf16": 16,
+      "cp.async.bulk.wait_group.read": 2,
+      "cp.async.bulk.global.shared::cta.bulk_group": 1,
+      "cp.async.bulk.commit_group": 1
+    }
+  }
+]

@@ -1,0 +1,162 @@
+{
+  "smoke": false,
+  "real_t2_cases": 60,
+  "triton_dispatch_cases": {
+    "direct": 207,
+    "grouped": 10
+  },
+  "phase15_fingerprints_checked": true,
+  "changed_routes": [],
+  "totals": {
+    "calls": 102696,
+    "rounds": 8624,
+    "cases": 244,
+    "checks": 6166
+  },
+  "files": {
+    "e128_t4.json.gz": {
+      "cases": 34,
+      "rounds": 850,
+      "calls": 7650,
+      "checks": 612,
+      "numerical_failures": {},
+      "sha256": "0692ea7a462850f6d1cb61110187e33892bd6f07910a31a706c3aea702fe05a2"
+    },
+    "e256_t8.json.gz": {
+      "cases": 34,
+      "rounds": 850,
+      "calls": 7650,
+      "checks": 612,
+      "numerical_failures": {},
+      "sha256": "74966f40d1117a81c227ecbca9bcc7ed5cd5997760e23e2a10c3fe809ff1e72a"
+    },
+    "e64_t2.json.gz": {
+      "cases": 34,
+      "rounds": 850,
+      "calls": 10200,
+      "checks": 816,
+      "numerical_failures": {},
+      "sha256": "0c255bfb2892ffd511d5b78aa6425c2b0a2408a30f34a1eef2fdddabcee7f52b"
+    },
+    "overlap.json.gz": {
+      "cases": 45,
+      "rounds": 2250,
+      "calls": 27000,
+      "checks": 1080,
+      "numerical_failures": {},
+      "sha256": "40fcd1eacd5e039e240c6be46b1e996ce10be76eb98dad23ce7428b409c474bc"
+    },
+    "real_t2_l0.json.gz": {
+      "cases": 20,
+      "rounds": 1000,
+      "calls": 12000,
+      "checks": 480,
+      "numerical_failures": {},
+      "sha256": "b88bbd71477996860227c63d2a75e663496c49ad0ca52450914de975930e2f68"
+    },
+    "real_t2_l15.json.gz": {
+      "cases": 20,
+      "rounds": 1000,
+      "calls": 12000,
+      "checks": 480,
+      "numerical_failures": {},
+      "sha256": "25d9c4691afd85aa7a47a2c05ae58f57a1af29ed5a1ac215b12895a35fa80874"
+    },
+    "real_t2_l8.json.gz": {
+      "cases": 20,
+      "rounds": 1000,
+      "calls": 12000,
+      "checks": 480,
+      "numerical_failures": {},
+      "sha256": "0f82269916778464c54d4e8491800291b9b8a2416decf308dc55e1cfa4ad133d"
+    },
+    "real_t8_l0.json.gz": {
+      "cases": 10,
+      "rounds": 500,
+      "calls": 6000,
+      "checks": 240,
+      "numerical_failures": {},
+      "sha256": "094e9453c761faec6dbc50faaed96c11f39072bd8a3416f9d5fd1d658c856e83"
+    },
+    "screen_e128_t4.json.gz": {
+      "cases": 1,
+      "rounds": 12,
+      "calls": 72,
+      "checks": 12,
+      "numerical_failures": {},
+      "sha256": "f6d92a6f861783ff4d2279f8e7fdd232bcf6fd0c2e545772bf4356bed8f9e45d"
+    },
+    "screen_e256_t8.json.gz": {
+      "cases": 1,
+      "rounds": 12,
+      "calls": 72,
+      "checks": 12,
+      "numerical_failures": {},
+      "sha256": "9d6c1df7c89aed81d90e78384718dbb8993e23e9e81f0173bf1da48c3ca6936f"
+    },
+    "screen_e64_t2.json.gz": {
+      "cases": 1,
+      "rounds": 12,
+      "calls": 84,
+      "checks": 14,
+      "numerical_failures": {},
+      "sha256": "3e9a065db2fae68ccf73b810fb97e685026ab0758972bb5331a43724295a31b0"
+    },
+    "screen_real_t2.json.gz": {
+      "cases": 7,
+      "rounds": 84,
+      "calls": 588,
+      "checks": 98,
+      "numerical_failures": {},
+      "sha256": "65b4744a8e9787011a0714edde4a13d052e607d6ab45311f7ffcaa45508b191a"
+    },
+    "screen_real_t8.json.gz": {
+      "cases": 1,
+      "rounds": 12,
+      "calls": 84,
+      "checks": 14,
+      "numerical_failures": {},
+      "sha256": "98415b23db4849f56c085e7afda5a93c33cb81dc6699140873215b4822c367bc"
+    },
+    "tune_e128_t4.json.gz": {
+      "cases": 3,
+      "rounds": 36,
+      "calls": 1188,
+      "checks": 198,
+      "numerical_failures": {},
+      "sha256": "e334a88773c75960c567aaf15eacfe4932afc06f4f1f5841f3cb0312d3c45f45"
+    },
+    "tune_e256_t8.json.gz": {
+      "cases": 3,
+      "rounds": 36,
+      "calls": 1188,
+      "checks": 198,
+      "numerical_failures": {},
+      "sha256": "e8bd50def28be0270745b3d43676041482e8b7324bebc5ae4e38c8827d34468c"
+    },
+    "tune_e64_t2.json.gz": {
+      "cases": 3,
+      "rounds": 36,
+      "calls": 1476,
+      "checks": 246,
+      "numerical_failures": {},
+      "sha256": "8aec3310901cfb26d237b1970b2ad6d638b353ba44c28778f8458e7fbf4203e3"
+    },
+    "tune_real_t2.json.gz": {
+      "cases": 5,
+      "rounds": 60,
+      "calls": 2460,
+      "checks": 410,
+      "numerical_failures": {},
+      "sha256": "cde96ff2eb29133c82afbabfecf58ce475ea48917d240c31b9a49bddf1f6268b"
+    },
+    "tune_real_t8.json.gz": {
+      "cases": 2,
+      "rounds": 24,
+      "calls": 984,
+      "checks": 164,
+      "numerical_failures": {},
+      "sha256": "ef84673e374bf9075dd445b2189dc5a4390d44e4332cc1d244553fad129fa9f4"
+    }
+  }
+}

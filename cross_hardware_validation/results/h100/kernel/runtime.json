@@ -1,0 +1,25 @@
+{
+  "device": "NVIDIA H100 80GB HBM3",
+  "uuid": "f6a0e97c-4ddd-e38f-9d2f-dbb205800cf9",
+  "capability": [
+    9,
+    0
+  ],
+  "sms": 132,
+  "free_total_bytes": [
+    84476690432,
+    85031190528
+  ],
+  "cuda": "13.2",
+  "nvidia_smi": "timestamp, uuid, name, driver_version, memory.total [MiB], memory.free [MiB], clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W], power.limit [W], utilization.gpu [%]\n2026/12/14 20:08:39.361, GPU-f6a0e97c-4ddd-e38f-9d2f-dbb205800cf9, NVIDIA H100 80GB HBM3, 620.70.10, 81559 MiB, 81087 MiB, 345 MHz, 2619 MHz, 30.91, 69.88 W, 700.00 W, 0 %\n",
+  "ncu": "/usr/local/cuda/bin/ncu",
+  "packages": {
+    "torch": "2.14.0+cu132",
+    "vllm": "0.35.0rc1.dev914+g349acd674",
+    "triton": "3.8.0",
+    "transformers": "5.22.0",
+    "flashinfer-python": "0.7.6.post1"
+  },
+  "fused_moe_sha256": "42823bace6b83907529adbe6380ac332862e188a4281565f93b8e6057cdd6d5b",
+  "smoke": false
+}

@@ -1,0 +1,225 @@
+{
+  "stock": {
+    "BLOCK_SIZE_M": 16,
+    "BLOCK_SIZE_N": 64,
+    "BLOCK_SIZE_K": 128,
+    "GROUP_SIZE_M": 1,
+    "SPLIT_K": 1,
+    "num_warps": 4,
+    "num_stages": 3
+  },
+  "shipped": {
+    "BLOCK_SIZE_M": 16,
+    "BLOCK_SIZE_N": 64,
+    "BLOCK_SIZE_K": 128,
+    "GROUP_SIZE_M": 1,
+    "SPLIT_K": 1,
+    "num_warps": 4,
+    "num_stages": 4
+  },
+  "candidate": "C",
+  "tile": {
+    "BLOCK_SIZE_M": 16,
+    "BLOCK_SIZE_N": 64,
+    "BLOCK_SIZE_K": 128,
+    "GROUP_SIZE_M": 1,
+    "SPLIT_K": 1,
+    "num_warps": 4,
+    "num_stages": 3
+  },
+  "candidate_ranking": [
+    "C",
+    "D",
+    "E",
+    "B"
+  ],
+  "configs": {
+    "A": {
+      "BLOCK_SIZE_M": 16,
+      "BLOCK_SIZE_N": 64,
+      "BLOCK_SIZE_K": 128,
+      "GROUP_SIZE_M": 1,
+      "SPLIT_K": 1,
+      "num_warps": 4,
+      "num_stages": 3
+    },
+    "B": {
+      "BLOCK_SIZE_M": 16,
+      "BLOCK_SIZE_N": 64,
+      "BLOCK_SIZE_K": 128,
+      "GROUP_SIZE_M": 1,
+      "SPLIT_K": 1,
+      "num_warps": 4,
+      "num_stages": 3
+    },
+    "C": {
+      "BLOCK_SIZE_M": 16,
+      "BLOCK_SIZE_N": 64,
+      "BLOCK_SIZE_K": 128,
+      "GROUP_SIZE_M": 1,
+      "SPLIT_K": 1,
+      "num_warps": 4,
+      "num_stages": 3
+    },
+    "D": {
+      "BLOCK_SIZE_M": 16,
+      "BLOCK_SIZE_N": 128,
+      "BLOCK_SIZE_K": 64,
+      "GROUP_SIZE_M": 1,
+      "SPLIT_K": 1,
+      "num_warps": 8,
+      "num_stages": 3
+    },
+    "E": {
+      "BLOCK_SIZE_M": 16,
+      "BLOCK_SIZE_N": 64,
+      "BLOCK_SIZE_K": 128,
+      "GROUP_SIZE_M": 1,
+      "SPLIT_K": 1,
+      "num_warps": 4,
+      "num_stages": 3
+    }
+  },
+  "scores_us": {
+    "A": 82.5279988348484,
+    "B": 90.53199831396341,
+    "C": 82.91199896484613,
+    "D": 82.56400004029274,
+    "E": 87.7279993146658
+  },
+  "disjoint_ratio": {
+    "A": 1.0,
+    "B": 1.08980757700297,
+    "C": 1.0012473366779298,
+    "D": 0.9926942538624082,
+    "E": 1.0620100371085255
+  },
+  "invalid": [],
+  "selected": {
+    "A": "A_6",
+    "B": "B_6",
+    "C": "C_6",
+    "D": "D_5",
+    "E": "E_6"
+  },
+  "catalog": [
+    {
+      "BLOCK_SIZE_M": 16,
+      "BLOCK_SIZE_N": 64,
+      "BLOCK_SIZE_K": 128,
+      "GROUP_SIZE_M": 1,
+      "SPLIT_K": 1,
+      "num_warps": 4,
+      "num_stages": 4
+    },
+    {
+      "BLOCK_SIZE_M": 16,
+      "BLOCK_SIZE_N": 64,
+      "BLOCK_SIZE_K": 32,
+      "GROUP_SIZE_M": 1,
+      "SPLIT_K": 1,
+      "num_warps": 4,
+      "num_stages": 2
+    },
+    {
+      "BLOCK_SIZE_M": 16,
+      "BLOCK_SIZE_N": 64,
+      "BLOCK_SIZE_K": 64,
+      "GROUP_SIZE_M": 1,
+      "SPLIT_K": 1,
+      "num_warps": 4,
+      "num_stages": 2
+    },
+    {
+      "BLOCK_SIZE_M": 16,
+      "BLOCK_SIZE_N": 128,
+      "BLOCK_SIZE_K": 64,
+      "GROUP_SIZE_M": 1,
+      "SPLIT_K": 1,
+      "num_warps": 4,
+      "num_stages": 2
+    },
+    {
+      "BLOCK_SIZE_M": 32,
+      "BLOCK_SIZE_N": 64,
+      "BLOCK_SIZE_K": 32,
+      "GROUP_SIZE_M": 1,
+      "SPLIT_K": 1,
+      "num_warps": 4,
+      "num_stages": 2
+    },
+    {
+      "BLOCK_SIZE_M": 16,
+      "BLOCK_SIZE_N": 128,
+      "BLOCK_SIZE_K": 64,
+      "GROUP_SIZE_M": 1,
+      "SPLIT_K": 1,
+      "num_warps": 8,
+      "num_stages": 3
+    },
+    {
+      "BLOCK_SIZE_M": 16,
+      "BLOCK_SIZE_N": 64,
+      "BLOCK_SIZE_K": 128,
+      "GROUP_SIZE_M": 1,
+      "SPLIT_K": 1,
+      "num_warps": 4,
+      "num_stages": 3
+    },
+    {
+      "BLOCK_SIZE_M": 16,
+      "BLOCK_SIZE_N": 64,
+      "BLOCK_SIZE_K": 128,
+      "GROUP_SIZE_M": 1,
+      "SPLIT_K": 1,
+      "num_warps": 8,
+      "num_stages": 4
+    }
+  ],
+  "cost_us": {
+    "A_0": 86.00400015711784,
+    "B_0": 94.9959997087717,
+    "C_0": 87.58000005036592,
+    "D_0": 86.2440001219511,
+    "E_0": 92.67199970781803,
+    "A_1": 116.57200008630753,
+    "B_1": 123.81200212985277,
+    "C_1": 116.31599999964237,
+    "D_1": 115.66800158470869,
+    "E_1": 121.44000176340342,
+    "A_2": 87.8320001065731,
+    "B_2": 95.50399892032146,
+    "C_2": 88.1120003759861,
+    "D_2": 87.80399896204472,
+    "E_2": 93.46400108188391,
+    "A_3": 91.3079995661974,
+    "B_3": 98.60400017350912,
+    "C_3": 91.01600013673306,
+    "D_3": 90.01199901103973,
+    "E_3": 96.16000019013882,
+    "A_4": 118.12000069767237,
+    "B_4": 125.53600035607815,
+    "C_4": 118.21200046688318,
+    "D_4": 117.1719990670681,
+    "E_4": 123.10799956321716,
+    "A_5": 83.46800040453672,
+    "B_5": 91.40000026673079,
+    "C_5": 83.94000213593245,
+    "D_5": 82.56400004029274,
+    "E_5": 88.8880006968975,
+    "A_6": 82.5279988348484,
+    "B_6": 90.53199831396341,
+    "C_6": 82.91199896484613,
+    "D_6": 83.147999830544,
+    "E_6": 87.7279993146658,
+    "A_7": 91.27999935299158,
+    "B_7": 99.17599894106388,
+    "C_7": 91.41999948769808,
+    "D_7": 89.3560005351901,
+    "E_7": 96.5200001373887
+  },
+  "supported": true,
+  "backend": "FlashInfer CuTeDSL",
+  "controlled": true,
+  "smoke": false
+}
