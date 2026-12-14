@@ -1,0 +1,766 @@
+{
+  "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "vllm": "0.35.0rc1.dev914+g349acd674",
+  "fixture": "one synthetic BF16 OLMoE block",
+  "strategies": {
+    "stock": {
+      "status": {
+        "variant": "stock",
+        "action": "stock",
+        "tile": {
+          "BLOCK_SIZE_M": 16,
+          "BLOCK_SIZE_N": 64,
+          "BLOCK_SIZE_K": 64,
+          "GROUP_SIZE_M": 1,
+          "SPLIT_K": 1,
+          "num_warps": 4,
+          "num_stages": 2
+        },
+        "compatible": true,
+        "backends": [
+          "TritonExperts"
+        ],
+        "used_layers": [],
+        "capture_layers": [],
+        "diagnostic": true,
+        "sm": [
+          8,
+          9
+        ]
+      },
+      "paths": {
+        "direct": 6,
+        "grouped": 3
+      },
+      "activated": 0,
+      "checks": [
+        {
+          "t": 1,
+          "live": 1,
+          "state": 0,
+          "exact_ids": true,
+          "finite": true,
+          "max_abs": 0.0,
+          "relative_l2": 0.0,
+          "bitwise": true
+        },
+        {
+          "t": 1,
+          "live": 1,
+          "state": 1,
+          "exact_ids": true,
+          "finite": true,
+          "max_abs": 0.0,
+          "relative_l2": 0.0,
+          "bitwise": true
+        },
+        {
+          "t": 1,
+          "live": 1,
+          "state": 1,
+          "exact_ids": true,
+          "finite": true,
+          "max_abs": 0.0,
+          "relative_l2": 0.0,
+          "bitwise": true
+        },
+        {
+          "t": 2,
+          "live": 2,
+          "state": 0,
+          "exact_ids": true,
+          "finite": true,
+          "max_abs": 0.0,
+          "relative_l2": 0.0,
+          "bitwise": true
+        },
+        {
+          "t": 2,
+          "live": 1,
+          "state": 1,
+          "exact_ids": true,
+          "finite": true,
+          "max_abs": 0.0,
+          "relative_l2": 0.0,
+          "bitwise": true
+        },
+        {
+          "t": 2,
+          "live": 2,
+          "state": 1,
+          "exact_ids": true,
+          "finite": true,
+          "max_abs": 0.0,
+          "relative_l2": 0.0,
+          "bitwise": true
+        },
+        {
+          "t": 4,
+          "live": 4,
+          "state": 0,
+          "exact_ids": true,
+          "finite": true,
+          "max_abs": 0.0,
+          "relative_l2": 0.0,
+          "bitwise": true
+        },
+        {
+          "t": 4,
+          "live": 1,
+          "state": 1,
+          "exact_ids": true,
+          "finite": true,
+          "max_abs": 0.0,
+          "relative_l2": 0.0,
+          "bitwise": true
+        },
+        {
+          "t": 4,
+          "live": 4,
+          "state": 1,
+          "exact_ids": true,
+          "finite": true,
+          "max_abs": 0.0,
+          "relative_l2": 0.0,
+          "bitwise": true
+        }
+      ]
+    },
+    "A": {
+      "status": {
+        "variant": "A",
+        "action": "A",
+        "tile": {
+          "BLOCK_SIZE_M": 16,
+          "BLOCK_SIZE_N": 64,
+          "BLOCK_SIZE_K": 64,
+          "GROUP_SIZE_M": 1,
+          "SPLIT_K": 1,
+          "num_warps": 4,
+          "num_stages": 2
+        },
+        "compatible": true,
+        "backends": [
+          "TritonExperts"
+        ],
+        "used_layers": [
+          0
+        ],
+        "capture_layers": [
+          0
+        ],
+        "diagnostic": true,
+        "sm": [
+          8,
+          9
+        ]
+      },
+      "paths": {
+        "direct": 6,
+        "grouped": 3
+      },
+      "activated": 0,
+      "checks": [
+        {
+          "t": 1,
+          "live": 1,
+          "state": 0,
+          "exact_ids": true,
+          "finite": true,
+          "max_abs": 0.0,
+          "relative_l2": 0.0,
+          "bitwise": true
+        },
+        {
+          "t": 1,
+          "live": 1,
+          "state": 1,
+          "exact_ids": true,
+          "finite": true,
+          "max_abs": 0.0,
+          "relative_l2": 0.0,
+          "bitwise": true
+        },
+        {
+          "t": 1,
+          "live": 1,
+          "state": 1,
+          "exact_ids": true,
+          "finite": true,
+          "max_abs": 0.0,
+          "relative_l2": 0.0,
+          "bitwise": true
+        },
+        {
+          "t": 2,
+          "live": 2,
+          "state": 0,
+          "exact_ids": true,
+          "finite": true,
+          "max_abs": 0.0,
+          "relative_l2": 0.0,
+          "bitwise": true
+        },
+        {
+          "t": 2,
+          "live": 1,
+          "state": 1,
+          "exact_ids": true,
+          "finite": true,
+          "max_abs": 0.0,
+          "relative_l2": 0.0,
+          "bitwise": true
+        },
+        {
+          "t": 2,
+          "live": 2,
+          "state": 1,
+          "exact_ids": true,
+          "finite": true,
+          "max_abs": 0.0,
+          "relative_l2": 0.0,
+          "bitwise": true
+        },
+        {
+          "t": 4,
+          "live": 4,
+          "state": 0,
+          "exact_ids": true,
+          "finite": true,
+          "max_abs": 0.0,
+          "relative_l2": 0.0,
+          "bitwise": true
+        },
+        {
+          "t": 4,
+          "live": 1,
+          "state": 1,
+          "exact_ids": true,
+          "finite": true,
+          "max_abs": 0.0,
+          "relative_l2": 0.0,
+          "bitwise": true
+        },
+        {
+          "t": 4,
+          "live": 4,
+          "state": 1,
+          "exact_ids": true,
+          "finite": true,
+          "max_abs": 0.0,
+          "relative_l2": 0.0,
+          "bitwise": true
+        }
+      ]
+    },
+    "B": {
+      "status": {
+        "variant": "B",
+        "action": "B",
+        "tile": {
+          "BLOCK_SIZE_M": 16,
+          "BLOCK_SIZE_N": 64,
+          "BLOCK_SIZE_K": 64,
+          "GROUP_SIZE_M": 1,
+          "SPLIT_K": 1,
+          "num_warps": 4,
+          "num_stages": 2
+        },
+        "compatible": true,
+        "backends": [
+          "TritonExperts"
+        ],
+        "used_layers": [
+          0
+        ],
+        "capture_layers": [
+          0
+        ],
+        "diagnostic": true,
+        "sm": [
+          8,
+          9
+        ]
+      },
+      "paths": {
+        "direct": 3,
+        "grouped": 6
+      },
+      "activated": 3,
+      "checks": [
+        {
+          "t": 1,
+          "live": 1,
+          "state": 0,
+          "exact_ids": true,
+          "finite": true,
+          "max_abs": 0.0,
+          "relative_l2": 0.0,
+          "bitwise": true
+        },
+        {
+          "t": 1,
+          "live": 1,
+          "state": 1,
+          "exact_ids": true,
+          "finite": true,
+          "max_abs": 0.0,
+          "relative_l2": 0.0,
+          "bitwise": true
+        },
+        {
+          "t": 1,
+          "live": 1,
+          "state": 1,
+          "exact_ids": true,
+          "finite": true,
+          "max_abs": 0.0,
+          "relative_l2": 0.0,
+          "bitwise": true
+        },
+        {
+          "t": 2,
+          "live": 2,
+          "state": 0,
+          "exact_ids": true,
+          "finite": true,
+          "max_abs": 0.0,
+          "relative_l2": 0.0,
+          "bitwise": true
+        },
+        {
+          "t": 2,
+          "live": 1,
+          "state": 1,
+          "exact_ids": true,
+          "finite": true,
+          "max_abs": 0.0,
+          "relative_l2": 0.0,
+          "bitwise": true
+        },
+        {
+          "t": 2,
+          "live": 2,
+          "state": 1,
+          "exact_ids": true,
+          "finite": true,
+          "max_abs": 0.0,
+          "relative_l2": 0.0,
+          "bitwise": true
+        },
+        {
+          "t": 4,
+          "live": 4,
+          "state": 0,
+          "exact_ids": true,
+          "finite": true,
+          "max_abs": 0.0,
+          "relative_l2": 0.0,
+          "bitwise": true
+        },
+        {
+          "t": 4,
+          "live": 1,
+          "state": 1,
+          "exact_ids": true,
+          "finite": true,
+          "max_abs": 0.0,
+          "relative_l2": 0.0,
+          "bitwise": true
+        },
+        {
+          "t": 4,
+          "live": 4,
+          "state": 1,
+          "exact_ids": true,
+          "finite": true,
+          "max_abs": 0.0,
+          "relative_l2": 0.0,
+          "bitwise": true
+        }
+      ]
+    },
+    "C": {
+      "status": {
+        "variant": "C",
+        "action": "C",
+        "tile": {
+          "BLOCK_SIZE_M": 16,
+          "BLOCK_SIZE_N": 64,
+          "BLOCK_SIZE_K": 64,
+          "GROUP_SIZE_M": 1,
+          "SPLIT_K": 1,
+          "num_warps": 4,
+          "num_stages": 2
+        },
+        "compatible": true,
+        "backends": [
+          "TritonExperts"
+        ],
+        "used_layers": [
+          0
+        ],
+        "capture_layers": [
+          0
+        ],
+        "diagnostic": true,
+        "sm": [
+          8,
+          9
+        ]
+      },
+      "paths": {
+        "direct": 3,
+        "grouped": 6
+      },
+      "activated": 3,
+      "checks": [
+        {
+          "t": 1,
+          "live": 1,
+          "state": 0,
+          "exact_ids": true,
+          "finite": true,
+          "max_abs": 0.0,
+          "relative_l2": 0.0,
+          "bitwise": true
+        },
+        {
+          "t": 1,
+          "live": 1,
+          "state": 1,
+          "exact_ids": true,
+          "finite": true,
+          "max_abs": 0.0,
+          "relative_l2": 0.0,
+          "bitwise": true
+        },
+        {
+          "t": 1,
+          "live": 1,
+          "state": 1,
+          "exact_ids": true,
+          "finite": true,
+          "max_abs": 0.0,
+          "relative_l2": 0.0,
+          "bitwise": true
+        },
+        {
+          "t": 2,
+          "live": 2,
+          "state": 0,
+          "exact_ids": true,
+          "finite": true,
+          "max_abs": 0.0,
+          "relative_l2": 0.0,
+          "bitwise": true
+        },
+        {
+          "t": 2,
+          "live": 1,
+          "state": 1,
+          "exact_ids": true,
+          "finite": true,
+          "max_abs": 0.0,
+          "relative_l2": 0.0,
+          "bitwise": true
+        },
+        {
+          "t": 2,
+          "live": 2,
+          "state": 1,
+          "exact_ids": true,
+          "finite": true,
+          "max_abs": 0.0,
+          "relative_l2": 0.0,
+          "bitwise": true
+        },
+        {
+          "t": 4,
+          "live": 4,
+          "state": 0,
+          "exact_ids": true,
+          "finite": true,
+          "max_abs": 0.0,
+          "relative_l2": 0.0,
+          "bitwise": true
+        },
+        {
+          "t": 4,
+          "live": 1,
+          "state": 1,
+          "exact_ids": true,
+          "finite": true,
+          "max_abs": 0.0,
+          "relative_l2": 0.0,
+          "bitwise": true
+        },
+        {
+          "t": 4,
+          "live": 4,
+          "state": 1,
+          "exact_ids": true,
+          "finite": true,
+          "max_abs": 0.0,
+          "relative_l2": 0.0,
+          "bitwise": true
+        }
+      ]
+    },
+    "D": {
+      "status": {
+        "variant": "D",
+        "action": "D",
+        "tile": {
+          "BLOCK_SIZE_M": 16,
+          "BLOCK_SIZE_N": 64,
+          "BLOCK_SIZE_K": 64,
+          "GROUP_SIZE_M": 1,
+          "SPLIT_K": 1,
+          "num_warps": 4,
+          "num_stages": 2
+        },
+        "compatible": true,
+        "backends": [
+          "TritonExperts"
+        ],
+        "used_layers": [
+          0
+        ],
+        "capture_layers": [
+          0
+        ],
+        "diagnostic": true,
+        "sm": [
+          8,
+          9
+        ]
+      },
+      "paths": {
+        "direct": 3,
+        "owner": 3,
+        "grouped": 3
+      },
+      "activated": 3,
+      "checks": [
+        {
+          "t": 1,
+          "live": 1,
+          "state": 0,
+          "exact_ids": true,
+          "finite": true,
+          "max_abs": 0.0,
+          "relative_l2": 0.0,
+          "bitwise": true
+        },
+        {
+          "t": 1,
+          "live": 1,
+          "state": 1,
+          "exact_ids": true,
+          "finite": true,
+          "max_abs": 0.0,
+          "relative_l2": 0.0,
+          "bitwise": true
+        },
+        {
+          "t": 1,
+          "live": 1,
+          "state": 1,
+          "exact_ids": true,
+          "finite": true,
+          "max_abs": 0.0,
+          "relative_l2": 0.0,
+          "bitwise": true
+        },
+        {
+          "t": 2,
+          "live": 2,
+          "state": 0,
+          "exact_ids": true,
+          "finite": true,
+          "max_abs": 0.0,
+          "relative_l2": 0.0,
+          "bitwise": true
+        },
+        {
+          "t": 2,
+          "live": 1,
+          "state": 1,
+          "exact_ids": true,
+          "finite": true,
+          "max_abs": 0.0,
+          "relative_l2": 0.0,
+          "bitwise": true
+        },
+        {
+          "t": 2,
+          "live": 2,
+          "state": 1,
+          "exact_ids": true,
+          "finite": true,
+          "max_abs": 0.0,
+          "relative_l2": 0.0,
+          "bitwise": true
+        },
+        {
+          "t": 4,
+          "live": 4,
+          "state": 0,
+          "exact_ids": true,
+          "finite": true,
+          "max_abs": 0.0,
+          "relative_l2": 0.0,
+          "bitwise": true
+        },
+        {
+          "t": 4,
+          "live": 1,
+          "state": 1,
+          "exact_ids": true,
+          "finite": true,
+          "max_abs": 0.0,
+          "relative_l2": 0.0,
+          "bitwise": true
+        },
+        {
+          "t": 4,
+          "live": 4,
+          "state": 1,
+          "exact_ids": true,
+          "finite": true,
+          "max_abs": 0.0,
+          "relative_l2": 0.0,
+          "bitwise": true
+        }
+      ]
+    },
+    "E": {
+      "status": {
+        "variant": "E",
+        "action": "E",
+        "tile": {
+          "BLOCK_SIZE_M": 16,
+          "BLOCK_SIZE_N": 64,
+          "BLOCK_SIZE_K": 64,
+          "GROUP_SIZE_M": 1,
+          "SPLIT_K": 1,
+          "num_warps": 4,
+          "num_stages": 2
+        },
+        "compatible": true,
+        "backends": [
+          "TritonExperts"
+        ],
+        "used_layers": [
+          0
+        ],
+        "capture_layers": [
+          0
+        ],
+        "diagnostic": true,
+        "sm": [
+          8,
+          9
+        ]
+      },
+      "paths": {
+        "direct": 3,
+        "grouped": 6
+      },
+      "activated": 3,
+      "checks": [
+        {
+          "t": 1,
+          "live": 1,
+          "state": 0,
+          "exact_ids": true,
+          "finite": true,
+          "max_abs": 0.0,
+          "relative_l2": 0.0,
+          "bitwise": true
+        },
+        {
+          "t": 1,
+          "live": 1,
+          "state": 1,
+          "exact_ids": true,
+          "finite": true,
+          "max_abs": 0.0,
+          "relative_l2": 0.0,
+          "bitwise": true
+        },
+        {
+          "t": 1,
+          "live": 1,
+          "state": 1,
+          "exact_ids": true,
+          "finite": true,
+          "max_abs": 0.0,
+          "relative_l2": 0.0,
+          "bitwise": true
+        },
+        {
+          "t": 2,
+          "live": 2,
+          "state": 0,
+          "exact_ids": true,
+          "finite": true,
+          "max_abs": 0.0,
+          "relative_l2": 0.0,
+          "bitwise": true
+        },
+        {
+          "t": 2,
+          "live": 1,
+          "state": 1,
+          "exact_ids": true,
+          "finite": true,
+          "max_abs": 0.0,
+          "relative_l2": 0.0,
+          "bitwise": true
+        },
+        {
+          "t": 2,
+          "live": 2,
+          "state": 1,
+          "exact_ids": true,
+          "finite": true,
+          "max_abs": 0.0,
+          "relative_l2": 0.0,
+          "bitwise": true
+        },
+        {
+          "t": 4,
+          "live": 4,
+          "state": 0,
+          "exact_ids": true,
+          "finite": true,
+          "max_abs": 0.0,
+          "relative_l2": 0.0,
+          "bitwise": true
+        },
+        {
+          "t": 4,
+          "live": 1,
+          "state": 1,
+          "exact_ids": true,
+          "finite": true,
+          "max_abs": 0.0,
+          "relative_l2": 0.0,
+          "bitwise": true
+        },
+        {
+          "t": 4,
+          "live": 4,
+          "state": 1,
+          "exact_ids": true,
+          "finite": true,
+          "max_abs": 0.0,
+          "relative_l2": 0.0,
+          "bitwise": true
+        }
+      ]
+    }
+  }
+}
