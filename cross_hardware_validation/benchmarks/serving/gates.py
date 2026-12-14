@@ -66,7 +66,7 @@ def evaluate(out, variant):
         cases[label] = result
     coverage = trace(out, variant, "decode_c2")
     status = read(out / "deployments" / f"diag_{variant}.json")["status"]
-    requires = variant in ("phase", "minimal", "tuned")
+    requires = variant != "stock"
     captured = {i for s in status for i in s.get("capture_layers", [])}
     eligible = not requires or (
         (variant == "tuned" or coverage["activated"] > 0) and len(captured) == 16

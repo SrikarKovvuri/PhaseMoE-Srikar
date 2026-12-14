@@ -20,10 +20,11 @@ PROJECT = "phasemoe-2-349acd6"
 STAGES = {
     "prepare": 720,
     "l40s_kernel": 720,
-    "l40s_serving": 2000,
+    "l40s_serving": 2600,
     "h100_kernel": 720,
-    "h100_serving": 2200,
+    "h100_serving": 2500,
 }
+SUPPLEMENT = {"l40s_boundary": 1500, "h100_boundary": 1500}
 
 
 def runtime():
@@ -148,13 +149,13 @@ def worker(stage, seconds, weights, outputs, cache):
                 raise RuntimeError("GPU mismatch: " + sku)
             print("Allocated", sku, flush=True)
             args = [
-                module + "benchmarks." + phase + ".run",
+                module + "benchmarks." + ("kernel" if phase == "kernel" else "serving") + ".run",
                 "--snapshot",
                 "/weights/model",
                 "--out",
                 str(dest),
             ]
-            if phase == "serving":
+            if phase in ("serving", "boundary"):
                 import shutil
 
                 # Reuse one local copy between engine restarts in this single-use container.
@@ -167,6 +168,8 @@ def worker(stage, seconds, weights, outputs, cache):
                     "--seconds",
                     str(int(deadline - time.time() - 45)),
                 ]
+                if phase == "boundary":
+                    args.append("--boundary")
         proc = subprocess.Popen(
             [sys.executable, "-u", "-m", *args], env=env, start_new_session=True
         )
@@ -181,10 +184,11 @@ def worker(stage, seconds, weights, outputs, cache):
                 except subprocess.TimeoutExpired:
                     outputs.commit()
             rc = proc.returncode
-            if rc == 0 and stage.endswith("_kernel") and deadline - time.time() >= 55:
+            counters = stage.endswith("_kernel") or stage == "l40s_boundary"
+            if rc == 0 and counters and deadline - time.time() >= 55:
                 # A missing NCU permission must never invalidate the paired measurements.
                 probe = subprocess.Popen(
-                    [sys.executable, "-u", "-m", module + "profiling.counters", *args[1:]],
+                    [sys.executable, "-u", "-m", module + "profiling.counters", *args[1:5]],
                     env=env,
                     start_new_session=True,
                 )
@@ -289,7 +293,7 @@ def main():
         sys.stdout.reconfigure(encoding="utf-8")
         sys.stderr.reconfigure(encoding="utf-8")
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("stage", choices=[*STAGES, "all", "pull", "check"])
+    p.add_argument("stage", choices=[*STAGES, *SUPPLEMENT, "all", "pull", "check"])
     p.add_argument("--seconds", type=int)
     p.add_argument("--resume", action="store_true")
     args = p.parse_args()
@@ -316,7 +320,9 @@ def main():
                 raise RuntimeError("Run L40S first")
             if stage.endswith("serving") and stage.replace("serving", "kernel") not in done:
                 raise RuntimeError("No completed kernel selection")
-            invoke(stage, args.seconds or STAGES[stage], archive, ledger)
+            if stage.endswith("boundary") and stage.replace("boundary", "serving") not in done:
+                raise RuntimeError("Complete the primary serving run before the supplement")
+            invoke(stage, args.seconds or (STAGES | SUPPLEMENT)[stage], archive, ledger)
             pull("environment" if stage == "prepare" else stage.replace("_", "/"))
 
 

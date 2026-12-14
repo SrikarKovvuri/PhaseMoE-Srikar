@@ -169,7 +169,10 @@ def audit_trials(root, m, issues):
     invalid = {}
     found = {p.name for p in (root / "raw").glob("*.json.gz")}
     for rep, cells in m["trials"].items():
-        if not all(f"{f}_c{c}" in cells for f, c in PRIMARY):
+        if m.get("scope") == "boundary":
+            if set(cells) != {"decode_c2"}:
+                issues.append("Supplement should contain exactly decode_c2")
+        elif not all(f"{f}_c{c}" in cells for f, c in PRIMARY):
             issues.append(f"Missing primary workload in repetition {rep}")
         for cell, task in cells.items():
             for arm in arms:
@@ -288,6 +291,20 @@ def audit(root):
             issues.append("Frozen selection hash mismatch")
         if session["primary"] not in m["arms"]:
             issues.append("Missing primary implementation")
+        if m.get("scope") == "boundary":
+            from .boundary import long_checks, manifest
+
+            if digest(m) != digest(manifest(m["arms"], session["selection"])):
+                issues.append("Different supplemental manifest")
+            for arm, gate in gates.items():
+                if not gate.get("cases"):
+                    continue
+                check = long_checks(root, arm)
+                if read(root / f"locked_{arm}.json") != check:
+                    issues.append(f"Mismatched extended check for {arm}")
+                if arm in m["arms"] and not check["passed"]:
+                    issues.append(f"Timed arm {arm} failed extended check")
+                report["gates"][arm]["locked"] = check["passed"]
         coverage, verified = audit_trials(root, m, issues)
         report["trials"] = coverage
         for arm in m["arms"]:

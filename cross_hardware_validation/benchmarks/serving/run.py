@@ -88,6 +88,8 @@ class Study:
             arm,
         ]
         cmd += ["--diagnostic"] if reps is None else ["--reps", *map(str, reps)]
+        if reps is None and getattr(self.a, "boundary", False):
+            cmd += ["--extended"]
         entry = dict(arm=arm, name=name, reps=reps, start=time.time(), state="running")
         self.session["launched"].append(entry)
         self.save()
@@ -248,6 +250,12 @@ if __name__ == "__main__":
     p.add_argument("--out", type=Path, required=True)
     p.add_argument("--selection", type=Path, required=True)
     p.add_argument("--seconds", type=int, required=True)
+    p.add_argument("--boundary", action="store_true")
     args = p.parse_args()
     os.environ.setdefault("VLLM_NO_USAGE_STATS", "1")
-    Study(args).run()
+    if args.boundary:
+        from .boundary import Boundary
+
+        Boundary(args).run()
+    else:
+        Study(args).run()

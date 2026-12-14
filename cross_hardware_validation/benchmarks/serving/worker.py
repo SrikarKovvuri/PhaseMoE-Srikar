@@ -127,6 +127,13 @@ async def diagnostics(llm, a):
         await probe(llm, a, f"check_c{c}", plan("check", c, 0, c))
     if a.variant == "stock":
         await probe(llm, a, "repeat_c2", plan("check", 2, 0, 2))
+    if a.extended:
+        from .boundary import locked
+
+        for i, task in enumerate(locked()):
+            await probe(llm, a, f"locked_{i}", task)
+            if a.variant == "stock":
+                await probe(llm, a, f"repeated_{i}", task)
     # Scheduling remains live during these runs. Do not pause between arrivals.
     for family, c in PRIMARY + OTHER:
         if a.variant != "tuned" or family == "decode":
@@ -213,5 +220,6 @@ if __name__ == "__main__":
     p.add_argument("--variant", required=True)
     p.add_argument("--name", required=True)
     p.add_argument("--diagnostic", action="store_true")
+    p.add_argument("--extended", action="store_true")
     p.add_argument("--reps", type=int, nargs="*", default=[])
     asyncio.run(run(p.parse_args()))
