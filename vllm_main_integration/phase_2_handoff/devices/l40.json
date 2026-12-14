@@ -1,0 +1,15 @@
+{
+  "name_prefix": "NVIDIA L40",
+  "capability": [
+    8,
+    9
+  ],
+  "match": "exact",
+  "tiles": "balanced_tiles.json",
+  "rounds": 50,
+  "layers": [
+    0,
+    8,
+    15
+  ]
+}
