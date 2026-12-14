@@ -1,0 +1,51 @@
+{
+  "pin": "349acd674cd14ca3e41774ebf9e6b134bb35bd07",
+  "review": "5ebc2038b252942fcd2a7c50f688deedf48dea31",
+  "files": {
+    "vllm/model_executor/layers/fused_moe/fused_moe.py": {
+      "pin_sha256": "42823bace6b83907529adbe6380ac332862e188a4281565f93b8e6057cdd6d5b",
+      "review_sha256": "42823bace6b83907529adbe6380ac332862e188a4281565f93b8e6057cdd6d5b",
+      "changed_lines": 0,
+      "sample": []
+    },
+    "vllm/model_executor/layers/fused_moe/experts/triton_moe.py": {
+      "pin_sha256": "e5f80b1b101559711d4e02787d967bf1a1b950f6e3e5347ff6bac3715ba81291",
+      "review_sha256": "e16252daeb17ec1e8503bd4548622c1cdab9827f2b38003cc7d9ca2bd4064c20",
+      "changed_lines": 8,
+      "sample": [
+        "+    def _supports_expert_bias() -> bool:",
+        "+        return True",
+        "+",
+        "+    @staticmethod",
+        "+    def _supports_expert_bias() -> bool:",
+        "+        return False",
+        "+",
+        "+    @staticmethod"
+      ]
+    },
+    "vllm/model_executor/layers/fused_moe/moe_align_block_size.py": {
+      "pin_sha256": "2addb33632b611b4c0df21f2b874dc1124d2fc867785f19f05d4ce33d4b872c6",
+      "review_sha256": "2addb33632b611b4c0df21f2b874dc1124d2fc867785f19f05d4ce33d4b872c6",
+      "changed_lines": 0,
+      "sample": []
+    },
+    "vllm/model_executor/layers/fused_moe/router/fused_topk_router.py": {
+      "pin_sha256": "152a2b28d21ec87e2594a3c2121b4ff2a3bc809b817121fc0018939bfc61bd75",
+      "review_sha256": "152a2b28d21ec87e2594a3c2121b4ff2a3bc809b817121fc0018939bfc61bd75",
+      "changed_lines": 0,
+      "sample": []
+    },
+    "vllm/model_executor/layers/fused_moe/oracle/unquantized.py": {
+      "pin_sha256": "76fad9c7957c3997480c3e434617d5003c9312d80d13e6b714a0d24b97e9ce80",
+      "review_sha256": "76fad9c7957c3997480c3e434617d5003c9312d80d13e6b714a0d24b97e9ce80",
+      "changed_lines": 0,
+      "sample": []
+    },
+    "csrc/moe/moe_align_sum_kernels.cu": {
+      "pin_sha256": "25bc4b95922a1f710eda3ff8ee657d0b555dae3f386053c5c47e838d1fa71280",
+      "review_sha256": "25bc4b95922a1f710eda3ff8ee657d0b555dae3f386053c5c47e838d1fa71280",
+      "changed_lines": 0,
+      "sample": []
+    }
+  }
+}

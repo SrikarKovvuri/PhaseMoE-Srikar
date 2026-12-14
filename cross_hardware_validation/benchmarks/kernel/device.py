@@ -93,22 +93,26 @@ class Bundle:
         write(path, self.info)
         print("factory", self.info, flush=True)
 
-    def auto_graph(self, x):
-        """Run the same backend autotuner on development inputs before capture."""
+    def tune_auto(self, x):
+        """Autotune a secondary production backend on development inputs only."""
         t = len(x)
         with self.auto.context(t):
-            fn = self.auto.bind(x)
             if t not in self.tuned:
                 if self.info["automatic"]["backend"].startswith("FlashInfer"):
                     from flashinfer import autotune
 
                     with autotune(True):
-                        fn()
+                        self.auto.bind(x)()
                     torch.cuda.synchronize()
                     self.info.setdefault("autotune_shapes", []).append(t)
                     write(self.path, self.info)
                 self.tuned.add(t)
-            return Timed(fn)
+
+    def auto_graph(self, x):
+        if len(x) not in self.tuned:
+            raise RuntimeError("Missing automatic backend development warmup")
+        with self.auto.context(len(x)):
+            return Timed(self.auto.bind(x))
 
     def measure(self, states, specs, seed, rounds, expected):
         t = len(states[0])
