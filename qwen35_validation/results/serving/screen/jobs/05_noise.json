@@ -1,0 +1,10 @@
+{
+  "arm": "A",
+  "variant": "noise",
+  "reps": [
+    0
+  ],
+  "diagnostic": false,
+  "probe": false,
+  "name": "05_noise"
+}

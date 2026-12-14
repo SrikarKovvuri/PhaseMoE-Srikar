@@ -1,0 +1,2224 @@
+{
+  "stage": "screen",
+  "settings": {
+    "capacity": 16,
+    "length": 2048,
+    "memory": 0.945,
+    "batch_tokens": 2048,
+    "capture_sizes": [
+      1,
+      2,
+      4,
+      6,
+      8,
+      16
+    ]
+  },
+  "selection": {
+    "configs": {
+      "B": {
+        "BLOCK_SIZE_M": 16,
+        "BLOCK_SIZE_N": 128,
+        "BLOCK_SIZE_K": 64,
+        "GROUP_SIZE_M": 1,
+        "num_warps": 8,
+        "num_stages": 3
+      },
+      "C": {
+        "BLOCK_SIZE_M": 16,
+        "BLOCK_SIZE_N": 64,
+        "BLOCK_SIZE_K": 128,
+        "GROUP_SIZE_M": 1,
+        "num_warps": 4,
+        "num_stages": 3
+      },
+      "D": {
+        "BLOCK_SIZE_M": 16,
+        "BLOCK_SIZE_N": 64,
+        "BLOCK_SIZE_K": 128,
+        "GROUP_SIZE_M": 1,
+        "num_warps": 4,
+        "num_stages": 3
+      },
+      "E": {
+        "BLOCK_SIZE_M": 16,
+        "BLOCK_SIZE_N": 64,
+        "BLOCK_SIZE_K": 128,
+        "GROUP_SIZE_M": 1,
+        "num_warps": 4,
+        "num_stages": 3
+      }
+    },
+    "grid": [
+      {
+        "BLOCK_SIZE_M": 16,
+        "BLOCK_SIZE_N": 128,
+        "BLOCK_SIZE_K": 128,
+        "GROUP_SIZE_M": 1,
+        "num_warps": 8,
+        "num_stages": 3
+      },
+      {
+        "BLOCK_SIZE_M": 16,
+        "BLOCK_SIZE_N": 64,
+        "BLOCK_SIZE_K": 128,
+        "GROUP_SIZE_M": 1,
+        "num_warps": 4,
+        "num_stages": 4
+      },
+      {
+        "BLOCK_SIZE_M": 16,
+        "BLOCK_SIZE_N": 64,
+        "BLOCK_SIZE_K": 128,
+        "GROUP_SIZE_M": 1,
+        "num_warps": 4,
+        "num_stages": 3
+      },
+      {
+        "BLOCK_SIZE_M": 16,
+        "BLOCK_SIZE_N": 128,
+        "BLOCK_SIZE_K": 64,
+        "GROUP_SIZE_M": 1,
+        "num_warps": 8,
+        "num_stages": 3
+      },
+      {
+        "BLOCK_SIZE_M": 16,
+        "BLOCK_SIZE_N": 64,
+        "BLOCK_SIZE_K": 64,
+        "GROUP_SIZE_M": 1,
+        "num_warps": 4,
+        "num_stages": 2
+      },
+      {
+        "BLOCK_SIZE_M": 16,
+        "BLOCK_SIZE_N": 128,
+        "BLOCK_SIZE_K": 128,
+        "GROUP_SIZE_M": 1,
+        "num_warps": 4,
+        "num_stages": 3
+      },
+      {
+        "BLOCK_SIZE_M": 32,
+        "BLOCK_SIZE_N": 64,
+        "BLOCK_SIZE_K": 64,
+        "GROUP_SIZE_M": 1,
+        "num_warps": 4,
+        "num_stages": 2
+      },
+      {
+        "BLOCK_SIZE_M": 16,
+        "BLOCK_SIZE_N": 32,
+        "BLOCK_SIZE_K": 64,
+        "GROUP_SIZE_M": 1,
+        "num_warps": 4,
+        "num_stages": 3
+      }
+    ],
+    "shipped": {
+      "BLOCK_SIZE_M": 16,
+      "BLOCK_SIZE_N": 128,
+      "BLOCK_SIZE_K": 128,
+      "GROUP_SIZE_M": 1,
+      "num_warps": 8,
+      "num_stages": 3
+    },
+    "relative_time": {
+      "B": [
+        {
+          "event": 1.0249015787658124,
+          "wall": 1.0235900555134572
+        },
+        {
+          "event": 1.0358915788802876,
+          "wall": 1.0347678609649014
+        },
+        {
+          "event": 1.028599412932472,
+          "wall": 1.0276403444258002
+        },
+        {
+          "event": 1.0157705501881507,
+          "wall": 1.0152742221132738
+        },
+        {
+          "event": 1.0273707398793255,
+          "wall": 1.0274147856388998
+        },
+        {
+          "event": 1.0261384646915015,
+          "wall": 1.0244586257486834
+        },
+        {
+          "event": 1.0323431541062862,
+          "wall": 1.0304869485196375
+        },
+        {
+          "event": 1.0649258506950532,
+          "wall": 1.0610212688930314
+        }
+      ],
+      "C": [
+        {
+          "event": 1.024851975999566,
+          "wall": 1.0228300856305013
+        },
+        {
+          "event": 1.0185127703417738,
+          "wall": 1.0178120763243657
+        },
+        {
+          "event": 0.9986516063428376,
+          "wall": 0.9985983269040702
+        },
+        {
+          "event": 1.0297211602483038,
+          "wall": 1.0272979302551117
+        },
+        {
+          "event": 1.0402573646469586,
+          "wall": 1.037975161665779
+        },
+        {
+          "event": 1.0267675435129926,
+          "wall": 1.026120866765309
+        },
+        {
+          "event": 1.0500549984731729,
+          "wall": 1.0482366277199677
+        },
+        {
+          "event": 1.074120377233815,
+          "wall": 1.0685340118386637
+        }
+      ],
+      "D": [
+        {
+          "event": 1.0111366433892568,
+          "wall": 1.0101096168212638
+        },
+        {
+          "event": 0.9964921254379617,
+          "wall": 0.9975468454170948
+        },
+        {
+          "event": 0.9772757674998016,
+          "wall": 0.9801279970281442
+        },
+        {
+          "event": 1.0097229156946266,
+          "wall": 1.0093570961254237
+        },
+        {
+          "event": 1.0184498291423798,
+          "wall": 1.0176684110435104
+        },
+        {
+          "event": 1.0076934451458157,
+          "wall": 1.0077668512779359
+        },
+        {
+          "event": 1.027757951700798,
+          "wall": 1.0259895813885718
+        },
+        {
+          "event": 1.0537195037179192,
+          "wall": 1.050325686999341
+        }
+      ],
+      "E": [
+        {
+          "event": 0.9991155868474062,
+          "wall": 0.9998970398374991
+        },
+        {
+          "event": 0.991256684657155,
+          "wall": 0.9929431994575451
+        },
+        {
+          "event": 0.9756161787128687,
+          "wall": 0.9785386051015889
+        },
+        {
+          "event": 0.9943379760312141,
+          "wall": 0.9954348629016656
+        },
+        {
+          "event": 1.0154734969478938,
+          "wall": 1.0151307970597243
+        },
+        {
+          "event": 1.0010329494538819,
+          "wall": 1.0006698193719523
+        },
+        {
+          "event": 1.0272814748195125,
+          "wall": 1.0253575150570025
+        },
+        {
+          "event": 1.043908809402046,
+          "wall": 1.042207917559894
+        }
+      ]
+    },
+    "candidate": "D",
+    "control": "D",
+    "tile": {
+      "BLOCK_SIZE_M": 16,
+      "BLOCK_SIZE_N": 64,
+      "BLOCK_SIZE_K": 128,
+      "GROUP_SIZE_M": 1,
+      "num_warps": 4,
+      "num_stages": 3
+    },
+    "eligible_by_arm": {
+      "B": [
+        8
+      ],
+      "C": [
+        8
+      ],
+      "D": [
+        8,
+        7
+      ],
+      "E": [
+        8
+      ]
+    },
+    "eligible_sizes": [
+      8,
+      7
+    ],
+    "selection_relative_time": {
+      "A": {
+        "event": 1.0,
+        "wall": 1.0
+      },
+      "B": {
+        "event": 1.0184461839275174,
+        "wall": 1.0160909260886568
+      },
+      "C": {
+        "event": 1.0021089342257805,
+        "wall": 1.0020382160901387
+      },
+      "D": {
+        "event": 0.9845169139880848,
+        "wall": 0.985452443375557
+      },
+      "E": {
+        "event": 0.9776170737253567,
+        "wall": 0.9799063906701213
+      }
+    },
+    "selection_rule": "Fastest grouped T8 event time relative to A, prefer C then D then E within 1%. T8 always evaluated. Add T4\u20137 only when supported and faster than automatic in both development clocks.",
+    "layers": {
+      "development_overlap": {
+        "0": 0.20703125,
+        "1": 0.24609375,
+        "2": 0.26953125,
+        "3": 0.232421875,
+        "4": 0.271484375,
+        "5": 0.283203125,
+        "6": 0.30078125,
+        "7": 0.255859375,
+        "8": 0.275390625,
+        "9": 0.287109375,
+        "10": 0.2890625,
+        "11": 0.279296875,
+        "12": 0.28515625,
+        "13": 0.248046875,
+        "14": 0.23828125,
+        "15": 0.294921875,
+        "16": 0.28125,
+        "17": 0.2421875,
+        "18": 0.23828125,
+        "19": 0.220703125,
+        "20": 0.228515625,
+        "21": 0.23828125,
+        "22": 0.220703125,
+        "23": 0.248046875,
+        "24": 0.263671875,
+        "25": 0.240234375,
+        "26": 0.23828125,
+        "27": 0.24609375,
+        "28": 0.23828125,
+        "29": 0.23828125,
+        "30": 0.20703125,
+        "31": 0.203125,
+        "32": 0.23046875,
+        "33": 0.212890625,
+        "34": 0.232421875,
+        "35": 0.22265625,
+        "36": 0.212890625,
+        "37": 0.212890625,
+        "38": 0.236328125,
+        "39": 0.236328125
+      },
+      "representatives": {
+        "low": 31,
+        "median": 29,
+        "high": 6
+      },
+      "timed": [
+        0,
+        9,
+        19,
+        29,
+        39,
+        31,
+        6
+      ]
+    },
+    "passed": true
+  },
+  "workloads": "2acfa3e431b31542c6f1eea0858f0756ef6fa5b79728ea5794fe9f4ff2d0c64c",
+  "trials": {
+    "0": {
+      "prefill_c8": {
+        "concurrency": 8,
+        "repetition": 0,
+        "family": "prefill",
+        "requests": [
+          {
+            "id": "LOG00",
+            "token_hash": "aa88bdeb7ffd77bfd1637f61f61c691b2d7cb019845214aa4d8057d9eafddf19",
+            "input": 717,
+            "n": 8,
+            "at": 0
+          },
+          {
+            "id": "LOG01",
+            "token_hash": "d39cf45035f54a08013afbaf63a6f2b9342cf36af3035d304494a78020d12da4",
+            "input": 682,
+            "n": 8,
+            "at": 0
+          },
+          {
+            "id": "LOG02",
+            "token_hash": "ae8815f8bc793058ef53b13eb5dce3f6b1c022b346248ea214e3c97b6d5b7be7",
+            "input": 680,
+            "n": 8,
+            "at": 0
+          },
+          {
+            "id": "LOG03",
+            "token_hash": "77e57d80c1980fe8251954eac7b0408e2c33aaaa1b524bcecd7b3fdc031c3701",
+            "input": 651,
+            "n": 8,
+            "at": 0
+          },
+          {
+            "id": "LOG04",
+            "token_hash": "53bb4b810107701fa07cad913ff63c5a6886771c95774bb099231584e6fd5c7f",
+            "input": 704,
+            "n": 8,
+            "at": 0
+          },
+          {
+            "id": "LOG05",
+            "token_hash": "f6ed47fbda492132c942265af051d362ee43fae62b1f786214a6fb851caeb551",
+            "input": 679,
+            "n": 8,
+            "at": 0
+          },
+          {
+            "id": "LOG06",
+            "token_hash": "594500ac809a652045c19f61b15fa522ee1af726dcdd39d16e0fea7f1a6c2a24",
+            "input": 680,
+            "n": 8,
+            "at": 0
+          },
+          {
+            "id": "LOG07",
+            "token_hash": "8135fef93718a2ac6edbe7fd3372d1bf8c69fbef5568defcfddc22bbc9e36ef1",
+            "input": 681,
+            "n": 8,
+            "at": 0
+          },
+          {
+            "id": "LOG08",
+            "token_hash": "c8890f4fa373a25b91ea3cc790b55bf2181ad36a932fad5aad3545c417b05c06",
+            "input": 662,
+            "n": 8,
+            "at": 0
+          },
+          {
+            "id": "LOG09",
+            "token_hash": "d29abf781ff2dc14caa5f7ecdaf600114e033a3ea5b05aa7f0481c86d67f7f0d",
+            "input": 694,
+            "n": 8,
+            "at": 0
+          },
+          {
+            "id": "LOG10",
+            "token_hash": "ed4c225d844d69e8b1ae3d2356b08b4dd5976bc2b70238397fd51407f3340dd5",
+            "input": 660,
+            "n": 8,
+            "at": 0
+          },
+          {
+            "id": "LOG11",
+            "token_hash": "cb20f6c8a789208d1abe749c0b1379e3d1d24f0f43fd3c9f6269c4a435d824a1",
+            "input": 654,
+            "n": 8,
+            "at": 0
+          },
+          {
+            "id": "LOG12",
+            "token_hash": "db565dcdf5853e1fd5d1d76518be1026de5d61ec9b7d383dc20be43829d3833b",
+            "input": 673,
+            "n": 8,
+            "at": 0
+          },
+          {
+            "id": "LOG13",
+            "token_hash": "b2d48d6fda0c8a186f5a4d84f228224ee0cb9b5a2d9ebdb00d6f4ba496e008eb",
+            "input": 659,
+            "n": 8,
+            "at": 0
+          },
+          {
+            "id": "LOG14",
+            "token_hash": "fffb830d517796a5ef4340b601fc1cf7c65d668d35369705afdca3cb2e266daa",
+            "input": 661,
+            "n": 8,
+            "at": 0
+          },
+          {
+            "id": "LOG15",
+            "token_hash": "e184d05ab01723127c7f90d4debc3d87cf5ac2583ff3aecedbbf6427661c573e",
+            "input": 679,
+            "n": 8,
+            "at": 0
+          }
+        ]
+      },
+      "mixed_c2": {
+        "concurrency": 2,
+        "repetition": 0,
+        "family": "mixed",
+        "requests": [
+          {
+            "id": "LOG00",
+            "token_hash": "aa88bdeb7ffd77bfd1637f61f61c691b2d7cb019845214aa4d8057d9eafddf19",
+            "input": 717,
+            "n": 8,
+            "at": 0
+          },
+          {
+            "id": "DEV01",
+            "token_hash": "41bd321291d12ae8e21e30bd0b4cfdfd6066bc945e89a4c2b13c6726e5114f9b",
+            "input": 154,
+            "n": 56,
+            "at": 0
+          },
+          {
+            "id": "DEV02",
+            "token_hash": "2b132cbc6ec18e7d6f04aa5f2bbefaedc15d45b4ae2c7644e13f2edf24b78378",
+            "input": 86,
+            "n": 24,
+            "at": 0
+          },
+          {
+            "id": "DEV03",
+            "token_hash": "7f5b4c16041af2e77ba9fd1276abc96889357718ad385c50c66dbec39dba23d6",
+            "input": 201,
+            "n": 40,
+            "at": 0
+          }
+        ]
+      },
+      "staggered_c16": {
+        "concurrency": 16,
+        "repetition": 0,
+        "family": "staggered",
+        "requests": [
+          {
+            "id": "DEV00",
+            "token_hash": "9397a9284f3690234d9564eb84124e2f3c4f1fd2a7612dda2cda42218c3f2d3e",
+            "input": 80,
+            "n": 44,
+            "at": 0
+          },
+          {
+            "id": "DEV01",
+            "token_hash": "41bd321291d12ae8e21e30bd0b4cfdfd6066bc945e89a4c2b13c6726e5114f9b",
+            "input": 154,
+            "n": 16,
+            "at": 0.069
+          },
+          {
+            "id": "DEV02",
+            "token_hash": "2b132cbc6ec18e7d6f04aa5f2bbefaedc15d45b4ae2c7644e13f2edf24b78378",
+            "input": 86,
+            "n": 32,
+            "at": 0.09
+          },
+          {
+            "id": "DEV03",
+            "token_hash": "7f5b4c16041af2e77ba9fd1276abc96889357718ad385c50c66dbec39dba23d6",
+            "input": 201,
+            "n": 56,
+            "at": 0.188
+          },
+          {
+            "id": "DEV04",
+            "token_hash": "02b1defbd32e5d7e4ef03316943b231be501cd7837102c484c3294d6157ff7e2",
+            "input": 76,
+            "n": 44,
+            "at": 0.221
+          },
+          {
+            "id": "DEV05",
+            "token_hash": "d7cc59eb6d2c62c5039f015079ace5f69cd922f8e683a529d9b98ec6f2329c1c",
+            "input": 155,
+            "n": 16,
+            "at": 0.29
+          },
+          {
+            "id": "DEV06",
+            "token_hash": "6903e7213f2fd5bac2a2505496df21d1bac08ee9baaaa98661666a99ed053bf5",
+            "input": 81,
+            "n": 32,
+            "at": 0.311
+          },
+          {
+            "id": "DEV07",
+            "token_hash": "b8cfda6bc5f726e203edcc8fd80ca072e9447d9507b82417455a6b6b39d4cb81",
+            "input": 76,
+            "n": 56,
+            "at": 0.409
+          },
+          {
+            "id": "DEV08",
+            "token_hash": "d41fdf2daf2342a09020897f4a154832bc9d4007be8a9e2b2569ec50ca81a9c3",
+            "input": 82,
+            "n": 44,
+            "at": 0.442
+          },
+          {
+            "id": "DEV09",
+            "token_hash": "9367a4a45cf3556f16dfb511073f25fe72bf9ffda493d77e84e310c65a3ed805",
+            "input": 111,
+            "n": 16,
+            "at": 0.511
+          },
+          {
+            "id": "DEV10",
+            "token_hash": "7a0b87e27b674461bf5cf9f7323aeec0e73b7ae5af0cdeed58468b4b8895d351",
+            "input": 83,
+            "n": 32,
+            "at": 0.532
+          },
+          {
+            "id": "DEV11",
+            "token_hash": "d34ba66929ee113522517c98059b55475183438ed489a9431ebc99c41198bd56",
+            "input": 149,
+            "n": 56,
+            "at": 0.63
+          },
+          {
+            "id": "DEV12",
+            "token_hash": "09556ce18a0b03d4d77ca9743472d53e4f6b8d7860230baadaf064204c03310f",
+            "input": 82,
+            "n": 44,
+            "at": 0.663
+          },
+          {
+            "id": "DEV13",
+            "token_hash": "faf54ca1ab17f8b767ce9db43553ee5cba70f0091389bbbdd43dc4d13649e457",
+            "input": 74,
+            "n": 16,
+            "at": 0.732
+          },
+          {
+            "id": "DEV14",
+            "token_hash": "dd17ad41133ca1893d00180a4b758260d6c468ebd0aa3ce06c61a754e4dd9211",
+            "input": 81,
+            "n": 32,
+            "at": 0.753
+          },
+          {
+            "id": "DEV15",
+            "token_hash": "4391e878808d6474cdb1f23735b18e643a6a13843be318ba99f6d13878d156a2",
+            "input": 90,
+            "n": 56,
+            "at": 0.851
+          }
+        ]
+      },
+      "decode_c2": {
+        "concurrency": 2,
+        "repetition": 0,
+        "family": "decode",
+        "requests": [
+          {
+            "id": "DEV00",
+            "token_hash": "9397a9284f3690234d9564eb84124e2f3c4f1fd2a7612dda2cda42218c3f2d3e",
+            "input": 80,
+            "n": 48,
+            "at": 0
+          },
+          {
+            "id": "DEV01",
+            "token_hash": "41bd321291d12ae8e21e30bd0b4cfdfd6066bc945e89a4c2b13c6726e5114f9b",
+            "input": 154,
+            "n": 48,
+            "at": 0
+          },
+          {
+            "id": "DEV02",
+            "token_hash": "2b132cbc6ec18e7d6f04aa5f2bbefaedc15d45b4ae2c7644e13f2edf24b78378",
+            "input": 86,
+            "n": 48,
+            "at": 0
+          },
+          {
+            "id": "DEV03",
+            "token_hash": "7f5b4c16041af2e77ba9fd1276abc96889357718ad385c50c66dbec39dba23d6",
+            "input": 201,
+            "n": 48,
+            "at": 0
+          }
+        ]
+      },
+      "decode_c6": {
+        "concurrency": 6,
+        "repetition": 0,
+        "family": "decode",
+        "requests": [
+          {
+            "id": "DEV00",
+            "token_hash": "9397a9284f3690234d9564eb84124e2f3c4f1fd2a7612dda2cda42218c3f2d3e",
+            "input": 80,
+            "n": 48,
+            "at": 0
+          },
+          {
+            "id": "DEV01",
+            "token_hash": "41bd321291d12ae8e21e30bd0b4cfdfd6066bc945e89a4c2b13c6726e5114f9b",
+            "input": 154,
+            "n": 48,
+            "at": 0
+          },
+          {
+            "id": "DEV02",
+            "token_hash": "2b132cbc6ec18e7d6f04aa5f2bbefaedc15d45b4ae2c7644e13f2edf24b78378",
+            "input": 86,
+            "n": 48,
+            "at": 0
+          },
+          {
+            "id": "DEV03",
+            "token_hash": "7f5b4c16041af2e77ba9fd1276abc96889357718ad385c50c66dbec39dba23d6",
+            "input": 201,
+            "n": 48,
+            "at": 0
+          },
+          {
+            "id": "DEV04",
+            "token_hash": "02b1defbd32e5d7e4ef03316943b231be501cd7837102c484c3294d6157ff7e2",
+            "input": 76,
+            "n": 48,
+            "at": 0
+          },
+          {
+            "id": "DEV05",
+            "token_hash": "d7cc59eb6d2c62c5039f015079ace5f69cd922f8e683a529d9b98ec6f2329c1c",
+            "input": 155,
+            "n": 48,
+            "at": 0
+          },
+          {
+            "id": "DEV06",
+            "token_hash": "6903e7213f2fd5bac2a2505496df21d1bac08ee9baaaa98661666a99ed053bf5",
+            "input": 81,
+            "n": 48,
+            "at": 0
+          },
+          {
+            "id": "DEV07",
+            "token_hash": "b8cfda6bc5f726e203edcc8fd80ca072e9447d9507b82417455a6b6b39d4cb81",
+            "input": 76,
+            "n": 48,
+            "at": 0
+          },
+          {
+            "id": "DEV08",
+            "token_hash": "d41fdf2daf2342a09020897f4a154832bc9d4007be8a9e2b2569ec50ca81a9c3",
+            "input": 82,
+            "n": 48,
+            "at": 0
+          },
+          {
+            "id": "DEV09",
+            "token_hash": "9367a4a45cf3556f16dfb511073f25fe72bf9ffda493d77e84e310c65a3ed805",
+            "input": 111,
+            "n": 48,
+            "at": 0
+          },
+          {
+            "id": "DEV10",
+            "token_hash": "7a0b87e27b674461bf5cf9f7323aeec0e73b7ae5af0cdeed58468b4b8895d351",
+            "input": 83,
+            "n": 48,
+            "at": 0
+          },
+          {
+            "id": "DEV11",
+            "token_hash": "d34ba66929ee113522517c98059b55475183438ed489a9431ebc99c41198bd56",
+            "input": 149,
+            "n": 48,
+            "at": 0
+          }
+        ]
+      },
+      "staggered_c8": {
+        "concurrency": 8,
+        "repetition": 0,
+        "family": "staggered",
+        "requests": [
+          {
+            "id": "DEV00",
+            "token_hash": "9397a9284f3690234d9564eb84124e2f3c4f1fd2a7612dda2cda42218c3f2d3e",
+            "input": 80,
+            "n": 44,
+            "at": 0
+          },
+          {
+            "id": "DEV01",
+            "token_hash": "41bd321291d12ae8e21e30bd0b4cfdfd6066bc945e89a4c2b13c6726e5114f9b",
+            "input": 154,
+            "n": 16,
+            "at": 0.069
+          },
+          {
+            "id": "DEV02",
+            "token_hash": "2b132cbc6ec18e7d6f04aa5f2bbefaedc15d45b4ae2c7644e13f2edf24b78378",
+            "input": 86,
+            "n": 32,
+            "at": 0.09
+          },
+          {
+            "id": "DEV03",
+            "token_hash": "7f5b4c16041af2e77ba9fd1276abc96889357718ad385c50c66dbec39dba23d6",
+            "input": 201,
+            "n": 56,
+            "at": 0.188
+          },
+          {
+            "id": "DEV04",
+            "token_hash": "02b1defbd32e5d7e4ef03316943b231be501cd7837102c484c3294d6157ff7e2",
+            "input": 76,
+            "n": 44,
+            "at": 0.221
+          },
+          {
+            "id": "DEV05",
+            "token_hash": "d7cc59eb6d2c62c5039f015079ace5f69cd922f8e683a529d9b98ec6f2329c1c",
+            "input": 155,
+            "n": 16,
+            "at": 0.29
+          },
+          {
+            "id": "DEV06",
+            "token_hash": "6903e7213f2fd5bac2a2505496df21d1bac08ee9baaaa98661666a99ed053bf5",
+            "input": 81,
+            "n": 32,
+            "at": 0.311
+          },
+          {
+            "id": "DEV07",
+            "token_hash": "b8cfda6bc5f726e203edcc8fd80ca072e9447d9507b82417455a6b6b39d4cb81",
+            "input": 76,
+            "n": 56,
+            "at": 0.409
+          },
+          {
+            "id": "DEV08",
+            "token_hash": "d41fdf2daf2342a09020897f4a154832bc9d4007be8a9e2b2569ec50ca81a9c3",
+            "input": 82,
+            "n": 44,
+            "at": 0.442
+          },
+          {
+            "id": "DEV09",
+            "token_hash": "9367a4a45cf3556f16dfb511073f25fe72bf9ffda493d77e84e310c65a3ed805",
+            "input": 111,
+            "n": 16,
+            "at": 0.511
+          },
+          {
+            "id": "DEV10",
+            "token_hash": "7a0b87e27b674461bf5cf9f7323aeec0e73b7ae5af0cdeed58468b4b8895d351",
+            "input": 83,
+            "n": 32,
+            "at": 0.532
+          },
+          {
+            "id": "DEV11",
+            "token_hash": "d34ba66929ee113522517c98059b55475183438ed489a9431ebc99c41198bd56",
+            "input": 149,
+            "n": 56,
+            "at": 0.63
+          },
+          {
+            "id": "DEV12",
+            "token_hash": "09556ce18a0b03d4d77ca9743472d53e4f6b8d7860230baadaf064204c03310f",
+            "input": 82,
+            "n": 44,
+            "at": 0.663
+          },
+          {
+            "id": "DEV13",
+            "token_hash": "faf54ca1ab17f8b767ce9db43553ee5cba70f0091389bbbdd43dc4d13649e457",
+            "input": 74,
+            "n": 16,
+            "at": 0.732
+          },
+          {
+            "id": "DEV14",
+            "token_hash": "dd17ad41133ca1893d00180a4b758260d6c468ebd0aa3ce06c61a754e4dd9211",
+            "input": 81,
+            "n": 32,
+            "at": 0.753
+          },
+          {
+            "id": "DEV15",
+            "token_hash": "4391e878808d6474cdb1f23735b18e643a6a13843be318ba99f6d13878d156a2",
+            "input": 90,
+            "n": 56,
+            "at": 0.851
+          }
+        ]
+      },
+      "staggered_c4": {
+        "concurrency": 4,
+        "repetition": 0,
+        "family": "staggered",
+        "requests": [
+          {
+            "id": "DEV00",
+            "token_hash": "9397a9284f3690234d9564eb84124e2f3c4f1fd2a7612dda2cda42218c3f2d3e",
+            "input": 80,
+            "n": 44,
+            "at": 0
+          },
+          {
+            "id": "DEV01",
+            "token_hash": "41bd321291d12ae8e21e30bd0b4cfdfd6066bc945e89a4c2b13c6726e5114f9b",
+            "input": 154,
+            "n": 16,
+            "at": 0.069
+          },
+          {
+            "id": "DEV02",
+            "token_hash": "2b132cbc6ec18e7d6f04aa5f2bbefaedc15d45b4ae2c7644e13f2edf24b78378",
+            "input": 86,
+            "n": 32,
+            "at": 0.09
+          },
+          {
+            "id": "DEV03",
+            "token_hash": "7f5b4c16041af2e77ba9fd1276abc96889357718ad385c50c66dbec39dba23d6",
+            "input": 201,
+            "n": 56,
+            "at": 0.188
+          },
+          {
+            "id": "DEV04",
+            "token_hash": "02b1defbd32e5d7e4ef03316943b231be501cd7837102c484c3294d6157ff7e2",
+            "input": 76,
+            "n": 44,
+            "at": 0.221
+          },
+          {
+            "id": "DEV05",
+            "token_hash": "d7cc59eb6d2c62c5039f015079ace5f69cd922f8e683a529d9b98ec6f2329c1c",
+            "input": 155,
+            "n": 16,
+            "at": 0.29
+          },
+          {
+            "id": "DEV06",
+            "token_hash": "6903e7213f2fd5bac2a2505496df21d1bac08ee9baaaa98661666a99ed053bf5",
+            "input": 81,
+            "n": 32,
+            "at": 0.311
+          },
+          {
+            "id": "DEV07",
+            "token_hash": "b8cfda6bc5f726e203edcc8fd80ca072e9447d9507b82417455a6b6b39d4cb81",
+            "input": 76,
+            "n": 56,
+            "at": 0.409
+          }
+        ]
+      },
+      "prefill_c2": {
+        "concurrency": 2,
+        "repetition": 0,
+        "family": "prefill",
+        "requests": [
+          {
+            "id": "LOG00",
+            "token_hash": "aa88bdeb7ffd77bfd1637f61f61c691b2d7cb019845214aa4d8057d9eafddf19",
+            "input": 717,
+            "n": 8,
+            "at": 0
+          },
+          {
+            "id": "LOG01",
+            "token_hash": "d39cf45035f54a08013afbaf63a6f2b9342cf36af3035d304494a78020d12da4",
+            "input": 682,
+            "n": 8,
+            "at": 0
+          },
+          {
+            "id": "LOG02",
+            "token_hash": "ae8815f8bc793058ef53b13eb5dce3f6b1c022b346248ea214e3c97b6d5b7be7",
+            "input": 680,
+            "n": 8,
+            "at": 0
+          },
+          {
+            "id": "LOG03",
+            "token_hash": "77e57d80c1980fe8251954eac7b0408e2c33aaaa1b524bcecd7b3fdc031c3701",
+            "input": 651,
+            "n": 8,
+            "at": 0
+          }
+        ]
+      },
+      "mixed_c1": {
+        "concurrency": 1,
+        "repetition": 0,
+        "family": "mixed",
+        "requests": [
+          {
+            "id": "LOG00",
+            "token_hash": "aa88bdeb7ffd77bfd1637f61f61c691b2d7cb019845214aa4d8057d9eafddf19",
+            "input": 717,
+            "n": 8,
+            "at": 0
+          },
+          {
+            "id": "DEV01",
+            "token_hash": "41bd321291d12ae8e21e30bd0b4cfdfd6066bc945e89a4c2b13c6726e5114f9b",
+            "input": 154,
+            "n": 56,
+            "at": 0
+          }
+        ]
+      },
+      "decode_c4": {
+        "concurrency": 4,
+        "repetition": 0,
+        "family": "decode",
+        "requests": [
+          {
+            "id": "DEV00",
+            "token_hash": "9397a9284f3690234d9564eb84124e2f3c4f1fd2a7612dda2cda42218c3f2d3e",
+            "input": 80,
+            "n": 48,
+            "at": 0
+          },
+          {
+            "id": "DEV01",
+            "token_hash": "41bd321291d12ae8e21e30bd0b4cfdfd6066bc945e89a4c2b13c6726e5114f9b",
+            "input": 154,
+            "n": 48,
+            "at": 0
+          },
+          {
+            "id": "DEV02",
+            "token_hash": "2b132cbc6ec18e7d6f04aa5f2bbefaedc15d45b4ae2c7644e13f2edf24b78378",
+            "input": 86,
+            "n": 48,
+            "at": 0
+          },
+          {
+            "id": "DEV03",
+            "token_hash": "7f5b4c16041af2e77ba9fd1276abc96889357718ad385c50c66dbec39dba23d6",
+            "input": 201,
+            "n": 48,
+            "at": 0
+          },
+          {
+            "id": "DEV04",
+            "token_hash": "02b1defbd32e5d7e4ef03316943b231be501cd7837102c484c3294d6157ff7e2",
+            "input": 76,
+            "n": 48,
+            "at": 0
+          },
+          {
+            "id": "DEV05",
+            "token_hash": "d7cc59eb6d2c62c5039f015079ace5f69cd922f8e683a529d9b98ec6f2329c1c",
+            "input": 155,
+            "n": 48,
+            "at": 0
+          },
+          {
+            "id": "DEV06",
+            "token_hash": "6903e7213f2fd5bac2a2505496df21d1bac08ee9baaaa98661666a99ed053bf5",
+            "input": 81,
+            "n": 48,
+            "at": 0
+          },
+          {
+            "id": "DEV07",
+            "token_hash": "b8cfda6bc5f726e203edcc8fd80ca072e9447d9507b82417455a6b6b39d4cb81",
+            "input": 76,
+            "n": 48,
+            "at": 0
+          }
+        ]
+      },
+      "decode_c1": {
+        "concurrency": 1,
+        "repetition": 0,
+        "family": "decode",
+        "requests": [
+          {
+            "id": "DEV00",
+            "token_hash": "9397a9284f3690234d9564eb84124e2f3c4f1fd2a7612dda2cda42218c3f2d3e",
+            "input": 80,
+            "n": 48,
+            "at": 0
+          },
+          {
+            "id": "DEV01",
+            "token_hash": "41bd321291d12ae8e21e30bd0b4cfdfd6066bc945e89a4c2b13c6726e5114f9b",
+            "input": 154,
+            "n": 48,
+            "at": 0
+          }
+        ]
+      },
+      "prefill_c6": {
+        "concurrency": 6,
+        "repetition": 0,
+        "family": "prefill",
+        "requests": [
+          {
+            "id": "LOG00",
+            "token_hash": "aa88bdeb7ffd77bfd1637f61f61c691b2d7cb019845214aa4d8057d9eafddf19",
+            "input": 717,
+            "n": 8,
+            "at": 0
+          },
+          {
+            "id": "LOG01",
+            "token_hash": "d39cf45035f54a08013afbaf63a6f2b9342cf36af3035d304494a78020d12da4",
+            "input": 682,
+            "n": 8,
+            "at": 0
+          },
+          {
+            "id": "LOG02",
+            "token_hash": "ae8815f8bc793058ef53b13eb5dce3f6b1c022b346248ea214e3c97b6d5b7be7",
+            "input": 680,
+            "n": 8,
+            "at": 0
+          },
+          {
+            "id": "LOG03",
+            "token_hash": "77e57d80c1980fe8251954eac7b0408e2c33aaaa1b524bcecd7b3fdc031c3701",
+            "input": 651,
+            "n": 8,
+            "at": 0
+          },
+          {
+            "id": "LOG04",
+            "token_hash": "53bb4b810107701fa07cad913ff63c5a6886771c95774bb099231584e6fd5c7f",
+            "input": 704,
+            "n": 8,
+            "at": 0
+          },
+          {
+            "id": "LOG05",
+            "token_hash": "f6ed47fbda492132c942265af051d362ee43fae62b1f786214a6fb851caeb551",
+            "input": 679,
+            "n": 8,
+            "at": 0
+          },
+          {
+            "id": "LOG06",
+            "token_hash": "594500ac809a652045c19f61b15fa522ee1af726dcdd39d16e0fea7f1a6c2a24",
+            "input": 680,
+            "n": 8,
+            "at": 0
+          },
+          {
+            "id": "LOG07",
+            "token_hash": "8135fef93718a2ac6edbe7fd3372d1bf8c69fbef5568defcfddc22bbc9e36ef1",
+            "input": 681,
+            "n": 8,
+            "at": 0
+          },
+          {
+            "id": "LOG08",
+            "token_hash": "c8890f4fa373a25b91ea3cc790b55bf2181ad36a932fad5aad3545c417b05c06",
+            "input": 662,
+            "n": 8,
+            "at": 0
+          },
+          {
+            "id": "LOG09",
+            "token_hash": "d29abf781ff2dc14caa5f7ecdaf600114e033a3ea5b05aa7f0481c86d67f7f0d",
+            "input": 694,
+            "n": 8,
+            "at": 0
+          },
+          {
+            "id": "LOG10",
+            "token_hash": "ed4c225d844d69e8b1ae3d2356b08b4dd5976bc2b70238397fd51407f3340dd5",
+            "input": 660,
+            "n": 8,
+            "at": 0
+          },
+          {
+            "id": "LOG11",
+            "token_hash": "cb20f6c8a789208d1abe749c0b1379e3d1d24f0f43fd3c9f6269c4a435d824a1",
+            "input": 654,
+            "n": 8,
+            "at": 0
+          }
+        ]
+      },
+      "prefill_c4": {
+        "concurrency": 4,
+        "repetition": 0,
+        "family": "prefill",
+        "requests": [
+          {
+            "id": "LOG00",
+            "token_hash": "aa88bdeb7ffd77bfd1637f61f61c691b2d7cb019845214aa4d8057d9eafddf19",
+            "input": 717,
+            "n": 8,
+            "at": 0
+          },
+          {
+            "id": "LOG01",
+            "token_hash": "d39cf45035f54a08013afbaf63a6f2b9342cf36af3035d304494a78020d12da4",
+            "input": 682,
+            "n": 8,
+            "at": 0
+          },
+          {
+            "id": "LOG02",
+            "token_hash": "ae8815f8bc793058ef53b13eb5dce3f6b1c022b346248ea214e3c97b6d5b7be7",
+            "input": 680,
+            "n": 8,
+            "at": 0
+          },
+          {
+            "id": "LOG03",
+            "token_hash": "77e57d80c1980fe8251954eac7b0408e2c33aaaa1b524bcecd7b3fdc031c3701",
+            "input": 651,
+            "n": 8,
+            "at": 0
+          },
+          {
+            "id": "LOG04",
+            "token_hash": "53bb4b810107701fa07cad913ff63c5a6886771c95774bb099231584e6fd5c7f",
+            "input": 704,
+            "n": 8,
+            "at": 0
+          },
+          {
+            "id": "LOG05",
+            "token_hash": "f6ed47fbda492132c942265af051d362ee43fae62b1f786214a6fb851caeb551",
+            "input": 679,
+            "n": 8,
+            "at": 0
+          },
+          {
+            "id": "LOG06",
+            "token_hash": "594500ac809a652045c19f61b15fa522ee1af726dcdd39d16e0fea7f1a6c2a24",
+            "input": 680,
+            "n": 8,
+            "at": 0
+          },
+          {
+            "id": "LOG07",
+            "token_hash": "8135fef93718a2ac6edbe7fd3372d1bf8c69fbef5568defcfddc22bbc9e36ef1",
+            "input": 681,
+            "n": 8,
+            "at": 0
+          }
+        ]
+      },
+      "staggered_c1": {
+        "concurrency": 1,
+        "repetition": 0,
+        "family": "staggered",
+        "requests": [
+          {
+            "id": "DEV00",
+            "token_hash": "9397a9284f3690234d9564eb84124e2f3c4f1fd2a7612dda2cda42218c3f2d3e",
+            "input": 80,
+            "n": 44,
+            "at": 0
+          },
+          {
+            "id": "DEV01",
+            "token_hash": "41bd321291d12ae8e21e30bd0b4cfdfd6066bc945e89a4c2b13c6726e5114f9b",
+            "input": 154,
+            "n": 16,
+            "at": 0.069
+          }
+        ]
+      },
+      "staggered_c2": {
+        "concurrency": 2,
+        "repetition": 0,
+        "family": "staggered",
+        "requests": [
+          {
+            "id": "DEV00",
+            "token_hash": "9397a9284f3690234d9564eb84124e2f3c4f1fd2a7612dda2cda42218c3f2d3e",
+            "input": 80,
+            "n": 44,
+            "at": 0
+          },
+          {
+            "id": "DEV01",
+            "token_hash": "41bd321291d12ae8e21e30bd0b4cfdfd6066bc945e89a4c2b13c6726e5114f9b",
+            "input": 154,
+            "n": 16,
+            "at": 0.069
+          },
+          {
+            "id": "DEV02",
+            "token_hash": "2b132cbc6ec18e7d6f04aa5f2bbefaedc15d45b4ae2c7644e13f2edf24b78378",
+            "input": 86,
+            "n": 32,
+            "at": 0.09
+          },
+          {
+            "id": "DEV03",
+            "token_hash": "7f5b4c16041af2e77ba9fd1276abc96889357718ad385c50c66dbec39dba23d6",
+            "input": 201,
+            "n": 56,
+            "at": 0.188
+          }
+        ]
+      },
+      "decode_c16": {
+        "concurrency": 16,
+        "repetition": 0,
+        "family": "decode",
+        "requests": [
+          {
+            "id": "DEV00",
+            "token_hash": "9397a9284f3690234d9564eb84124e2f3c4f1fd2a7612dda2cda42218c3f2d3e",
+            "input": 80,
+            "n": 48,
+            "at": 0
+          },
+          {
+            "id": "DEV01",
+            "token_hash": "41bd321291d12ae8e21e30bd0b4cfdfd6066bc945e89a4c2b13c6726e5114f9b",
+            "input": 154,
+            "n": 48,
+            "at": 0
+          },
+          {
+            "id": "DEV02",
+            "token_hash": "2b132cbc6ec18e7d6f04aa5f2bbefaedc15d45b4ae2c7644e13f2edf24b78378",
+            "input": 86,
+            "n": 48,
+            "at": 0
+          },
+          {
+            "id": "DEV03",
+            "token_hash": "7f5b4c16041af2e77ba9fd1276abc96889357718ad385c50c66dbec39dba23d6",
+            "input": 201,
+            "n": 48,
+            "at": 0
+          },
+          {
+            "id": "DEV04",
+            "token_hash": "02b1defbd32e5d7e4ef03316943b231be501cd7837102c484c3294d6157ff7e2",
+            "input": 76,
+            "n": 48,
+            "at": 0
+          },
+          {
+            "id": "DEV05",
+            "token_hash": "d7cc59eb6d2c62c5039f015079ace5f69cd922f8e683a529d9b98ec6f2329c1c",
+            "input": 155,
+            "n": 48,
+            "at": 0
+          },
+          {
+            "id": "DEV06",
+            "token_hash": "6903e7213f2fd5bac2a2505496df21d1bac08ee9baaaa98661666a99ed053bf5",
+            "input": 81,
+            "n": 48,
+            "at": 0
+          },
+          {
+            "id": "DEV07",
+            "token_hash": "b8cfda6bc5f726e203edcc8fd80ca072e9447d9507b82417455a6b6b39d4cb81",
+            "input": 76,
+            "n": 48,
+            "at": 0
+          },
+          {
+            "id": "DEV08",
+            "token_hash": "d41fdf2daf2342a09020897f4a154832bc9d4007be8a9e2b2569ec50ca81a9c3",
+            "input": 82,
+            "n": 48,
+            "at": 0
+          },
+          {
+            "id": "DEV09",
+            "token_hash": "9367a4a45cf3556f16dfb511073f25fe72bf9ffda493d77e84e310c65a3ed805",
+            "input": 111,
+            "n": 48,
+            "at": 0
+          },
+          {
+            "id": "DEV10",
+            "token_hash": "7a0b87e27b674461bf5cf9f7323aeec0e73b7ae5af0cdeed58468b4b8895d351",
+            "input": 83,
+            "n": 48,
+            "at": 0
+          },
+          {
+            "id": "DEV11",
+            "token_hash": "d34ba66929ee113522517c98059b55475183438ed489a9431ebc99c41198bd56",
+            "input": 149,
+            "n": 48,
+            "at": 0
+          },
+          {
+            "id": "DEV12",
+            "token_hash": "09556ce18a0b03d4d77ca9743472d53e4f6b8d7860230baadaf064204c03310f",
+            "input": 82,
+            "n": 48,
+            "at": 0
+          },
+          {
+            "id": "DEV13",
+            "token_hash": "faf54ca1ab17f8b767ce9db43553ee5cba70f0091389bbbdd43dc4d13649e457",
+            "input": 74,
+            "n": 48,
+            "at": 0
+          },
+          {
+            "id": "DEV14",
+            "token_hash": "dd17ad41133ca1893d00180a4b758260d6c468ebd0aa3ce06c61a754e4dd9211",
+            "input": 81,
+            "n": 48,
+            "at": 0
+          },
+          {
+            "id": "DEV15",
+            "token_hash": "4391e878808d6474cdb1f23735b18e643a6a13843be318ba99f6d13878d156a2",
+            "input": 90,
+            "n": 48,
+            "at": 0
+          }
+        ]
+      },
+      "mixed_c4": {
+        "concurrency": 4,
+        "repetition": 0,
+        "family": "mixed",
+        "requests": [
+          {
+            "id": "LOG00",
+            "token_hash": "aa88bdeb7ffd77bfd1637f61f61c691b2d7cb019845214aa4d8057d9eafddf19",
+            "input": 717,
+            "n": 8,
+            "at": 0
+          },
+          {
+            "id": "DEV01",
+            "token_hash": "41bd321291d12ae8e21e30bd0b4cfdfd6066bc945e89a4c2b13c6726e5114f9b",
+            "input": 154,
+            "n": 56,
+            "at": 0
+          },
+          {
+            "id": "DEV02",
+            "token_hash": "2b132cbc6ec18e7d6f04aa5f2bbefaedc15d45b4ae2c7644e13f2edf24b78378",
+            "input": 86,
+            "n": 24,
+            "at": 0
+          },
+          {
+            "id": "DEV03",
+            "token_hash": "7f5b4c16041af2e77ba9fd1276abc96889357718ad385c50c66dbec39dba23d6",
+            "input": 201,
+            "n": 40,
+            "at": 0
+          },
+          {
+            "id": "LOG01",
+            "token_hash": "d39cf45035f54a08013afbaf63a6f2b9342cf36af3035d304494a78020d12da4",
+            "input": 682,
+            "n": 8,
+            "at": 0
+          },
+          {
+            "id": "DEV05",
+            "token_hash": "d7cc59eb6d2c62c5039f015079ace5f69cd922f8e683a529d9b98ec6f2329c1c",
+            "input": 155,
+            "n": 56,
+            "at": 0
+          },
+          {
+            "id": "DEV06",
+            "token_hash": "6903e7213f2fd5bac2a2505496df21d1bac08ee9baaaa98661666a99ed053bf5",
+            "input": 81,
+            "n": 24,
+            "at": 0
+          },
+          {
+            "id": "DEV07",
+            "token_hash": "b8cfda6bc5f726e203edcc8fd80ca072e9447d9507b82417455a6b6b39d4cb81",
+            "input": 76,
+            "n": 40,
+            "at": 0
+          }
+        ]
+      },
+      "decode_c8": {
+        "concurrency": 8,
+        "repetition": 0,
+        "family": "decode",
+        "requests": [
+          {
+            "id": "DEV00",
+            "token_hash": "9397a9284f3690234d9564eb84124e2f3c4f1fd2a7612dda2cda42218c3f2d3e",
+            "input": 80,
+            "n": 48,
+            "at": 0
+          },
+          {
+            "id": "DEV01",
+            "token_hash": "41bd321291d12ae8e21e30bd0b4cfdfd6066bc945e89a4c2b13c6726e5114f9b",
+            "input": 154,
+            "n": 48,
+            "at": 0
+          },
+          {
+            "id": "DEV02",
+            "token_hash": "2b132cbc6ec18e7d6f04aa5f2bbefaedc15d45b4ae2c7644e13f2edf24b78378",
+            "input": 86,
+            "n": 48,
+            "at": 0
+          },
+          {
+            "id": "DEV03",
+            "token_hash": "7f5b4c16041af2e77ba9fd1276abc96889357718ad385c50c66dbec39dba23d6",
+            "input": 201,
+            "n": 48,
+            "at": 0
+          },
+          {
+            "id": "DEV04",
+            "token_hash": "02b1defbd32e5d7e4ef03316943b231be501cd7837102c484c3294d6157ff7e2",
+            "input": 76,
+            "n": 48,
+            "at": 0
+          },
+          {
+            "id": "DEV05",
+            "token_hash": "d7cc59eb6d2c62c5039f015079ace5f69cd922f8e683a529d9b98ec6f2329c1c",
+            "input": 155,
+            "n": 48,
+            "at": 0
+          },
+          {
+            "id": "DEV06",
+            "token_hash": "6903e7213f2fd5bac2a2505496df21d1bac08ee9baaaa98661666a99ed053bf5",
+            "input": 81,
+            "n": 48,
+            "at": 0
+          },
+          {
+            "id": "DEV07",
+            "token_hash": "b8cfda6bc5f726e203edcc8fd80ca072e9447d9507b82417455a6b6b39d4cb81",
+            "input": 76,
+            "n": 48,
+            "at": 0
+          },
+          {
+            "id": "DEV08",
+            "token_hash": "d41fdf2daf2342a09020897f4a154832bc9d4007be8a9e2b2569ec50ca81a9c3",
+            "input": 82,
+            "n": 48,
+            "at": 0
+          },
+          {
+            "id": "DEV09",
+            "token_hash": "9367a4a45cf3556f16dfb511073f25fe72bf9ffda493d77e84e310c65a3ed805",
+            "input": 111,
+            "n": 48,
+            "at": 0
+          },
+          {
+            "id": "DEV10",
+            "token_hash": "7a0b87e27b674461bf5cf9f7323aeec0e73b7ae5af0cdeed58468b4b8895d351",
+            "input": 83,
+            "n": 48,
+            "at": 0
+          },
+          {
+            "id": "DEV11",
+            "token_hash": "d34ba66929ee113522517c98059b55475183438ed489a9431ebc99c41198bd56",
+            "input": 149,
+            "n": 48,
+            "at": 0
+          },
+          {
+            "id": "DEV12",
+            "token_hash": "09556ce18a0b03d4d77ca9743472d53e4f6b8d7860230baadaf064204c03310f",
+            "input": 82,
+            "n": 48,
+            "at": 0
+          },
+          {
+            "id": "DEV13",
+            "token_hash": "faf54ca1ab17f8b767ce9db43553ee5cba70f0091389bbbdd43dc4d13649e457",
+            "input": 74,
+            "n": 48,
+            "at": 0
+          },
+          {
+            "id": "DEV14",
+            "token_hash": "dd17ad41133ca1893d00180a4b758260d6c468ebd0aa3ce06c61a754e4dd9211",
+            "input": 81,
+            "n": 48,
+            "at": 0
+          },
+          {
+            "id": "DEV15",
+            "token_hash": "4391e878808d6474cdb1f23735b18e643a6a13843be318ba99f6d13878d156a2",
+            "input": 90,
+            "n": 48,
+            "at": 0
+          }
+        ]
+      },
+      "mixed_c6": {
+        "concurrency": 6,
+        "repetition": 0,
+        "family": "mixed",
+        "requests": [
+          {
+            "id": "LOG00",
+            "token_hash": "aa88bdeb7ffd77bfd1637f61f61c691b2d7cb019845214aa4d8057d9eafddf19",
+            "input": 717,
+            "n": 8,
+            "at": 0
+          },
+          {
+            "id": "DEV01",
+            "token_hash": "41bd321291d12ae8e21e30bd0b4cfdfd6066bc945e89a4c2b13c6726e5114f9b",
+            "input": 154,
+            "n": 56,
+            "at": 0
+          },
+          {
+            "id": "DEV02",
+            "token_hash": "2b132cbc6ec18e7d6f04aa5f2bbefaedc15d45b4ae2c7644e13f2edf24b78378",
+            "input": 86,
+            "n": 24,
+            "at": 0
+          },
+          {
+            "id": "DEV03",
+            "token_hash": "7f5b4c16041af2e77ba9fd1276abc96889357718ad385c50c66dbec39dba23d6",
+            "input": 201,
+            "n": 40,
+            "at": 0
+          },
+          {
+            "id": "LOG01",
+            "token_hash": "d39cf45035f54a08013afbaf63a6f2b9342cf36af3035d304494a78020d12da4",
+            "input": 682,
+            "n": 8,
+            "at": 0
+          },
+          {
+            "id": "DEV05",
+            "token_hash": "d7cc59eb6d2c62c5039f015079ace5f69cd922f8e683a529d9b98ec6f2329c1c",
+            "input": 155,
+            "n": 56,
+            "at": 0
+          },
+          {
+            "id": "DEV06",
+            "token_hash": "6903e7213f2fd5bac2a2505496df21d1bac08ee9baaaa98661666a99ed053bf5",
+            "input": 81,
+            "n": 24,
+            "at": 0
+          },
+          {
+            "id": "DEV07",
+            "token_hash": "b8cfda6bc5f726e203edcc8fd80ca072e9447d9507b82417455a6b6b39d4cb81",
+            "input": 76,
+            "n": 40,
+            "at": 0
+          },
+          {
+            "id": "LOG02",
+            "token_hash": "ae8815f8bc793058ef53b13eb5dce3f6b1c022b346248ea214e3c97b6d5b7be7",
+            "input": 680,
+            "n": 8,
+            "at": 0
+          },
+          {
+            "id": "DEV09",
+            "token_hash": "9367a4a45cf3556f16dfb511073f25fe72bf9ffda493d77e84e310c65a3ed805",
+            "input": 111,
+            "n": 56,
+            "at": 0
+          },
+          {
+            "id": "DEV10",
+            "token_hash": "7a0b87e27b674461bf5cf9f7323aeec0e73b7ae5af0cdeed58468b4b8895d351",
+            "input": 83,
+            "n": 24,
+            "at": 0
+          },
+          {
+            "id": "DEV11",
+            "token_hash": "d34ba66929ee113522517c98059b55475183438ed489a9431ebc99c41198bd56",
+            "input": 149,
+            "n": 40,
+            "at": 0
+          }
+        ]
+      },
+      "mixed_c16": {
+        "concurrency": 16,
+        "repetition": 0,
+        "family": "mixed",
+        "requests": [
+          {
+            "id": "LOG00",
+            "token_hash": "aa88bdeb7ffd77bfd1637f61f61c691b2d7cb019845214aa4d8057d9eafddf19",
+            "input": 717,
+            "n": 8,
+            "at": 0
+          },
+          {
+            "id": "DEV01",
+            "token_hash": "41bd321291d12ae8e21e30bd0b4cfdfd6066bc945e89a4c2b13c6726e5114f9b",
+            "input": 154,
+            "n": 56,
+            "at": 0
+          },
+          {
+            "id": "DEV02",
+            "token_hash": "2b132cbc6ec18e7d6f04aa5f2bbefaedc15d45b4ae2c7644e13f2edf24b78378",
+            "input": 86,
+            "n": 24,
+            "at": 0
+          },
+          {
+            "id": "DEV03",
+            "token_hash": "7f5b4c16041af2e77ba9fd1276abc96889357718ad385c50c66dbec39dba23d6",
+            "input": 201,
+            "n": 40,
+            "at": 0
+          },
+          {
+            "id": "LOG01",
+            "token_hash": "d39cf45035f54a08013afbaf63a6f2b9342cf36af3035d304494a78020d12da4",
+            "input": 682,
+            "n": 8,
+            "at": 0
+          },
+          {
+            "id": "DEV05",
+            "token_hash": "d7cc59eb6d2c62c5039f015079ace5f69cd922f8e683a529d9b98ec6f2329c1c",
+            "input": 155,
+            "n": 56,
+            "at": 0
+          },
+          {
+            "id": "DEV06",
+            "token_hash": "6903e7213f2fd5bac2a2505496df21d1bac08ee9baaaa98661666a99ed053bf5",
+            "input": 81,
+            "n": 24,
+            "at": 0
+          },
+          {
+            "id": "DEV07",
+            "token_hash": "b8cfda6bc5f726e203edcc8fd80ca072e9447d9507b82417455a6b6b39d4cb81",
+            "input": 76,
+            "n": 40,
+            "at": 0
+          },
+          {
+            "id": "LOG02",
+            "token_hash": "ae8815f8bc793058ef53b13eb5dce3f6b1c022b346248ea214e3c97b6d5b7be7",
+            "input": 680,
+            "n": 8,
+            "at": 0
+          },
+          {
+            "id": "DEV09",
+            "token_hash": "9367a4a45cf3556f16dfb511073f25fe72bf9ffda493d77e84e310c65a3ed805",
+            "input": 111,
+            "n": 56,
+            "at": 0
+          },
+          {
+            "id": "DEV10",
+            "token_hash": "7a0b87e27b674461bf5cf9f7323aeec0e73b7ae5af0cdeed58468b4b8895d351",
+            "input": 83,
+            "n": 24,
+            "at": 0
+          },
+          {
+            "id": "DEV11",
+            "token_hash": "d34ba66929ee113522517c98059b55475183438ed489a9431ebc99c41198bd56",
+            "input": 149,
+            "n": 40,
+            "at": 0
+          },
+          {
+            "id": "LOG03",
+            "token_hash": "77e57d80c1980fe8251954eac7b0408e2c33aaaa1b524bcecd7b3fdc031c3701",
+            "input": 651,
+            "n": 8,
+            "at": 0
+          },
+          {
+            "id": "DEV13",
+            "token_hash": "faf54ca1ab17f8b767ce9db43553ee5cba70f0091389bbbdd43dc4d13649e457",
+            "input": 74,
+            "n": 56,
+            "at": 0
+          },
+          {
+            "id": "DEV14",
+            "token_hash": "dd17ad41133ca1893d00180a4b758260d6c468ebd0aa3ce06c61a754e4dd9211",
+            "input": 81,
+            "n": 24,
+            "at": 0
+          },
+          {
+            "id": "DEV15",
+            "token_hash": "4391e878808d6474cdb1f23735b18e643a6a13843be318ba99f6d13878d156a2",
+            "input": 90,
+            "n": 40,
+            "at": 0
+          }
+        ]
+      },
+      "prefill_c1": {
+        "concurrency": 1,
+        "repetition": 0,
+        "family": "prefill",
+        "requests": [
+          {
+            "id": "LOG00",
+            "token_hash": "aa88bdeb7ffd77bfd1637f61f61c691b2d7cb019845214aa4d8057d9eafddf19",
+            "input": 717,
+            "n": 8,
+            "at": 0
+          },
+          {
+            "id": "LOG01",
+            "token_hash": "d39cf45035f54a08013afbaf63a6f2b9342cf36af3035d304494a78020d12da4",
+            "input": 682,
+            "n": 8,
+            "at": 0
+          }
+        ]
+      },
+      "mixed_c8": {
+        "concurrency": 8,
+        "repetition": 0,
+        "family": "mixed",
+        "requests": [
+          {
+            "id": "LOG00",
+            "token_hash": "aa88bdeb7ffd77bfd1637f61f61c691b2d7cb019845214aa4d8057d9eafddf19",
+            "input": 717,
+            "n": 8,
+            "at": 0
+          },
+          {
+            "id": "DEV01",
+            "token_hash": "41bd321291d12ae8e21e30bd0b4cfdfd6066bc945e89a4c2b13c6726e5114f9b",
+            "input": 154,
+            "n": 56,
+            "at": 0
+          },
+          {
+            "id": "DEV02",
+            "token_hash": "2b132cbc6ec18e7d6f04aa5f2bbefaedc15d45b4ae2c7644e13f2edf24b78378",
+            "input": 86,
+            "n": 24,
+            "at": 0
+          },
+          {
+            "id": "DEV03",
+            "token_hash": "7f5b4c16041af2e77ba9fd1276abc96889357718ad385c50c66dbec39dba23d6",
+            "input": 201,
+            "n": 40,
+            "at": 0
+          },
+          {
+            "id": "LOG01",
+            "token_hash": "d39cf45035f54a08013afbaf63a6f2b9342cf36af3035d304494a78020d12da4",
+            "input": 682,
+            "n": 8,
+            "at": 0
+          },
+          {
+            "id": "DEV05",
+            "token_hash": "d7cc59eb6d2c62c5039f015079ace5f69cd922f8e683a529d9b98ec6f2329c1c",
+            "input": 155,
+            "n": 56,
+            "at": 0
+          },
+          {
+            "id": "DEV06",
+            "token_hash": "6903e7213f2fd5bac2a2505496df21d1bac08ee9baaaa98661666a99ed053bf5",
+            "input": 81,
+            "n": 24,
+            "at": 0
+          },
+          {
+            "id": "DEV07",
+            "token_hash": "b8cfda6bc5f726e203edcc8fd80ca072e9447d9507b82417455a6b6b39d4cb81",
+            "input": 76,
+            "n": 40,
+            "at": 0
+          },
+          {
+            "id": "LOG02",
+            "token_hash": "ae8815f8bc793058ef53b13eb5dce3f6b1c022b346248ea214e3c97b6d5b7be7",
+            "input": 680,
+            "n": 8,
+            "at": 0
+          },
+          {
+            "id": "DEV09",
+            "token_hash": "9367a4a45cf3556f16dfb511073f25fe72bf9ffda493d77e84e310c65a3ed805",
+            "input": 111,
+            "n": 56,
+            "at": 0
+          },
+          {
+            "id": "DEV10",
+            "token_hash": "7a0b87e27b674461bf5cf9f7323aeec0e73b7ae5af0cdeed58468b4b8895d351",
+            "input": 83,
+            "n": 24,
+            "at": 0
+          },
+          {
+            "id": "DEV11",
+            "token_hash": "d34ba66929ee113522517c98059b55475183438ed489a9431ebc99c41198bd56",
+            "input": 149,
+            "n": 40,
+            "at": 0
+          },
+          {
+            "id": "LOG03",
+            "token_hash": "77e57d80c1980fe8251954eac7b0408e2c33aaaa1b524bcecd7b3fdc031c3701",
+            "input": 651,
+            "n": 8,
+            "at": 0
+          },
+          {
+            "id": "DEV13",
+            "token_hash": "faf54ca1ab17f8b767ce9db43553ee5cba70f0091389bbbdd43dc4d13649e457",
+            "input": 74,
+            "n": 56,
+            "at": 0
+          },
+          {
+            "id": "DEV14",
+            "token_hash": "dd17ad41133ca1893d00180a4b758260d6c468ebd0aa3ce06c61a754e4dd9211",
+            "input": 81,
+            "n": 24,
+            "at": 0
+          },
+          {
+            "id": "DEV15",
+            "token_hash": "4391e878808d6474cdb1f23735b18e643a6a13843be318ba99f6d13878d156a2",
+            "input": 90,
+            "n": 40,
+            "at": 0
+          }
+        ]
+      },
+      "staggered_c6": {
+        "concurrency": 6,
+        "repetition": 0,
+        "family": "staggered",
+        "requests": [
+          {
+            "id": "DEV00",
+            "token_hash": "9397a9284f3690234d9564eb84124e2f3c4f1fd2a7612dda2cda42218c3f2d3e",
+            "input": 80,
+            "n": 44,
+            "at": 0
+          },
+          {
+            "id": "DEV01",
+            "token_hash": "41bd321291d12ae8e21e30bd0b4cfdfd6066bc945e89a4c2b13c6726e5114f9b",
+            "input": 154,
+            "n": 16,
+            "at": 0.069
+          },
+          {
+            "id": "DEV02",
+            "token_hash": "2b132cbc6ec18e7d6f04aa5f2bbefaedc15d45b4ae2c7644e13f2edf24b78378",
+            "input": 86,
+            "n": 32,
+            "at": 0.09
+          },
+          {
+            "id": "DEV03",
+            "token_hash": "7f5b4c16041af2e77ba9fd1276abc96889357718ad385c50c66dbec39dba23d6",
+            "input": 201,
+            "n": 56,
+            "at": 0.188
+          },
+          {
+            "id": "DEV04",
+            "token_hash": "02b1defbd32e5d7e4ef03316943b231be501cd7837102c484c3294d6157ff7e2",
+            "input": 76,
+            "n": 44,
+            "at": 0.221
+          },
+          {
+            "id": "DEV05",
+            "token_hash": "d7cc59eb6d2c62c5039f015079ace5f69cd922f8e683a529d9b98ec6f2329c1c",
+            "input": 155,
+            "n": 16,
+            "at": 0.29
+          },
+          {
+            "id": "DEV06",
+            "token_hash": "6903e7213f2fd5bac2a2505496df21d1bac08ee9baaaa98661666a99ed053bf5",
+            "input": 81,
+            "n": 32,
+            "at": 0.311
+          },
+          {
+            "id": "DEV07",
+            "token_hash": "b8cfda6bc5f726e203edcc8fd80ca072e9447d9507b82417455a6b6b39d4cb81",
+            "input": 76,
+            "n": 56,
+            "at": 0.409
+          },
+          {
+            "id": "DEV08",
+            "token_hash": "d41fdf2daf2342a09020897f4a154832bc9d4007be8a9e2b2569ec50ca81a9c3",
+            "input": 82,
+            "n": 44,
+            "at": 0.442
+          },
+          {
+            "id": "DEV09",
+            "token_hash": "9367a4a45cf3556f16dfb511073f25fe72bf9ffda493d77e84e310c65a3ed805",
+            "input": 111,
+            "n": 16,
+            "at": 0.511
+          },
+          {
+            "id": "DEV10",
+            "token_hash": "7a0b87e27b674461bf5cf9f7323aeec0e73b7ae5af0cdeed58468b4b8895d351",
+            "input": 83,
+            "n": 32,
+            "at": 0.532
+          },
+          {
+            "id": "DEV11",
+            "token_hash": "d34ba66929ee113522517c98059b55475183438ed489a9431ebc99c41198bd56",
+            "input": 149,
+            "n": 56,
+            "at": 0.63
+          }
+        ]
+      },
+      "prefill_c16": {
+        "concurrency": 16,
+        "repetition": 0,
+        "family": "prefill",
+        "requests": [
+          {
+            "id": "LOG00",
+            "token_hash": "aa88bdeb7ffd77bfd1637f61f61c691b2d7cb019845214aa4d8057d9eafddf19",
+            "input": 717,
+            "n": 8,
+            "at": 0
+          },
+          {
+            "id": "LOG01",
+            "token_hash": "d39cf45035f54a08013afbaf63a6f2b9342cf36af3035d304494a78020d12da4",
+            "input": 682,
+            "n": 8,
+            "at": 0
+          },
+          {
+            "id": "LOG02",
+            "token_hash": "ae8815f8bc793058ef53b13eb5dce3f6b1c022b346248ea214e3c97b6d5b7be7",
+            "input": 680,
+            "n": 8,
+            "at": 0
+          },
+          {
+            "id": "LOG03",
+            "token_hash": "77e57d80c1980fe8251954eac7b0408e2c33aaaa1b524bcecd7b3fdc031c3701",
+            "input": 651,
+            "n": 8,
+            "at": 0
+          },
+          {
+            "id": "LOG04",
+            "token_hash": "53bb4b810107701fa07cad913ff63c5a6886771c95774bb099231584e6fd5c7f",
+            "input": 704,
+            "n": 8,
+            "at": 0
+          },
+          {
+            "id": "LOG05",
+            "token_hash": "f6ed47fbda492132c942265af051d362ee43fae62b1f786214a6fb851caeb551",
+            "input": 679,
+            "n": 8,
+            "at": 0
+          },
+          {
+            "id": "LOG06",
+            "token_hash": "594500ac809a652045c19f61b15fa522ee1af726dcdd39d16e0fea7f1a6c2a24",
+            "input": 680,
+            "n": 8,
+            "at": 0
+          },
+          {
+            "id": "LOG07",
+            "token_hash": "8135fef93718a2ac6edbe7fd3372d1bf8c69fbef5568defcfddc22bbc9e36ef1",
+            "input": 681,
+            "n": 8,
+            "at": 0
+          },
+          {
+            "id": "LOG08",
+            "token_hash": "c8890f4fa373a25b91ea3cc790b55bf2181ad36a932fad5aad3545c417b05c06",
+            "input": 662,
+            "n": 8,
+            "at": 0
+          },
+          {
+            "id": "LOG09",
+            "token_hash": "d29abf781ff2dc14caa5f7ecdaf600114e033a3ea5b05aa7f0481c86d67f7f0d",
+            "input": 694,
+            "n": 8,
+            "at": 0
+          },
+          {
+            "id": "LOG10",
+            "token_hash": "ed4c225d844d69e8b1ae3d2356b08b4dd5976bc2b70238397fd51407f3340dd5",
+            "input": 660,
+            "n": 8,
+            "at": 0
+          },
+          {
+            "id": "LOG11",
+            "token_hash": "cb20f6c8a789208d1abe749c0b1379e3d1d24f0f43fd3c9f6269c4a435d824a1",
+            "input": 654,
+            "n": 8,
+            "at": 0
+          },
+          {
+            "id": "LOG12",
+            "token_hash": "db565dcdf5853e1fd5d1d76518be1026de5d61ec9b7d383dc20be43829d3833b",
+            "input": 673,
+            "n": 8,
+            "at": 0
+          },
+          {
+            "id": "LOG13",
+            "token_hash": "b2d48d6fda0c8a186f5a4d84f228224ee0cb9b5a2d9ebdb00d6f4ba496e008eb",
+            "input": 659,
+            "n": 8,
+            "at": 0
+          },
+          {
+            "id": "LOG14",
+            "token_hash": "fffb830d517796a5ef4340b601fc1cf7c65d668d35369705afdca3cb2e266daa",
+            "input": 661,
+            "n": 8,
+            "at": 0
+          },
+          {
+            "id": "LOG15",
+            "token_hash": "e184d05ab01723127c7f90d4debc3d87cf5ac2583ff3aecedbbf6427661c573e",
+            "input": 679,
+            "n": 8,
+            "at": 0
+          }
+        ]
+      }
+    }
+  },
+  "arms": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E"
+  ],
+  "deployments": [
+    {
+      "arm": "A",
+      "variant": "A",
+      "reps": [
+        0
+      ]
+    },
+    {
+      "arm": "B",
+      "variant": "B",
+      "reps": [
+        0
+      ]
+    },
+    {
+      "arm": "C",
+      "variant": "C",
+      "reps": [
+        0
+      ]
+    },
+    {
+      "arm": "D",
+      "variant": "D",
+      "reps": [
+        0
+      ]
+    },
+    {
+      "arm": "E",
+      "variant": "E",
+      "reps": [
+        0
+      ]
+    },
+    {
+      "arm": "A",
+      "variant": "noise",
+      "reps": [
+        0
+      ]
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+arm,request,natural_differences,first_position,forced_prefix,final_stage,same_prefix,original_auto,original_variant,forced_auto,forced_variant,tokens_equal,max_logprob_delta
+B,CHK01,6,3,2,prefill,True,3165,10724,3165,3165,True,0.05588674545288086
+B,CHK01,6,3,1,decode,True,3165,10724,3165,3165,True,0.06642895936965942
+C,CHK01,6,3,2,prefill,True,3165,10724,3165,3165,True,0.05588674545288086
+C,CHK01,6,3,1,decode,True,3165,10724,3165,3165,True,0.06642895936965942
+D,CHK01,6,3,2,prefill,True,3165,10724,3165,3165,True,0.05588674545288086
+D,CHK01,6,3,1,decode,True,3165,10724,3165,3165,True,0.06642895936965942
+E,CHK01,6,3,2,prefill,True,3165,10724,3165,3165,True,0.05588674545288086
+E,CHK01,6,3,1,decode,True,3165,10724,3165,3165,True,0.06642895936965942

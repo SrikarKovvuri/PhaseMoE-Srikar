@@ -1,0 +1,22 @@
+{
+  "primary": "D",
+  "secondary": "E",
+  "development_scores": {
+    "A": 1.0,
+    "B": 0.9765297036661603,
+    "C": 0.9794224894561269,
+    "D": 0.9953232667273475,
+    "E": 0.9958860169461261,
+    "noise": 0.9843538995256461
+  },
+  "evidence": "edb07de62e527de08eb2d7a26a46d353f4423ab20065c8fa8348dbca48706571",
+  "stock_noise": 0.9843538995256461,
+  "exact": {
+    "A": true,
+    "B": false,
+    "C": false,
+    "D": false,
+    "E": false,
+    "noise": true
+  }
+}

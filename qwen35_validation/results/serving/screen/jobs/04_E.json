@@ -1,0 +1,10 @@
+{
+  "arm": "E",
+  "variant": "E",
+  "reps": [
+    0
+  ],
+  "diagnostic": false,
+  "probe": true,
+  "name": "04_E"
+}
