@@ -11,6 +11,31 @@ This audit pins [vLLM main at 349acd67](https://github.com/vllm-project/vllm/com
 5. Both projections reuse that assignment. `invoke_fused_moe_triton_kernel` launches `fused_moe_kernel`. FC1 gathers each slot's token and computes both gate and up projections. Its BF16 output is logically `[T,8,2048]`. SiLU and multiplication produce BF16 `[8T,1024]`. FC2 reads these slot activations, computes 2,048 features and applies the selected routing weight before its BF16 slot store. `moe_sum` reduces the eight rows into `Y[T,2048]`. The factory reuses workspace views where lifetimes permit. Public `fused_experts` has its own allocation path and needs separate timing. [Modular FC1, activation, FC2 and reduction](https://github.com/vllm-project/vllm/blob/349acd674cd14ca3e41774ebf9e6b134bb35bd07/vllm/model_executor/layers/fused_moe/experts/triton_moe.py#L317-L822) · [Addressing and masks](https://github.com/vllm-project/vllm/blob/349acd674cd14ca3e41774ebf9e6b134bb35bd07/vllm/model_executor/layers/fused_moe/fused_moe.py#L432-L512) · [Native reduction](https://github.com/vllm-project/vllm/blob/349acd674cd14ca3e41774ebf9e6b134bb35bd07/csrc/moe/moe_align_sum_kernels.cu#L787-L906).
 6. CUDA Graphs replay device-resident IDs and counters at fixed addresses. The launch grid is derived from shape/capacity; excess CTAs can return after reading the device count. A serving scheduler can round up the live token count, and upstream can supply a padding mask. A specialization accepting preselected IDs must respect sentinel and replay semantics or delegate to the existing path. Numerical validation needs changed inputs, ordered slot IDs, weights, complete outputs and stale-buffer checks. [Top-k padding contract](https://github.com/vllm-project/vllm/blob/349acd674cd14ca3e41774ebf9e6b134bb35bd07/vllm/model_executor/layers/fused_moe/router/fused_topk_router.py#L20-L36) · [Modular padding and EP handling](https://github.com/vllm-project/vllm/blob/349acd674cd14ca3e41774ebf9e6b134bb35bd07/vllm/model_executor/layers/fused_moe/experts/triton_moe.py#L410-L459).
 
+### GPU kernels and device buffers
+
+The gate, selection, alignment, expert, activation and reduction operations each launch a kernel on the native grouped path. Labels on the arrows describe live device buffers. Stock direct execution replaces alignment with an int32 scalar fill and uses the flattened IDs as tile owners. All grouped variants feed the same two expert kernels.
+
+```mermaid
+flowchart TD
+    X["BF16 hidden states T × 2048"] --> P["Native gate projection"]
+    P -->|"BF16 logits T × 64"| S["Native softmax and ordered top-8"]
+    S -->|"int32 expert IDs, FP32 probabilities T × 8"| A["A: Native CUDA alignment"]
+    S -->|"Same selected IDs"| B["B or guarded branch: standalone writer"]
+    X --> D["D: gate projection, ordered top-8 and schedule in one CTA"]
+    A --> M["Grouped schedule: sorted slot indices, tile owners, padded row count"]
+    B --> M
+    D --> M
+    M --> F["FC1: grouped gate and up projections"]
+    X --> F
+    F -->|"BF16 slot output 8T × 2048"| V["SiLU and multiply"]
+    V -->|"BF16 slot activations 8T × 1024"| G["FC2: grouped down projection and probability scale"]
+    M --> G
+    S -->|"Native slot probabilities"| G
+    D -->|"Custom slot probabilities"| G
+    G -->|"BF16 slot outputs T × 8 × 2048"| R["Reduce eight assignments per token"]
+    R --> Y["BF16 output T × 2048"]
+```
+
 ### Expected dispatch before profiling
 
 | Executed T | Stock expert assignment for the 4060 | Alignment work |
@@ -48,3 +73,5 @@ The related PR search on December 13 used repository-scoped queries for `moe_ali
 - GPT-OSS sparse-top-k metadata reuse and faster 3.8 construction have merged. The DeepEP-v2 globalize kernel and the DeepSeek front are also in main. [GPT-OSS reuse](https://github.com/vllm-project/vllm/pull/45457) · [3.8 fast path](https://github.com/vllm-project/vllm/pull/58897) · [DeepEP](https://github.com/vllm-project/vllm/pull/53911) · [DeepSeek](https://github.com/vllm-project/vllm/pull/61868).
 
 A practical contribution would need to improve the selected ordinary BF16 path over these relevant controls, preserve the native readers and numerical gates, and identify a guard with a useful activation frequency. This source audit establishes the controls and compatibility boundaries. Durations and executed symbols require the local pinned-runtime traces.
+
+The isolated [third-party PR snapshot](../04_upstream_reuse/pr-72289.patch) preserves the original diff hunk context for the [local matched-source comparator](../04_upstream_reuse/compare_stride.py). Author `djsaunde` changed one CUDA source file (+15/−9) at head `c1c9972722b45f7a84a682c4f187bc0ad87b678a`, against PR base `926d5b192cb02c7aa6d46535c6791408bf7fca71`. The fill/scan/scatter loops index a histogram row at `num_experts | 1` words of stride, and both the ordinary and LoRA launch sites allocate the corresponding dynamic shared memory. For E=64, that adds 260 bytes to the ordinary CTA. The author used H100 80 GB HBM3, CUDA 12.6, 100 warmups and 300 samples, and reported 4,132 versus 168 shared-memory bank conflicts on the isolated 512-assignment workload. These counts describe the author's run. The PhaseMoE stock runtime uses its pristine source. [Original changes and authorship](https://github.com/vllm-project/vllm/pull/72289/files/c1c9972722b45f7a84a682c4f187bc0ad87b678a).
