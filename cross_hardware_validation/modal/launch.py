@@ -2,6 +2,7 @@
 
 import argparse
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -17,6 +18,11 @@ PIN = "349acd674cd14ca3e41774ebf9e6b134bb35bd07"
 WHEEL = "vllm-0.35.0rc1.dev914%2Bg349acd674-cp311-abi3-manylinux_2_28_x86_64.whl"
 SHA = "bd2e6ab7883510a555e07feaaae86c6d2fb2d7587ed47b84208e655f11776610"
 PROJECT = "phasemoe-2-349acd6"
+SUFFIX = os.environ.get("PHASEMOE_REPLICATION", "")
+if SUFFIX:
+    if not re.fullmatch(r"[a-z0-9-]{1,16}", SUFFIX):
+        raise ValueError("Choose a 1-16 character lowercase replication suffix")
+    PROJECT += "-" + SUFFIX
 STAGES = {
     "prepare": 720,
     "l40s_kernel": 720,
@@ -308,6 +314,14 @@ def main():
             runtime()
             return
         ledger = Ledger()
+        marker = ledger.path.with_name("campaign.txt")
+        if marker.exists():
+            if marker.read_text().strip() != PROJECT:
+                raise RuntimeError("Cannot resume with a different set of Modal volumes")
+        elif SUFFIX:
+            if ledger.entries:
+                raise RuntimeError("Use an empty results directory for a separate replication")
+            marker.write_text(PROJECT + "\n", encoding="utf8")
         for stage in STAGES if args.stage == "all" else [args.stage]:
             done = {r["stage"] for r in ledger.entries if r["status"] == "complete"}
             if stage in done:
