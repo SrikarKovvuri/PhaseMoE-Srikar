@@ -256,12 +256,14 @@ def plots(rows, grid, folder):
             color=COLORS[a],
         )
     axes[0].axhline(1, color=COLORS["A"], linestyle="--")
-    axes[0].set_title("Complete Qwen sublayer relative to automatic vLLM", loc="left")
+    axes[0].set_title("First decode step · complete sublayer vs automatic vLLM", loc="left")
     axes[0].set_ylabel("Speedup (×)")
     axes[0].legend(ncol=4, frameon=False)
     axes[1].set_title("Direct and grouped latency across the native dispatch boundary", loc="left")
     axes[1].plot(x, [r["N_event"] for r in grid], "--", color=COLORS["A"], label="Unchanged Triton")
     axes[1].set(yscale="log", ylabel="GPU µs, log scale", xlabel="Executed tokens (T)")
+    ticks = [60, 100, 150, 200, 300, 500, 800]
+    axes[1].set_yticks(ticks, [str(t) for t in ticks])
     axes[1].legend(frameon=False)
     for ax in axes:
         ax.set_xticks(x, [r["t"] for r in grid])
@@ -291,6 +293,107 @@ def plots(rows, grid, folder):
     plt.close(fig)
 
 
+def supplements(out, folder):
+    import matplotlib.pyplot as plt
+
+    def records(name):
+        path = out / (name + ".csv")
+        if path.exists():
+            with path.open() as f:
+                return list(csv.DictReader(f))
+        return []
+
+    def ratio(r, ref, arm, clock="event"):
+        return float(r[ref + "_" + clock]) / float(r[arm + "_" + clock])
+
+    pairs = records("paired")
+    if any(r["split"] == "unseen" for r in pairs):
+        fig, axes = plt.subplots(1, 2, figsize=(10.8, 4.6), layout="constrained", sharey=True)
+        for ax, clock in zip(axes, ("event", "wall"), strict=True):
+            for side, tag in enumerate(("heldout", "unseen")):
+                for i, label in enumerate(("A/C", "A/D", "A/E", "D/E", "N/E")):
+                    ref, method = label.split("/")
+                    record = next(
+                        r
+                        for r in pairs
+                        if r["split"] == tag
+                        and r["clock"] == clock
+                        and r["baseline"] == ref
+                        and r["arm"] == method
+                    )
+                    y = 4 - i + (0.13 if not side else -0.13)
+                    color = ("#355797", "#007961")[side]
+                    x = float(record["ratio"])
+                    ax.plot(
+                        [float(record["min_group"]), float(record["max_group"])],
+                        [y, y],
+                        color=color,
+                        lw=2,
+                    )
+                    ax.scatter(
+                        x,
+                        y,
+                        color=color,
+                        s=38,
+                        marker="os"[side],
+                        label=("Held out · 5 groups", "Fresh · 4 groups")[side] if i == 0 else None,
+                    )
+            ax.axvline(1, color="#64748b", linestyle="--")
+            ax.axvline(1.05, color="#bbbbbb", linestyle=":")
+            ax.set_yticks(
+                range(5),
+                [
+                    "Triton / owner",
+                    "Builder / owner",
+                    "Auto / owner",
+                    "Auto / builder",
+                    "Auto / native",
+                ],
+            )
+            ax.set_xlabel("Speedup (×) · lines span request groups")
+            ax.set_title("GPU events" if clock == "event" else "Synchronized wall clock")
+            ax.spines[["right", "top"]].set_visible(False)
+        axes[0].legend(frameon=False, loc="upper right", fontsize=9)
+        fig.suptitle("T8 block replication with frozen choices", fontweight="bold")
+        fig.savefig(folder / "replication.png", dpi=160)
+        plt.close(fig)
+    later = records("late_scaling")
+    if later:
+        fig, axes = plt.subplots(2, 1, figsize=(10, 6.4), layout="constrained", sharex=True)
+        for source, name, color in zip(
+            (records("scaling"), later),
+            ("First step", "Step 64"),
+            ("#965900", "#12698a"),
+            strict=True,
+        ):
+            for ax, (ref, method) in zip(axes, (("Bm", "Cm"), ("A", "E")), strict=True):
+                eligible = [
+                    r
+                    for r in source
+                    if int(r["t"]) <= 16 and (method != "E" or int(r["t"]) in (2, 4, 8))
+                ]
+                ax.plot(
+                    [int(r["t"]) for r in eligible],
+                    [ratio(r, ref, method) for r in eligible],
+                    color=color,
+                    marker="o",
+                    label=name,
+                )
+        for ax in axes:
+            ax.grid(axis="y", alpha=0.2)
+            ax.axhline(1, color="#64748b", linestyle="--")
+            ax.axvline(8.5, color="#999999", linestyle=":")
+            ax.set_ylabel("GPU speedup (×)")
+            ax.spines[["right", "top"]].set_visible(False)
+        axes[0].set_title("Native grouped vs direct Triton · matched tiles", loc="left")
+        axes[0].legend(frameon=False)
+        axes[1].set_title("Implicit owner vs automatic vLLM · eligible shapes", loc="left")
+        axes[1].set_xticks([1, 2, 3, 4, 6, 7, 8, 9, 12, 16])
+        axes[1].set_xlabel("Executed tokens · native Triton groups from T9")
+        fig.savefig(folder / "decode_step.png", dpi=160)
+        plt.close(fig)
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--root", type=Path, default=BASE / "results/block")
@@ -300,6 +403,7 @@ def main():
     rows, grid = results(a.root, a.out)
     controls(a.root, a.out)
     plots(rows, grid, BASE / "plots")
+    supplements(a.out, BASE / "plots")
 
 
 if __name__ == "__main__":
