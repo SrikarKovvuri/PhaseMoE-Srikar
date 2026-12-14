@@ -46,6 +46,40 @@ def report_tables(processed, raw):
         result["meets_practical_target"] = result["groups_passing_both_clocks"] == 5
         primary.append(result)
     write(processed / "primary.csv", primary)
+    # Give every measured (layer, request group) one invocation in a fixed traffic mix.
+    # The per-layer 5/5 gate remains in primary.csv.
+    mixes = []
+    for (workload, t), cells in graph.groupby(["workload", "live_t"]):
+        es = cells[cells.clock == "event"]
+        ws = cells[cells.clock == "wall"]
+        same = latency[
+            (latency.workload == workload)
+            & (latency.live_t == t)
+            & (latency["mode"] == "graph")
+            & (latency.clock == "event")
+        ]
+        mixes.append(
+            dict(
+                workload=workload,
+                tokens=t,
+                depths=es.layer.nunique(),
+                cases=len(es),
+                stock_us=es.baseline_us.mean(),
+                standalone_us=same[same.arm == "tuned_B"].median_us.mean(),
+                integrated_us=same[same.arm == "D_parallel"].median_us.mean(),
+                best_us=es.candidate_us.mean(),
+                speedup=es.baseline_us.sum() / es.candidate_us.sum(),
+                wall_speedup=ws.baseline_us.sum() / ws.candidate_us.sum(),
+                saved_us=(es.baseline_us - es.candidate_us).mean(),
+                eligible=cells.eligible.all(),
+                depth_cells_passing=sum(
+                    row["meets_practical_target"]
+                    for row in primary
+                    if row["workload"] == workload and row["tokens"] == t
+                ),
+            )
+        )
+    write(processed / "fixed_mix.csv", mixes)
 
     # Thermal/power clocks are sampled once a second rather than attributed to any single kernel.
     telemetry = []

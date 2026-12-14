@@ -6,4 +6,16 @@ The fused projection loops over the BF16 2,048-component input, accumulates its 
 
 Preparation of the host-side switches is outside measured intervals. New intermediate tensors and device launches inside the model call are charged. The GPU graphs capture the actual device operations with the switch installed. Model-factory workspace allocation and expert GEMMs remain native. The trained workspaces and frozen geometry are held constant in fixed comparisons; the separate tuned comparisons use one development-selected configuration per whole method.
 
+## Measured incremental effect
+
+The table isolates source of savings at the stock expert tile geometry on the first fresh cohort. Each entry is the median across five held-out request groups of their paired graph-event differences in microseconds per routed block. A positive value means the second variant ran faster.
+
+| Eight-token decode layer | Native grouped E minus standalone B | Serial custom router C minus integrated D | Parallel custom router C minus integrated D |
+| ---: | ---: | ---: | ---: |
+| 0 | +33.3 | +6.1 | −0.5 |
+| 8 | +5.1 | 0.0 | −5.1 |
+| 15 | +3.6 | +1.0 | −1.5 |
+
+Both routing designs can eliminate the separate writer launch. Only the serial version saved time in the median group at two of these three depths. The parallel implementation gave back up to 5.1 µs in the median group. A launch-count reduction alone therefore did not justify replacing the native routing contract. Conditioning the conclusion on measured input overlap, clocks and complete-block results matters, particularly where the net effect is a few microseconds. See the main report for the separately registered heterogeneous cohort and the equal-budget tile comparison. [Complete primary trials](../results/raw/confirm.json.gz) · [Profiler attribution](../profiling/README.md).
+
 Compare B/C for router replacement, C/D for incremental writer fusion, E/B for the standalone algorithm, and the strongest unchanged A against the development-selected complete variant. Dividing A by D also includes any direct-to-grouped change on two-token inputs. The original T1 failure reproduced to the same probability delta of 0.0000067800283 on current main. [Raw timings and frozen choices](../results/raw) · [Exact T1 reproduction and adversarial checks](../correctness/router.md).

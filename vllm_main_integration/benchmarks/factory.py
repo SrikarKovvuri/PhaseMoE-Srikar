@@ -6,6 +6,9 @@ from pathlib import Path
 
 import torch
 
+# The process group outlives individual resident layers and polls its rendezvous file.
+_rank_store = None
+
 
 class ModelBlock:
     """Build the registered Transformers MoE factory on one rank, outside timing."""
@@ -35,10 +38,11 @@ class ModelBlock:
             if snapshot is not None
             else VllmConfig()
         )
-        self.rank_store = tempfile.TemporaryDirectory(prefix="phasemoe-local-rank-")
+        global _rank_store
         with set_current_vllm_config(self.cfg):
             if not torch.distributed.is_initialized():
-                store = Path(self.rank_store.name, "single-rank-init").as_uri()
+                _rank_store = tempfile.TemporaryDirectory(prefix="phasemoe-local-rank-")
+                store = Path(_rank_store.name, "single-rank-init").as_uri()
                 init_distributed_environment(1, 0, store, 0)
                 initialize_model_parallel(1, 1)
             if not is_workspace_manager_initialized():

@@ -84,6 +84,17 @@ def confirm_case(a, model, states, kind, layer, group, step, cfgs, live, shape=F
             "D_parallel",
             "E",
             "G_native",
+            "C",
+            "D",
+            "F",
+            "custom_native",
+            "free_schedule",
+            "free_select",
+            "free_all",
+            "policy",
+            "policy_group",
+            "policy_direct",
+            "direct",
         }
         specs = {name: value for name, value in specs.items() if name in keep}
     jobs, checks, builds = {}, {}, {}

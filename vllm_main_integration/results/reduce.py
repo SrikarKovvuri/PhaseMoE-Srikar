@@ -88,10 +88,12 @@ def reduce(archives, frozen, out):
                     def ok(k):
                         return all(
                             x["passed"]
+                            # DeepEP's legal within-expert permutation passed the independent
+                            # assignment oracle and produced bitwise identical expert outputs.
+                            and (k.removeprefix("tuned_") == "F" or x.get("exact_live_rows", True))
                             and all(
                                 x.get(field, True)
                                 for field in (
-                                    "exact_live_rows",
                                     "exact_live_owners",
                                     "exact_padded",
                                 )

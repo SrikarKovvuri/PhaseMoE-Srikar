@@ -277,7 +277,9 @@ def render(raw, processed, stages_path, dest):
     fig, axes = plt.subplots(1, 2, figsize=(10, 4.3), sharey=True, layout="constrained")
     fig.suptitle("Frozen candidate on fresh requests at each depth", weight="bold")
     v = P[(P.contrast == "strongest/frozen") & (P["mode"] == "graph") & (P.clock == "event")]
-    for ax, (prefix, title) in zip(axes, [("", "Templated prompts"), ("external_", "Varied prompts")]):
+    for ax, (prefix, title) in zip(
+        axes, [("", "Templated prompts"), ("external_", "Varied prompts")]
+    ):
         for k in ("decode", "prefill"):
             for t in (2, 8):
                 g = v[(v.workload == prefix + k) & (v.live_t == t)].groupby("layer").speedup

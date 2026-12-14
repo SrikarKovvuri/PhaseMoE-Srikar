@@ -82,7 +82,13 @@ V035="$RUN/v035-env/bin/python"
     vllm==0.35.0 flashinfer-python==0.7.6.post1 transformers==5.22.0
 "$V035" -m retest_vllm.baseline.run --old --snapshot "$BANK" --output "$RAW/replay_v035.json.gz"
 "$CAP" -m retest_vllm.baseline.report "$RAW/replay_v035.json.gz" --out "$RUN/v035-replay"
+"$V035" -m retest_vllm.01_direct_grouped.repeat --snapshot "$BANK" --out "$RAW/t2_v035.json.gz"
+"$V035" -m retest_vllm.baseline.run --layers 0 8 15 --snapshot "$BANK" --output "$RAW/t8_prior_v035.json.gz"
+"$CAP" -m vllm_main_integration.baseline.v035_replay.compare t2 "$RAW/t2_v035.json.gz" --out "$RUN/v035-replay"
+"$CAP" -m vllm_main_integration.baseline.v035_replay.compare t8 "$RAW/t8_prior_v035.json.gz" --out "$RUN/v035-replay"
 ```
+
+The two deeper-layer release replays read the original corpus under `retest_vllm/inputs` and its existing frozen configurations. The independent current-main study uses the newly captured states under `vllm_main_integration/baseline/inputs`. The comparisons check the old release's provenance and workload identity. For the old 4060 host, `CUDA_HOME=/tmp/phasemoe-audit-toolkit` and prepending `/usr/lib/wsl/lib:$CUDA_HOME/bin:/tmp/phasemoe-prod-runtime/bin` to `PATH` enables compiler and sensor collection on WSL.
 
 ## Stage and test the production patch
 
@@ -125,10 +131,15 @@ mainrun train --inputs "$DEV" --train-rounds 9
 mainrun select --inputs "$DEV"
 mainrun stress
 mainrun overlap --rounds 50
+"$RT" -m vllm_main_integration.environment.clock_reasons --out "$RAW/clock_reasons.csv" \
+    --until "$RAW/clock.json.gz" --seconds 7200 &
+SENSOR_PID=$!
 mainrun confirm --inputs "$FRESH" --layers 0 8 15 --rounds 50
 mainrun external --inputs "$EXT" --layers 0 8 15 --rounds 50
 mainrun shapes --inputs "$FRESH" --rounds 50
 mainrun matrices --rounds 50
+mainrun clock --inputs "$FRESH" --rounds 50
+wait "$SENSOR_PID"
 ```
 
 The default tile catalog includes the stock settings for the actual shape. To evaluate the **original frozen choices** on another independent sample of the same 4060 configuration, copy the archived `results/raw/frozen.json` and `selected.json` into a new raw directory and start at confirmation. Record that choice and its source hashes. To reproduce the methodology on another architecture, start from training with that device's own tile space. The heterogeneous cohort times a predefined subset of the arms, including the development winners. Its `external_decode` and `external_prefill` labels refer to local runs with different prompts.
@@ -172,7 +183,17 @@ ANA="$RUN/analysis-env/bin/python"
     --stages "$PROFILE/kernel_stages.csv" --out "$RUN/results/plots"
 ```
 
-Each compressed raw archive has an invocation, provenance, device/clock metadata, status and rows. Require `status == "complete"` before reducing a timed run. Each complete-layer case stores its actual live/executed shape, IDs, occupancy, numerical checks, timing order and one event/wall sample per arm, mode and paired round. In confirmation, 50 rounds on one request group estimate that group's median and p95. Five disjoint groups determine the reported range and across-group interval. The complete-block target requires numerical eligibility and at least 1.05× on **both** graph clocks in **all five** groups against the strongest unchanged eligible control. A positive signed saving is baseline minus candidate. Failed setup attempts, failed numerical gates and unavailable hardware counters remain visible in their source archives. [Reduction formulas](results/reduce.py) · [Trial definition](PROTOCOL.md).
+The table command writes `primary.csv` and `fixed_mix.csv`. The fixed mix compares sums of case latencies; the primary table preserves each layer's two-clock, every-group decision. The T2 oracle separately compares the best fixed choice with a hypothetical free choice and with the charged device policy. The clock repeat matches layer-0 decode groups, activations and full randomized round ordering against the first confirmation. Set `--timezone` to the timezone used in your NVIDIA-SMI logs. The low-rate sampler records driver-reported cap and thermal reasons alongside wall times. Per-round clock bins use the closest timestamp within two seconds.
+
+```bash
+"$ANA" -m vllm_main_integration.03_two_token_grouping.oracle --raw "$RAW" --out "$PROC/decision.csv"
+"$ANA" -m vllm_main_integration.benchmarks.clock_compare --raw "$RAW" --out "$PROC" --timezone America/New_York
+"$ANA" -m retest_vllm.verify_archives --root "$RAW" --out "$RUN/archive-manifest.json"
+"$ANA" -m vllm_main_integration.correctness.audit_confirmation --raw "$RAW" --fresh "$FRESH" --external "$EXT" \
+    --phases confirm external shapes clock > "$RUN/independent-checks.json"
+```
+
+Each compressed raw archive has an invocation, provenance, device/clock metadata, status and rows. Require `status == "complete"` before reducing a timed run. The archive verifier checks sample lengths, nonnegative finite measurements, complete method permutations and compressed hashes. The independent CPU audit rehashes both BF16 inputs for each held-out case and recomputes eligibility from the saved errors. Padded-shape rows retain a separate live-prefix comparison against the unpadded factory on both replay inputs. Each complete-layer case stores its actual live/executed shape, IDs, occupancy, numerical checks, timing order and one event/wall sample per arm, mode and paired round. In confirmation, 50 rounds on one request group estimate that group's median and p95. Five disjoint groups determine the reported range and across-group interval. The complete-block target requires numerical eligibility and at least 1.05× on **both** graph clocks in **all five** groups against the strongest unchanged eligible control. A positive signed saving is baseline minus candidate. Failed setup attempts, failed numerical gates and unavailable hardware counters remain visible in their source archives. [Reduction formulas](results/reduce.py) · [Trial definition](PROTOCOL.md).
 
 ## L40, RTX A6000, H100 and full serving
 

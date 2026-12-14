@@ -23,18 +23,21 @@ def compute(files):
             for mode in ("graph", "eager"):
                 for clock in ("event", "wall"):
                     s = row["timing"]["samples_us"]
-                    for pair in (("direct", "E"), ("policy_direct", "policy_group")):
-                        methods = (*pair, "policy")
-                        if not all(k + "/" + mode in s for k in methods):
+                    for pair in (("A", "E"), ("A", "B"), ("policy_direct", "policy_group")):
+                        if not all(k + "/" + mode in s for k in pair):
                             continue
-                        times = [median(s[k + "/" + mode][clock]) for k in methods]
+                        times = [median(s[k + "/" + mode][clock]) for k in pair]
+                        paid = s.get("policy/" + mode)
+                        times.append(median(paid[clock]) if paid is not None else None)
                         case = row["kind"]
                         if case.startswith("synthetic"):
                             case += "/balanced-overlap-levels"
                         cells[(case, mode, clock, *pair)].append(times)
     out = []
     for (case, mode, clock, direct, grouped), times in cells.items():
-        left, right, policy = map(sum, zip(*times))
+        direct_times, grouped_times, policy_times = zip(*times)
+        left, right = sum(direct_times), sum(grouped_times)
+        policy = sum(policy_times) if None not in policy_times else None
         oracle = sum(min(a, b) for a, b, _ in times)
         fixed = min(left, right)
         out.append(
@@ -50,7 +53,7 @@ def compute(files):
                 oracle_total_us=oracle,
                 paid_total_us=policy,
                 free_choice_speedup=fixed / oracle,
-                paid_choice_speedup=fixed / policy,
+                paid_choice_speedup=fixed / policy if policy else None,
                 oracle_budget_us_per_call=(fixed - oracle) / len(times),
             )
         )
@@ -62,7 +65,7 @@ if __name__ == "__main__":
     p.add_argument("--raw", type=Path, default=ROOT / "results/raw")
     p.add_argument("--out", type=Path, default=ROOT / "results/processed/decision.csv")
     a = p.parse_args()
-    rows = compute([a.raw / "confirm.json.gz", a.raw / "overlap.json.gz"])
+    rows = compute([a.raw / (name + ".json.gz") for name in ("confirm", "overlap", "external")])
     a.out.parent.mkdir(parents=True, exist_ok=True)
     with a.out.open("w", newline="", encoding="utf8") as f:
         w = csv.DictWriter(f, fieldnames=rows[0], lineterminator="\n")
