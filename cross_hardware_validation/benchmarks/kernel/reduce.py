@@ -36,7 +36,8 @@ def cases(row):
         best = min(clean, key=get)
         prod = "auto" if row["controlled"] else best
         for key in row["specs"]:
-            ok = valid(row, key) and valid(row, prod)
+            ok = valid(row, key)
+            prod_ok = valid(row, prod)
             us = samples(row, key, clock)
 
             def ratio(k):
@@ -47,6 +48,7 @@ def cases(row):
                 arm=key,
                 clock=clock,
                 correct=ok,
+                production_correct=prod_ok,
                 split=row["split"],
                 cohort=row["cohort"],
                 phase=row["family"],
@@ -62,8 +64,8 @@ def cases(row):
                 latency_us=get(key),
                 baseline_us=get(best),
                 production_us=get(prod),
-                paired_speedup=ratio(best),
-                paired_production_speedup=ratio(prod),
+                paired_speedup=ratio(best) if ok else None,
+                paired_production_speedup=ratio(prod) if ok and prod_ok else None,
                 dispatch=row["path"]["path"],
             )
 
@@ -97,6 +99,8 @@ def reduce(root):
         passes = sum(
             e["correct"]
             and w["correct"]
+            and e["production_correct"]
+            and w["production_correct"]
             and min(e["paired_production_speedup"], w["paired_production_speedup"]) >= 1.05
             for e, w in zip(event, wall, strict=True)
         )
@@ -104,6 +108,7 @@ def reduce(root):
         base = mean(x["baseline_us"] for x in items)
         prod = mean(x["production_us"] for x in items)
         correct = all(x["correct"] for x in items)
+        prod_ok = all(x["production_correct"] for x in items)
         summary.append(
             dict(
                 workload=label,
@@ -111,13 +116,14 @@ def reduce(root):
                 clock=clock,
                 cases=len(items),
                 correct=correct,
+                production_correct=prod_ok,
                 latency_us=us if correct else None,
                 baseline_us=base,
-                production_us=prod,
+                production_us=prod if prod_ok else None,
                 speedup=base / us if correct else None,
                 saved_us=base - us if correct else None,
-                production_speedup=prod / us if correct else None,
-                production_saved_us=prod - us if correct else None,
+                production_speedup=prod / us if correct and prod_ok else None,
+                production_saved_us=prod - us if correct and prod_ok else None,
                 passed_groups=passes,
                 strong=passes == len(items) == 5
                 and len({x["group"] for x in items}) == 5

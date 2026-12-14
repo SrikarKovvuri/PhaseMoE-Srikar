@@ -129,6 +129,9 @@ def worker(stage, seconds, weights, outputs, cache):
             dest.mkdir(parents=True, exist_ok=True)
             cache_root = "/compile/" + device
             env.update(
+                # CUDA stubs are for the JIT linker only. Keep native driver paths at runtime.
+                LIBRARY_PATH="/usr/local/cuda/lib64:/usr/local/cuda/lib64/stubs:"
+                + env.get("LIBRARY_PATH", ""),
                 HF_HUB_OFFLINE="1",
                 TRANSFORMERS_OFFLINE="1",
                 XDG_CACHE_HOME=cache_root,
@@ -152,6 +155,12 @@ def worker(stage, seconds, weights, outputs, cache):
                 str(dest),
             ]
             if phase == "serving":
+                import shutil
+
+                # Reuse one local copy between engine restarts in this single-use container.
+                model = Path("/tmp/olmoe")
+                shutil.copytree("/weights/model", model, ignore=shutil.ignore_patterns(".cache"))
+                args[2] = str(model)
                 args += [
                     "--selection",
                     str(basedir / "kernel/selection.json"),

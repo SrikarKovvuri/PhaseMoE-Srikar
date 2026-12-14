@@ -9,6 +9,31 @@ from vllm_main_integration.benchmarks.timing import Timed
 from vllm_main_integration.profiling.summarize import classify, resource_row
 
 
+def backend_stages(events):
+    """Preserve unidentified production symbols instead of assuming the Triton sequence."""
+    names = []
+    selection = False
+    for event in events:
+        s = event["name"].lower().replace("_", "")
+        if "topkgating" in s:
+            name = "selection"
+            selection = True
+        elif "unpermute" in s:
+            name = "reduction"
+        elif "moesort" in s or "routing" in s:
+            name = "metadata"
+        elif "gather" in s and "gemm" in s:
+            name = "FC1+SwiGLU"
+        elif "finalize" in s and "gemm" in s:
+            name = "FC2"
+        elif not selection and any(x in s for x in ("gemm", "gemv", "cutlass", "matmul")):
+            name = "projection"
+        else:
+            name = "automatic_backend"
+        names.append(name)
+    return names
+
+
 def stages(events, arm):
     names = classify(events, arm)
     for i, event in enumerate(events):
@@ -42,7 +67,7 @@ def profile(bundle, x, specs):
     for row in rows:
         name = row["method"]
         events = row["events"]
-        labels = stages(events, name) if name != "auto" else ["automatic_backend" for _ in events]
+        labels = stages(events, name) if name != "auto" else backend_stages(events)
         totals = defaultdict(float)
         launches = []
         for event, stage in zip(events, labels, strict=True):

@@ -11,6 +11,7 @@ from cross_hardware_validation.benchmarks.kernel.design import (
     write,
 )
 from cross_hardware_validation.benchmarks.kernel.reduce import reduce
+from cross_hardware_validation.benchmarks.kernel.uncertainty import contrasts
 
 
 def row(specs, us, split="tune", group=1):
@@ -73,3 +74,39 @@ def test_strong_requires_both_clocks_and_distinct_groups(tmp_path):
     assert result()["strong"] == "False"
     rows[4] = rows[0]
     assert result()["strong"] == "False"
+
+
+def test_ineligible_backend_blocks_only_production_claims(tmp_path):
+    us = dict(auto=95, A=115, shipped=119, B=90)
+    item = row(dict.fromkeys(us, None), us, "real")
+    item["checks"]["auto"][1]["passed"] = False
+    write(tmp_path / "raw" / "real_t2_l0.json.gz", [item])
+    reduce(tmp_path)
+    with (tmp_path / "summary.csv").open() as f:
+        rows = {r["arm"]: r for r in csv.DictReader(f) if r["workload"] == "real_t2"}
+    assert rows["B"]["production_speedup"] == ""
+    assert rows["B"]["strong"] == "False"
+    assert rows["B"]["correct"] == "True"
+    assert rows["B"]["production_correct"] == "False"
+    assert float(rows["B"]["speedup"]) == pytest.approx(120 / 95)
+    assert rows["auto"]["speedup"] == ""
+
+
+def test_cluster_resampling_uses_all_case_medians(tmp_path):
+    us = dict(A=100, shipped=119, B=90, C=89)
+    rows = [row(dict.fromkeys(us, None), us, "real", g) for g in range(2, 7)]
+    rows.append(row(dict.fromkeys(us, None), dict(us, A=119, B=103), "real", 2))
+    rows[-1]["checks"]["C"][1]["passed"] = False
+    write(tmp_path / "raw" / "real_t2_l0.json.gz", rows)
+    estimates = {
+        r["arm"]: r
+        for r in contrasts(tmp_path)
+        if r["baseline"] == "A" and r["clock"] == "event" and r["workload"] == "real_t2"
+    }
+    assert "C" not in estimates
+    est = estimates["B"]
+    assert est["groups"] == 5 and est["cases"] == 6
+    assert est["speedup"] == pytest.approx(619 / 553)
+    assert est["min_group"] == pytest.approx(100 / 90)
+    assert est["max_group"] == pytest.approx(219 / 193)
+    assert est["low"] <= est["speedup"] <= est["high"]

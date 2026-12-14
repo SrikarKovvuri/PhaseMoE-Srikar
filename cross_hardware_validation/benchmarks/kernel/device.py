@@ -94,7 +94,7 @@ class Bundle:
         print("factory", self.info, flush=True)
 
     def tune_auto(self, x):
-        """Autotune a secondary production backend on development inputs only."""
+        """Autotune the automatic production backend on development inputs only."""
         t = len(x)
         with self.auto.context(t):
             if t not in self.tuned:
@@ -105,8 +105,35 @@ class Bundle:
                         self.auto.bind(x)()
                     torch.cuda.synchronize()
                     self.info.setdefault("autotune_shapes", []).append(t)
+                    if self.info["automatic"]["backend"] == "FlashInfer CuTeDSL":
+                        self._observe_tactics(x)
                     write(self.path, self.info)
                 self.tuned.add(t)
+
+    def _observe_tactics(self, x):
+        """Inspect the pinned CuTeDSL cache lookup after tuning, outside capture."""
+        from flashinfer.autotuner import AutoTuner
+        from flashinfer.fused_moe.cute_dsl.sm90_tuner import DEFAULT_SM90_MOE_TACTIC
+
+        original = AutoTuner.choose_one
+        observed = []
+
+        def record(tuner, custom_op, *args, **kwargs):
+            result = original(tuner, custom_op, *args, **kwargs)
+            winner = result[1]
+            observed.append(
+                dict(
+                    op=custom_op,
+                    selected=repr(winner),
+                    tactic=DEFAULT_SM90_MOE_TACTIC if winner is None or winner == -1 else winner,
+                )
+            )
+            return result
+
+        with patch.object(AutoTuner, "choose_one", record):
+            self.auto.bind(x)()
+        torch.cuda.synchronize()
+        self.info.setdefault("flashinfer_tactics", {})[str(len(x))] = observed
 
     def auto_graph(self, x):
         if len(x) not in self.tuned:
