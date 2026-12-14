@@ -58,11 +58,12 @@ def compare(row, clock, static):
     }
     candidates.update({name: name for name in samples})
     result = {k: samples[v] for k, v in candidates.items() if v in samples}
-    owner = methods["owner"]
     row_stats = {}
-    if owner in samples:
+    if methods["owner"] in samples:
         for name, control in result.items():
-            times = samples[owner]
+            # At shared geometry, isolate addressing from tile selection.
+            fixed = name in ("A", "direct", "grouped", "builder", "D_parallel", "free", "owner")
+            times = samples["owner" if fixed else methods["owner"]]
             row_stats[name + "_over_owner"] = median(a / b for a, b in zip(control, times))
             row_stats[name + "_minus_owner"] = median(a - b for a, b in zip(control, times))
     return dict(
@@ -124,7 +125,8 @@ def summarize(rows):
                 path=sub[0]["path"],
                 mean_active=mean(r["active"] for r in sub),
                 both_passes=passes,
-                confirmed=passes == len(sub) == 5 and all(r["rounds"] >= 50 for r in sub),
+                confirmed=passes == len(sub) == 5
+                and all(r["rounds"] >= 50 and "tuned_owner" in r and "tuned_A" in r for r in sub),
             )
             for field in sub[0]:
                 if field in ("group", "active", "duplicates") or field in out:
