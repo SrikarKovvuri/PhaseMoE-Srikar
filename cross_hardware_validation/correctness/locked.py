@@ -53,19 +53,19 @@ def mismatch(a, b):
     return result
 
 
-def inspect(folder, arm):
+def inspect(folder, arm, reference="stock"):
     for i, task in enumerate(locked()):
         a = f"locked_{i}"
-        b = f"repeated_{i}" if arm == "stock" else a
-        raw = outputs(folder, "stock", a), outputs(folder, arm, b)
-        validate_trial(raw[0], "stock", task)
+        b = f"repeated_{i}" if arm == reference else a
+        raw = outputs(folder, reference, a), outputs(folder, arm, b)
+        validate_trial(raw[0], reference, task)
         validate_trial(raw[1], arm, task)
-        info = dict(gpu=folder.parent.name, arm=arm, pair=i)
+        info = dict(gpu=folder.parent.name, baseline=reference, arm=arm, pair=i)
         results = [mismatch(x, y) for x, y in zip(*(t["requests"] for t in raw), strict=True)]
         cutoff = min(r["matching_prefix"] for r in results)
         # Step zero is prefill. The first differing token was sampled *after* its
         # forward pass, so the routes that produced that token are still comparable.
-        traces = trace(folder, "stock", a), trace(folder, arm, b)
+        traces = trace(folder, reference, a), trace(folder, arm, b)
         samples = [[x for x in d["routes"] if x["step"] <= cutoff] for d in traces]
         changes = route_changes(*samples)
         yield [dict(**info, **r) for r in results], dict(
@@ -93,6 +93,16 @@ def main():
                 routes.append(sampled)
             assert all(r["identical"] for r in detail) == read(file)["passed"]
             tokens.extend(detail)
+        main_study = ROOT / device / "serving"
+        for file in sorted(main_study.glob("validation_*.json")):
+            arm = file.stem.removeprefix("validation_")
+            for ref, result in read(file).items():
+                detail = []
+                for rows, sampled in inspect(main_study, arm, ref):
+                    detail.extend(rows)
+                    routes.append(sampled)
+                assert all(r["identical"] for r in detail) == result["extended"]["passed"]
+                tokens.extend(detail)
     save(out / "locked_tokens.csv", tokens)
     save(out / "locked_routes.csv", routes)
 

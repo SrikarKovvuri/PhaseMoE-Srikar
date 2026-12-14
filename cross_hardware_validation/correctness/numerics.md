@@ -6,4 +6,12 @@ The [stock factory](../results/l40s/kernel/factory_real_64_0.json) uses [GateLin
 
 Those weights affect expert outputs. Differences in previous layers or cached states can change a later router's input even with identical generated tokens. A small gap between ranks eight and nine could amplify this effect. The traces lack hidden states, router logits and margins, so the first observed swap cannot identify its cause or rule out an implementation error.
 
-Compare the stock repeat and [minimal B](../integrations/runtime.py) on these same rows, using both ordered and sorted IDs. B keeps stock routing and changes grouping. If B agrees, grouping alone becomes a weaker explanation. Separating projection from selection would require replaying both routers on identical hidden states, then both selectors on identical logits.
+The [five-trial follow-up](../results/l40s/boundary/audit.json) tested native grouping B and ownership D as controls. Both preserved stock routing on all 495 sampled short-check rows and all 3,048 sampled long-check rows. Each reproduced all 1,024 longer greedy tokens and every chosen-token log probability, just like a second stock run. This weakens the explanation that grouping alone caused E's differences. Separating projection from selection would require replaying both routers on identical hidden states, then both selectors on identical logits.
+
+## First generated differences
+
+E changed three of eight 128-token answers under locked paired arrivals. Their first different tokens, counting from one, were tokens **13, 72 and 5**. In each case one engine reported an exact tie for the top two output log probabilities while the other reported a gap of 0.0625. These are output scores, not the router's rank-eight margin. Near-tie sensitivity explains why small numerical changes can matter. We cannot infer the exact source of those changes.
+
+The [prefix check](locked.py) counts aligned sampled route rows only through the forward pass that produced the first disagreement in either request. In the two diverging pairs all those **sets** matched on the sampled layers. The two pairs with unchanged answers account for all 53 observed set changes in the longer probes. A routing difference at a sampled layer therefore cannot by itself diagnose a generation failure. E remains in the timing archive for diagnosis and is excluded from verified wins.
+
+See [tokens and reported gaps](../results/comparison/locked_tokens.csv) and [route samples](../results/comparison/locked_routes.csv). For the H100 matched comparisons the baseline column identifies which unchanged engine supplied the reference token and gap. Repeated runs under live batching can vary even for stock. They answer a different question from the locked-pair checks.
