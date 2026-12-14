@@ -2,6 +2,7 @@
 
 import argparse
 from pathlib import Path
+from statistics import median
 
 from matplotlib.colors import LinearSegmentedColormap
 from matplotlib.lines import Line2D
@@ -227,6 +228,93 @@ def activation(studies, primary, out):
         fig,
         out / "serving_coverage.png",
         "Separate diagnostic replays generate 24 tokens per decode request.",
+    )
+
+
+def matched_decode(studies, out):
+    """Show every C8 paired observation and whether the live responses agreed."""
+    data = []
+    for s in studies:
+        if s.stage not in ("confirm", "recheck"):
+            continue
+        for ref, arm in ("BD", "BE", "DE"):
+            samples = [
+                r
+                for r in s.deltas
+                if r["family"] == "decode"
+                and int(r["concurrency"]) == 8
+                and (r["baseline"], r["variant"]) == (ref, arm)
+                and r["gate_exact"] == "True"
+            ]
+            if len(samples) == 5:
+                group = "Held out" if s.stage == "confirm" else "Repeat"
+                names = dict(B="Triton", D="Builder", E="Owner")
+                data.append((f"{group} · {names[arm]} vs {names[ref]}", samples))
+    if not data:
+        return
+    marks = [
+        Line2D([], [], ls="", marker="o", color=TEAL, label="All 32 responses matched"),
+        Line2D(
+            [],
+            [],
+            ls="",
+            marker="o",
+            color="#bb6a30",
+            markerfacecolor="white",
+            label="Some responses differed",
+        ),
+        Line2D(
+            [],
+            [],
+            ls="",
+            marker="|",
+            markersize=14,
+            markeredgewidth=2.5,
+            color=INK,
+            label="Paired median",
+        ),
+    ]
+    fig, axes = layout(
+        "Qwen3.5 · Grouping in full-model Triton serving",
+        "Concurrency eight, five trials per row. All paths passed the same fixed generation check.",
+        marks,
+        1,
+        3,
+        1.15 + 0.74 * len(data),
+        12.5,
+    )
+    fig.subplots_adjust(left=0.245, wspace=0.18)
+    for j, (ax, metric, title) in enumerate(
+        zip(axes[0], METRICS, ("Throughput", "Median token gap", "P95 token gap"), strict=True)
+    ):
+        ax.set_title(title, weight="bold")
+        ax.axvline(0, color=MUTED, linestyle="--", lw=1)
+        ax.set_ylim(len(data) - 0.5, -0.5)
+        ax.set_yticks(range(len(data)), [label if j == 0 else "" for label, _ in data])
+        ax.xaxis.set_major_formatter(PercentFormatter(100, decimals=1))
+        ax.xaxis.set_major_locator(MaxNLocator(nbins=4))
+        ax.grid(axis="x", color=GRID)
+        ax.margins(x=0.12)
+        for y, (_, samples) in enumerate(data):
+            values = [100 * (float(r[metric]) - 1) for r in samples]
+            ax.hlines(y, min(values), max(values), color=GRID, lw=2)
+            ax.plot(median(values), y, marker="|", ms=30, mew=2.5, color=INK)
+            for i, (x, r) in enumerate(zip(values, samples, strict=True)):
+                changed = int(r["changed"]) > 0
+                ax.scatter(
+                    x,
+                    y + 0.12 * (i - 2),
+                    s=32,
+                    zorder=3,
+                    edgecolor="#bb6a30" if changed else TEAL,
+                    linewidth=1.5,
+                    facecolor="white" if changed else TEAL,
+                )
+    save(
+        fig,
+        out / "matched_decode.png",
+        "Positive is faster. Each dot represents one trial. Open dots flag differences "
+        "in streamed output hashes under continuous batching.",
     )
 
 
@@ -501,6 +589,7 @@ def main():
         if primary:
             activation(studies, primary, args.plots)
         paired(studies, args.plots)
+        matched_decode(studies, args.plots)
 
 
 if __name__ == "__main__":

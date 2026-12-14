@@ -22,7 +22,7 @@ The primary endpoint averages 100 case medians (five groups × five layers × fo
 
 ## Learned routes and time in the decode
 
-[All 40 layers](results/comparison/routing_depth.png) were observed separately from timing. We issued 129 generated tokens to record 128 autoregressive inputs per request. Decode step one consumes the first generated token. Every synchronized T8 group has eight distinct live request IDs and no padding. The [capture audit](results/comparison/routing_audit.json) checks every layer, step and request mapping. We retained the 1,120 selected layer inputs and outputs on a private volume. Published cases include hashes, exact ordered expert IDs and occupancy histograms.
+[All 40 layers](results/comparison/routing_depth.png) were observed separately from timing. We issued 129 generated tokens to record 128 autoregressive inputs per request. Decode step one consumes the first generated token. Every synchronized T8 group has eight distinct live request IDs and no padding. The [capture audit](results/comparison/routing_audit.json) checks every layer, step and request mapping. We retained 1,120 selected layer inputs and outputs from development and confirmation plus 640 from the repeat on a private volume. Published cases include hashes, exact ordered expert IDs and occupancy histograms.
 
 | Step | Repeated assignments, all layers | Automatic A µs | Direct B µs | Native C µs | Builder D µs | Owner E µs |
 |---|---:|---:|---:|---:|---:|---:|
@@ -50,7 +50,7 @@ We kept the [selection](results/block/selection.json) fixed, changed H100s ([ori
 | Standalone D / E | 1.0043× | 1.0060× | 1.0052–1.0065 | 1.0053× |
 | Automatic A / E | 1.0180× | 1.0234× | 1.0176–1.0267 | 1.0218× |
 
-E beat N on GPU time in every one of the 180 primary cases. The narrowest win was 0.352 µs. Only the comparisons of D and E with N among these production and direct controls consistently passed the 5% rule. On the repeat, D saved 12.749 µs against N and E saved another 0.841 µs against D. At shipped geometry D to E saved 0.332 µs and lost one of four group means. The broader Triton result replicated more strongly than the advantage of embedding assignment lookup in the GEMMs.
+E beat N on GPU time in every one of the 180 primary cases. The narrowest win was 0.352 µs. When we compared tuned C, D and E to A, N and B, only N to D and N to E cleared the 5% threshold on both allocations. On the repeat, D saved 12.749 µs against N and E saved another 0.841 µs against D. At shipped geometry D to E saved 0.332 µs and lost one of four group means. The broader Triton result replicated more strongly than the advantage of embedding assignment lookup in the GEMMs.
 
 ![Group ranges on each device](plots/replication.png)
 
@@ -58,19 +58,21 @@ E beat N on GPU time in every one of the 180 primary cases. The narrowest win wa
 
 The [first-step grid](results/comparison/scaling.csv) and [later grid](results/comparison/late_scaling.csv) replay exact executed rows in layers 0, 19 and 39. Forced direct and grouped share the shipped configuration for each T in the comparison below. Automatic FlashInfer already groups across the grid. Unmodified Triton dispatches directly through T8 and groups from T9. D runs for T1–8, E only for T2, T4 and T8. Their other entries measure native Triton fallback. [Raw cases](results/block/controls/) record the dispatch, tile and useful projection counts. A's opaque backend has no inferred Triton tile count.
 
-| Executed T | First-step reuse | Direct / grouped | Step 64 reuse | Direct / grouped | Step 64 unchanged / builder |
+| Executed T | First-step reuse | Direct / grouped | Step 64 reuse | Direct / grouped | Step 64 N / tuned D |
 |---:|---:|---:|---:|---:|---:|
-| 2 | 15.8% | 0.942× | 0.8% | 0.937× | 0.993× |
+| 2 | 15.8% | 0.942× | 0.8% | 0.937× | 1.003× |
 | 4 | 32.7% | 1.002× | 5.6% | 0.986× | 1.014× |
 | 6 | 42.2% | 1.011× | 12.9% | 0.973× | 0.989× |
 | 7 | 47.0% | 1.153× | 12.7% | 1.014× | 1.063× |
 | 8 | 48.9% | 1.145× | 15.0% | 1.013× | 1.057× |
 | 9 | 51.9% | 1.210× | 17.2% | 1.051× | fallback |
-| 16 | 62.5% | 1.318× | 30.2% | 1.171× | fallback |
+| 16 | 62.5% | 1.318× | 30.2% | 1.170× | fallback |
 
 The first sustained crossover is T4 at the first step, barely, and T7 later. **T7–8 is the defensible region to investigate.** At T6 the direction changes with position. The step-64 study used the original held-out states on the second GPU, so position and allocation also differ. At T9 and above, beating forced direct says little about improving the native choice. T64 concatenates 40 rows from the target step with 24 from the next captured step (16 or 128). It is a block stress case. The smaller subsets and T9 wraparound reuse requests, so these points do not supply new independent trials.
 
 One counterexample matters. At T1 step 64 there are **zero** repeated assignments, yet grouped looks 1.31× faster. E was disabled and ran the same direct tile as N, but the separate graph medians averaged 48.09 and 66.13 µs. At the first step the same two controls were 59.31 and 59.21 µs. This invalidates a grouping explanation for the T1 outlier. We have no isolated cause for that timing discrepancy. At T7 later, the disabled E control tracked N within 0.3%. At T8 the separate matched direct control tracked N within 0.5%. Treat other small differences near parity cautiously.
+
+At step 64, even the two direct variants using the same tile differed by 2.84% at T3 and 3.66% at T4. Both differences exceed the observed N / D benefits there. The last column also includes tuning the builder's tile. These are additional reasons to leave the small shapes alone.
 
 ![Effect of position on the crossover](plots/decode_step.png)
 
@@ -85,11 +87,11 @@ These [supplied-ID measurements](results/comparison/controls.csv) time the **rou
 | Trained 512, uniform | 11.25% | 144.05 | 142.90 | 144.58 | 142.08 | 139.90 |
 | Trained 512, learned | 12.50% | 140.91 | 141.95 | 143.38 | 140.67 | 138.83 |
 
-Halving width reduced the owner saving over direct from 11.26 to 2.96 µs. Native grouping went from 6.65 µs ahead to 1.98 µs behind. At width 512 the learned IDs in this slice improved the direct-to-owner saving only from 3.00 to 3.12 µs. These observations fit a smaller opportunity to amortize metadata with narrower projections. They do not establish which memory level or instruction dominates.
+Halving width reduced the owner saving over direct from 11.26 to 2.96 µs. Native grouping went from 6.66 µs ahead to 1.98 µs behind. At width 512 the learned IDs in this slice improved the direct-to-owner saving only from 3.00 to 3.12 µs. These observations fit a smaller opportunity to amortize metadata with narrower projections. They do not establish which memory level or instruction dominates.
 
 ## What changes when the same requests share a batch?
 
-For each of five layers and four positions, repartition the same 40 rows into five batches of eight. Every strategy preserves the original per-request expert IDs, probabilities and activation. Each row below therefore covers 100 batch measurements of the same work, with frozen tuned tiles. [All partitions](results/comparison/partition_cases.csv) are available. Similarity uses cosine distance on centered, inverse-frequency-weighted input-token embeddings as a proxy for topic similarity. That proxy has no semantic guarantee. The high and low overlap partitions use future routing knowledge specific to each layer.
+For each of five layers and four positions, repartition the same 40 rows into five batches of eight. Every strategy preserves the original per-request expert IDs, probabilities and activation. Each row below therefore covers 100 batch measurements of the same work, with frozen tuned tiles. [All partitions](results/comparison/partition_cases.csv) are available. Similarity uses mean pairwise cosine similarity on centered, inverse-frequency-weighted input-token embeddings as a proxy for topic similarity. That proxy has no semantic guarantee. The high and low overlap partitions use future routing knowledge specific to each layer.
 
 | Partition | Reuse | Direct µs | Native grouped µs | Builder µs | Owner µs | Direct / native |
 |---|---:|---:|---:|---:|---:|---:|
