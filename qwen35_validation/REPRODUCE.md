@@ -10,6 +10,7 @@ python -m ruff check qwen35_validation
 python -m pytest -q qwen35_validation
 python -m qwen35_validation.integrations.analyze
 python -m qwen35_validation.blocks
+python -X utf8 -m qwen35_validation.numerics
 python -m qwen35_validation.benchmarks.serving.plots
 ```
 
@@ -43,6 +44,8 @@ In PowerShell use `$env:PHASEMOE_REPLICATION = 'replica01'`. Keep that suffix on
 For supplemental diagnostics choose the predeclared stages that fit the budget. The `controls` stage compares identical supplied IDs across synthetic widths and compares original IDs with uniform IDs at width 512. It also runs later-step live scaling and fixed-assignment rebatching. Use `unseen` followed by `repeat` for an independent block repeat with the existing selection. The `replicate` serving stage accepts only previously frozen choices and uses new prompts. Each stage requires an explicit `--seconds` cap. Perform the offline review after downloading the results.
 
 The `followup` stage combines `unseen`, `repeat` and `controls` sequentially on one new GPU with the same frozen configuration. It checkpoints between processes and avoids a separate cold start per diagnostic. The original split stays in place. The runner releases its protected serving window only once primary confirmation finishes, with the cumulative cap, $6 incremental target and contingency still enforced.
+
+The optional `validation` stage adds unseen serving after those three tasks when the remaining window supports it. Its four arms are the automatic and matched controls followed by the two frozen finalists. It uses the same prompts per arm, five rotated request orders and a single warm deployment of each variant. These paired repeated measurements can detect an allocation-specific effect, although deployment order can confound small differences. We reserve a new worker window before the stage, with a separate timeout guard inside the worker. `--local` keeps the local-weight loading mode consistent for all serving deployments.
 
 ## Timing and interpretation
 

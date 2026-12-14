@@ -43,6 +43,8 @@ For each correct candidate, average six ratios against A. These are throughput a
 
 Confirmation runs five paired trials. Each trial rotates the starting group of held-out requests. C8 uses 32 prompts with 128 generated tokens each. Shorter C4 and C6 controls use eight and twelve requests respectively with 64 outputs. Deployment order reverses after two trials, and adjacent identical engines stay loaded. Trial ranges and descriptive whole-trial bootstrap intervals reflect repeated requests sharing warm deployments. The separate `replicate` stage uses only unseen prompts, under frozen settings on a fresh allocation. Never pool it with confirmation.
 
+Independent serving replication uses one sequential warm deployment per arm, with five request orders per deployment. The original balanced confirmation is the primary serving comparison. Calling `replicate --secondary yes` includes the second correct development finalist. The screen already evaluates all eligible variants. The replication order and smaller prompt set limit inferences about very small performance differences.
+
 ## Attribution and output
 
 After timing, transient scheduler probes record the live and executed token counts, padding and graph modes. Separate operator telemetry for the winning candidate runs when time permits, or via `--stage diagnose`. Its rows include observed activation, fallback reasons and expert overlap. Scheduler-only rows leave activation empty. Diagnostic decode streams use 24 tokens per request. Their scheduler mix may differ from timing.
