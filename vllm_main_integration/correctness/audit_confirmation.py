@@ -12,6 +12,7 @@ from statistics import median
 
 import numpy as np
 
+from retest_vllm.route_controls import records as route_records
 from retest_vllm.verify_archives import audit
 
 HERE = Path(__file__).resolve().parents[1]
@@ -175,11 +176,52 @@ def frozen_pass(row, selected):
     return True
 
 
+def audited_matrices(data):
+    expected = {
+        (s, x["family"], x["case"], x["level"]): x["ids"]
+        for s in range(5, 10)
+        for x in route_records(s)
+        if x["family"] != "overlap"
+    }
+    counts = Counter()
+    failures = []
+    for row in data["rows"]:
+        key = tuple(row[k] for k in ("group", "kind", "case", "level"))
+        assert expected.pop(key) == row["ids"], key
+        loads = np.bincount(np.asarray(row["ids"]).ravel(), minlength=64).tolist()
+        assert loads == row["occupancy"]["loads"], key
+        counts["cases"] += 1
+        counts["timed"] += row["timed_anchor"]
+        assert ("timing" in row) == row["timed_anchor"]
+        if row["timed_anchor"]:
+            assert len(row["timing"]["orders"]) == 50
+        for name, check in row["checks"].items():
+            counts["arm_checks"] += 1
+            counts["oracle_checks"] += "fp32" in check
+            counts["custom_route_checks"] += "route_pass" in check
+            if not check["passed"]:
+                failures.append(
+                    dict(
+                        group=row["group"],
+                        case=row["case"],
+                        level=row["level"],
+                        arm=name,
+                        check=check,
+                    )
+                )
+    assert not expected and counts["cases"] == 315 and counts["timed"] == 70
+    return dict(counts=counts, failures=failures)
+
+
 def evaluate(phase, src, fresh, external):
     with gzip.open(src, "rt") as f:
         data = json.load(f)
     assert data["status"] == "complete"
     blocks, rounds, calls = audit(data)
+    if phase == "matrices":
+        return dict(
+            timing=dict(blocks=blocks, rounds=rounds, calls=calls), **audited_matrices(data)
+        )
     counters, worst = defaultdict(Counter), defaultdict(Counter)
     failures, observed, row_ids = [], set(), {}
     selected = json.loads((src.parent / "selected.json").read_text())
@@ -280,7 +322,7 @@ if __name__ == "__main__":
     p.add_argument(
         "--phases",
         nargs="+",
-        choices=("confirm", "shapes", "external", "clock"),
+        choices=("confirm", "shapes", "external", "clock", "matrices"),
         default=["confirm", "shapes", "external"],
     )
     a = p.parse_args()

@@ -1,4 +1,28 @@
 run,field,state,samples,minimum,median,maximum
+clock,temperature.gpu,P0,9,48.5,49.6,50.6
+clock,power.draw [W],P0,9,22.83,26.93,32.96
+clock,clocks.current.sm [MHz],P0,9,840,1755.0,1890
+clock,clocks.current.memory [MHz],P0,9,6001,8001.0,8001
+clock,utilization.gpu [%],P0,9,77,81.0,86
+clock,utilization.memory [%],P0,9,44,66.0,70
+clock,temperature.gpu,P3,3,47.7,49.2,49.4
+clock,power.draw [W],P3,3,13.38,16.0,28.0
+clock,clocks.current.sm [MHz],P3,3,210,510.0,585
+clock,clocks.current.memory [MHz],P3,3,405,7001.0,7001
+clock,utilization.gpu [%],P3,3,45,68.0,93
+clock,utilization.memory [%],P3,3,16,36.0,79
+clock,temperature.gpu,P4,1,50.2,50.2,50.2
+clock,power.draw [W],P4,1,23.58,23.58,23.58
+clock,clocks.current.sm [MHz],P4,1,1890,1890.0,1890
+clock,clocks.current.memory [MHz],P4,1,8001,8001.0,8001
+clock,utilization.gpu [%],P4,1,73,73.0,73
+clock,utilization.memory [%],P4,1,55,55.0,55
+clock,temperature.gpu,P8,632,46.3,48.2,50.3
+clock,power.draw [W],P8,632,1.89,6.28,12.34
+clock,clocks.current.sm [MHz],P8,632,210,210.0,1665
+clock,clocks.current.memory [MHz],P8,632,405,405.0,8001
+clock,utilization.gpu [%],P8,632,0,94.0,100
+clock,utilization.memory [%],P8,632,0,83.0,91
 confirm,temperature.gpu,P0,490,54.7,71.1,80.0
 confirm,power.draw [W],P0,490,13.37,32.845,55.12
 confirm,clocks.current.sm [MHz],P0,490,255,1890.0,2595
@@ -65,6 +89,42 @@ external,clocks.current.sm [MHz],[Unknown Error],1,210,210.0,210
 external,clocks.current.memory [MHz],[Unknown Error],1,405,405.0,405
 external,utilization.gpu [%],[Unknown Error],1,0,0.0,0
 external,utilization.memory [%],[Unknown Error],1,0,0.0,0
+group_t2_control,temperature.gpu,P8,86,50.3,53.95,57.3
+group_t2_control,power.draw [W],P8,86,2.17,6.45,8.5
+group_t2_control,clocks.current.sm [MHz],P8,86,210,210.0,210
+group_t2_control,clocks.current.memory [MHz],P8,86,405,405.0,405
+group_t2_control,utilization.gpu [%],P8,86,0,88.0,97
+group_t2_control,utilization.memory [%],P8,86,0,79.0,88
+matrices,temperature.gpu,P0,52,49.8,53.0,55.1
+matrices,power.draw [W],P0,52,11.38,28.275,32.7
+matrices,clocks.current.sm [MHz],P0,52,750,1800.0,1890
+matrices,clocks.current.memory [MHz],P0,52,6001,8001.0,8001
+matrices,utilization.gpu [%],P0,52,58,82.0,89
+matrices,utilization.memory [%],P0,52,25,59.0,72
+matrices,temperature.gpu,P3,42,47.8,52.2,55.0
+matrices,power.draw [W],P3,42,4.22,26.48,32.6
+matrices,clocks.current.sm [MHz],P3,42,210,1837.5,1890
+matrices,clocks.current.memory [MHz],P3,42,405,7001.0,8001
+matrices,utilization.gpu [%],P3,42,0,83.0,97
+matrices,utilization.memory [%],P3,42,0,66.0,80
+matrices,temperature.gpu,P4,3,51.8,52.0,53.9
+matrices,power.draw [W],P4,3,17.38,19.04,23.99
+matrices,clocks.current.sm [MHz],P4,3,1890,1890.0,1890
+matrices,clocks.current.memory [MHz],P4,3,6001,8001.0,8001
+matrices,utilization.gpu [%],P4,3,70,73.0,88
+matrices,utilization.memory [%],P4,3,35,47.0,86
+matrices,temperature.gpu,P5,1,53.1,53.1,53.1
+matrices,power.draw [W],P5,1,19.77,19.77,19.77
+matrices,clocks.current.sm [MHz],P5,1,855,855.0,855
+matrices,clocks.current.memory [MHz],P5,1,810,810.0,810
+matrices,utilization.gpu [%],P5,1,96,96.0,96
+matrices,utilization.memory [%],P5,1,94,94.0,94
+matrices,temperature.gpu,P8,56,47.0,51.55,54.2
+matrices,power.draw [W],P8,56,1.98,6.645,30.26
+matrices,clocks.current.sm [MHz],P8,56,210,210.0,1890
+matrices,clocks.current.memory [MHz],P8,56,405,405.0,8001
+matrices,utilization.gpu [%],P8,56,0,97.0,100
+matrices,utilization.memory [%],P8,56,0,87.0,92
 overlap,temperature.gpu,P0,81,55.2,61.7,63.5
 overlap,power.draw [W],P0,81,16.93,23.59,31.82
 overlap,clocks.current.sm [MHz],P0,81,285,1875.0,1890
@@ -269,6 +329,42 @@ t2_v035,clocks.current.sm [MHz],[Unknown Error],1,405,405.0,405
 t2_v035,clocks.current.memory [MHz],[Unknown Error],1,405,405.0,405
 t2_v035,utilization.gpu [%],[Unknown Error],1,0,0.0,0
 t2_v035,utilization.memory [%],[Unknown Error],1,0,0.0,0
+t8_prior_v035,temperature.gpu,P0,102,58.3,68.5,72.2
+t8_prior_v035,power.draw [W],P0,102,10.08,50.394999999999996,54.39
+t8_prior_v035,clocks.current.sm [MHz],P0,102,1890,2595.0,2595
+t8_prior_v035,clocks.current.memory [MHz],P0,102,7001,8001.0,8001
+t8_prior_v035,utilization.gpu [%],P0,102,2,63.0,88
+t8_prior_v035,utilization.memory [%],P0,102,0,74.0,100
+t8_prior_v035,temperature.gpu,P3,11,58.2,61.3,67.6
+t8_prior_v035,power.draw [W],P3,11,4.0,12.56,35.62
+t8_prior_v035,clocks.current.sm [MHz],P3,11,210,1890.0,2595
+t8_prior_v035,clocks.current.memory [MHz],P3,11,405,7001.0,8001
+t8_prior_v035,utilization.gpu [%],P3,11,1,1.0,90
+t8_prior_v035,utilization.memory [%],P3,11,0,0.0,79
+t8_prior_v035,temperature.gpu,P4,1,65.1,65.1,65.1
+t8_prior_v035,power.draw [W],P4,1,11.22,11.22,11.22
+t8_prior_v035,clocks.current.sm [MHz],P4,1,585,585.0,585
+t8_prior_v035,clocks.current.memory [MHz],P4,1,6001,6001.0,6001
+t8_prior_v035,utilization.gpu [%],P4,1,3,3.0,3
+t8_prior_v035,utilization.memory [%],P4,1,0,0.0,0
+t8_prior_v035,temperature.gpu,P5,3,63.1,63.8,64.3
+t8_prior_v035,power.draw [W],P5,3,5.7,7.59,13.27
+t8_prior_v035,clocks.current.sm [MHz],P5,3,240,360.0,630
+t8_prior_v035,clocks.current.memory [MHz],P5,3,810,810.0,8001
+t8_prior_v035,utilization.gpu [%],P5,3,2,3.0,6
+t8_prior_v035,utilization.memory [%],P5,3,0,0.0,0
+t8_prior_v035,temperature.gpu,P8,34,57.4,58.9,62.0
+t8_prior_v035,power.draw [W],P8,34,1.91,2.0549999999999997,10.53
+t8_prior_v035,clocks.current.sm [MHz],P8,34,210,210.0,1890
+t8_prior_v035,clocks.current.memory [MHz],P8,34,405,405.0,7001
+t8_prior_v035,utilization.gpu [%],P8,34,0,0.0,5
+t8_prior_v035,utilization.memory [%],P8,34,0,0.0,0
+t8_prior_v035,temperature.gpu,[Unknown Error],1,59.6,59.6,59.6
+t8_prior_v035,power.draw [W],[Unknown Error],1,588.21,588.21,588.21
+t8_prior_v035,clocks.current.sm [MHz],[Unknown Error],1,210,210.0,210
+t8_prior_v035,clocks.current.memory [MHz],[Unknown Error],1,405,405.0,405
+t8_prior_v035,utilization.gpu [%],[Unknown Error],1,0,0.0,0
+t8_prior_v035,utilization.memory [%],[Unknown Error],1,0,0.0,0
 train,temperature.gpu,P0,5,53.7,55.4,56.0
 train,power.draw [W],P0,5,17.42,21.62,30.71
 train,clocks.current.sm [MHz],P0,5,1380,1800.0,1890

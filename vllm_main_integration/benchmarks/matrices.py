@@ -29,6 +29,7 @@ def run(a, data):
         if t == 8:
             tags += ["B", "C_parallel", "D_parallel"]
         cfg = guarded_default(t)
+        data.setdefault("stock_configs", {})[str(t)] = cfg
         x = torch.zeros((t, 2048), device="cuda", dtype=torch.bfloat16)
         with model.context(t):
             arms = {n: Arm(model, x, n, cfg) for n in tags}

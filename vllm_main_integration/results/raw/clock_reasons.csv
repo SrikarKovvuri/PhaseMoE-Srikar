@@ -1,0 +1,534 @@
+timestamp, pstate, clocks.current.sm [MHz], power.draw [W], temperature.gpu, clocks_event_reasons.active, clocks_event_reasons.sw_power_cap, clocks_event_reasons.hw_slowdown, clocks_event_reasons.hw_thermal_slowdown, clocks_event_reasons.sw_thermal_slowdown, clocks_event_reasons.hw_power_brake_slowdown, clocks_event_reasons_counters.sw_power_cap [us], clocks_event_reasons_counters.hw_thermal_slowdown [us], clocks_event_reasons_counters.sw_thermal_slowdown [us]
+2026/12/13 20:02:52.870, P0, 2580 MHz, 50.91 W, 73.90, 0x0000000000000400, Not Active, Not Active, Not Active, Not Active, Not Active, 382160971 us, 0 us, 86873380 us
+2026/12/13 20:02:57.888, P0, 2505 MHz, 53.61 W, 76.71, 0x0000000000000004, Active, Not Active, Not Active, Not Active, Not Active, 382160971 us, 0 us, 86873380 us
+2026/12/13 20:03:02.894, P0, 2505 MHz, 50.48 W, 76.88, 0x0000000000000004, Active, Not Active, Not Active, Not Active, Not Active, 382160971 us, 0 us, 86873380 us
+2026/12/13 20:03:07.905, P0, 2580 MHz, 50.11 W, 75.53, 0x0000000000000400, Not Active, Not Active, Not Active, Not Active, Not Active, 382160971 us, 0 us, 86873380 us
+2026/12/13 20:03:12.909, P0, 2370 MHz, 54.93 W, 77.31, 0x0000000000000004, Active, Not Active, Not Active, Not Active, Not Active, 382160971 us, 0 us, 86873380 us
+2026/12/13 20:03:17.916, P0, 2505 MHz, 38.47 W, 76.05, 0x0000000000000001, Not Active, Not Active, Not Active, Not Active, Not Active, 382160971 us, 0 us, 86873380 us
+2026/12/13 20:03:22.919, P0, 2415 MHz, 54.85 W, 77.86, 0x0000000000000004, Active, Not Active, Not Active, Not Active, Not Active, 382160971 us, 0 us, 86873380 us
+2026/12/13 20:03:27.928, P4, 330 MHz, 8.77 W, 70.71, 0x0000000000000001, Not Active, Not Active, Not Active, Not Active, Not Active, 384921394 us, 0 us, 89633803 us
+2026/12/13 20:03:32.942, P8, 210 MHz, 3.01 W, 68.71, 0x0000000000000001, Not Active, Not Active, Not Active, Not Active, Not Active, 389920147 us, 0 us, 94632556 us
+2026/12/13 20:03:37.953, P0, 1650 MHz, 12.50 W, 68.73, 0x0000000000000001, Not Active, Not Active, Not Active, Not Active, Not Active, 394768230 us, 0 us, 99480639 us
+2026/12/13 20:03:42.970, P0, 2580 MHz, 45.43 W, 73.64, 0x0000000000000400, Not Active, Not Active, Not Active, Not Active, Not Active, 394768230 us, 0 us, 99480639 us
+2026/12/13 20:03:47.976, P0, 2580 MHz, 47.64 W, 74.56, 0x0000000000000400, Not Active, Not Active, Not Active, Not Active, Not Active, 394768230 us, 0 us, 99480639 us
+2026/12/13 20:03:52.993, P0, 2580 MHz, 48.92 W, 75.27, 0x0000000000000400, Not Active, Not Active, Not Active, Not Active, Not Active, 394768230 us, 0 us, 99480639 us
+2026/12/13 20:03:58.005, P0, 2580 MHz, 37.75 W, 74.64, 0x0000000000000400, Not Active, Not Active, Not Active, Not Active, Not Active, 394768230 us, 0 us, 99480639 us
+2026/12/13 20:04:03.021, P0, 2580 MHz, 37.19 W, 73.35, 0x0000000000000400, Not Active, Not Active, Not Active, Not Active, Not Active, 394768230 us, 0 us, 99480639 us
+2026/12/13 20:04:08.025, P0, 2580 MHz, 43.03 W, 75.22, 0x0000000000000400, Not Active, Not Active, Not Active, Not Active, Not Active, 394768230 us, 0 us, 99480639 us
+2026/12/13 20:04:13.040, P0, 2580 MHz, 48.59 W, 76.05, 0x0000000000000400, Not Active, Not Active, Not Active, Not Active, Not Active, 394768230 us, 0 us, 99480639 us
+2026/12/13 20:04:18.052, P0, 2580 MHz, 49.61 W, 76.25, 0x0000000000000400, Not Active, Not Active, Not Active, Not Active, Not Active, 394768230 us, 0 us, 99480639 us
+2026/12/13 20:04:23.060, P0, 2580 MHz, 51.77 W, 76.82, 0x0000000000000004, Active, Not Active, Not Active, Not Active, Not Active, 394768230 us, 0 us, 99480639 us
+2026/12/13 20:04:28.070, P0, 2580 MHz, 45.85 W, 76.19, 0x0000000000000400, Not Active, Not Active, Not Active, Not Active, Not Active, 394768230 us, 0 us, 99480639 us
+2026/12/13 20:04:33.088, P0, 2580 MHz, 37.14 W, 74.93, 0x0000000000000400, Not Active, Not Active, Not Active, Not Active, Not Active, 394768230 us, 0 us, 99480639 us
+2026/12/13 20:04:38.100, P0, 2580 MHz, 48.51 W, 76.80, 0x0000000000000400, Not Active, Not Active, Not Active, Not Active, Not Active, 394768230 us, 0 us, 99480639 us
+2026/12/13 20:04:43.111, P0, 2580 MHz, 53.46 W, 77.37, 0x0000000000000400, Not Active, Not Active, Not Active, Not Active, Not Active, 394768230 us, 0 us, 99480639 us
+2026/12/13 20:04:48.114, P0, 2535 MHz, 54.33 W, 77.80, 0x0000000000000004, Active, Not Active, Not Active, Not Active, Not Active, 394768230 us, 0 us, 99480639 us
+2026/12/13 20:04:53.125, P0, 2505 MHz, 54.27 W, 78.03, 0x0000000000000004, Active, Not Active, Not Active, Not Active, Not Active, 394768230 us, 0 us, 99480639 us
+2026/12/13 20:04:58.140, P0, 2445 MHz, 54.79 W, 78.23, 0x0000000000000004, Active, Not Active, Not Active, Not Active, Not Active, 394768230 us, 0 us, 99480639 us
+2026/12/13 20:05:03.149, P0, 2325 MHz, 54.90 W, 77.97, 0x0000000000000004, Active, Not Active, Not Active, Not Active, Not Active, 394768230 us, 0 us, 99480639 us
+2026/12/13 20:05:08.164, P0, 2475 MHz, 38.72 W, 77.57, 0x0000000000000004, Active, Not Active, Not Active, Not Active, Not Active, 394768230 us, 0 us, 99480639 us
+2026/12/13 20:05:13.174, P0, 2580 MHz, 38.45 W, 76.62, 0x0000000000000400, Not Active, Not Active, Not Active, Not Active, Not Active, 394768230 us, 0 us, 99480639 us
+2026/12/13 20:05:18.177, P0, 2310 MHz, 54.47 W, 78.66, 0x0000000000000004, Active, Not Active, Not Active, Not Active, Not Active, 394768230 us, 0 us, 99480639 us
+2026/12/13 20:05:23.189, P0, 2565 MHz, 54.72 W, 78.86, 0x0000000000000004, Active, Not Active, Not Active, Not Active, Not Active, 394768230 us, 0 us, 99480639 us
+2026/12/13 20:05:28.205, P0, 2580 MHz, 41.28 W, 77.66, 0x0000000000000400, Not Active, Not Active, Not Active, Not Active, Not Active, 394768230 us, 0 us, 99480639 us
+2026/12/13 20:05:33.220, P0, 2550 MHz, 53.63 W, 79.23, 0x0000000000000004, Active, Not Active, Not Active, Not Active, Not Active, 394768230 us, 0 us, 99480639 us
+2026/12/13 20:05:38.229, P0, 2550 MHz, 54.37 W, 79.20, 0x0000000000000004, Active, Not Active, Not Active, Not Active, Not Active, 394768230 us, 0 us, 99480639 us
+2026/12/13 20:05:43.244, P0, 2505 MHz, 54.18 W, 79.26, 0x0000000000000004, Active, Not Active, Not Active, Not Active, Not Active, 394768230 us, 0 us, 99480639 us
+2026/12/13 20:05:48.262, P0, 2310 MHz, 54.93 W, 79.12, 0x0000000000000004, Active, Not Active, Not Active, Not Active, Not Active, 394768230 us, 0 us, 99480639 us
+2026/12/13 20:05:53.272, P3, 2580 MHz, 25.20 W, 73.52, 0x0000000000000424, Active, Not Active, Not Active, Active, Not Active, 395229299 us, 0 us, 99941708 us
+2026/12/13 20:05:58.286, P8, 210 MHz, 2.35 W, 70.34, 0x0000000000000001, Not Active, Not Active, Not Active, Not Active, Not Active, 401227726 us, 0 us, 105940135 us
+2026/12/13 20:06:03.301, P8, 210 MHz, 2.28 W, 68.59, 0x0000000000000001, Not Active, Not Active, Not Active, Not Active, Not Active, 406226133 us, 0 us, 110938542 us
+2026/12/13 20:06:08.303, P8, 210 MHz, 2.23 W, 67.18, 0x0000000000000001, Not Active, Not Active, Not Active, Not Active, Not Active, 411224508 us, 0 us, 115936917 us
+2026/12/13 20:06:13.311, [Unknown Error], 405 MHz, 4.79 W, 72.20, 0x0000000000000001, Not Active, Not Active, Not Active, Not Active, Not Active, 157099 us, 0 us, 157099 us
+2026/12/13 20:06:18.933, P8, 210 MHz, 2.10 W, 65.18, 0x0000000000000001, Not Active, Not Active, Not Active, Not Active, Not Active, 4355925 us, 0 us, 4355925 us
+2026/12/13 20:06:23.948, P8, 210 MHz, 2.03 W, 64.14, 0x0000000000000001, Not Active, Not Active, Not Active, Not Active, Not Active, 9354374 us, 0 us, 9354374 us
+2026/12/13 20:06:28.956, [Unknown Error], 405 MHz, 4.51 W, 72.20, 0x0000000000000001, Not Active, Not Active, Not Active, Not Active, Not Active, 160531 us, 0 us, 160531 us
+2026/12/13 20:06:34.607, P8, 210 MHz, 1.98 W, 62.51, 0x0000000000000001, Not Active, Not Active, Not Active, Not Active, Not Active, 4356179 us, 0 us, 4356179 us
+2026/12/13 20:06:39.624, P8, 210 MHz, 1.94 W, 61.68, 0x0000000000000001, Not Active, Not Active, Not Active, Not Active, Not Active, 9354727 us, 0 us, 9354727 us
+2026/12/13 20:06:44.630, [Unknown Error], 405 MHz, 588.21 W, 72.20, 0x0000000000000001, Not Active, Not Active, Not Active, Not Active, Not Active, 157442 us, 0 us, 157442 us
+2026/12/13 20:06:50.301, P8, 210 MHz, 1.89 W, 60.62, 0x0000000000000001, Not Active, Not Active, Not Active, Not Active, Not Active, 4356319 us, 0 us, 4356319 us
+2026/12/13 20:06:55.304, P8, 210 MHz, 1.88 W, 59.90, 0x0000000000000001, Not Active, Not Active, Not Active, Not Active, Not Active, 9354736 us, 0 us, 9354736 us
+2026/12/13 20:07:00.321, [Unknown Error], 405 MHz, 588.21 W, 72.20, 0x0000000000000001, Not Active, Not Active, Not Active, Not Active, Not Active, 157147 us, 0 us, 157147 us
+2026/12/13 20:07:05.965, P8, 210 MHz, 2.04 W, 59.12, 0x0000000000000001, Not Active, Not Active, Not Active, Not Active, Not Active, 4255699 us, 0 us, 4255699 us
+2026/12/13 20:07:10.976, P3, 1890 MHz, 4.83 W, 59.53, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 10153773 us, 0 us, 10153773 us
+2026/12/13 20:07:15.985, P0, 1890 MHz, 13.75 W, 60.01, 0x0000000000000001, Not Active, Not Active, Not Active, Not Active, Not Active, 14221555 us, 0 us, 14221555 us
+2026/12/13 20:07:21.000, P8, 390 MHz, 4.70 W, 58.55, 0x0000000000000001, Not Active, Not Active, Not Active, Not Active, Not Active, 17972475 us, 0 us, 17972475 us
+2026/12/13 20:07:26.008, P8, 210 MHz, 2.24 W, 57.83, 0x0000000000000001, Not Active, Not Active, Not Active, Not Active, Not Active, 22970854 us, 0 us, 22970854 us
+2026/12/13 20:07:31.023, P8, 210 MHz, 2.03 W, 57.34, 0x0000000000000001, Not Active, Not Active, Not Active, Not Active, Not Active, 27369616 us, 0 us, 27369616 us
+2026/12/13 20:07:36.032, P3, 2595 MHz, 34.65 W, 60.36, 0x0000000000000400, Not Active, Not Active, Not Active, Not Active, Not Active, 31868670 us, 0 us, 31868670 us
+2026/12/13 20:07:41.045, P0, 2595 MHz, 37.68 W, 62.25, 0x0000000000000004, Active, Not Active, Not Active, Not Active, Not Active, 31868670 us, 0 us, 31868670 us
+2026/12/13 20:07:46.056, P0, 2595 MHz, 40.01 W, 64.49, 0x0000000000000400, Not Active, Not Active, Not Active, Not Active, Not Active, 31868670 us, 0 us, 31868670 us
+2026/12/13 20:07:58.747, P0, 2460 MHz, 9.78 W, 61.39, 0x0000000000000001, Not Active, Not Active, Not Active, Not Active, Not Active, 39684036 us, 0 us, 39684036 us
+2026/12/13 20:08:03.755, P0, 2595 MHz, 46.96 W, 66.44, 0x0000000000000400, Not Active, Not Active, Not Active, Not Active, Not Active, 39684036 us, 0 us, 39684036 us
+2026/12/13 20:08:08.765, P0, 2595 MHz, 49.82 W, 66.15, 0x0000000000000400, Not Active, Not Active, Not Active, Not Active, Not Active, 39684036 us, 0 us, 39684036 us
+2026/12/13 20:08:13.771, P3, 2595 MHz, 20.58 W, 64.66, 0x0000000000000424, Active, Not Active, Not Active, Active, Not Active, 40236930 us, 0 us, 40236930 us
+2026/12/13 20:08:18.779, P0, 2595 MHz, 38.62 W, 66.21, 0x0000000000000400, Not Active, Not Active, Not Active, Not Active, Not Active, 43516862 us, 0 us, 43516862 us
+2026/12/13 20:08:23.783, P0, 2595 MHz, 36.68 W, 67.07, 0x0000000000000400, Not Active, Not Active, Not Active, Not Active, Not Active, 43516862 us, 0 us, 43516862 us
+2026/12/13 20:08:28.792, P0, 2595 MHz, 41.63 W, 67.99, 0x0000000000000400, Not Active, Not Active, Not Active, Not Active, Not Active, 43516862 us, 0 us, 43516862 us
+2026/12/13 20:08:33.800, P0, 2490 MHz, 54.63 W, 69.45, 0x0000000000000004, Active, Not Active, Not Active, Not Active, Not Active, 43516862 us, 0 us, 43516862 us
+2026/12/13 20:08:38.810, P0, 2595 MHz, 51.89 W, 68.39, 0x0000000000000400, Not Active, Not Active, Not Active, Not Active, Not Active, 43516862 us, 0 us, 43516862 us
+2026/12/13 20:08:43.813, P0, 2535 MHz, 54.41 W, 70.71, 0x0000000000000400, Not Active, Not Active, Not Active, Not Active, Not Active, 43516862 us, 0 us, 43516862 us
+2026/12/13 20:08:48.821, P4, 540 MHz, 11.53 W, 64.63, 0x0000000000000001, Not Active, Not Active, Not Active, Not Active, Not Active, 45469684 us, 0 us, 45469684 us
+2026/12/13 20:08:53.830, P8, 210 MHz, 3.01 W, 62.65, 0x0000000000000001, Not Active, Not Active, Not Active, Not Active, Not Active, 50468293 us, 0 us, 50468293 us
+2026/12/13 20:08:58.846, P0, 2595 MHz, 39.17 W, 67.73, 0x0000000000000400, Not Active, Not Active, Not Active, Not Active, Not Active, 52399370 us, 0 us, 52399370 us
+2026/12/13 20:09:03.867, P0, 2595 MHz, 38.47 W, 67.13, 0x0000000000000400, Not Active, Not Active, Not Active, Not Active, Not Active, 52399370 us, 0 us, 52399370 us
+2026/12/13 20:09:08.880, P0, 2595 MHz, 42.10 W, 69.11, 0x0000000000000400, Not Active, Not Active, Not Active, Not Active, Not Active, 52399370 us, 0 us, 52399370 us
+2026/12/13 20:09:13.894, P0, 2595 MHz, 51.06 W, 70.54, 0x0000000000000400, Not Active, Not Active, Not Active, Not Active, Not Active, 52399370 us, 0 us, 52399370 us
+2026/12/13 20:09:18.907, P0, 2595 MHz, 43.72 W, 71.09, 0x0000000000000400, Not Active, Not Active, Not Active, Not Active, Not Active, 52399370 us, 0 us, 52399370 us
+2026/12/13 20:09:23.915, P0, 2175 MHz, 45.57 W, 70.89, 0x0000000000000400, Not Active, Not Active, Not Active, Not Active, Not Active, 52399370 us, 0 us, 52399370 us
+2026/12/13 20:09:28.929, P3, 2595 MHz, 26.06 W, 68.54, 0x0000000000000424, Active, Not Active, Not Active, Active, Not Active, 52852807 us, 0 us, 52852807 us
+2026/12/13 20:09:33.936, P8, 210 MHz, 2.20 W, 64.49, 0x0000000000000001, Not Active, Not Active, Not Active, Not Active, Not Active, 57851218 us, 0 us, 57851218 us
+2026/12/13 20:09:38.946, P8, 210 MHz, 2.05 W, 63.05, 0x0000000000000001, Not Active, Not Active, Not Active, Not Active, Not Active, 63349670 us, 0 us, 63349670 us
+2026/12/13 20:09:43.954, P8, 210 MHz, 1.94 W, 61.88, 0x0000000000000001, Not Active, Not Active, Not Active, Not Active, Not Active, 68348061 us, 0 us, 68348061 us
+2026/12/13 20:09:48.967, [Unknown Error], 405 MHz, 588.21 W, 72.50, 0x0000000000000001, Not Active, Not Active, Not Active, Not Active, Not Active, 157197 us, 0 us, 157197 us
+2026/12/13 20:09:54.626, P8, 210 MHz, 1.86 W, 60.36, 0x0000000000000001, Not Active, Not Active, Not Active, Not Active, Not Active, 4356148 us, 0 us, 4356148 us
+2026/12/13 20:09:59.642, P8, 210 MHz, 1.80 W, 59.50, 0x0000000000000001, Not Active, Not Active, Not Active, Not Active, Not Active, 9354560 us, 0 us, 9354560 us
+2026/12/13 20:10:04.651, P8, 210 MHz, 4.05 W, 59.27, 0x0000000000000001, Not Active, Not Active, Not Active, Not Active, Not Active, 1356827 us, 0 us, 1356827 us
+2026/12/13 20:10:09.664, P8, 210 MHz, 1.82 W, 58.29, 0x0000000000000001, Not Active, Not Active, Not Active, Not Active, Not Active, 6555519 us, 0 us, 6555519 us
+2026/12/13 20:10:14.676, P3, 1890 MHz, 11.53 W, 59.07, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 11453582 us, 0 us, 11453582 us
+2026/12/13 20:10:19.684, P8, 210 MHz, 2.60 W, 57.69, 0x0000000000000001, Not Active, Not Active, Not Active, Not Active, Not Active, 16652313 us, 0 us, 16652313 us
+2026/12/13 20:10:24.691, P8, 210 MHz, 1.72 W, 56.80, 0x0000000000000001, Not Active, Not Active, Not Active, Not Active, Not Active, 21650694 us, 0 us, 21650694 us
+2026/12/13 20:10:29.699, P8, 210 MHz, 1.73 W, 56.17, 0x0000000000000001, Not Active, Not Active, Not Active, Not Active, Not Active, 26649044 us, 0 us, 26649044 us
+2026/12/13 20:10:34.702, [Unknown Error], 405 MHz, 588.21 W, 72.50, 0x0000000000000001, Not Active, Not Active, Not Active, Not Active, Not Active, 157156 us, 0 us, 157156 us
+2026/12/13 20:10:40.370, P8, 210 MHz, 1.76 W, 55.62, 0x0000000000000001, Not Active, Not Active, Not Active, Not Active, Not Active, 4356067 us, 0 us, 4356067 us
+2026/12/13 20:10:45.384, P8, 210 MHz, 1.79 W, 55.22, 0x0000000000000001, Not Active, Not Active, Not Active, Not Active, Not Active, 9354458 us, 0 us, 9354458 us
+2026/12/13 20:10:50.390, P8, 210 MHz, 1.75 W, 54.96, 0x0000000000000001, Not Active, Not Active, Not Active, Not Active, Not Active, 2456594 us, 0 us, 2456594 us
+2026/12/13 20:10:55.401, P3, 1890 MHz, 11.17 W, 55.48, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 7554683 us, 0 us, 7554683 us
+2026/12/13 20:11:00.410, P3, 1890 MHz, 11.29 W, 55.65, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 12652998 us, 0 us, 12652998 us
+2026/12/13 20:11:05.421, P8, 210 MHz, 2.21 W, 54.22, 0x0000000000000001, Not Active, Not Active, Not Active, Not Active, Not Active, 17651723 us, 0 us, 17651723 us
+2026/12/13 20:11:10.432, P0, 2610 MHz, 27.00 W, 57.12, 0x0000000000000400, Not Active, Not Active, Not Active, Not Active, Not Active, 21600465 us, 0 us, 21600465 us
+2026/12/13 20:11:15.452, P0, 2610 MHz, 29.87 W, 58.49, 0x0000000000000400, Not Active, Not Active, Not Active, Not Active, Not Active, 21600465 us, 0 us, 21600465 us
+2026/12/13 20:11:20.461, P0, 2595 MHz, 42.93 W, 61.48, 0x0000000000000400, Not Active, Not Active, Not Active, Not Active, Not Active, 21600465 us, 0 us, 21600465 us
+2026/12/13 20:11:25.466, P0, 2595 MHz, 43.45 W, 62.57, 0x0000000000000400, Not Active, Not Active, Not Active, Not Active, Not Active, 21600465 us, 0 us, 21600465 us
+2026/12/13 20:11:30.476, P0, 2595 MHz, 45.94 W, 63.20, 0x0000000000000400, Not Active, Not Active, Not Active, Not Active, Not Active, 21600465 us, 0 us, 21600465 us
+2026/12/13 20:11:35.480, P0, 2505 MHz, 54.80 W, 65.61, 0x0000000000000004, Active, Not Active, Not Active, Not Active, Not Active, 21600465 us, 0 us, 21600465 us
+2026/12/13 20:11:40.490, P0, 2595 MHz, 46.96 W, 66.01, 0x0000000000000400, Not Active, Not Active, Not Active, Not Active, Not Active, 21600465 us, 0 us, 21600465 us
+2026/12/13 20:11:45.494, P0, 2595 MHz, 44.50 W, 66.75, 0x0000000000000400, Not Active, Not Active, Not Active, Not Active, Not Active, 21600465 us, 0 us, 21600465 us
+2026/12/13 20:11:50.506, P0, 2595 MHz, 34.22 W, 66.75, 0x0000000000000400, Not Active, Not Active, Not Active, Not Active, Not Active, 21600465 us, 0 us, 21600465 us
+2026/12/13 20:11:55.512, P0, 2565 MHz, 51.53 W, 68.30, 0x0000000000000400, Not Active, Not Active, Not Active, Not Active, Not Active, 21600465 us, 0 us, 21600465 us
+2026/12/13 20:12:00.518, P4, 705 MHz, 12.54 W, 62.88, 0x0000000000000001, Not Active, Not Active, Not Active, Not Active, Not Active, 22467803 us, 0 us, 22467803 us
+2026/12/13 20:12:05.526, P0, 2595 MHz, 50.95 W, 68.50, 0x0000000000000400, Not Active, Not Active, Not Active, Not Active, Not Active, 23235586 us, 0 us, 23235586 us
+2026/12/13 20:12:10.531, P0, 2595 MHz, 35.69 W, 68.22, 0x0000000000000004, Active, Not Active, Not Active, Not Active, Not Active, 23235586 us, 0 us, 23235586 us
+2026/12/13 20:12:15.543, P0, 2595 MHz, 47.19 W, 69.19, 0x0000000000000400, Not Active, Not Active, Not Active, Not Active, Not Active, 23235586 us, 0 us, 23235586 us
+2026/12/13 20:12:20.552, P3, 2595 MHz, 23.07 W, 66.24, 0x0000000000000424, Active, Not Active, Not Active, Active, Not Active, 23294785 us, 0 us, 23294785 us
+2026/12/13 20:12:25.563, P0, 2595 MHz, 36.97 W, 67.13, 0x0000000000000400, Not Active, Not Active, Not Active, Not Active, Not Active, 24754843 us, 0 us, 24664427 us
+2026/12/13 20:12:30.574, P0, 2595 MHz, 47.34 W, 69.74, 0x0000000000000400, Not Active, Not Active, Not Active, Not Active, Not Active, 24754843 us, 0 us, 24664427 us
+2026/12/13 20:12:35.580, P0, 2595 MHz, 41.87 W, 68.59, 0x0000000000000400, Not Active, Not Active, Not Active, Not Active, Not Active, 24754843 us, 0 us, 24664427 us
+2026/12/13 20:12:40.586, P0, 2595 MHz, 43.67 W, 70.23, 0x0000000000000400, Not Active, Not Active, Not Active, Not Active, Not Active, 24754843 us, 0 us, 24664427 us
+2026/12/13 20:12:45.595, P0, 2595 MHz, 47.78 W, 70.23, 0x0000000000000400, Not Active, Not Active, Not Active, Not Active, Not Active, 25778494 us, 0 us, 25688078 us
+2026/12/13 20:12:50.604, P0, 2595 MHz, 38.78 W, 70.43, 0x0000000000000400, Not Active, Not Active, Not Active, Not Active, Not Active, 25778494 us, 0 us, 25688078 us
+2026/12/13 20:12:55.609, P0, 2595 MHz, 52.63 W, 71.69, 0x0000000000000400, Not Active, Not Active, Not Active, Not Active, Not Active, 25778494 us, 0 us, 25688078 us
+2026/12/13 20:13:00.630, P0, 2595 MHz, 42.60 W, 69.74, 0x0000000000000400, Not Active, Not Active, Not Active, Not Active, Not Active, 25778494 us, 0 us, 25688078 us
+2026/12/13 20:13:05.636, P0, 2595 MHz, 50.06 W, 72.09, 0x0000000000000400, Not Active, Not Active, Not Active, Not Active, Not Active, 25778494 us, 0 us, 25688078 us
+2026/12/13 20:13:10.640, P0, 2595 MHz, 49.56 W, 72.69, 0x0000000000000400, Not Active, Not Active, Not Active, Not Active, Not Active, 25778494 us, 0 us, 25688078 us
+2026/12/13 20:13:15.643, P0, 2595 MHz, 53.97 W, 73.24, 0x0000000000000404, Active, Not Active, Not Active, Not Active, Not Active, 25778494 us, 0 us, 25688078 us
+2026/12/13 20:13:20.652, P0, 2550 MHz, 44.24 W, 73.35, 0x0000000000000004, Active, Not Active, Not Active, Not Active, Not Active, 25778494 us, 0 us, 25688078 us
+2026/12/13 20:13:25.660, P0, 2550 MHz, 48.02 W, 73.70, 0x0000000000000004, Active, Not Active, Not Active, Not Active, Not Active, 25778494 us, 0 us, 25688078 us
+2026/12/13 20:13:30.668, P0, 2550 MHz, 43.54 W, 73.90, 0x0000000000000004, Active, Not Active, Not Active, Not Active, Not Active, 25778494 us, 0 us, 25688078 us
+2026/12/13 20:13:35.674, P0, 2550 MHz, 44.20 W, 73.98, 0x0000000000000004, Active, Not Active, Not Active, Not Active, Not Active, 25778494 us, 0 us, 25688078 us
+2026/12/13 20:13:40.685, P0, 2595 MHz, 45.60 W, 73.27, 0x0000000000000400, Not Active, Not Active, Not Active, Not Active, Not Active, 25778494 us, 0 us, 25688078 us
+2026/12/13 20:13:45.694, P0, 2445 MHz, 54.95 W, 74.84, 0x0000000000000004, Active, Not Active, Not Active, Not Active, Not Active, 25778494 us, 0 us, 25688078 us
+2026/12/13 20:13:50.711, P0, 2505 MHz, 54.71 W, 75.19, 0x0000000000000004, Active, Not Active, Not Active, Not Active, Not Active, 25778494 us, 0 us, 25688078 us
+2026/12/13 20:13:55.714, P0, 2415 MHz, 45.53 W, 75.22, 0x0000000000000004, Active, Not Active, Not Active, Not Active, Not Active, 25778494 us, 0 us, 25688078 us
+2026/12/13 20:14:00.721, P0, 2415 MHz, 54.84 W, 75.65, 0x0000000000000004, Active, Not Active, Not Active, Not Active, Not Active, 25778494 us, 0 us, 25688078 us
+2026/12/13 20:14:05.732, P0, 2535 MHz, 54.57 W, 76.31, 0x0000000000000004, Active, Not Active, Not Active, Not Active, Not Active, 25778494 us, 0 us, 25688078 us
+2026/12/13 20:14:10.739, P0, 2355 MHz, 45.12 W, 75.73, 0x0000000000000004, Active, Not Active, Not Active, Not Active, Not Active, 25778494 us, 0 us, 25688078 us
+2026/12/13 20:14:15.746, P0, 2310 MHz, 54.74 W, 76.11, 0x0000000000000004, Active, Not Active, Not Active, Not Active, Not Active, 25778494 us, 0 us, 25688078 us
+2026/12/13 20:14:20.763, P0, 2280 MHz, 54.55 W, 76.28, 0x0000000000000004, Active, Not Active, Not Active, Not Active, Not Active, 25778494 us, 0 us, 25688078 us
+2026/12/13 20:14:25.775, P0, 2430 MHz, 54.54 W, 76.57, 0x0000000000000004, Active, Not Active, Not Active, Not Active, Not Active, 25778494 us, 0 us, 25688078 us
+2026/12/13 20:14:30.786, P0, 2265 MHz, 54.87 W, 77.02, 0x0000000000000004, Active, Not Active, Not Active, Not Active, Not Active, 25778494 us, 0 us, 25688078 us
+2026/12/13 20:14:35.792, P0, 2580 MHz, 49.16 W, 75.91, 0x0000000000000400, Not Active, Not Active, Not Active, Not Active, Not Active, 25778494 us, 0 us, 25688078 us
+2026/12/13 20:14:40.805, P0, 2205 MHz, 54.90 W, 77.31, 0x0000000000000004, Active, Not Active, Not Active, Not Active, Not Active, 25778494 us, 0 us, 25688078 us
+2026/12/13 20:14:45.814, P0, 2580 MHz, 45.79 W, 76.91, 0x0000000000000400, Not Active, Not Active, Not Active, Not Active, Not Active, 25778494 us, 0 us, 25688078 us
+2026/12/13 20:14:50.818, P0, 2190 MHz, 55.06 W, 77.37, 0x0000000000000004, Active, Not Active, Not Active, Not Active, Not Active, 25778494 us, 0 us, 25688078 us
+2026/12/13 20:14:55.828, P0, 2145 MHz, 54.78 W, 77.37, 0x0000000000000004, Active, Not Active, Not Active, Not Active, Not Active, 25778494 us, 0 us, 25688078 us
+2026/12/13 20:15:00.834, P0, 2235 MHz, 45.92 W, 77.91, 0x0000000000000004, Active, Not Active, Not Active, Not Active, Not Active, 25834207 us, 0 us, 25688078 us
+2026/12/13 20:15:05.843, P0, 2190 MHz, 54.85 W, 78.63, 0x0000000000000004, Active, Not Active, Not Active, Not Active, Not Active, 25892851 us, 0 us, 25688078 us
+2026/12/13 20:15:10.845, P0, 2580 MHz, 48.17 W, 77.34, 0x0000000000000400, Not Active, Not Active, Not Active, Not Active, Not Active, 25952473 us, 0 us, 25688078 us
+2026/12/13 20:15:15.851, P0, 2145 MHz, 54.09 W, 78.29, 0x0000000000000004, Active, Not Active, Not Active, Not Active, Not Active, 26150184 us, 0 us, 25688078 us
+2026/12/13 20:15:20.858, P0, 2055 MHz, 54.77 W, 77.91, 0x0000000000000004, Active, Not Active, Not Active, Not Active, Not Active, 26418920 us, 0 us, 25688078 us
+2026/12/13 20:15:25.872, P0, 2580 MHz, 42.67 W, 79.09, 0x0000000000000400, Not Active, Not Active, Not Active, Not Active, Not Active, 26730802 us, 0 us, 25688078 us
+2026/12/13 20:15:30.877, P0, 2085 MHz, 54.35 W, 78.89, 0x0000000000000004, Active, Not Active, Not Active, Not Active, Not Active, 27301911 us, 0 us, 25688078 us
+2026/12/13 20:15:35.882, P5, 360 MHz, 12.99 W, 71.75, 0x0000000000000001, Not Active, Not Active, Not Active, Not Active, Not Active, 29742484 us, 0 us, 28047136 us
+2026/12/13 20:15:40.886, P8, 210 MHz, 2.55 W, 69.74, 0x0000000000000001, Not Active, Not Active, Not Active, Not Active, Not Active, 34241088 us, 0 us, 32545740 us
+2026/12/13 20:15:45.893, P8, 210 MHz, 2.41 W, 68.10, 0x0000000000000001, Not Active, Not Active, Not Active, Not Active, Not Active, 39239467 us, 0 us, 37544119 us
+2026/12/13 20:15:50.901, [Unknown Error], 405 MHz, 5.25 W, 75.00, 0x0000000000000001, Not Active, Not Active, Not Active, Not Active, Not Active, 157204 us, 0 us, 157204 us
+2026/12/13 20:15:56.536, P8, 210 MHz, 2.25 W, 65.69, 0x0000000000000001, Not Active, Not Active, Not Active, Not Active, Not Active, 4356007 us, 0 us, 4356007 us
+2026/12/13 20:16:01.547, P8, 210 MHz, 2.22 W, 64.69, 0x0000000000000001, Not Active, Not Active, Not Active, Not Active, Not Active, 9354504 us, 0 us, 9354504 us
+2026/12/13 20:16:06.556, [Unknown Error], 405 MHz, 4.76 W, 75.00, 0x0000000000000001, Not Active, Not Active, Not Active, Not Active, Not Active, 160529 us, 0 us, 160529 us
+2026/12/13 20:16:12.208, P8, 210 MHz, 2.16 W, 63.25, 0x0000000000000001, Not Active, Not Active, Not Active, Not Active, Not Active, 5055942 us, 0 us, 5055942 us
+2026/12/13 20:16:17.216, P3, 1890 MHz, 5.53 W, 63.68, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 10054180 us, 0 us, 10054180 us
+2026/12/13 20:16:22.224, P3, 1890 MHz, 12.17 W, 63.57, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 13878077 us, 0 us, 13878077 us
+2026/12/13 20:16:27.234, P8, 210 MHz, 2.14 W, 61.82, 0x0000000000000001, Not Active, Not Active, Not Active, Not Active, Not Active, 18876774 us, 0 us, 18876774 us
+2026/12/13 20:16:32.249, P8, 210 MHz, 4.41 W, 61.48, 0x0000000000000001, Not Active, Not Active, Not Active, Not Active, Not Active, 1056994 us, 0 us, 1056994 us
+2026/12/13 20:16:37.255, P8, 210 MHz, 2.04 W, 60.64, 0x0000000000000001, Not Active, Not Active, Not Active, Not Active, Not Active, 5355968 us, 0 us, 5355968 us
+2026/12/13 20:16:42.266, P8, 225 MHz, 4.45 W, 60.36, 0x0000000000000001, Not Active, Not Active, Not Active, Not Active, Not Active, 11057000 us, 0 us, 11057000 us
+2026/12/13 20:16:47.280, P0, 2580 MHz, 36.52 W, 65.69, 0x0000000000000004, Active, Not Active, Not Active, Not Active, Not Active, 12464311 us, 0 us, 12404804 us
+2026/12/13 20:16:52.287, P0, 2595 MHz, 48.96 W, 67.96, 0x0000000000000400, Not Active, Not Active, Not Active, Not Active, Not Active, 12464311 us, 0 us, 12404804 us
+2026/12/13 20:16:57.292, P0, 2595 MHz, 40.55 W, 66.67, 0x0000000000000400, Not Active, Not Active, Not Active, Not Active, Not Active, 12464311 us, 0 us, 12404804 us
+2026/12/13 20:17:02.304, P0, 2535 MHz, 34.16 W, 68.27, 0x0000000000000004, Active, Not Active, Not Active, Not Active, Not Active, 12464311 us, 0 us, 12404804 us
+2026/12/13 20:17:07.309, P0, 2595 MHz, 44.32 W, 69.85, 0x0000000000000400, Not Active, Not Active, Not Active, Not Active, Not Active, 12464311 us, 0 us, 12404804 us
+2026/12/13 20:17:12.319, P0, 2595 MHz, 50.73 W, 70.68, 0x0000000000000400, Not Active, Not Active, Not Active, Not Active, Not Active, 12464311 us, 0 us, 12404804 us
+2026/12/13 20:17:17.325, P0, 2595 MHz, 40.22 W, 71.23, 0x0000000000000400, Not Active, Not Active, Not Active, Not Active, Not Active, 12464311 us, 0 us, 12404804 us
+2026/12/13 20:17:22.334, P0, 2595 MHz, 35.79 W, 71.38, 0x0000000000000400, Not Active, Not Active, Not Active, Not Active, Not Active, 12464311 us, 0 us, 12404804 us
+2026/12/13 20:17:27.338, P0, 2100 MHz, 37.21 W, 72.06, 0x0000000000000004, Active, Not Active, Not Active, Not Active, Not Active, 12464311 us, 0 us, 12404804 us
+2026/12/13 20:17:32.346, P0, 2145 MHz, 36.00 W, 70.74, 0x0000000000000004, Active, Not Active, Not Active, Not Active, Not Active, 12464311 us, 0 us, 12404804 us
+2026/12/13 20:17:37.352, P0, 2580 MHz, 38.66 W, 71.06, 0x0000000000000400, Not Active, Not Active, Not Active, Not Active, Not Active, 12464311 us, 0 us, 12404804 us
+2026/12/13 20:17:42.365, P0, 2085 MHz, 39.76 W, 71.72, 0x0000000000000004, Active, Not Active, Not Active, Not Active, Not Active, 12464311 us, 0 us, 12404804 us
+2026/12/13 20:17:47.371, P0, 2565 MHz, 37.73 W, 72.46, 0x0000000000000004, Active, Not Active, Not Active, Not Active, Not Active, 12464311 us, 0 us, 12404804 us
+2026/12/13 20:17:52.378, P0, 2145 MHz, 33.92 W, 71.83, 0x0000000000000004, Active, Not Active, Not Active, Not Active, Not Active, 12464311 us, 0 us, 12404804 us
+2026/12/13 20:17:57.393, P0, 2580 MHz, 40.01 W, 72.35, 0x0000000000000400, Not Active, Not Active, Not Active, Not Active, Not Active, 12464311 us, 0 us, 12404804 us
+2026/12/13 20:18:02.400, P0, 2580 MHz, 44.44 W, 72.81, 0x0000000000000400, Not Active, Not Active, Not Active, Not Active, Not Active, 12464311 us, 0 us, 12404804 us
+2026/12/13 20:18:07.410, P0, 2580 MHz, 44.42 W, 72.86, 0x0000000000000400, Not Active, Not Active, Not Active, Not Active, Not Active, 12464311 us, 0 us, 12404804 us
+2026/12/13 20:18:12.426, P0, 2580 MHz, 44.57 W, 72.92, 0x0000000000000400, Not Active, Not Active, Not Active, Not Active, Not Active, 12464311 us, 0 us, 12404804 us
+2026/12/13 20:18:17.428, P0, 2580 MHz, 44.60 W, 73.30, 0x0000000000000400, Not Active, Not Active, Not Active, Not Active, Not Active, 12464311 us, 0 us, 12404804 us
+2026/12/13 20:18:22.433, P0, 2580 MHz, 43.16 W, 72.55, 0x0000000000000400, Not Active, Not Active, Not Active, Not Active, Not Active, 12464311 us, 0 us, 12404804 us
+2026/12/13 20:18:27.445, P5, 210 MHz, 7.54 W, 68.05, 0x0000000000000001, Not Active, Not Active, Not Active, Not Active, Not Active, 17223740 us, 0 us, 17164233 us
+2026/12/13 20:18:32.460, P0, 2595 MHz, 37.70 W, 72.06, 0x0000000000000400, Not Active, Not Active, Not Active, Not Active, Not Active, 21209208 us, 0 us, 21014078 us
+2026/12/13 20:18:37.464, P0, 2580 MHz, 36.48 W, 73.04, 0x0000000000000400, Not Active, Not Active, Not Active, Not Active, Not Active, 21209208 us, 0 us, 21014078 us
+2026/12/13 20:18:42.466, P0, 2580 MHz, 46.91 W, 73.58, 0x0000000000000400, Not Active, Not Active, Not Active, Not Active, Not Active, 21209208 us, 0 us, 21014078 us
+2026/12/13 20:18:47.474, P0, 2565 MHz, 33.68 W, 72.89, 0x0000000000000400, Not Active, Not Active, Not Active, Not Active, Not Active, 21209208 us, 0 us, 21014078 us
+2026/12/13 20:18:52.481, P0, 2580 MHz, 47.72 W, 73.55, 0x0000000000000400, Not Active, Not Active, Not Active, Not Active, Not Active, 21209208 us, 0 us, 21014078 us
+2026/12/13 20:18:57.500, P0, 2580 MHz, 52.17 W, 75.79, 0x0000000000000400, Not Active, Not Active, Not Active, Not Active, Not Active, 21209208 us, 0 us, 21014078 us
+2026/12/13 20:19:02.506, P0, 2580 MHz, 52.36 W, 76.28, 0x0000000000000004, Active, Not Active, Not Active, Not Active, Not Active, 21209208 us, 0 us, 21014078 us
+2026/12/13 20:19:07.511, P0, 2580 MHz, 52.76 W, 76.25, 0x0000000000000400, Not Active, Not Active, Not Active, Not Active, Not Active, 21209208 us, 0 us, 21014078 us
+2026/12/13 20:19:12.519, P0, 2580 MHz, 52.54 W, 76.54, 0x0000000000000400, Not Active, Not Active, Not Active, Not Active, Not Active, 21209208 us, 0 us, 21014078 us
+2026/12/13 20:19:17.533, P0, 2580 MHz, 51.33 W, 76.39, 0x0000000000000004, Active, Not Active, Not Active, Not Active, Not Active, 21209208 us, 0 us, 21014078 us
+2026/12/13 20:19:22.541, P0, 2580 MHz, 52.90 W, 76.54, 0x0000000000000400, Not Active, Not Active, Not Active, Not Active, Not Active, 21209208 us, 0 us, 21014078 us
+2026/12/13 20:19:27.546, P4, 345 MHz, 8.90 W, 69.45, 0x0000000000000001, Not Active, Not Active, Not Active, Not Active, Not Active, 24471573 us, 0 us, 24276443 us
+2026/12/13 20:19:32.562, P0, 2580 MHz, 22.95 W, 71.60, 0x0000000000000400, Not Active, Not Active, Not Active, Not Active, Not Active, 28949761 us, 0 us, 28628609 us
+2026/12/13 20:19:37.564, P0, 2520 MHz, 36.04 W, 73.64, 0x0000000000000004, Active, Not Active, Not Active, Not Active, Not Active, 28949761 us, 0 us, 28628609 us
+2026/12/13 20:19:42.577, P0, 2580 MHz, 38.62 W, 74.33, 0x0000000000000400, Not Active, Not Active, Not Active, Not Active, Not Active, 28949761 us, 0 us, 28628609 us
+2026/12/13 20:19:47.593, P0, 2580 MHz, 40.36 W, 74.82, 0x0000000000000400, Not Active, Not Active, Not Active, Not Active, Not Active, 28949761 us, 0 us, 28628609 us
+2026/12/13 20:19:52.597, P0, 2580 MHz, 43.74 W, 74.87, 0x0000000000000400, Not Active, Not Active, Not Active, Not Active, Not Active, 28949761 us, 0 us, 28628609 us
+2026/12/13 20:19:57.607, P0, 2580 MHz, 41.60 W, 75.13, 0x0000000000000004, Active, Not Active, Not Active, Not Active, Not Active, 28949761 us, 0 us, 28628609 us
+2026/12/13 20:20:02.611, P0, 2130 MHz, 34.33 W, 73.38, 0x0000000000000004, Active, Not Active, Not Active, Not Active, Not Active, 28949761 us, 0 us, 28628609 us
+2026/12/13 20:20:07.623, P0, 2580 MHz, 38.50 W, 74.90, 0x0000000000000400, Not Active, Not Active, Not Active, Not Active, Not Active, 28949761 us, 0 us, 28628609 us
+2026/12/13 20:20:12.629, P0, 2580 MHz, 49.66 W, 75.56, 0x0000000000000400, Not Active, Not Active, Not Active, Not Active, Not Active, 28949761 us, 0 us, 28628609 us
+2026/12/13 20:20:17.634, P0, 2580 MHz, 45.19 W, 75.59, 0x0000000000000400, Not Active, Not Active, Not Active, Not Active, Not Active, 28949761 us, 0 us, 28628609 us
+2026/12/13 20:20:22.650, P3, 2580 MHz, 19.70 W, 71.66, 0x0000000000000424, Active, Not Active, Not Active, Active, Not Active, 30109931 us, 0 us, 29788779 us
+2026/12/13 20:20:27.653, P8, 210 MHz, 2.55 W, 67.18, 0x0000000000000001, Not Active, Not Active, Not Active, Not Active, Not Active, 35108409 us, 0 us, 34787257 us
+2026/12/13 20:20:32.660, P8, 210 MHz, 2.22 W, 65.55, 0x0000000000000001, Not Active, Not Active, Not Active, Not Active, Not Active, 39907137 us, 0 us, 39585985 us
+2026/12/13 20:20:37.665, P8, 210 MHz, 2.18 W, 64.23, 0x0000000000000001, Not Active, Not Active, Not Active, Not Active, Not Active, 45133517 us, 0 us, 44812365 us
+2026/12/13 20:20:42.676, [Unknown Error], 405 MHz, 588.21 W, 71.10, 0x0000000000000001, Not Active, Not Active, Not Active, Not Active, Not Active, 156983 us, 0 us, 156983 us
+2026/12/13 20:20:48.329, P8, 210 MHz, 2.09 W, 62.65, 0x0000000000000001, Not Active, Not Active, Not Active, Not Active, Not Active, 4355744 us, 0 us, 4355744 us
+2026/12/13 20:20:53.333, P8, 210 MHz, 2.04 W, 61.65, 0x0000000000000001, Not Active, Not Active, Not Active, Not Active, Not Active, 9354142 us, 0 us, 9354142 us
+2026/12/13 20:20:58.338, P8, 210 MHz, 2.35 W, 60.93, 0x0000000000000001, Not Active, Not Active, Not Active, Not Active, Not Active, 2656799 us, 0 us, 2656799 us
+2026/12/13 20:21:03.352, P3, 1890 MHz, 11.46 W, 61.48, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 7854716 us, 0 us, 7854716 us
+2026/12/13 20:21:08.358, P3, 1890 MHz, 11.95 W, 61.30, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 12253273 us, 0 us, 12253273 us
+2026/12/13 20:21:13.364, P8, 210 MHz, 1.96 W, 59.53, 0x0000000000000001, Not Active, Not Active, Not Active, Not Active, Not Active, 17251992 us, 0 us, 17251992 us
+2026/12/13 20:21:18.370, P8, 210 MHz, 2.04 W, 58.98, 0x0000000000000001, Not Active, Not Active, Not Active, Not Active, Not Active, 3356255 us, 0 us, 3356255 us
+2026/12/13 20:21:23.374, P8, 210 MHz, 1.90 W, 58.29, 0x0000000000000001, Not Active, Not Active, Not Active, Not Active, Not Active, 8354670 us, 0 us, 8354670 us
+2026/12/13 20:21:28.390, P8, 210 MHz, 3.29 W, 57.63, 0x0000000000000001, Not Active, Not Active, Not Active, Not Active, Not Active, 13352788 us, 0 us, 13352788 us
+2026/12/13 20:21:33.396, P0, 2595 MHz, 41.44 W, 62.39, 0x0000000000000400, Not Active, Not Active, Not Active, Not Active, Not Active, 16802877 us, 0 us, 16802877 us
+2026/12/13 20:21:38.399, P0, 2595 MHz, 46.24 W, 64.34, 0x0000000000000400, Not Active, Not Active, Not Active, Not Active, Not Active, 16802877 us, 0 us, 16802877 us
+2026/12/13 20:21:43.403, P0, 2595 MHz, 44.41 W, 65.06, 0x0000000000000400, Not Active, Not Active, Not Active, Not Active, Not Active, 16802877 us, 0 us, 16802877 us
+2026/12/13 20:21:48.409, P0, 2595 MHz, 45.16 W, 65.87, 0x0000000000000400, Not Active, Not Active, Not Active, Not Active, Not Active, 16802877 us, 0 us, 16802877 us
+2026/12/13 20:21:53.422, P0, 2595 MHz, 33.79 W, 64.52, 0x0000000000000400, Not Active, Not Active, Not Active, Not Active, Not Active, 16802877 us, 0 us, 16802877 us
+2026/12/13 20:21:58.438, P0, 2595 MHz, 44.81 W, 66.67, 0x0000000000000400, Not Active, Not Active, Not Active, Not Active, Not Active, 16802877 us, 0 us, 16802877 us
+2026/12/13 20:22:03.445, P0, 2595 MHz, 44.41 W, 67.01, 0x0000000000000400, Not Active, Not Active, Not Active, Not Active, Not Active, 16802877 us, 0 us, 16802877 us
+2026/12/13 20:22:08.456, P0, 2595 MHz, 46.33 W, 67.59, 0x0000000000000400, Not Active, Not Active, Not Active, Not Active, Not Active, 16802877 us, 0 us, 16802877 us
+2026/12/13 20:22:13.472, P0, 2595 MHz, 34.67 W, 66.87, 0x0000000000000400, Not Active, Not Active, Not Active, Not Active, Not Active, 16802877 us, 0 us, 16802877 us
+2026/12/13 20:22:18.481, P0, 2595 MHz, 53.24 W, 67.88, 0x0000000000000404, Active, Not Active, Not Active, Not Active, Not Active, 16802877 us, 0 us, 16802877 us
+2026/12/13 20:22:23.490, P0, 2370 MHz, 54.49 W, 69.51, 0x0000000000000004, Active, Not Active, Not Active, Not Active, Not Active, 16802877 us, 0 us, 16802877 us
+2026/12/13 20:22:28.501, P0, 2535 MHz, 52.45 W, 70.08, 0x0000000000000400, Not Active, Not Active, Not Active, Not Active, Not Active, 16802877 us, 0 us, 16802877 us
+2026/12/13 20:22:33.504, P0, 2535 MHz, 51.48 W, 70.23, 0x0000000000000004, Active, Not Active, Not Active, Not Active, Not Active, 16802877 us, 0 us, 16802877 us
+2026/12/13 20:22:38.520, P0, 2145 MHz, 36.22 W, 70.11, 0x0000000000000004, Active, Not Active, Not Active, Not Active, Not Active, 16802877 us, 0 us, 16802877 us
+2026/12/13 20:22:43.528, P0, 2565 MHz, 52.51 W, 70.77, 0x0000000000000404, Active, Not Active, Not Active, Not Active, Not Active, 16802877 us, 0 us, 16802877 us
+2026/12/13 20:22:48.541, P0, 2550 MHz, 53.14 W, 71.23, 0x0000000000000004, Active, Not Active, Not Active, Not Active, Not Active, 16802877 us, 0 us, 16802877 us
+2026/12/13 20:22:53.544, P0, 2595 MHz, 53.01 W, 70.89, 0x0000000000000400, Not Active, Not Active, Not Active, Not Active, Not Active, 16802877 us, 0 us, 16802877 us
+2026/12/13 20:22:58.549, P0, 2235 MHz, 41.92 W, 70.63, 0x0000000000000004, Active, Not Active, Not Active, Not Active, Not Active, 16802877 us, 0 us, 16802877 us
+2026/12/13 20:23:03.557, P0, 2520 MHz, 54.46 W, 71.66, 0x0000000000000004, Active, Not Active, Not Active, Not Active, Not Active, 16802877 us, 0 us, 16802877 us
+2026/12/13 20:23:08.563, P0, 2580 MHz, 53.90 W, 72.49, 0x0000000000000004, Active, Not Active, Not Active, Not Active, Not Active, 16802877 us, 0 us, 16802877 us
+2026/12/13 20:23:13.572, P0, 2595 MHz, 53.19 W, 72.32, 0x0000000000000004, Active, Not Active, Not Active, Not Active, Not Active, 16802877 us, 0 us, 16802877 us
+2026/12/13 20:23:18.583, P4, 585 MHz, 11.38 W, 66.27, 0x0000000000000001, Not Active, Not Active, Not Active, Not Active, Not Active, 18859917 us, 0 us, 18859917 us
+2026/12/13 20:23:23.590, P0, 2595 MHz, 40.76 W, 69.39, 0x0000000000000400, Not Active, Not Active, Not Active, Not Active, Not Active, 21870319 us, 0 us, 21870319 us
+2026/12/13 20:23:28.607, P0, 2595 MHz, 48.70 W, 70.66, 0x0000000000000400, Not Active, Not Active, Not Active, Not Active, Not Active, 21870319 us, 0 us, 21870319 us
+2026/12/13 20:23:33.615, P0, 2595 MHz, 48.78 W, 70.66, 0x0000000000000400, Not Active, Not Active, Not Active, Not Active, Not Active, 21870319 us, 0 us, 21870319 us
+2026/12/13 20:23:38.622, P0, 2595 MHz, 47.53 W, 70.97, 0x0000000000000400, Not Active, Not Active, Not Active, Not Active, Not Active, 21870319 us, 0 us, 21870319 us
+2026/12/13 20:23:43.630, P0, 2595 MHz, 34.61 W, 69.19, 0x0000000000000400, Not Active, Not Active, Not Active, Not Active, Not Active, 21870319 us, 0 us, 21870319 us
+2026/12/13 20:23:48.647, P0, 2595 MHz, 43.67 W, 70.94, 0x0000000000000400, Not Active, Not Active, Not Active, Not Active, Not Active, 21870319 us, 0 us, 21870319 us
+2026/12/13 20:23:53.660, P0, 2595 MHz, 48.80 W, 71.17, 0x0000000000000400, Not Active, Not Active, Not Active, Not Active, Not Active, 21870319 us, 0 us, 21870319 us
+2026/12/13 20:23:58.668, P0, 2595 MHz, 49.33 W, 71.46, 0x0000000000000400, Not Active, Not Active, Not Active, Not Active, Not Active, 21870319 us, 0 us, 21870319 us
+2026/12/13 20:24:03.674, P0, 2595 MHz, 42.37 W, 70.46, 0x0000000000000400, Not Active, Not Active, Not Active, Not Active, Not Active, 21870319 us, 0 us, 21870319 us
+2026/12/13 20:24:08.682, P0, 2460 MHz, 54.27 W, 72.32, 0x0000000000000004, Active, Not Active, Not Active, Not Active, Not Active, 21870319 us, 0 us, 21870319 us
+2026/12/13 20:24:13.698, P0, 2265 MHz, 54.84 W, 72.64, 0x0000000000000004, Active, Not Active, Not Active, Not Active, Not Active, 21870319 us, 0 us, 21870319 us
+2026/12/13 20:24:18.711, P0, 2520 MHz, 54.47 W, 73.07, 0x0000000000000004, Active, Not Active, Not Active, Not Active, Not Active, 21870319 us, 0 us, 21870319 us
+2026/12/13 20:24:23.729, P0, 2595 MHz, 45.43 W, 72.41, 0x0000000000000004, Active, Not Active, Not Active, Not Active, Not Active, 21870319 us, 0 us, 21870319 us
+2026/12/13 20:24:28.736, P0, 2115 MHz, 38.18 W, 72.23, 0x0000000000000004, Active, Not Active, Not Active, Not Active, Not Active, 21870319 us, 0 us, 21870319 us
+2026/12/13 20:24:33.743, P0, 2595 MHz, 53.27 W, 71.55, 0x0000000000000404, Active, Not Active, Not Active, Not Active, Not Active, 21870319 us, 0 us, 21870319 us
+2026/12/13 20:24:38.757, P0, 2595 MHz, 54.19 W, 73.64, 0x0000000000000004, Active, Not Active, Not Active, Not Active, Not Active, 21870319 us, 0 us, 21870319 us
+2026/12/13 20:24:43.768, P0, 2490 MHz, 53.87 W, 73.50, 0x0000000000000004, Active, Not Active, Not Active, Not Active, Not Active, 21870319 us, 0 us, 21870319 us
+2026/12/13 20:24:48.782, P0, 2580 MHz, 54.00 W, 74.13, 0x0000000000000004, Active, Not Active, Not Active, Not Active, Not Active, 21870319 us, 0 us, 21870319 us
+2026/12/13 20:24:53.796, P0, 2595 MHz, 53.07 W, 73.64, 0x0000000000000400, Not Active, Not Active, Not Active, Not Active, Not Active, 21870319 us, 0 us, 21870319 us
+2026/12/13 20:24:58.801, P0, 2595 MHz, 45.61 W, 74.13, 0x0000000000000400, Not Active, Not Active, Not Active, Not Active, Not Active, 21870319 us, 0 us, 21870319 us
+2026/12/13 20:25:03.813, P3, 2595 MHz, 21.30 W, 70.37, 0x0000000000000424, Active, Not Active, Not Active, Active, Not Active, 22327714 us, 0 us, 22327714 us
+2026/12/13 20:25:08.828, P3, 2595 MHz, 30.44 W, 70.89, 0x0000000000000400, Not Active, Not Active, Not Active, Not Active, Not Active, 26041475 us, 0 us, 25881386 us
+2026/12/13 20:25:13.833, P0, 2595 MHz, 48.17 W, 72.00, 0x0000000000000400, Not Active, Not Active, Not Active, Not Active, Not Active, 26041475 us, 0 us, 25881386 us
+2026/12/13 20:25:18.839, P0, 2595 MHz, 49.08 W, 72.81, 0x0000000000000400, Not Active, Not Active, Not Active, Not Active, Not Active, 26041475 us, 0 us, 25881386 us
+2026/12/13 20:25:23.845, P0, 2595 MHz, 46.12 W, 72.18, 0x0000000000000400, Not Active, Not Active, Not Active, Not Active, Not Active, 26041475 us, 0 us, 25881386 us
+2026/12/13 20:25:28.852, P0, 2595 MHz, 46.53 W, 72.32, 0x0000000000000400, Not Active, Not Active, Not Active, Not Active, Not Active, 26041475 us, 0 us, 25881386 us
+2026/12/13 20:25:33.858, P3, 2595 MHz, 37.29 W, 71.17, 0x0000000000000400, Not Active, Not Active, Not Active, Not Active, Not Active, 26041475 us, 0 us, 25881386 us
+2026/12/13 20:25:38.868, P0, 2595 MHz, 47.08 W, 73.35, 0x0000000000000400, Not Active, Not Active, Not Active, Not Active, Not Active, 26041475 us, 0 us, 25881386 us
+2026/12/13 20:25:43.874, P0, 2595 MHz, 48.59 W, 73.35, 0x0000000000000400, Not Active, Not Active, Not Active, Not Active, Not Active, 26041475 us, 0 us, 25881386 us
+2026/12/13 20:25:48.884, P0, 2595 MHz, 48.54 W, 73.90, 0x0000000000000400, Not Active, Not Active, Not Active, Not Active, Not Active, 26041475 us, 0 us, 25881386 us
+2026/12/13 20:25:53.889, P0, 2580 MHz, 54.63 W, 74.61, 0x0000000000000004, Active, Not Active, Not Active, Not Active, Not Active, 26041475 us, 0 us, 25881386 us
+2026/12/13 20:25:58.891, P0, 2490 MHz, 54.15 W, 74.82, 0x0000000000000004, Active, Not Active, Not Active, Not Active, Not Active, 26041475 us, 0 us, 25881386 us
+2026/12/13 20:26:03.900, P0, 2520 MHz, 47.42 W, 74.76, 0x0000000000000004, Active, Not Active, Not Active, Not Active, Not Active, 26041475 us, 0 us, 25881386 us
+2026/12/13 20:26:08.910, P0, 2580 MHz, 46.74 W, 73.58, 0x0000000000000400, Not Active, Not Active, Not Active, Not Active, Not Active, 26041475 us, 0 us, 25881386 us
+2026/12/13 20:26:13.926, P0, 2580 MHz, 54.49 W, 75.39, 0x0000000000000400, Not Active, Not Active, Not Active, Not Active, Not Active, 26041475 us, 0 us, 25881386 us
+2026/12/13 20:26:18.934, P0, 2520 MHz, 54.74 W, 75.91, 0x0000000000000004, Active, Not Active, Not Active, Not Active, Not Active, 26041475 us, 0 us, 25881386 us
+2026/12/13 20:26:23.939, P0, 2565 MHz, 54.72 W, 75.99, 0x0000000000000004, Active, Not Active, Not Active, Not Active, Not Active, 26041475 us, 0 us, 25881386 us
+2026/12/13 20:26:28.958, P0, 2580 MHz, 53.56 W, 75.36, 0x0000000000000400, Not Active, Not Active, Not Active, Not Active, Not Active, 26041475 us, 0 us, 25881386 us
+2026/12/13 20:26:33.977, P0, 1965 MHz, 41.47 W, 75.27, 0x0000000000000004, Active, Not Active, Not Active, Not Active, Not Active, 26041475 us, 0 us, 25881386 us
+2026/12/13 20:26:38.981, P0, 2580 MHz, 47.34 W, 73.64, 0x0000000000000400, Not Active, Not Active, Not Active, Not Active, Not Active, 26041475 us, 0 us, 25881386 us
+2026/12/13 20:26:43.991, P0, 2475 MHz, 54.50 W, 76.54, 0x0000000000000004, Active, Not Active, Not Active, Not Active, Not Active, 26041475 us, 0 us, 25881386 us
+2026/12/13 20:26:49.002, P0, 2520 MHz, 54.31 W, 76.54, 0x0000000000000004, Active, Not Active, Not Active, Not Active, Not Active, 26041475 us, 0 us, 25881386 us
+2026/12/13 20:26:54.006, P4, 330 MHz, 13.92 W, 69.57, 0x0000000000000001, Not Active, Not Active, Not Active, Not Active, Not Active, 28498734 us, 0 us, 28338645 us
+2026/12/13 20:26:59.014, P8, 210 MHz, 2.39 W, 66.70, 0x0000000000000001, Not Active, Not Active, Not Active, Not Active, Not Active, 34397188 us, 0 us, 34237099 us
+2026/12/13 20:27:04.023, P8, 210 MHz, 2.31 W, 65.09, 0x0000000000000001, Not Active, Not Active, Not Active, Not Active, Not Active, 39395587 us, 0 us, 39235498 us
+2026/12/13 20:27:09.035, [Unknown Error], 405 MHz, 5.16 W, 72.50, 0x0000000000000001, Not Active, Not Active, Not Active, Not Active, Not Active, 57097 us, 0 us, 57097 us
+2026/12/13 20:27:14.629, P8, 210 MHz, 2.13 W, 62.85, 0x0000000000000001, Not Active, Not Active, Not Active, Not Active, Not Active, 4255921 us, 0 us, 4255921 us
+2026/12/13 20:27:19.645, P8, 210 MHz, 2.06 W, 61.79, 0x0000000000000001, Not Active, Not Active, Not Active, Not Active, Not Active, 9254246 us, 0 us, 9254246 us
+2026/12/13 20:27:24.650, P8, 210 MHz, 2.26 W, 60.93, 0x0000000000000001, Not Active, Not Active, Not Active, Not Active, Not Active, 3256486 us, 0 us, 3256486 us
+2026/12/13 20:27:29.661, P8, 210 MHz, 2.02 W, 60.04, 0x0000000000000001, Not Active, Not Active, Not Active, Not Active, Not Active, 8254894 us, 0 us, 8254894 us
+2026/12/13 20:27:34.679, P8, 210 MHz, 4.33 W, 59.79, 0x0000000000000001, Not Active, Not Active, Not Active, Not Active, Not Active, 856844 us, 0 us, 856844 us
+2026/12/13 20:27:39.685, P8, 210 MHz, 1.95 W, 58.98, 0x0000000000000001, Not Active, Not Active, Not Active, Not Active, Not Active, 5255565 us, 0 us, 5255565 us
+2026/12/13 20:27:44.692, [Unknown Error], 405 MHz, 4.37 W, 58.50, 0x0000000000000001, Not Active, Not Active, Not Active, Not Active, Not Active, 157316 us, 0 us, 157316 us
+2026/12/13 20:27:50.302, P8, 210 MHz, 1.93 W, 57.83, 0x0000000000000001, Not Active, Not Active, Not Active, Not Active, Not Active, 4855990 us, 0 us, 4855990 us
+2026/12/13 20:27:55.315, P8, 210 MHz, 2.66 W, 57.46, 0x0000000000000001, Not Active, Not Active, Not Active, Not Active, Not Active, 9756979 us, 0 us, 9756979 us
+2026/12/13 20:28:00.320, P0, 1890 MHz, 12.11 W, 58.41, 0x0000000000000001, Not Active, Not Active, Not Active, Not Active, Not Active, 14228617 us, 0 us, 14228617 us
+2026/12/13 20:28:05.325, P0, 2595 MHz, 36.64 W, 63.08, 0x0000000000000400, Not Active, Not Active, Not Active, Not Active, Not Active, 17838115 us, 0 us, 17838115 us
+2026/12/13 20:28:10.328, P0, 2595 MHz, 48.90 W, 64.63, 0x0000000000000004, Active, Not Active, Not Active, Not Active, Not Active, 17838115 us, 0 us, 17838115 us
+2026/12/13 20:28:15.333, P0, 2595 MHz, 45.24 W, 65.58, 0x0000000000000004, Active, Not Active, Not Active, Not Active, Not Active, 17838115 us, 0 us, 17838115 us
+2026/12/13 20:28:20.351, P0, 2595 MHz, 52.86 W, 66.38, 0x0000000000000400, Not Active, Not Active, Not Active, Not Active, Not Active, 17838115 us, 0 us, 17838115 us
+2026/12/13 20:28:25.353, P0, 2550 MHz, 42.42 W, 67.21, 0x0000000000000004, Active, Not Active, Not Active, Not Active, Not Active, 17838115 us, 0 us, 17838115 us
+2026/12/13 20:28:30.360, P0, 2550 MHz, 53.72 W, 68.13, 0x0000000000000004, Active, Not Active, Not Active, Not Active, Not Active, 17838115 us, 0 us, 17838115 us
+2026/12/13 20:28:35.370, P0, 2595 MHz, 44.66 W, 66.38, 0x0000000000000400, Not Active, Not Active, Not Active, Not Active, Not Active, 17838115 us, 0 us, 17838115 us
+2026/12/13 20:28:40.381, P3, 2595 MHz, 18.77 W, 64.75, 0x0000000000000424, Active, Not Active, Not Active, Active, Not Active, 19196890 us, 0 us, 19196890 us
+2026/12/13 20:28:45.386, P0, 2520 MHz, 32.17 W, 66.50, 0x0000000000000004, Active, Not Active, Not Active, Not Active, Not Active, 22460488 us, 0 us, 22460488 us
+2026/12/13 20:28:50.391, P0, 2595 MHz, 52.23 W, 68.07, 0x0000000000000400, Not Active, Not Active, Not Active, Not Active, Not Active, 22460488 us, 0 us, 22460488 us
+2026/12/13 20:28:55.393, P0, 2595 MHz, 49.30 W, 66.90, 0x0000000000000400, Not Active, Not Active, Not Active, Not Active, Not Active, 22460488 us, 0 us, 22460488 us
+2026/12/13 20:29:00.399, P0, 2595 MHz, 37.61 W, 68.62, 0x0000000000000400, Not Active, Not Active, Not Active, Not Active, Not Active, 22460488 us, 0 us, 22460488 us
+2026/12/13 20:29:05.413, P0, 2550 MHz, 51.95 W, 69.59, 0x0000000000000004, Active, Not Active, Not Active, Not Active, Not Active, 22460488 us, 0 us, 22460488 us
+2026/12/13 20:29:10.430, P0, 2595 MHz, 43.23 W, 67.82, 0x0000000000000400, Not Active, Not Active, Not Active, Not Active, Not Active, 22460488 us, 0 us, 22460488 us
+2026/12/13 20:29:15.436, P0, 2595 MHz, 52.08 W, 70.31, 0x0000000000000400, Not Active, Not Active, Not Active, Not Active, Not Active, 22460488 us, 0 us, 22460488 us
+2026/12/13 20:29:20.442, P0, 2595 MHz, 54.02 W, 70.71, 0x0000000000000400, Not Active, Not Active, Not Active, Not Active, Not Active, 22870473 us, 0 us, 22870473 us
+2026/12/13 20:29:25.453, P5, 300 MHz, 7.19 W, 64.14, 0x0000000000000001, Not Active, Not Active, Not Active, Not Active, Not Active, 26037033 us, 0 us, 26037033 us
+2026/12/13 20:29:30.456, P0, 2595 MHz, 53.90 W, 69.85, 0x0000000000000004, Active, Not Active, Not Active, Not Active, Not Active, 28152907 us, 0 us, 28087133 us
+2026/12/13 20:29:35.463, P0, 2595 MHz, 41.97 W, 68.42, 0x0000000000000400, Not Active, Not Active, Not Active, Not Active, Not Active, 28152907 us, 0 us, 28087133 us
+2026/12/13 20:29:40.475, P0, 2565 MHz, 49.93 W, 70.94, 0x0000000000000004, Active, Not Active, Not Active, Not Active, Not Active, 28152907 us, 0 us, 28087133 us
+2026/12/13 20:29:45.480, P0, 2565 MHz, 54.22 W, 71.43, 0x0000000000000004, Active, Not Active, Not Active, Not Active, Not Active, 28152907 us, 0 us, 28087133 us
+2026/12/13 20:29:50.494, P0, 2595 MHz, 41.10 W, 69.08, 0x0000000000000400, Not Active, Not Active, Not Active, Not Active, Not Active, 28152907 us, 0 us, 28087133 us
+2026/12/13 20:29:55.503, P0, 2595 MHz, 53.61 W, 71.72, 0x0000000000000400, Not Active, Not Active, Not Active, Not Active, Not Active, 28152907 us, 0 us, 28087133 us
+2026/12/13 20:30:00.521, P0, 2595 MHz, 52.79 W, 72.00, 0x0000000000000400, Not Active, Not Active, Not Active, Not Active, Not Active, 28152907 us, 0 us, 28087133 us
+2026/12/13 20:30:05.529, P8, 210 MHz, 2.51 W, 64.72, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 31086212 us, 0 us, 31020437 us
+2026/12/13 20:30:10.532, P8, 210 MHz, 2.40 W, 62.80, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 36484464 us, 0 us, 36418690 us
+2026/12/13 20:30:15.548, P8, 210 MHz, 2.32 W, 61.33, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 41482856 us, 0 us, 41417082 us
+2026/12/13 20:30:20.565, [Unknown Error], 405 MHz, 4.52 W, 72.20, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 149275 us, 0 us, 149275 us
+2026/12/13 20:30:26.133, P8, 210 MHz, 2.28 W, 59.67, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 4356235 us, 0 us, 4356235 us
+2026/12/13 20:30:31.152, P8, 210 MHz, 2.24 W, 58.75, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 9354776 us, 0 us, 9354776 us
+2026/12/13 20:30:36.169, P8, 210 MHz, 4.30 W, 58.41, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 1456777 us, 0 us, 1456777 us
+2026/12/13 20:30:41.182, P8, 210 MHz, 2.50 W, 57.38, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 7555021 us, 0 us, 7555021 us
+2026/12/13 20:30:46.196, P8, 210 MHz, 2.20 W, 56.63, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 12453547 us, 0 us, 12453547 us
+2026/12/13 20:30:51.224, P8, 210 MHz, 2.18 W, 55.97, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 17451965 us, 0 us, 17451965 us
+2026/12/13 20:30:56.237, P8, 210 MHz, 2.18 W, 55.34, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 22550272 us, 0 us, 22550272 us
+2026/12/13 20:31:01.253, P8, 210 MHz, 2.23 W, 54.77, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 27548738 us, 0 us, 27548738 us
+2026/12/13 20:31:06.262, P8, 210 MHz, 8.29 W, 54.68, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 32547835 us, 0 us, 32547835 us
+2026/12/13 20:31:11.275, P8, 210 MHz, 8.21 W, 54.42, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 37645245 us, 0 us, 37645245 us
+2026/12/13 20:31:16.280, P8, 210 MHz, 6.61 W, 54.19, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 42647101 us, 0 us, 42647101 us
+2026/12/13 20:31:21.298, P8, 210 MHz, 6.50 W, 54.22, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 47642157 us, 0 us, 47642157 us
+2026/12/13 20:31:26.313, P8, 210 MHz, 6.67 W, 53.96, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 52640554 us, 0 us, 52640554 us
+2026/12/13 20:31:31.332, P8, 210 MHz, 6.80 W, 53.62, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 57639225 us, 0 us, 57639225 us
+2026/12/13 20:31:36.347, P8, 210 MHz, 6.77 W, 53.16, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 62637666 us, 0 us, 62637666 us
+2026/12/13 20:31:41.364, P8, 210 MHz, 6.51 W, 52.53, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 67636468 us, 0 us, 67636468 us
+2026/12/13 20:31:46.378, P8, 210 MHz, 6.04 W, 52.07, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 72635062 us, 0 us, 72635062 us
+2026/12/13 20:31:51.388, P8, 210 MHz, 6.32 W, 51.81, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 77732771 us, 0 us, 77732771 us
+2026/12/13 20:31:56.398, P8, 210 MHz, 6.38 W, 51.38, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 82731521 us, 0 us, 82731521 us
+2026/12/13 20:32:01.413, P8, 210 MHz, 5.48 W, 50.98, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 87729667 us, 0 us, 87729667 us
+2026/12/13 20:32:06.429, P8, 210 MHz, 6.45 W, 50.69, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 92727838 us, 0 us, 92727838 us
+2026/12/13 20:32:11.445, P8, 210 MHz, 6.48 W, 50.32, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 97726456 us, 0 us, 97726456 us
+2026/12/13 20:32:16.463, P8, 210 MHz, 2.19 W, 49.46, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 102724497 us, 0 us, 102724497 us
+2026/12/13 20:32:21.479, P8, 210 MHz, 1.95 W, 48.68, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 106823504 us, 0 us, 106823504 us
+2026/12/13 20:32:26.496, P8, 210 MHz, 1.95 W, 48.05, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 111821876 us, 0 us, 111821876 us
+2026/12/13 20:32:31.502, P8, 210 MHz, 1.96 W, 47.45, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 116820196 us, 0 us, 116820196 us
+2026/12/13 20:32:36.515, P8, 210 MHz, 1.97 W, 47.25, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 122318406 us, 0 us, 122318406 us
+2026/12/13 20:32:41.529, P8, 210 MHz, 1.87 W, 47.02, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 127316850 us, 0 us, 127316850 us
+2026/12/13 20:32:46.537, P8, 210 MHz, 1.86 W, 46.82, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 132315239 us, 0 us, 132315239 us
+2026/12/13 20:32:51.554, P8, 210 MHz, 1.87 W, 47.07, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 137313626 us, 0 us, 137313626 us
+2026/12/13 20:32:56.570, P8, 210 MHz, 1.90 W, 47.39, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 142711751 us, 0 us, 142711751 us
+2026/12/13 20:33:01.581, P8, 210 MHz, 2.13 W, 47.65, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 147810165 us, 0 us, 147810165 us
+2026/12/13 20:33:06.594, P8, 210 MHz, 4.80 W, 48.16, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 152808324 us, 0 us, 152808324 us
+2026/12/13 20:33:11.615, P8, 210 MHz, 5.36 W, 48.48, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 157806857 us, 0 us, 157806857 us
+2026/12/13 20:33:16.625, P8, 210 MHz, 6.49 W, 48.74, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 162806835 us, 0 us, 162806835 us
+2026/12/13 20:33:21.647, P8, 210 MHz, 6.19 W, 48.80, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 167804001 us, 0 us, 167804001 us
+2026/12/13 20:33:26.660, P8, 210 MHz, 6.40 W, 49.11, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 173010541 us, 0 us, 173010541 us
+2026/12/13 20:33:31.681, P8, 210 MHz, 6.35 W, 49.34, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 178100791 us, 0 us, 178100791 us
+2026/12/13 20:33:36.690, P8, 210 MHz, 6.33 W, 49.48, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 183099368 us, 0 us, 183099368 us
+2026/12/13 20:33:41.711, P8, 210 MHz, 6.14 W, 49.46, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 188097531 us, 0 us, 188097531 us
+2026/12/13 20:33:46.758, P8, 210 MHz, 6.31 W, 49.66, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 193104759 us, 0 us, 193104759 us
+2026/12/13 20:33:51.772, P8, 210 MHz, 5.88 W, 49.74, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 198094986 us, 0 us, 198094986 us
+2026/12/13 20:33:56.800, P8, 210 MHz, 5.94 W, 49.69, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 203093138 us, 0 us, 203093138 us
+2026/12/13 20:34:01.836, P8, 210 MHz, 6.31 W, 49.91, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 208098745 us, 0 us, 208098745 us
+2026/12/13 20:34:06.849, P8, 210 MHz, 5.77 W, 49.83, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 213089689 us, 0 us, 213089689 us
+2026/12/13 20:34:11.882, P8, 210 MHz, 6.28 W, 49.91, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 218096500 us, 0 us, 218096500 us
+2026/12/13 20:34:16.899, P8, 210 MHz, 5.73 W, 49.86, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 223185920 us, 0 us, 223185920 us
+2026/12/13 20:34:21.932, P8, 210 MHz, 6.42 W, 50.14, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 228184292 us, 0 us, 228184292 us
+2026/12/13 20:34:26.940, P8, 210 MHz, 5.59 W, 50.23, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 233183801 us, 0 us, 233183801 us
+2026/12/13 20:34:31.945, P8, 210 MHz, 5.56 W, 50.35, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 238190100 us, 0 us, 238190100 us
+2026/12/13 20:34:36.961, P8, 210 MHz, 6.28 W, 50.23, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 243179525 us, 0 us, 243179525 us
+2026/12/13 20:34:41.978, P8, 210 MHz, 6.33 W, 50.18, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 248178132 us, 0 us, 248178132 us
+2026/12/13 20:34:46.986, P8, 210 MHz, 6.29 W, 50.14, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 253187896 us, 0 us, 253187896 us
+2026/12/13 20:34:52.001, P8, 210 MHz, 6.31 W, 50.12, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 258183027 us, 0 us, 258183027 us
+2026/12/13 20:34:57.008, P8, 210 MHz, 6.35 W, 49.89, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 263173456 us, 0 us, 263173456 us
+2026/12/13 20:35:02.019, P8, 210 MHz, 6.31 W, 49.80, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 268171711 us, 0 us, 268171711 us
+2026/12/13 20:35:07.055, P8, 210 MHz, 6.29 W, 49.60, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 273170779 us, 0 us, 273170779 us
+2026/12/13 20:35:12.070, P8, 210 MHz, 6.29 W, 49.52, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 278169180 us, 0 us, 278169180 us
+2026/12/13 20:35:17.084, P8, 210 MHz, 6.29 W, 49.37, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 283475506 us, 0 us, 283475506 us
+2026/12/13 20:35:22.104, P8, 210 MHz, 6.25 W, 49.23, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 288466518 us, 0 us, 288466518 us
+2026/12/13 20:35:27.112, P8, 210 MHz, 6.28 W, 49.08, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 293464114 us, 0 us, 293464114 us
+2026/12/13 20:35:32.120, P8, 210 MHz, 6.29 W, 49.03, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 298470687 us, 0 us, 298470687 us
+2026/12/13 20:35:37.128, P8, 210 MHz, 6.39 W, 49.08, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 303469866 us, 0 us, 303469866 us
+2026/12/13 20:35:42.140, P8, 210 MHz, 6.30 W, 48.88, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 308465742 us, 0 us, 308465742 us
+2026/12/13 20:35:47.145, P8, 210 MHz, 5.45 W, 48.77, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 313461058 us, 0 us, 313461058 us
+2026/12/13 20:35:52.152, P8, 210 MHz, 5.16 W, 48.82, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 318455867 us, 0 us, 318455867 us
+2026/12/13 20:35:57.163, P8, 210 MHz, 6.20 W, 48.88, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 323454041 us, 0 us, 323454041 us
+2026/12/13 20:36:02.172, P8, 210 MHz, 6.23 W, 48.86, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 328452516 us, 0 us, 328452516 us
+2026/12/13 20:36:07.186, P8, 210 MHz, 6.21 W, 48.86, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 333552895 us, 0 us, 333552895 us
+2026/12/13 20:36:12.190, P8, 210 MHz, 5.53 W, 48.65, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 338549155 us, 0 us, 338549155 us
+2026/12/13 20:36:17.205, P8, 210 MHz, 6.22 W, 48.71, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 343553637 us, 0 us, 343553637 us
+2026/12/13 20:36:22.216, P8, 210 MHz, 6.20 W, 48.71, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 348546403 us, 0 us, 348546403 us
+2026/12/13 20:36:27.230, P8, 210 MHz, 6.09 W, 48.68, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 353544506 us, 0 us, 353544506 us
+2026/12/13 20:36:32.254, P8, 210 MHz, 6.01 W, 48.80, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 358550948 us, 0 us, 358550948 us
+2026/12/13 20:36:37.264, P8, 210 MHz, 5.99 W, 49.11, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 363541234 us, 0 us, 363541234 us
+2026/12/13 20:36:42.277, P8, 210 MHz, 6.20 W, 49.20, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 368540079 us, 0 us, 368540079 us
+2026/12/13 20:36:47.286, P8, 210 MHz, 6.24 W, 49.26, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 373538397 us, 0 us, 373538397 us
+2026/12/13 20:36:52.315, P8, 210 MHz, 6.26 W, 49.14, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 378537027 us, 0 us, 378537027 us
+2026/12/13 20:36:57.336, P8, 210 MHz, 6.14 W, 48.97, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 383546155 us, 0 us, 383546155 us
+2026/12/13 20:37:02.345, P8, 210 MHz, 3.87 W, 48.77, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 388632872 us, 0 us, 388632872 us
+2026/12/13 20:37:07.363, P8, 210 MHz, 6.33 W, 49.03, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 393631964 us, 0 us, 393631964 us
+2026/12/13 20:37:12.384, P8, 210 MHz, 6.15 W, 49.17, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 398638612 us, 0 us, 398638612 us
+2026/12/13 20:37:17.393, P8, 210 MHz, 6.25 W, 49.26, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 403629635 us, 0 us, 403629635 us
+2026/12/13 20:37:22.411, P8, 210 MHz, 6.01 W, 49.23, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 408726527 us, 0 us, 408726527 us
+2026/12/13 20:37:27.432, P8, 210 MHz, 6.26 W, 49.17, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 413625738 us, 0 us, 413625738 us
+2026/12/13 20:37:32.450, P8, 210 MHz, 6.33 W, 49.05, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 418623636 us, 0 us, 418623636 us
+2026/12/13 20:37:37.467, P8, 210 MHz, 5.79 W, 48.97, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 423721891 us, 0 us, 423721891 us
+2026/12/13 20:37:42.478, P8, 210 MHz, 6.22 W, 49.11, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 428720568 us, 0 us, 428720568 us
+2026/12/13 20:37:47.497, P8, 210 MHz, 6.20 W, 48.88, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 433719572 us, 0 us, 433719572 us
+2026/12/13 20:37:52.524, P8, 210 MHz, 6.27 W, 48.71, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 438717934 us, 0 us, 438717934 us
+2026/12/13 20:37:57.532, P8, 210 MHz, 6.18 W, 48.54, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 443715408 us, 0 us, 443715408 us
+2026/12/13 20:38:02.553, P8, 210 MHz, 6.26 W, 48.37, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 448714135 us, 0 us, 448714135 us
+2026/12/13 20:38:07.572, P8, 210 MHz, 6.31 W, 48.28, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 453912402 us, 0 us, 453912402 us
+2026/12/13 20:38:12.578, P8, 210 MHz, 6.29 W, 48.20, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 458916302 us, 0 us, 458916302 us
+2026/12/13 20:38:17.605, P8, 210 MHz, 6.19 W, 48.16, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 463909537 us, 0 us, 463909537 us
+2026/12/13 20:38:22.643, P8, 210 MHz, 5.17 W, 48.08, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 469007162 us, 0 us, 469007162 us
+2026/12/13 20:38:27.694, P8, 210 MHz, 5.61 W, 48.08, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 474006267 us, 0 us, 474006267 us
+2026/12/13 20:38:32.704, P8, 210 MHz, 6.47 W, 48.28, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 479008451 us, 0 us, 479008451 us
+2026/12/13 20:38:37.717, P8, 210 MHz, 6.36 W, 48.22, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 484002992 us, 0 us, 484002992 us
+2026/12/13 20:38:42.727, P8, 210 MHz, 6.34 W, 48.14, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 489001478 us, 0 us, 489001478 us
+2026/12/13 20:38:47.744, P8, 210 MHz, 6.40 W, 48.22, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 494010649 us, 0 us, 494010649 us
+2026/12/13 20:38:52.749, P8, 210 MHz, 6.38 W, 48.25, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 498997768 us, 0 us, 498997768 us
+2026/12/13 20:38:57.768, P8, 210 MHz, 6.39 W, 48.22, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 504002709 us, 0 us, 504002709 us
+2026/12/13 20:39:02.780, P8, 210 MHz, 6.18 W, 48.25, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 508996406 us, 0 us, 508996406 us
+2026/12/13 20:39:07.794, P8, 210 MHz, 6.37 W, 48.37, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 514093126 us, 0 us, 514093126 us
+2026/12/13 20:39:12.812, P8, 210 MHz, 6.43 W, 48.37, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 519102799 us, 0 us, 519102799 us
+2026/12/13 20:39:17.824, P8, 210 MHz, 3.61 W, 48.20, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 524091477 us, 0 us, 524091477 us
+2026/12/13 20:39:22.849, P8, 210 MHz, 6.38 W, 48.28, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 529122222 us, 0 us, 529122222 us
+2026/12/13 20:39:27.861, P8, 210 MHz, 6.49 W, 48.20, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 534087473 us, 0 us, 534087473 us
+2026/12/13 20:39:32.877, P8, 210 MHz, 6.56 W, 48.25, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 539085625 us, 0 us, 539085625 us
+2026/12/13 20:39:37.895, P8, 210 MHz, 6.53 W, 48.25, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 544083495 us, 0 us, 544083495 us
+2026/12/13 20:39:42.911, P8, 210 MHz, 6.47 W, 48.16, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 549096129 us, 0 us, 549096129 us
+2026/12/13 20:39:47.928, P8, 210 MHz, 6.56 W, 48.16, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 554080894 us, 0 us, 554080894 us
+2026/12/13 20:39:52.944, P8, 210 MHz, 6.46 W, 48.14, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 559378498 us, 0 us, 559378498 us
+2026/12/13 20:39:57.960, P8, 210 MHz, 6.56 W, 48.11, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 564377034 us, 0 us, 564377034 us
+2026/12/13 20:40:02.978, P8, 210 MHz, 6.51 W, 48.08, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 569375426 us, 0 us, 569375426 us
+2026/12/13 20:40:07.988, P8, 210 MHz, 6.52 W, 48.02, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 574375502 us, 0 us, 574375502 us
+2026/12/13 20:40:13.001, P8, 210 MHz, 6.28 W, 48.20, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 579373832 us, 0 us, 579373832 us
+2026/12/13 20:40:18.020, P8, 210 MHz, 6.19 W, 48.11, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 584370551 us, 0 us, 584370551 us
+2026/12/13 20:40:23.044, P8, 210 MHz, 6.29 W, 48.05, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 589369108 us, 0 us, 589369108 us
+2026/12/13 20:40:28.058, P8, 210 MHz, 6.23 W, 48.14, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 594367714 us, 0 us, 594367714 us
+2026/12/13 20:40:33.079, P8, 210 MHz, 6.20 W, 47.99, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 599370951 us, 0 us, 599370951 us
+2026/12/13 20:40:38.095, P8, 210 MHz, 5.28 W, 47.88, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 604367019 us, 0 us, 604367019 us
+2026/12/13 20:40:43.108, P8, 210 MHz, 6.34 W, 47.82, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 609375448 us, 0 us, 609375448 us
+2026/12/13 20:40:48.116, P8, 210 MHz, 6.06 W, 47.71, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 614381674 us, 0 us, 614381674 us
+2026/12/13 20:40:53.126, P8, 210 MHz, 6.19 W, 47.54, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 619359493 us, 0 us, 619359493 us
+2026/12/13 20:40:58.147, P8, 210 MHz, 6.20 W, 47.45, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 624357755 us, 0 us, 624357755 us
+2026/12/13 20:41:03.161, P8, 210 MHz, 6.27 W, 47.51, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 629359970 us, 0 us, 629359970 us
+2026/12/13 20:41:08.178, P8, 210 MHz, 6.19 W, 47.36, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 634354564 us, 0 us, 634354564 us
+2026/12/13 20:41:13.197, P8, 210 MHz, 6.20 W, 47.25, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 639354064 us, 0 us, 639354064 us
+2026/12/13 20:41:18.206, P8, 210 MHz, 6.18 W, 47.13, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 644355795 us, 0 us, 644355795 us
+2026/12/13 20:41:23.223, P8, 210 MHz, 6.30 W, 47.22, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 649449949 us, 0 us, 649449949 us
+2026/12/13 20:41:28.239, P8, 210 MHz, 6.27 W, 47.42, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 654448075 us, 0 us, 654448075 us
+2026/12/13 20:41:33.252, P8, 210 MHz, 6.21 W, 47.39, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 659452540 us, 0 us, 659452540 us
+2026/12/13 20:41:38.266, P8, 210 MHz, 6.22 W, 47.25, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 664450702 us, 0 us, 664450702 us
+2026/12/13 20:41:43.278, P8, 210 MHz, 6.23 W, 47.11, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 669648484 us, 0 us, 669648484 us
+2026/12/13 20:41:48.293, P8, 210 MHz, 6.28 W, 47.07, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 674641911 us, 0 us, 674641911 us
+2026/12/13 20:41:53.303, P8, 210 MHz, 6.32 W, 46.99, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 679640340 us, 0 us, 679640340 us
+2026/12/13 20:41:58.318, P8, 210 MHz, 5.51 W, 46.93, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 684638546 us, 0 us, 684638546 us
+2026/12/13 20:42:03.321, P8, 210 MHz, 5.55 W, 46.90, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 689636602 us, 0 us, 689636602 us
+2026/12/13 20:42:08.334, P8, 210 MHz, 6.55 W, 46.82, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 694651392 us, 0 us, 694651392 us
+2026/12/13 20:42:13.349, P8, 210 MHz, 6.32 W, 46.70, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 699736817 us, 0 us, 699736817 us
+2026/12/13 20:42:18.368, P8, 210 MHz, 6.37 W, 46.53, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 704743012 us, 0 us, 704743012 us
+2026/12/13 20:42:23.384, P8, 210 MHz, 6.44 W, 46.56, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 709730170 us, 0 us, 709730170 us
+2026/12/13 20:42:28.401, P8, 210 MHz, 6.41 W, 46.62, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 714729788 us, 0 us, 714729788 us
+2026/12/13 20:42:33.418, P8, 210 MHz, 6.33 W, 46.64, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 719738405 us, 0 us, 719738405 us
+2026/12/13 20:42:38.435, P8, 210 MHz, 6.36 W, 46.59, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 724725994 us, 0 us, 724725994 us
+2026/12/13 20:42:43.450, P8, 210 MHz, 6.38 W, 46.53, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 729726152 us, 0 us, 729726152 us
+2026/12/13 20:42:48.459, P8, 210 MHz, 6.42 W, 46.56, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 734739354 us, 0 us, 734739354 us
+2026/12/13 20:42:53.473, P8, 210 MHz, 6.43 W, 46.50, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 739731922 us, 0 us, 739731922 us
+2026/12/13 20:42:58.491, P8, 210 MHz, 6.43 W, 46.45, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 744719401 us, 0 us, 744719401 us
+2026/12/13 20:43:03.505, P8, 210 MHz, 6.39 W, 46.47, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 749717394 us, 0 us, 749717394 us
+2026/12/13 20:43:08.524, P8, 210 MHz, 6.44 W, 46.47, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 754716261 us, 0 us, 754716261 us
+2026/12/13 20:43:13.539, P8, 210 MHz, 6.44 W, 46.50, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 759715010 us, 0 us, 759715010 us
+2026/12/13 20:43:18.557, P8, 210 MHz, 6.38 W, 46.53, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 764712908 us, 0 us, 764712908 us
+2026/12/13 20:43:23.568, P8, 210 MHz, 6.38 W, 46.50, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 769719937 us, 0 us, 769719937 us
+2026/12/13 20:43:28.591, P8, 210 MHz, 6.38 W, 46.45, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 774710093 us, 0 us, 774710093 us
+2026/12/13 20:43:33.611, P8, 210 MHz, 6.46 W, 46.64, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 780008145 us, 0 us, 780008145 us
+2026/12/13 20:43:38.622, P8, 210 MHz, 6.36 W, 46.70, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 785006366 us, 0 us, 785006366 us
+2026/12/13 20:43:43.636, P8, 210 MHz, 6.34 W, 46.59, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 790029444 us, 0 us, 790029444 us
+2026/12/13 20:43:48.653, P8, 210 MHz, 5.85 W, 46.45, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 795004092 us, 0 us, 795004092 us
+2026/12/13 20:43:53.661, P8, 210 MHz, 5.77 W, 46.39, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 800001531 us, 0 us, 800001531 us
+2026/12/13 20:43:58.678, P8, 210 MHz, 6.57 W, 46.36, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 805005488 us, 0 us, 805005488 us
+2026/12/13 20:44:03.697, P8, 210 MHz, 6.49 W, 46.88, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 809911263 us, 0 us, 808692567 us
+2026/12/13 20:44:08.717, P8, 210 MHz, 6.51 W, 47.39, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 814801097 us, 0 us, 811941069 us
+2026/12/13 20:44:13.722, P8, 210 MHz, 6.36 W, 47.77, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 819666406 us, 0 us, 815089139 us
+2026/12/13 20:44:18.734, P8, 210 MHz, 6.35 W, 47.85, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 823164950 us, 0 us, 817908862 us
+2026/12/13 20:44:23.759, P8, 210 MHz, 6.01 W, 48.97, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 824769916 us, 0 us, 818693456 us
+2026/12/13 20:44:28.772, P5, 210 MHz, 7.66 W, 48.60, 0x0000000000000001, Not Active, Not Active, Not Active, Not Active, Not Active, 828711467 us, 0 us, 822635008 us
+2026/12/13 20:44:33.787, P8, 210 MHz, 2.00 W, 47.42, 0x0000000000000001, Not Active, Not Active, Not Active, Not Active, Not Active, 834310030 us, 0 us, 828233570 us
+2026/12/13 20:44:38.790, P8, 210 MHz, 1.99 W, 47.05, 0x0000000000000001, Not Active, Not Active, Not Active, Not Active, Not Active, 839308450 us, 0 us, 833231991 us
+2026/12/13 20:44:43.793, P8, 210 MHz, 1.99 W, 47.05, 0x0000000000000001, Not Active, Not Active, Not Active, Not Active, Not Active, 844306871 us, 0 us, 838230412 us
+2026/12/13 20:44:48.810, P8, 210 MHz, 1.98 W, 47.07, 0x0000000000000001, Not Active, Not Active, Not Active, Not Active, Not Active, 849105345 us, 0 us, 843028885 us
+2026/12/13 20:44:53.830, P0, 1890 MHz, 19.26 W, 50.00, 0x0000000000000001, Not Active, Not Active, Not Active, Not Active, Not Active, 853780299 us, 0 us, 847703839 us
+2026/12/13 20:44:58.848, P0, 1890 MHz, 29.20 W, 51.49, 0x0000000000000004, Active, Not Active, Not Active, Not Active, Not Active, 856445616 us, 0 us, 847703839 us
+2026/12/13 20:45:03.861, P3, 1890 MHz, 31.97 W, 52.21, 0x0000000000000001, Not Active, Not Active, Not Active, Not Active, Not Active, 858776322 us, 0 us, 847703839 us
+2026/12/13 20:45:08.875, P3, 1890 MHz, 31.05 W, 53.19, 0x0000000000000001, Not Active, Not Active, Not Active, Not Active, Not Active, 861937607 us, 0 us, 847703839 us
+2026/12/13 20:45:13.886, P0, 1860 MHz, 28.48 W, 53.96, 0x0000000000000004, Active, Not Active, Not Active, Not Active, Not Active, 863530619 us, 0 us, 847703839 us
+2026/12/13 20:45:18.901, P0, 1740 MHz, 31.42 W, 54.73, 0x0000000000000004, Active, Not Active, Not Active, Not Active, Not Active, 866297731 us, 0 us, 847703839 us
+2026/12/13 20:45:23.908, P0, 1665 MHz, 32.11 W, 54.73, 0x0000000000000001, Not Active, Not Active, Not Active, Not Active, Not Active, 870758070 us, 0 us, 851003648 us
+2026/12/13 20:45:28.923, P8, 210 MHz, 4.96 W, 52.73, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 874170201 us, 0 us, 853828208 us
+2026/12/13 20:45:33.928, P8, 210 MHz, 6.48 W, 52.64, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 878541534 us, 0 us, 856989067 us
+2026/12/13 20:45:38.942, P4, 765 MHz, 26.35 W, 53.79, 0x0000000000000001, Not Active, Not Active, Not Active, Not Active, Not Active, 882979733 us, 0 us, 861427266 us
+2026/12/13 20:45:43.958, P0, 1890 MHz, 13.74 W, 52.81, 0x0000000000000001, Not Active, Not Active, Not Active, Not Active, Not Active, 887164618 us, 0 us, 864813872 us
+2026/12/13 20:45:48.964, P3, 1860 MHz, 32.09 W, 55.11, 0x0000000000000004, Active, Not Active, Not Active, Not Active, Not Active, 890995228 us, 0 us, 867540517 us
+2026/12/13 20:45:53.978, P0, 1785 MHz, 32.61 W, 55.20, 0x0000000000000004, Active, Not Active, Not Active, Not Active, Not Active, 895695994 us, 0 us, 870391034 us
+2026/12/13 20:45:58.992, P8, 210 MHz, 8.82 W, 53.13, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 900116055 us, 0 us, 873985665 us
+2026/12/13 20:46:04.000, P8, 210 MHz, 6.79 W, 52.36, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 904157530 us, 0 us, 877448622 us
+2026/12/13 20:46:09.009, P0, 1860 MHz, 29.74 W, 54.13, 0x0000000000000004, Active, Not Active, Not Active, Not Active, Not Active, 907436200 us, 0 us, 879590706 us
+2026/12/13 20:46:14.025, P0, 1665 MHz, 28.16 W, 53.59, 0x0000000000000004, Active, Not Active, Not Active, Not Active, Not Active, 911294516 us, 0 us, 882867397 us
+2026/12/13 20:46:19.042, P3, 1890 MHz, 23.69 W, 53.21, 0x0000000000000001, Not Active, Not Active, Not Active, Not Active, Not Active, 915486578 us, 0 us, 886127306 us
+2026/12/13 20:46:24.049, P3, 1890 MHz, 31.92 W, 53.24, 0x0000000000000001, Not Active, Not Active, Not Active, Not Active, Not Active, 918977221 us, 0 us, 888308934 us
+2026/12/13 20:46:29.059, P8, 210 MHz, 30.77 W, 52.50, 0x0000000000000001, Not Active, Not Active, Not Active, Not Active, Not Active, 922263097 us, 0 us, 890343782 us
+2026/12/13 20:46:34.078, P3, 885 MHz, 26.45 W, 51.81, 0x0000000000000001, Not Active, Not Active, Not Active, Not Active, Not Active, 925264910 us, 0 us, 893024361 us
+2026/12/13 20:46:39.093, P8, 210 MHz, 6.86 W, 50.57, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 927906268 us, 0 us, 893760869 us
+2026/12/13 20:46:44.098, P0, 1845 MHz, 28.30 W, 52.79, 0x0000000000000001, Not Active, Not Active, Not Active, Not Active, Not Active, 931600952 us, 0 us, 895811062 us
+2026/12/13 20:46:49.113, P3, 1815 MHz, 30.05 W, 52.41, 0x0000000000000004, Active, Not Active, Not Active, Not Active, Not Active, 935732923 us, 0 us, 898503226 us
+2026/12/13 20:46:54.120, P3, 1830 MHz, 29.30 W, 52.38, 0x0000000000000004, Active, Not Active, Not Active, Not Active, Not Active, 940050038 us, 0 us, 901235151 us
+2026/12/13 20:46:59.126, P0, 1890 MHz, 29.59 W, 52.10, 0x0000000000000001, Not Active, Not Active, Not Active, Not Active, Not Active, 943939308 us, 0 us, 903330858 us
+2026/12/13 20:47:04.137, P5, 1890 MHz, 20.44 W, 50.18, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 948002877 us, 0 us, 905780944 us
+2026/12/13 20:47:09.141, P3, 1890 MHz, 25.48 W, 51.84, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 952570125 us, 0 us, 909217020 us
+2026/12/13 20:47:14.158, P4, 1890 MHz, 25.00 W, 52.07, 0x0000000000000001, Not Active, Not Active, Not Active, Not Active, Not Active, 956393468 us, 0 us, 911438346 us
+2026/12/13 20:47:19.167, P8, 210 MHz, 6.50 W, 50.12, 0x0000000000000024, Active, Not Active, Not Active, Active, Not Active, 960866363 us, 0 us, 914885064 us
+2026/12/13 20:47:24.178, P3, 1890 MHz, 26.86 W, 52.70, 0x0000000000000001, Not Active, Not Active, Not Active, Not Active, Not Active, 964627045 us, 0 us, 916551332 us
+2026/12/13 20:47:29.180, P0, 1770 MHz, 26.84 W, 53.04, 0x0000000000000004, Active, Not Active, Not Active, Not Active, Not Active, 968471970 us, 0 us, 919593792 us
+2026/12/13 20:47:34.194, P4, 210 MHz, 7.61 W, 51.12, 0x0000000000000001, Not Active, Not Active, Not Active, Not Active, Not Active, 971396112 us, 0 us, 920953009 us

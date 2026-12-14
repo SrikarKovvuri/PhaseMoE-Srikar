@@ -1,0 +1,156 @@
+{
+  "profiling/cache.json.gz": {
+    "status": "complete",
+    "timing_blocks": 15,
+    "paired_rounds": 750,
+    "timed_calls": 4000,
+    "sha256": "48711596a58be6292bb9c4be0d0b0d0df8ebaabca80c3beaaaee39a9d8b30c0f"
+  },
+  "profiling/trace.json.gz": {
+    "status": "complete",
+    "timing_blocks": 0,
+    "paired_rounds": 0,
+    "timed_calls": 0,
+    "sha256": "5ba63b596522cb57ed03f544ac6559619daf5f89469514d55cf33e19045d4642"
+  },
+  "results/raw/clock.json.gz": {
+    "status": "complete",
+    "timing_blocks": 10,
+    "paired_rounds": 500,
+    "timed_calls": 28500,
+    "sha256": "7e675c06b556717981b819114dc9ea134e7f96992642ddab4cecf688c0f31b1a"
+  },
+  "results/raw/confirm.json.gz": {
+    "status": "complete",
+    "timing_blocks": 95,
+    "paired_rounds": 4750,
+    "timed_calls": 269500,
+    "sha256": "9be945221cd206324f0a3480bcd17dc9efb3d2a186a55ffefee8c37b465c42f6"
+  },
+  "results/raw/external.json.gz": {
+    "status": "complete",
+    "timing_blocks": 60,
+    "paired_rounds": 3000,
+    "timed_calls": 120000,
+    "sha256": "1e45d8e4375c29032da67bcae350514d9fe9c4abd60eee19875a64f22140e167"
+  },
+  "results/raw/group_t2_control.json.gz": {
+    "status": "complete",
+    "timing_blocks": 10,
+    "paired_rounds": 500,
+    "timed_calls": 3000,
+    "sha256": "ada0921b4ff4b4579e185335ff1c9436d4209657a996a1f70c7d73587f9085d9"
+  },
+  "results/raw/matrices.json.gz": {
+    "status": "complete",
+    "timing_blocks": 70,
+    "paired_rounds": 3500,
+    "timed_calls": 24500,
+    "sha256": "5f68a65b517a330118e73d5ccf133a8cd1483a346bfa74233765df78b321adac"
+  },
+  "results/raw/overlap.json.gz": {
+    "status": "complete",
+    "timing_blocks": 135,
+    "paired_rounds": 2880,
+    "timed_calls": 63360,
+    "sha256": "699bb5219d7cbe9c003e705a30287b3a06c1e98d623f76bacf31265006c11a59"
+  },
+  "results/raw/pr_context_initial.json.gz": {
+    "status": "failed",
+    "timing_blocks": 0,
+    "paired_rounds": 0,
+    "timed_calls": 0,
+    "sha256": "c9b6e6112a2a431f1e26851cbe2d789dab1972b55abeef7217e23cfcef3cbdac"
+  },
+  "results/raw/pr_full.json.gz": {
+    "status": "complete",
+    "timing_blocks": 120,
+    "paired_rounds": 6000,
+    "timed_calls": 64000,
+    "sha256": "47f168103c65f3d4aa077a86fe1387b30bdc031adc765f01b85c54c3bd027e3d"
+  },
+  "results/raw/pr_stage.json.gz": {
+    "status": "complete",
+    "timing_blocks": 60,
+    "paired_rounds": 3000,
+    "timed_calls": 28000,
+    "sha256": "dc2d9174818b49c6e09d61131f1b838162ef6663d417a42a92142cdc3b98b187"
+  },
+  "results/raw/production_metadata.json.gz": {
+    "status": "complete",
+    "timing_blocks": 80,
+    "paired_rounds": 4000,
+    "timed_calls": 20000,
+    "sha256": "ade797763207d738ec056651710313e25744421e49362de0cf5f1d9c4339c780"
+  },
+  "results/raw/replay_v035.json.gz": {
+    "status": "complete",
+    "timing_blocks": 11,
+    "paired_rounds": 550,
+    "timed_calls": 16300,
+    "sha256": "d4787d3eeb008d44e261f6ef4c07d1f78056dd6a98f0ffd448a29c61d6e7024f"
+  },
+  "results/raw/sanitized_schedule.json.gz": {
+    "status": "complete",
+    "timing_blocks": 0,
+    "paired_rounds": 0,
+    "timed_calls": 0,
+    "sha256": "da6459cccc992ed9676bc85d555711b3bb710b8b4547376ebb217159de222ae3"
+  },
+  "results/raw/schedule_probe_initial.json.gz": {
+    "status": "failed",
+    "timing_blocks": 0,
+    "paired_rounds": 0,
+    "timed_calls": 0,
+    "sha256": "e3d1793620bf1d5963856705e414c1c8761d31c97e433ce6a0ff15a18a882377"
+  },
+  "results/raw/select.json.gz": {
+    "status": "complete",
+    "timing_blocks": 4,
+    "paired_rounds": 200,
+    "timed_calls": 4000,
+    "sha256": "bc0fd788fcf32898933b4b45d4f93aa69ad6e928f6a5a824138d41811f23f61f"
+  },
+  "results/raw/setup_failures/train_missing_initial_replay.json.gz": {
+    "status": "failed",
+    "timing_blocks": 20,
+    "paired_rounds": 180,
+    "timed_calls": 900,
+    "sha256": "cba0959380be7bd5d50cbb5715ea97208305ee0441f8b863b4237491adee6ce7"
+  },
+  "results/raw/shapes.json.gz": {
+    "status": "complete",
+    "timing_blocks": 86,
+    "paired_rounds": 4300,
+    "timed_calls": 83600,
+    "sha256": "01100c0ef8f35b2705034c0f0ba99624b96f591b4b1c2291a1d8dc19a9325fe2"
+  },
+  "results/raw/stress.json.gz": {
+    "status": "complete",
+    "timing_blocks": 0,
+    "paired_rounds": 0,
+    "timed_calls": 0,
+    "sha256": "4919101bee7664ad6e247dd7a899a3b488c4043beb68c05084ab1138cf301e17"
+  },
+  "results/raw/t2_v035.json.gz": {
+    "status": "complete",
+    "timing_blocks": 80,
+    "paired_rounds": 4000,
+    "timed_calls": 124000,
+    "sha256": "9e95f2f4e7e97c1a9e41d8fc5a13fdf82c04d29095fa5e6319d7b4d56932bec9"
+  },
+  "results/raw/t8_prior_v035.json.gz": {
+    "status": "complete",
+    "timing_blocks": 30,
+    "paired_rounds": 1500,
+    "timed_calls": 45000,
+    "sha256": "65318df0b5782486593e153d3b0d74eb9dfce7a1904d62f0cb9050819411c4b9"
+  },
+  "results/raw/train.json.gz": {
+    "status": "complete",
+    "timing_blocks": 40,
+    "paired_rounds": 360,
+    "timed_calls": 1800,
+    "sha256": "02ab347acfa8c941d7593bda3caf9be1c952aca0fd320b01dafcecadadd5c100"
+  }
+}
