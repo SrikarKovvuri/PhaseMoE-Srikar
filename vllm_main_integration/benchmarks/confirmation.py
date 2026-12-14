@@ -7,8 +7,8 @@ from functools import partial
 import torch
 
 from router_generated_schedule.data import fingerprint, fp32_oracle
-from router_generated_schedule.schedule_oracle import check_grouped
 from router_generated_schedule.measure import errors
+from router_generated_schedule.schedule_oracle import check_grouped
 from src.phasemoe.reference import ExpertWeights, moe_torch
 from src.phasemoe.routing import Routing
 
@@ -34,9 +34,12 @@ def occupancy(ids, bm):
 
 def states_for(a, kind, t, group, layer, step):
     if kind == "shape" and t > 8:
-        # Shape regression probes reuse genuine hidden states; rows > 64 may repeat.
-        rows = [read_inputs(a.inputs, "prefill", 8, group, layer, 1, alt) for alt in (False, True)]
-        return [x.repeat((t + 7) // 8, 1)[:t].contiguous() for x in rows]
+        # Eight captured positions per request; T128 replays the 64 real rows twice.
+        unique = min(t, 64)
+        rows = [
+            read_inputs(a.inputs, "prefill", unique, group, layer, 1, alt) for alt in (False, True)
+        ]
+        return [x.repeat((t + unique - 1) // unique, 1)[:t].contiguous() for x in rows]
     return [
         read_inputs(a.inputs, "decode" if kind == "shape" else kind, t, group, layer, step, alt)
         for alt in (False, True)
@@ -69,6 +72,20 @@ def confirm_case(a, model, states, kind, layer, group, step, cfgs, live, shape=F
         if 2 <= t <= 8:
             for n in ("B", "C", "D", "E", "F", "G"):
                 specs[n] = (n, base)
+    if a.phase == "external":
+        keep = {
+            "A",
+            "A_shipped",
+            "tuned_A",
+            "B",
+            "tuned_B",
+            "tuned_D_parallel",
+            "C_parallel",
+            "D_parallel",
+            "E",
+            "G_native",
+        }
+        specs = {name: value for name, value in specs.items() if name in keep}
     jobs, checks, builds = {}, {}, {}
     refs = []
     with model.context(t):
@@ -78,9 +95,14 @@ def confirm_case(a, model, states, kind, layer, group, step, cfgs, live, shape=F
             logits, p, ids = refarm.native_route()
             stock = refarm.forward().clone()
             fp = fp32_oracle(x, *model.weights[:2], p, ids)
-            gate_w, up_w = model.weights[0].chunk(2,dim=1)
-            historical = moe_torch(x, ExpertWeights(gate_w.transpose(1,2), up_w.transpose(1,2),
-                                   model.weights[1].transpose(1,2)), Routing(ids,p,64))
+            gate_w, up_w = model.weights[0].chunk(2, dim=1)
+            historical = moe_torch(
+                x,
+                ExpertWeights(
+                    gate_w.transpose(1, 2), up_w.transpose(1, 2), model.weights[1].transpose(1, 2)
+                ),
+                Routing(ids, p, 64),
+            )
             refs.append((logits, p, ids, stock, fp, historical))
         for name, (tag, cfg) in specs.items():
             x.copy_(states[0])
@@ -115,7 +137,7 @@ def confirm_case(a, model, states, kind, layer, group, step, cfgs, live, shape=F
                         compare = matched.forward().clone()
                 ck = gate(timed.output, compare, fp, requires_equal)
                 ck.update(replay_bitwise=same, stock_bitwise=torch.equal(stock, timed.output))
-                ck["historical_staged"] = errors(timed.output,historical)
+                ck["historical_staged"] = errors(timed.output, historical)
                 ck["passed"] &= same and ck["historical_staged"]["passed"]
                 if tag in CUSTOM:
                     ck.update(route_check(arm, (logits, p, ids)))
@@ -139,7 +161,7 @@ def confirm_case(a, model, states, kind, layer, group, step, cfgs, live, shape=F
             arm.refresh()
         timing = paired(jobs, 1501 + layer * 100 + group * 13 + t, a.rounds)
     return dict(
-        kind=kind,
+        kind="external_" + kind if a.phase == "external" else kind,
         layer=layer,
         group=group,
         step=step,
@@ -164,16 +186,40 @@ def evaluate(a, data):
     if a.phase == "cache":
         raise ValueError("Cache sensitivity is part of benchmarks.profile")
     frozen = json.loads((a.out / "frozen.json").read_text())
-    for layer in a.layers if a.phase == "confirm" else [0]:
+    for layer in a.layers if a.phase in {"confirm", "external"} else [0]:
         model = model_for(a, layer)
         data["factory"] = model.describe()
         sizes = sorted(model.cfg.compilation_config.cudagraph_capture_sizes)
         data["serving_capture_sizes"] = sizes
-        if a.phase == "confirm":
+        if a.phase in {"confirm", "external"}:
+            if layer == 0 and a.phase == "confirm":
+                from .prior_t1 import replay
+
+                data["prior_t1_disqualification"] = replay(model)
+                with (a.out / "prior_t1_disqualification.json").open("w") as f:
+                    json.dump(data["prior_t1_disqualification"], f, indent=2)
+            for count in (2, 8):
+                with model.context(count):
+                    for group_id in range(2, 7):
+                        for step_id in range(1, 5):
+                            probe = read_inputs(a.inputs, "decode", count, group_id, layer, step_id)
+                            geometry = guarded_default(count)
+                            ids = Arm(model, probe, "A", geometry).native_route()[2]
+                            data.setdefault("route_census", []).append(
+                                dict(
+                                    kind="decode",
+                                    layer=layer,
+                                    group=group_id,
+                                    step=step_id,
+                                    live_t=count,
+                                    ids=ids.tolist(),
+                                    occupancy=occupancy(ids, geometry["BLOCK_SIZE_M"]),
+                                )
+                            )
             cases = [
                 (kind, t, g) for t in (2, 8) for kind in ("decode", "prefill") for g in range(2, 7)
             ]
-            if layer == 0:
+            if layer == 0 and a.phase == "confirm":
                 cases += [
                     (k, t, g)
                     for k in ("old_decode", "old_mixed_decode", "old_prefill", "prior_decode")
@@ -189,6 +235,14 @@ def evaluate(a, data):
             data["rows"].append(
                 confirm_case(a, model, states, kind, layer, group, step, cfgs, t, kind == "shape")
             )
+            failed = [
+                (name, i)
+                for name, values in data["rows"][-1]["checks"].items()
+                for i, value in enumerate(values)
+                if not value["passed"]
+            ]
+            if failed:
+                print("numeric gate failed", kind, t, layer, group, failed, flush=True)
             if kind == "shape" and group == 2:
                 padded = next((s for s in sizes if s >= t), t)
                 if padded > t:
