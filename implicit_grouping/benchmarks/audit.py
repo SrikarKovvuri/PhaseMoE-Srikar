@@ -1,10 +1,12 @@
 """Independent CPU audit of metadata, serialized checks, trial pairing and clocks."""
 
+import argparse
 import csv
 import gzip
 import json
 from datetime import datetime
 from importlib import import_module
+from pathlib import Path
 from statistics import median
 
 from retest_vllm.verify_archives import main as manifest
@@ -25,14 +27,19 @@ def clocks(path, rows):
                 samples.append([float(record[i].split()[0]) for i in (2, 3, 5, 6)])
     out = {"timed_samples": len(samples)}
     for name, values in zip(("degC", "W", "MHz", "mem_MHz"), zip(*samples)):
-        out.update({name + "_min": min(values), name + "_median": median(values),
-                    name + "_max": max(values)})
+        out.update(
+            {
+                name + "_min": min(values),
+                name + "_median": median(values),
+                name + "_max": max(values),
+            }
+        )
     return out
 
 
 def verify(row, run):
     e, t = row["experts"], row["tokens"]
-    assert row["path"]["path"] == ("direct" if 4*t*8 <= e else "grouped")
+    assert row["path"]["path"] == ("direct" if 4 * t * 8 <= e else "grouped")
     assert row["path"]["experts"] == e and row["path"]["id_shape"] == [t, 8]
     assert len(set(row["inputs"])) == 2
     for ids, occ in zip(row["ids"], row["occupancy"]):
@@ -63,8 +70,8 @@ def verify(row, run):
     return total
 
 
-def main():
-    raw = ROOT / "raw"
+def main(root):
+    raw = root / "raw"
     archives = manifest(raw)
     sensors = []
     for filename, info in archives.items():
@@ -78,15 +85,18 @@ def main():
             assert all(c["passed"] for r in rows for c in r["checks"].values())
             continue
         info["input_method_checks"] = sum(verify(r, run) for r in rows)
-        if run.startswith(("confirm", "neighbors", "real", "overlap", "uniform",
-                           "matched", "router", "warp")):
+        if run.startswith(
+            ("confirm", "neighbors", "real", "overlap", "uniform", "matched", "router", "warp")
+        ):
             assert all(len(r["timing"]["orders"]) == 50 for r in rows)
         sensors.append(dict(run=run, **clocks(path.with_suffix(".telemetry.csv"), rows)))
-    write(ROOT / "clocks.csv", sensors)
-    (ROOT / "manifest.json").write_text(json.dumps(archives, indent=2) + "\n")
+    write(root / "clocks.csv", sensors)
+    (root / "manifest.json").write_text(json.dumps(archives, indent=2) + "\n")
     for field in ("timed_calls", "paired_rounds", "input_method_checks"):
         print(field, sum(info.get(field, 0) for info in archives.values()))
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--root", type=Path, default=ROOT)
+    main(parser.parse_args().root)

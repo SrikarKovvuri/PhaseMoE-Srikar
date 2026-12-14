@@ -15,4 +15,6 @@ The five-group uniform comparisons showed substantial variation in shared expert
 
 At the tuned two-token geometry, repeat the nine overlap levels and test a warp reader. Compare warp matching at T4 on the same six synthetic families. Check the parallel router separately on the two Phase 1 prompt cohorts once the native-router comparisons finish.
 
+During the off-boundary runs the laptop moved to a higher power state. Repeat the original tuning and confirmation sequence in a fresh output directory. Use the same development inputs, tile catalog, held-out assignment matrices and paired order. Report each run's telemetry, winners and results separately. Treat this as sensitivity to a different operating period, since the GPU clocks are uncontrolled.
+
 The pinned dispatch in [fused_moe.py](https://github.com/vllm-project/vllm/blob/349acd674cd14ca3e41774ebf9e6b134bb35bd07/vllm/model_executor/layers/fused_moe/fused_moe.py#L1761-L1818) uses direct addressing at 4TK ≤ E with no expert map or host-resident weights, on discrete GPUs or T=1, excluding W8A16/W4A16 with a positive K block size. The free diagnostic explicitly builds a grouped schedule even when this predicate selects direct. Only preparation is free.
