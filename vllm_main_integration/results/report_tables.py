@@ -33,7 +33,7 @@ def report_tables(processed, raw):
             result["eligible"] = samples.eligible.all()
             result[clock + "_strongest_stock_us"] = median(samples.baseline_us)
             result[clock + "_frozen_us"] = median(samples.candidate_us)
-            for name in ("B", "D_parallel", "tuned_B"):
+            for name in ("B", "D_parallel", "tuned_B", "tuned_D"):
                 result[clock + "_" + name + "_us"] = cells[cells.arm == name].median_us.median()
             for q, name in [(0, "min"), (0.5, "median"), (1, "max")]:
                 result[clock + "_" + name + "_ratio"] = samples.speedup.quantile(q)
@@ -66,7 +66,7 @@ def report_tables(processed, raw):
                 cases=len(es),
                 stock_us=es.baseline_us.mean(),
                 standalone_us=same[same.arm == "tuned_B"].median_us.mean(),
-                integrated_us=same[same.arm == "D_parallel"].median_us.mean(),
+                integrated_us=same[same.arm == "tuned_D"].median_us.mean(),
                 best_us=es.candidate_us.mean(),
                 speedup=es.baseline_us.sum() / es.candidate_us.sum(),
                 wall_speedup=ws.baseline_us.sum() / ws.candidate_us.sum(),

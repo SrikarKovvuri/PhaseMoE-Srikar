@@ -2,6 +2,7 @@
 
 import argparse
 import csv
+import hashlib
 import importlib
 import tempfile
 from pathlib import Path
@@ -25,7 +26,7 @@ def same_release(a, b):
 
 
 def t2(replay, out):
-    selected = {"N0/NX", "F0/FX", "best_native"}
+    selected = {"N0/NX", "F0/FX", "F0/F_group_separate", "F_group_separate/FX", "best_native"}
     runs = [
         ("archived", T2_RAW / "results.json.gz"),
         ("archived_sensor", T2_RAW / "confirm_sensor.json.gz"),
@@ -36,12 +37,15 @@ def t2(replay, out):
     totals = []
     trials = []
     original = None
+    archive_digest = hashlib.sha256(runs[0][1].read_bytes()).hexdigest()
     for version, path in runs:
         d = T2.load(path)
         rows, items, invalid, bad_routes = T2_REPEAT.results(d)
         if original is None:
             original = d
             identities = {key(r): r["routes"] for r in rows}
+        else:
+            assert d["start_archive_sha256"] == archive_digest
         same_release(original, d)
         assert original["selected"] == d["selected"] and original["tuned"] == d["tuned"]
         assert identities == {key(r): r["routes"] for r in rows} and len(rows) == 40

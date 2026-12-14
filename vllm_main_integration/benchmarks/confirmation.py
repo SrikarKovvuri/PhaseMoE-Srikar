@@ -79,6 +79,7 @@ def confirm_case(a, model, states, kind, layer, group, step, cfgs, live, shape=F
             "tuned_A",
             "B",
             "tuned_B",
+            "tuned_D",
             "tuned_D_parallel",
             "C_parallel",
             "D_parallel",

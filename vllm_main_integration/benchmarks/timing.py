@@ -3,19 +3,10 @@
 import random
 import time
 from contextlib import nullcontext
-from statistics import median
 
 import torch
 
-from router_generated_schedule.data import fp32_oracle
 from router_generated_schedule.measure import errors, graph
-
-
-def truth(arm):
-    logits, prob, ids = arm.native_route()
-    with arm.active() as fn:
-        ref = fn().clone()
-    return logits, prob, ids, ref, fp32_oracle(arm.x, *arm.model.weights[:2], prob, ids)
 
 
 def gate(output, native_output, fp32, metadata_only):
@@ -90,9 +81,3 @@ def paired(arms, seed, rounds, *, eager=True, cache_fn=None):
         round_start_epoch_s=round_start_epoch_s,
         finish_epoch_s=time.time(),
     )
-
-
-def best(timing):
-    return min(
-        timing["samples_us"], key=lambda k: median(timing["samples_us"][k]["event"])
-    ).removesuffix("/graph")
