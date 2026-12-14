@@ -102,6 +102,19 @@ def main(raw, out):
             )
         )
     write_csv(out / "pr_summary.csv", summaries)
+    totals = defaultdict(list)
+    for row in rows:
+        if row["scope"] == "block":
+            totals[tuple(row[k] for k in ("t", "mode", "clock", "baseline"))].append(row)
+    if totals:
+        full = []
+        for key, group in totals.items():
+            original = sum(row["base_us"] for row in group) / len(group)
+            candidate = sum(row["candidate_us"] for row in group) / len(group)
+            full.append(dict(zip(("t", "mode", "clock", "baseline"), key),
+                             cases=len(group), base_us=original, candidate_us=candidate,
+                             ratio=original / candidate, saved_us=original - candidate))
+        write_csv(out / "pr_block_totals.csv", full)
 
 
 if __name__ == "__main__":
