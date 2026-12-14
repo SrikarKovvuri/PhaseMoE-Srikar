@@ -1,0 +1,2 @@
+sha256,timed_samples,degC_min,degC_median,degC_max,W_min,W_median,W_max,MHz_min,MHz_median,MHz_max,mem_MHz_min,mem_MHz_median,mem_MHz_max
+bc6bb1eca2e37eab5281b881c224f17bef175644a096ce6c329418ac88577749,102,43.8,52.7,53.5,21.09,35.71,37.02,585.0,1365.0,1890.0,7001.0,8001.0,8001.0

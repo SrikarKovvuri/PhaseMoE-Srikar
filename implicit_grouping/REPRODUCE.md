@@ -42,6 +42,7 @@ profile 256 8
 bash implicit_grouping/benchmarks/repeat.sh
 "$RT" -m implicit_grouping.patches.boundary --snapshot "$BANK" --out "$OUT/boundary_checks.json"
 "$RT" -u -m implicit_grouping.patches.measure --snapshot "$BANK" --out "$OUT"
+"$RT" -u -m implicit_grouping.benchmarks.wall_probe --root "$OUT" --acquire
 ```
 
 Use a fresh output directory for a new run. Retain failed archives separately. The secondary probes always use the first period's common 16 × 64 × 64 tile, even when a new search chooses different winners. In those probes the `tuned_*` labels denote this common tile. The repeat trains anew and reuses the original cases and order. The final two commands apply the dispatch diff to temporary wheel overlays, check the source digests and time both predicates. They leave the installed wheel untouched. Laptop power is sampled without locking clocks.
@@ -62,11 +63,14 @@ python -m implicit_grouping.benchmarks.compare_periods --root "$OUT"
 python -m implicit_grouping.benchmarks.audit --root "$OUT/boundary"
 python -m implicit_grouping.patches.reduce --root "$OUT"
 python -m implicit_grouping.benchmarks.evidence --root "$OUT"
+python -m implicit_grouping.benchmarks.wall_probe --root "$OUT"
 python -m pytest -q implicit_grouping/test_analysis.py
 ```
 
 In `boundary/mix.csv`, the `shipped` policy compares unmodified and changed dispatch using the default tile. `best_native` picks the lowest upstream case median among shipped and previously frozen automatic configurations for each clock, then uses that same tile in the patched graph. Its disjoint and shared subsets use the measured duplicate count, including any uniform cases with zero overlap.
 
 `policies.csv` combines the two Phase 1 prompt cohorts and gives separate rows for disjoint and shared routes. It selects each arm's independently tuned timing where available. The nine-shape row includes six additional shapes with transferred tiles. In `clock_check.csv`, negative differences flag event times longer than the enclosing host interval. Keep the two measurements separate. The CPU tests use pytest.
+
+The separate `wall_only` archive reuses the 30 original T8 confirmation cases and frozen choices. Each randomized round interleaves the five methods with one and three replays before stream synchronization. Times in both modes are per replay. The three-replay measurement amortizes synchronization, so only the single-replay mode represents isolated latency. Its reducer checks the recorded inputs, gates, permutations and sample counts without expecting CUDA events.
 
 `pairs.csv` has one row per case and clock. Columns named after methods give median microseconds. In `*_over_owner` and `*_minus_owner`, unprefixed fixed configurations compare with the fixed owner, and tuned arms and the best upstream control compare with the tuned owner. In `families.csv` speedups and savings are medians of within-round ratios and differences, then medians across groups. In `mix.csv` each case contributes its own median latency equally. The `vs_*` columns divide the summed best unchanged latency by summed method latency. The free diagnostic supplies precomputed *grouped* descriptors on every shape. Its schedule is refreshed outside timing when inputs change.
