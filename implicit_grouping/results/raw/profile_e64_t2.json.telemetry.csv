@@ -1,0 +1,6 @@
+timestamp, pstate, temperature.gpu, power.draw [W], power.limit [W], clocks.current.sm [MHz], clocks.current.memory [MHz], utilization.gpu [%], utilization.memory [%]
+2026/12/14 00:04:59.037, P8, 42.80, 2.10 W, [N/A], 210 MHz, 405 MHz, 0 %, 0 %
+2026/12/14 00:05:00.045, P3, 43.70, 8.66 W, [N/A], 1890 MHz, 7001 MHz, 0 %, 0 %
+2026/12/14 00:05:01.079, P3, 43.80, 8.97 W, [N/A], 1890 MHz, 7001 MHz, 0 %, 0 %
+2026/12/14 00:05:02.088, P3, 44.00, 8.99 W, [N/A], 1890 MHz, 7001 MHz, 0 %, 0 %
+2026/12/14 00:05:03.095, P0, 44.70, 13.72 W, [N/A], 1710 MHz, 8001 MHz, 37 %, 20 %

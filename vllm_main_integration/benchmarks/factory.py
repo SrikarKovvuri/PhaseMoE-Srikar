@@ -52,7 +52,7 @@ class ModelBlock:
                 hf_config = (
                     self.cfg.model_config.hf_config
                     if snapshot is not None
-                    else OlmoeConfig(norm_topk_prob=False)
+                    else OlmoeConfig(num_experts=w1.shape[0], norm_topk_prob=False)
                 )
                 block = OlmoeSparseMoeBlock(hf_config).bfloat16()
             fuser = MoEBlockFuser.match(block, "experts")
@@ -62,7 +62,7 @@ class ModelBlock:
             with torch.device(w1.device):
                 gate = fuser.gate(block, "model.layers.0.mlp", fuser.router_dtype)
                 runner = FusedMoEFactory(
-                    num_experts=64,
+                    num_experts=w1.shape[0],
                     top_k=8,
                     hidden_size=2048,
                     intermediate_size=1024,

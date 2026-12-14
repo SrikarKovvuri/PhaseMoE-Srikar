@@ -1,0 +1,36 @@
+"""Use the original two-token row prefix against the verified main source."""
+
+from functools import cache
+from importlib import import_module
+
+import torch
+
+from vllm_main_integration.benchmarks.variants import OPS
+
+build_owner = import_module("retest_vllm.01_direct_grouped.owner").build_owner
+
+
+@cache
+def reader(t):
+    if t == 2:
+        return build_owner(op=OPS)
+    raise ValueError(f"No confirmed reader for {t} tokens")
+
+
+def supported(ids, cfg, experts, expert_map, *, native_unique, **kw):
+    # native_unique is a caller contract for the pinned softmax top-k router.
+    # Arbitrary supplied IDs (possibly negative, duplicated or local) are ineligible.
+    return (
+        native_unique
+        and ids.ndim == 2
+        and ids.shape[1] == 8
+        and ids.shape[0] in (2,)
+        and experts in (64, 128, 256)
+        and ids.shape[0] <= cfg["BLOCK_SIZE_M"]
+        and cfg["BLOCK_SIZE_M"] in (16, 32)
+        and ids.is_cuda
+        and ids.dtype == torch.int32
+        and ids.is_contiguous()
+        and expert_map is None
+        and not any(kw.values())
+    )

@@ -11,8 +11,10 @@ from pathlib import Path
 from router_generated_schedule import native
 
 
-def build_owner(adaptive=False):
-    op = native._runtime()[0]
+def build_owner(adaptive=False, *, op=None, row_addressing=None):
+    """Reuse this exact reader with an explicitly supplied, source-identical runtime."""
+    if op is None:
+        op = native._runtime()[0]
     source = Path(op.__file__).read_bytes()
     assert hashlib.sha256(source).hexdigest() == native.SOURCE_SHA
     lines = source.decode().splitlines(keepends=True)
@@ -55,6 +57,8 @@ def build_owner(adaptive=False):
     token_mask = offs_token < num_valid_tokens
     off_experts = tl.load(expert_ids_ptr + pid_m).to(tl.int64)
 """
+    if row_addressing is not None:
+        addressing = row_addressing
     kernel = original[:start] + addressing + original[end:]
     wrapper = body("invoke_fused_moe_triton_kernel")
     code = "# SPDX-License-Identifier: Apache-2.0\n" + kernel + "\n\n" + wrapper
