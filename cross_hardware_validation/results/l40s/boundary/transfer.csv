@@ -1,0 +1,2 @@
+baseline,variant,family,concurrency,block_speedup,f,predicted,measured
+stock,D,decode,2,1.0068400193807414,0.6840815416285471,1.0046690417247472,1.0028774071018232

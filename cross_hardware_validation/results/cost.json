@@ -1,0 +1,134 @@
+{
+  "cap_usd": 15.0,
+  "overhead_reserve_usd": 1.5,
+  "rates": {
+    "cpu_hour_cost": 0.0473,
+    "mem_gib_hour_cost": 0.008,
+    "gpu_hour_cost_l40s": 1.99,
+    "gpu_hour_cost_h100": 4.29
+  },
+  "reserved_or_estimated": 5.67067,
+  "runs": [
+    {
+      "stage": "prepare",
+      "start_epoch": 1797276293.1857352,
+      "timeout_s": 720,
+      "metered_before": 0.0,
+      "reserved_usd": 0.20331,
+      "status": "failed",
+      "estimate_usd": 0.01271,
+      "finish_epoch": 1797276293.6043932,
+      "allocation_window_s": 0
+    },
+    {
+      "stage": "prepare",
+      "start_epoch": 1797276312.881695,
+      "timeout_s": 720,
+      "metered_before": 0.0,
+      "reserved_usd": 0.20331,
+      "status": "failed",
+      "estimate_usd": 0.01271,
+      "finish_epoch": 1797276582.1718137,
+      "allocation_window_s": 0
+    },
+    {
+      "stage": "prepare",
+      "start_epoch": 1797276606.703509,
+      "timeout_s": 720,
+      "metered_before": 0.020501,
+      "reserved_usd": 0.20331,
+      "status": "complete",
+      "estimate_usd": 0.03233,
+      "finish_epoch": 1797276703.9365873,
+      "allocation_window_s": 92.64
+    },
+    {
+      "stage": "l40s_kernel",
+      "start_epoch": 1797276720.7143078,
+      "timeout_s": 720,
+      "metered_before": 0.010246,
+      "reserved_usd": 0.73397,
+      "status": "complete",
+      "estimate_usd": 0.15591,
+      "finish_epoch": 1797276868.9632056,
+      "allocation_window_s": 143.92
+    },
+    {
+      "stage": "l40s_serving",
+      "start_epoch": 1797277021.306124,
+      "timeout_s": 2600,
+      "metered_before": 0.142972,
+      "reserved_usd": 2.17134,
+      "status": "complete",
+      "estimate_usd": 0.6839,
+      "finish_epoch": 1797277877.2468212,
+      "allocation_window_s": 834.5
+    },
+    {
+      "stage": "l40s_boundary",
+      "start_epoch": 1797277891.3853242,
+      "timeout_s": 1500,
+      "metered_before": 0.692973,
+      "reserved_usd": 1.33033,
+      "status": "complete",
+      "estimate_usd": 0.80089,
+      "finish_epoch": 1797278883.639696,
+      "allocation_window_s": 987.53
+    },
+    {
+      "stage": "h100_kernel",
+      "start_epoch": 1797278894.2799566,
+      "timeout_s": 1080,
+      "metered_before": 1.172974,
+      "reserved_usd": 1.85255,
+      "status": "complete",
+      "estimate_usd": 0.95915,
+      "finish_epoch": 1797279522.2380626,
+      "allocation_window_s": 623.42
+    },
+    {
+      "stage": "h100_serving",
+      "start_epoch": 1797279540.0571148,
+      "timeout_s": 3200,
+      "metered_before": 1.982976,
+      "reserved_usd": 4.82785,
+      "status": "complete",
+      "estimate_usd": 2.52589,
+      "finish_epoch": 1797281303.930155,
+      "allocation_window_s": 1739.78
+    },
+    {
+      "stage": "h100_replicate",
+      "start_epoch": 1797281335.3785007,
+      "timeout_s": 480,
+      "metered_before": 4.072978,
+      "reserved_usd": 1.01048,
+      "status": "failed",
+      "estimate_usd": 0.13065,
+      "finish_epoch": 1797281374.1200528,
+      "allocation_window_s": 33.09
+    },
+    {
+      "stage": "h100_replicate",
+      "start_epoch": 1797281514.9579282,
+      "timeout_s": 480,
+      "metered_before": 4.302978,
+      "reserved_usd": 1.01048,
+      "status": "complete",
+      "estimate_usd": 0.23981,
+      "finish_epoch": 1797281629.7415726,
+      "allocation_window_s": 110.87
+    },
+    {
+      "stage": "l40s_replicate",
+      "start_epoch": 1797281642.3525026,
+      "timeout_s": 360,
+      "metered_before": 4.452978,
+      "reserved_usd": 0.45873,
+      "status": "complete",
+      "estimate_usd": 0.11672,
+      "finish_epoch": 1797281736.3716412,
+      "allocation_window_s": 92.67
+    }
+  ]
+}

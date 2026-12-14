@@ -71,6 +71,11 @@ repeat. The existing standalone builder performed similarly. The study also
 tests synthetic 128- and 256-expert shapes and a small native dispatch change
 that regressed on disjoint routes.
 
+[Phase 2](cross_hardware_validation/) compares the same workloads on L40S
+and H100, including complete OLMoE serving. The strongest grouping gains were
+on synthetic 256-expert batches. The verified L40S serving gain was 0.29%
+at concurrency two.
+
 ## What is implemented
 
 - OLMoE-1B-7B dimensions: 64 experts, top-8 routing, hidden width 2048,
