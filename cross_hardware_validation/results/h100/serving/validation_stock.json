@@ -1,0 +1,39 @@
+{
+  "stock": {
+    "passed": true,
+    "short": {},
+    "extended": {
+      "passed": true,
+      "pairs": [
+        {
+          "exact_tokens": true,
+          "tokens": 256,
+          "first_differences": [],
+          "comparable_logprobs": 256,
+          "max_abs_logprob": 0.0
+        },
+        {
+          "exact_tokens": true,
+          "tokens": 256,
+          "first_differences": [],
+          "comparable_logprobs": 256,
+          "max_abs_logprob": 0.0
+        },
+        {
+          "exact_tokens": true,
+          "tokens": 256,
+          "first_differences": [],
+          "comparable_logprobs": 256,
+          "max_abs_logprob": 0.0
+        },
+        {
+          "exact_tokens": true,
+          "tokens": 256,
+          "first_differences": [],
+          "comparable_logprobs": 256,
+          "max_abs_logprob": 0.0
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,446 @@
+{
+  "launched": [
+    {
+      "arm": "stock",
+      "name": "diag_stock",
+      "reps": null,
+      "start": 1797279585.5530763,
+      "state": "complete",
+      "exit": 0,
+      "seconds": 266.86570034199997
+    },
+    {
+      "arm": "tuned",
+      "name": "diag_tuned",
+      "reps": null,
+      "start": 1797279852.4562466,
+      "state": "complete",
+      "exit": 0,
+      "seconds": 96.350606014
+    },
+    {
+      "arm": "phase",
+      "name": "diag_phase",
+      "reps": null,
+      "start": 1797279948.8639743,
+      "state": "complete",
+      "exit": 0,
+      "seconds": 72.86269131699999
+    },
+    {
+      "arm": "D",
+      "name": "diag_D",
+      "reps": null,
+      "start": 1797280021.7797348,
+      "state": "complete",
+      "exit": 0,
+      "seconds": 68.83294471799996
+    },
+    {
+      "arm": "minimal",
+      "name": "diag_minimal",
+      "reps": null,
+      "start": 1797280090.6634042,
+      "state": "complete",
+      "exit": 0,
+      "seconds": 68.73029496499998
+    },
+    {
+      "arm": "stock",
+      "name": "timed_0_stock",
+      "reps": [
+        0
+      ],
+      "start": 1797280159.4541256,
+      "state": "complete",
+      "exit": 0,
+      "seconds": 91.80707426799995
+    },
+    {
+      "arm": "tuned",
+      "name": "timed_1_tuned",
+      "reps": [
+        0
+      ],
+      "start": 1797280252.5803788,
+      "state": "complete",
+      "exit": 0,
+      "seconds": 80.22283154900003
+    },
+    {
+      "arm": "phase",
+      "name": "timed_2_phase",
+      "reps": [
+        0
+      ],
+      "start": 1797280333.426149,
+      "state": "complete",
+      "exit": 0,
+      "seconds": 80.18001207700001
+    },
+    {
+      "arm": "D",
+      "name": "timed_3_D",
+      "reps": [
+        0
+      ],
+      "start": 1797280414.276947,
+      "state": "complete",
+      "exit": 0,
+      "seconds": 81.27078186899996
+    },
+    {
+      "arm": "minimal",
+      "name": "timed_4_minimal",
+      "reps": [
+        0,
+        1
+      ],
+      "start": 1797280496.2352138,
+      "state": "complete",
+      "exit": 0,
+      "seconds": 105.64751644299997
+    },
+    {
+      "arm": "D",
+      "name": "timed_5_D",
+      "reps": [
+        1
+      ],
+      "start": 1797280602.6402996,
+      "state": "complete",
+      "exit": 0,
+      "seconds": 80.77186090200007
+    },
+    {
+      "arm": "phase",
+      "name": "timed_6_phase",
+      "reps": [
+        1
+      ],
+      "start": 1797280684.2120578,
+      "state": "complete",
+      "exit": 0,
+      "seconds": 79.60888360000013
+    },
+    {
+      "arm": "tuned",
+      "name": "timed_7_tuned",
+      "reps": [
+        1
+      ],
+      "start": 1797280764.636712,
+      "state": "complete",
+      "exit": 0,
+      "seconds": 79.09307373999991
+    },
+    {
+      "arm": "stock",
+      "name": "timed_8_stock",
+      "reps": [
+        1,
+        2
+      ],
+      "start": 1797280844.6203246,
+      "state": "complete",
+      "exit": 0,
+      "seconds": 115.7267439740001
+    },
+    {
+      "arm": "tuned",
+      "name": "timed_9_tuned",
+      "reps": [
+        2
+      ],
+      "start": 1797280961.27441,
+      "state": "complete",
+      "exit": 0,
+      "seconds": 81.81722284200009
+    },
+    {
+      "arm": "phase",
+      "name": "timed_10_phase",
+      "reps": [
+        2
+      ],
+      "start": 1797281044.213193,
+      "state": "complete",
+      "exit": 0,
+      "seconds": 81.69191595799998
+    },
+    {
+      "arm": "D",
+      "name": "timed_11_D",
+      "reps": [
+        2
+      ],
+      "start": 1797281127.3044062,
+      "state": "complete",
+      "exit": 0,
+      "seconds": 80.08757824899999
+    },
+    {
+      "arm": "minimal",
+      "name": "timed_12_minimal",
+      "reps": [
+        2
+      ],
+      "start": 1797281208.9703076,
+      "state": "complete",
+      "exit": 0,
+      "seconds": 80.05702767699995
+    }
+  ],
+  "primary": "phase",
+  "status": "complete",
+  "controlled": true,
+  "minimal_geometry": "tuned",
+  "deadline_s": 3133,
+  "selection": {
+    "stock": {
+      "BLOCK_SIZE_M": 16,
+      "BLOCK_SIZE_N": 64,
+      "BLOCK_SIZE_K": 128,
+      "GROUP_SIZE_M": 1,
+      "SPLIT_K": 1,
+      "num_warps": 4,
+      "num_stages": 3
+    },
+    "shipped": {
+      "BLOCK_SIZE_M": 16,
+      "BLOCK_SIZE_N": 64,
+      "BLOCK_SIZE_K": 128,
+      "GROUP_SIZE_M": 1,
+      "SPLIT_K": 1,
+      "num_warps": 4,
+      "num_stages": 4
+    },
+    "candidate": "C",
+    "tile": {
+      "BLOCK_SIZE_M": 16,
+      "BLOCK_SIZE_N": 64,
+      "BLOCK_SIZE_K": 128,
+      "GROUP_SIZE_M": 1,
+      "SPLIT_K": 1,
+      "num_warps": 4,
+      "num_stages": 3
+    },
+    "candidate_ranking": [
+      "C",
+      "D",
+      "E",
+      "B"
+    ],
+    "configs": {
+      "A": {
+        "BLOCK_SIZE_M": 16,
+        "BLOCK_SIZE_N": 64,
+        "BLOCK_SIZE_K": 128,
+        "GROUP_SIZE_M": 1,
+        "SPLIT_K": 1,
+        "num_warps": 4,
+        "num_stages": 3
+      },
+      "B": {
+        "BLOCK_SIZE_M": 16,
+        "BLOCK_SIZE_N": 64,
+        "BLOCK_SIZE_K": 128,
+        "GROUP_SIZE_M": 1,
+        "SPLIT_K": 1,
+        "num_warps": 4,
+        "num_stages": 3
+      },
+      "C": {
+        "BLOCK_SIZE_M": 16,
+        "BLOCK_SIZE_N": 64,
+        "BLOCK_SIZE_K": 128,
+        "GROUP_SIZE_M": 1,
+        "SPLIT_K": 1,
+        "num_warps": 4,
+        "num_stages": 3
+      },
+      "D": {
+        "BLOCK_SIZE_M": 16,
+        "BLOCK_SIZE_N": 128,
+        "BLOCK_SIZE_K": 64,
+        "GROUP_SIZE_M": 1,
+        "SPLIT_K": 1,
+        "num_warps": 8,
+        "num_stages": 3
+      },
+      "E": {
+        "BLOCK_SIZE_M": 16,
+        "BLOCK_SIZE_N": 64,
+        "BLOCK_SIZE_K": 128,
+        "GROUP_SIZE_M": 1,
+        "SPLIT_K": 1,
+        "num_warps": 4,
+        "num_stages": 3
+      }
+    },
+    "scores_us": {
+      "A": 82.5279988348484,
+      "B": 90.53199831396341,
+      "C": 82.91199896484613,
+      "D": 82.56400004029274,
+      "E": 87.7279993146658
+    },
+    "disjoint_ratio": {
+      "A": 1.0,
+      "B": 1.08980757700297,
+      "C": 1.0012473366779298,
+      "D": 0.9926942538624082,
+      "E": 1.0620100371085255
+    },
+    "invalid": [],
+    "selected": {
+      "A": "A_6",
+      "B": "B_6",
+      "C": "C_6",
+      "D": "D_5",
+      "E": "E_6"
+    },
+    "catalog": [
+      {
+        "BLOCK_SIZE_M": 16,
+        "BLOCK_SIZE_N": 64,
+        "BLOCK_SIZE_K": 128,
+        "GROUP_SIZE_M": 1,
+        "SPLIT_K": 1,
+        "num_warps": 4,
+        "num_stages": 4
+      },
+      {
+        "BLOCK_SIZE_M": 16,
+        "BLOCK_SIZE_N": 64,
+        "BLOCK_SIZE_K": 32,
+        "GROUP_SIZE_M": 1,
+        "SPLIT_K": 1,
+        "num_warps": 4,
+        "num_stages": 2
+      },
+      {
+        "BLOCK_SIZE_M": 16,
+        "BLOCK_SIZE_N": 64,
+        "BLOCK_SIZE_K": 64,
+        "GROUP_SIZE_M": 1,
+        "SPLIT_K": 1,
+        "num_warps": 4,
+        "num_stages": 2
+      },
+      {
+        "BLOCK_SIZE_M": 16,
+        "BLOCK_SIZE_N": 128,
+        "BLOCK_SIZE_K": 64,
+        "GROUP_SIZE_M": 1,
+        "SPLIT_K": 1,
+        "num_warps": 4,
+        "num_stages": 2
+      },
+      {
+        "BLOCK_SIZE_M": 32,
+        "BLOCK_SIZE_N": 64,
+        "BLOCK_SIZE_K": 32,
+        "GROUP_SIZE_M": 1,
+        "SPLIT_K": 1,
+        "num_warps": 4,
+        "num_stages": 2
+      },
+      {
+        "BLOCK_SIZE_M": 16,
+        "BLOCK_SIZE_N": 128,
+        "BLOCK_SIZE_K": 64,
+        "GROUP_SIZE_M": 1,
+        "SPLIT_K": 1,
+        "num_warps": 8,
+        "num_stages": 3
+      },
+      {
+        "BLOCK_SIZE_M": 16,
+        "BLOCK_SIZE_N": 64,
+        "BLOCK_SIZE_K": 128,
+        "GROUP_SIZE_M": 1,
+        "SPLIT_K": 1,
+        "num_warps": 4,
+        "num_stages": 3
+      },
+      {
+        "BLOCK_SIZE_M": 16,
+        "BLOCK_SIZE_N": 64,
+        "BLOCK_SIZE_K": 128,
+        "GROUP_SIZE_M": 1,
+        "SPLIT_K": 1,
+        "num_warps": 8,
+        "num_stages": 4
+      }
+    ],
+    "cost_us": {
+      "A_0": 86.00400015711784,
+      "B_0": 94.9959997087717,
+      "C_0": 87.58000005036592,
+      "D_0": 86.2440001219511,
+      "E_0": 92.67199970781803,
+      "A_1": 116.57200008630753,
+      "B_1": 123.81200212985277,
+      "C_1": 116.31599999964237,
+      "D_1": 115.66800158470869,
+      "E_1": 121.44000176340342,
+      "A_2": 87.8320001065731,
+      "B_2": 95.50399892032146,
+      "C_2": 88.1120003759861,
+      "D_2": 87.80399896204472,
+      "E_2": 93.46400108188391,
+      "A_3": 91.3079995661974,
+      "B_3": 98.60400017350912,
+      "C_3": 91.01600013673306,
+      "D_3": 90.01199901103973,
+      "E_3": 96.16000019013882,
+      "A_4": 118.12000069767237,
+      "B_4": 125.53600035607815,
+      "C_4": 118.21200046688318,
+      "D_4": 117.1719990670681,
+      "E_4": 123.10799956321716,
+      "A_5": 83.46800040453672,
+      "B_5": 91.40000026673079,
+      "C_5": 83.94000213593245,
+      "D_5": 82.56400004029274,
+      "E_5": 88.8880006968975,
+      "A_6": 82.5279988348484,
+      "B_6": 90.53199831396341,
+      "C_6": 82.91199896484613,
+      "D_6": 83.147999830544,
+      "E_6": 87.7279993146658,
+      "A_7": 91.27999935299158,
+      "B_7": 99.17599894106388,
+      "C_7": 91.41999948769808,
+      "D_7": 89.3560005351901,
+      "E_7": 96.5200001373887
+    },
+    "supported": true,
+    "backend": "FlashInfer CuTeDSL",
+    "controlled": true,
+    "smoke": false
+  },
+  "seconds": 1705.591270076,
+  "accuracy": {
+    "stock": {
+      "stock": true
+    },
+    "tuned": {
+      "stock": false,
+      "tuned": true
+    },
+    "phase": {
+      "stock": false,
+      "tuned": true
+    },
+    "D": {
+      "stock": false,
+      "tuned": true
+    },
+    "minimal": {
+      "stock": false,
+      "tuned": true
+    }
+  }
+}
