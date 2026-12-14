@@ -35,7 +35,9 @@ def reconcile(previous, runs, current, stage, seconds, gpu):
         raise ValueError(gpu)
     requested = hourly(gpu) * (seconds + 240) / 3600
     protected = max(0, TARGET / 2 - sum(r["estimate_usd"] for r in runs if r["stage"] in SERVING))
-    if stage in SERVING:
+    if stage in SERVING or any(
+        r["stage"] in ("all", "confirm") and r["status"] == "complete" for r in runs
+    ):
         protected = 0
     if requested + protected > min(before, TARGET - spent):
         raise RuntimeError(

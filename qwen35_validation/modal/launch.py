@@ -98,7 +98,27 @@ def worker(stage, outputs, weights, states, cache, extra, local):
                 model = temp
                 print("Staged", len(files), "files", int(deadline - time.time()), flush=True)
             common = ["--model", str(model)]
-            if stage in ("capture", "unseen"):
+            if stage == "followup":
+                # Frozen choices only. Reuse this new allocation for three serial
+                # processes so the GPU is never held during a client-side download.
+                if not Path("/out/block/selection.json").is_file():
+                    raise RuntimeError("Missing frozen development choices")
+                block = [*common, "--out", "/out/block", "--states", "/states"]
+                commands = [
+                    [
+                        "integrations.capture",
+                        *common,
+                        "--out",
+                        "/out/capture",
+                        "--states",
+                        "/states",
+                        "--split",
+                        "unseen",
+                    ],
+                    ["benchmarks.kernel.run", *block, "--split", "unseen"],
+                    ["diagnostics", *block],
+                ]
+            elif stage in ("capture", "unseen"):
                 commands = [
                     [
                         "integrations.capture",
@@ -151,6 +171,10 @@ def worker(stage, outputs, weights, states, cache, extra, local):
                             outputs.commit()
                     if proc.returncode:
                         return proc.returncode
+                    if stage == "followup":
+                        outputs.commit()
+                        if mod == "integrations.capture":
+                            states.commit()
                 finally:
                     if proc.poll() is None:
                         os.killpg(proc.pid, signal.SIGKILL)
@@ -263,6 +287,7 @@ def main():
                 "block",
                 "controls",
                 "repeat",
+                "followup",
                 "pull",
             }
         ),
@@ -286,6 +311,9 @@ def main():
     if a.stage == "prepare":
         pull("environment")
         pull("workloads")
+    elif a.stage == "followup":
+        pull("capture")
+        pull("block")
     elif a.stage in ("capture", "unseen"):
         pull("capture")
     elif a.stage in SERVING:

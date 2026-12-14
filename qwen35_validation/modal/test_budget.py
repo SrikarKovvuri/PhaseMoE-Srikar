@@ -14,6 +14,11 @@ def test_reconciles_once_and_holds_serving_reserve():
     assert reconcile(OLD, [row], 8, "confirm", 500, "h100")["remaining_before_usd"] == 5.5
     with pytest.raises(RuntimeError):
         reconcile(OLD, [row], 6, "capture", 900, "h100")
+    complete = dict(row, stage="confirm", status="complete")
+    follow = reconcile(OLD, [complete], 6, "followup", 900, "h100")
+    assert follow["serving_reserve_usd"] == 0
+    with pytest.raises(RuntimeError):
+        reconcile(OLD, [complete], 6, "followup", 3100, "h100")
     for stage in ("screen", "confirm", "all"):
         with pytest.raises(RuntimeError):
             reconcile(OLD, [row], 13, stage, 600, "h100")
