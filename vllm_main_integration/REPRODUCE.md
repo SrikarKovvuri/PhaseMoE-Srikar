@@ -73,6 +73,8 @@ mkdir -p "$RUN/captures"
 
 ## Reproduce the prior release
 
+The independent release replications cover [T2 grouping and the tuned candidate](baseline/v035_replay/TWO_TOKENS.md), [the deeper T8 captures and matched stock paths](baseline/v035_replay/EIGHT_TOKENS.md) and [the original high-overlap T8 workload](baseline/v035_replay/README.md).
+
 The historical control needs a separate `V035` interpreter with `vllm==0.35.0` at `4cc0dd4cb95e7cbe783e2532778520cfda95b914`. That harness verifies its installed source hash. It uses the earlier first-layer routes, tiles and matched native/split/integrated controls; the stored v0.35 result belongs to this release. [Historical environment](../router_generated_schedule/RUNTIMES.md) · [Recorded release replay](baseline/v035_replay/README.md).
 
 ```bash
@@ -150,6 +152,12 @@ The shapes sweep covers executed T=1,2,3,4,5,6,7,8,9,12,16,17,24,32,64,128. T ab
 
 ## Profile the 4060 and test the competing CUDA proposal
 
+On WSL, the supplemental clock repeat can also record line power and battery state without modifying the power plan. From a separate Windows PowerShell terminal in the PhaseMoE checkout, set `$RawWindows` to the Windows path of the same raw directory, then run the following before starting the repeat. The sampler stops when the repeat archive appears. The recorded host-power observations cover only their own timestamps.
+
+```powershell
+& .\vllm_main_integration\environment\host_power.ps1 -OutputCsv (Join-Path $RawWindows 'windows_power.csv') -StopAfterFile (Join-Path $RawWindows 'clock.json.gz')
+```
+
 The CUPTI diagnostic and alternating-weight controls used the archived development-cohort input **file**, with held-out groups selected by the profiler. Collect them separately from ordinary timing. See the [profile report](profiling/README.md) for the exact optional Nsight Compute command, the counter permission result, and the graph/eager boundary.
 
 ```bash
@@ -189,6 +197,7 @@ The table command writes `primary.csv` and `fixed_mix.csv`. The fixed mix compar
 
 ```bash
 "$ANA" -m vllm_main_integration.03_two_token_grouping.oracle --raw "$RAW" --out "$PROC/decision.csv"
+"$ANA" -m vllm_main_integration.03_two_token_grouping.real_routes "$RAW/confirm.json.gz" "$RAW/external.json.gz" --out "$PROC"
 "$ANA" -m vllm_main_integration.benchmarks.clock_compare --raw "$RAW" --out "$PROC" --timezone America/New_York
 "$ANA" -m retest_vllm.verify_archives --root "$RAW" --out "$RUN/archive-manifest.json"
 "$ANA" -m vllm_main_integration.correctness.audit_confirmation --raw "$RAW" --fresh "$FRESH" --external "$EXT" \

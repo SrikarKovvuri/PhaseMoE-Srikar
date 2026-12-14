@@ -1,0 +1,108 @@
+diff --git a/vllm/envs.py b/vllm/envs.py
+index 0edb0db..033f2c8 100644
+--- a/vllm/envs.py
++++ b/vllm/envs.py
+@@ -242,6 +242,7 @@ if TYPE_CHECKING:
+     VLLM_BLOCKSCALE_FP8_GEMM_FLASHINFER: bool = True
+     VLLM_USE_FLASHINFER_MOE_INT4: bool = False
+     VLLM_USE_LOCALITY_DOMAINS: bool = False
++    VLLM_PHASEMOE_GROUP_T2: bool = False
+     VLLM_MOE_LOCALIZE_BACKFILL: bool = False
+     VLLM_FLASHINFER_CUTEDSL_MOE_LOCALIZE_MEMSET_OVERLAP: bool = True
+     VLLM_FLASHINFER_CUTEDSL_MOE_LOCALIZE_FREE_FULL_WEIGHTS: bool = False
+@@ -1810,6 +1811,10 @@ environment_variables: dict[str, Callable[[], Any]] = {
+     # Under DP, TRT-LLM block-FP8/MXFP8 monolithic MoE then takes vLLM's
+     # routing instead of routing from logits; 0 restores the kernel's routing.
+     "VLLM_MOE_SKIP_PADDING": lambda: bool(int(os.getenv("VLLM_MOE_SKIP_PADDING", "1"))),
++    # Experimental local SM89 BF16 control; configure before building the model.
++    "VLLM_PHASEMOE_GROUP_T2": lambda: bool(
++        int(os.getenv("VLLM_PHASEMOE_GROUP_T2", "0"))
++    ),
+     # DeepSeek-V4.1 on ROCm with the AITER MegaMoE experts: a directory to write
+     # each DP rank's routed-expert load into (`expert_counts_dp<rank>.npz`,
+     # rewritten every 60 s and at exit), the input of the expert placement
+diff --git a/vllm/model_executor/layers/fused_moe/experts/triton_moe.py b/vllm/model_executor/layers/fused_moe/experts/triton_moe.py
+index 14365b4..103ba70 100644
+--- a/vllm/model_executor/layers/fused_moe/experts/triton_moe.py
++++ b/vllm/model_executor/layers/fused_moe/experts/triton_moe.py
+@@ -6,6 +6,7 @@ import torch
+ 
+ import vllm.model_executor.layers.fused_moe.modular_kernel as mk
+ from vllm import _custom_ops as ops
++from vllm import envs
+ from vllm.model_executor.layers.fused_moe.activation import (
+     MoEActivation,
+     apply_moe_activation_supported,
+@@ -157,6 +158,15 @@ class TritonExperts(LoRAExpertsMixin, mk.FusedMoEExpertsModular):
+         # higher-precision + activation QDQ.
+         self.quantization_emulation = False
+         self._enable_sorted_a_tma = True
++        self._group_t2 = (
++            envs.VLLM_PHASEMOE_GROUP_T2
++            and current_platform.is_cuda()
++            and moe_config.tp_size == moe_config.dp_size == 1
++            and moe_config.ep_size == moe_config.pcp_size == 1
++            and not moe_config.is_sequence_parallel
++            and not moe_config.is_lora_enabled
++            and not defer_finalize
++        )
+         self.activation_key = activation_key
+         self.defer_finalize = defer_finalize
+         super().__init__(moe_config, quant_config)
+@@ -433,6 +443,7 @@ class TritonExperts(LoRAExpertsMixin, mk.FusedMoEExpertsModular):
+ 
+         # Include fused shared-expert rows while preserving EP remapping.
+         num_align_experts = w1.shape[0] if expert_map is None else global_num_experts
++        weights_host_resident = _weights_host_resident(w1, w2)
+         sorted_token_ids, expert_ids, num_tokens_post_padded = (
+             _prepare_expert_assignment(
+                 topk_ids,
+@@ -445,7 +456,25 @@ class TritonExperts(LoRAExpertsMixin, mk.FusedMoEExpertsModular):
+                 use_int4_w4a16=self.quant_config.use_int4_w4a16,
+                 block_shape=self.block_shape,
+                 ignore_invalid_experts=skip_invalid,
+-                weights_host_resident=_weights_host_resident(w1, w2),
++                weights_host_resident=weights_host_resident,
++                force_grouped=(
++                    self._group_t2
++                    and num_tokens == 2
++                    and top_k_num == 8
++                    and num_align_experts == 64
++                    and global_num_experts == 64
++                    and not weights_host_resident
++                    and not apply_router_weight_on_input
++                    and activation == MoEActivation.SILU
++                    and topk_ids.is_cuda
++                    and expert_map is None
++                    and self.quant_dtype is None
++                    and w1.shape == (64, 2048, 2048)
++                    and w2.shape == (64, 2048, 1024)
++                    and hidden_states.dtype == w1.dtype == w2.dtype == torch.bfloat16
++                    and topk_ids.dtype == torch.int32
++                    and current_platform.is_device_capability(89, topk_ids.get_device())
++                ),
+             )
+         )
+ 
+diff --git a/vllm/model_executor/layers/fused_moe/fused_moe.py b/vllm/model_executor/layers/fused_moe/fused_moe.py
+index 28642a0..be6ed1c 100644
+--- a/vllm/model_executor/layers/fused_moe/fused_moe.py
++++ b/vllm/model_executor/layers/fused_moe/fused_moe.py
+@@ -1771,6 +1771,7 @@ def _prepare_expert_assignment(
+     block_shape: list[int] | None = None,
+     ignore_invalid_experts: bool = False,
+     weights_host_resident: bool = False,
++    force_grouped: bool = False,
+ ) -> tuple[torch.Tensor | None, torch.Tensor, torch.Tensor]:
+     """Prepare expert assignments for the aligned and low-latency Triton paths."""
+     # SPARSITY_FACTOR is a heuristic margin ensuring tokens_in_chunk * top_k
+@@ -1785,7 +1786,8 @@ def _prepare_expert_assignment(
+     # num_tokens == 1 where no collision occurs.
+     device_idx = topk_ids.device.index if topk_ids.device.index is not None else 0
+     naive_block_assignment = (
+-        expert_map is None
++        not force_grouped
++        and expert_map is None
+         and not weights_host_resident
+         and (num_tokens == 1 or not current_platform.is_integrated_gpu(device_idx))
+         and num_tokens * top_k_num * 4 <= global_num_experts
