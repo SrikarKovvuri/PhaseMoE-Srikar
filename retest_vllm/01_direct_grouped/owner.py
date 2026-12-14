@@ -73,6 +73,7 @@ def build_owner(adaptive=False, *, op=None, row_addressing=None):
     spec.loader.exec_module(mod)
     # Keep the source available to the Triton JIT throughout capture and replay.
     mod.invoke_fused_moe_triton_kernel.source_directory = cache
+    mod.invoke_fused_moe_triton_kernel.row_addressing = addressing
     source_path = "vllm/model_executor/layers/fused_moe/fused_moe.py"
     patched = source.decode().replace(original, kernel, 1)
     mod.invoke_fused_moe_triton_kernel.phase_patch = "".join(

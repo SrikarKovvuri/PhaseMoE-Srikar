@@ -1,0 +1,132 @@
+{
+  "configs": {
+    "A": {
+      "BLOCK_SIZE_M": 16,
+      "BLOCK_SIZE_N": 64,
+      "BLOCK_SIZE_K": 64,
+      "GROUP_SIZE_M": 1,
+      "SPLIT_K": 1,
+      "num_warps": 4,
+      "num_stages": 2
+    },
+    "direct": {
+      "BLOCK_SIZE_M": 16,
+      "BLOCK_SIZE_N": 64,
+      "BLOCK_SIZE_K": 64,
+      "GROUP_SIZE_M": 1,
+      "SPLIT_K": 1,
+      "num_warps": 4,
+      "num_stages": 2
+    },
+    "grouped": {
+      "BLOCK_SIZE_M": 16,
+      "BLOCK_SIZE_N": 64,
+      "BLOCK_SIZE_K": 64,
+      "GROUP_SIZE_M": 1,
+      "SPLIT_K": 1,
+      "num_warps": 4,
+      "num_stages": 2
+    },
+    "builder": {
+      "BLOCK_SIZE_M": 16,
+      "BLOCK_SIZE_N": 64,
+      "BLOCK_SIZE_K": 64,
+      "GROUP_SIZE_M": 1,
+      "SPLIT_K": 1,
+      "num_warps": 4,
+      "num_stages": 2
+    },
+    "owner": {
+      "BLOCK_SIZE_M": 16,
+      "BLOCK_SIZE_N": 64,
+      "BLOCK_SIZE_K": 64,
+      "GROUP_SIZE_M": 1,
+      "SPLIT_K": 1,
+      "num_warps": 4,
+      "num_stages": 2
+    }
+  },
+  "selected": {
+    "A": "A_2",
+    "direct": "direct_2",
+    "grouped": "grouped_2",
+    "builder": "builder_2",
+    "owner": "owner_2"
+  },
+  "cost": {
+    "A_0": 3064.405341943105,
+    "A_1": 2053.034633398056,
+    "A_2": 1791.5733257929485,
+    "A_3": 1919.2320108413696,
+    "A_4": 3005.6106448173523,
+    "direct_0": 3046.741306781769,
+    "direct_1": 2033.8346759478252,
+    "direct_2": 1791.1466856797535,
+    "direct_3": 1921.53599858284,
+    "direct_4": 3012.8640135129294,
+    "grouped_0": 2196.9919900099435,
+    "grouped_1": 1481.5573344628017,
+    "grouped_2": 1316.5226628383,
+    "grouped_3": 1402.6240011056263,
+    "grouped_4": 2122.8373646736145,
+    "builder_0": 2171.9040075937905,
+    "builder_1": 1468.1599934895833,
+    "builder_2": 1299.6266682942708,
+    "builder_3": 1374.5493193467457,
+    "builder_4": 2120.959982275963,
+    "owner_0": 2177.2800187269845,
+    "owner_1": 1475.1573254664738,
+    "owner_2": 1295.7866688569386,
+    "owner_3": 1400.4906515280406,
+    "owner_4": 2122.239996989568
+  },
+  "invalid": [],
+  "static": "owner",
+  "catalog": [
+    {
+      "BLOCK_SIZE_M": 16,
+      "BLOCK_SIZE_N": 64,
+      "BLOCK_SIZE_K": 128,
+      "GROUP_SIZE_M": 1,
+      "SPLIT_K": 1,
+      "num_warps": 4,
+      "num_stages": 4
+    },
+    {
+      "BLOCK_SIZE_M": 16,
+      "BLOCK_SIZE_N": 64,
+      "BLOCK_SIZE_K": 32,
+      "GROUP_SIZE_M": 1,
+      "SPLIT_K": 1,
+      "num_warps": 4,
+      "num_stages": 2
+    },
+    {
+      "BLOCK_SIZE_M": 16,
+      "BLOCK_SIZE_N": 64,
+      "BLOCK_SIZE_K": 64,
+      "GROUP_SIZE_M": 1,
+      "SPLIT_K": 1,
+      "num_warps": 4,
+      "num_stages": 2
+    },
+    {
+      "BLOCK_SIZE_M": 16,
+      "BLOCK_SIZE_N": 128,
+      "BLOCK_SIZE_K": 64,
+      "GROUP_SIZE_M": 1,
+      "SPLIT_K": 1,
+      "num_warps": 4,
+      "num_stages": 2
+    },
+    {
+      "BLOCK_SIZE_M": 32,
+      "BLOCK_SIZE_N": 64,
+      "BLOCK_SIZE_K": 32,
+      "GROUP_SIZE_M": 1,
+      "SPLIT_K": 1,
+      "num_warps": 4,
+      "num_stages": 2
+    }
+  ]
+}

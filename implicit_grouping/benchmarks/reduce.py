@@ -83,6 +83,8 @@ def group_rows(root, path):
         label = "real" if path.name.startswith("real.") else f"e{e}_t{t}"
         freeze = root / f"frozen_{label}.json"
         static = json.loads(freeze.read_text())["static"] if "tuned_A" in row["specs"] else None
+        if path.name.startswith("neighbors_"):
+            static = "owner" if 4 * t * 8 <= e else "grouped"
         occ = row["occupancy"][0]
         key = dict(
             run=path.name.split(".")[0],

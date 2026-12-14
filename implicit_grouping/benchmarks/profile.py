@@ -77,9 +77,7 @@ def trace(model, args, family, basis):
         raise RuntimeError("Native BF16 routing changed the target assignments")
     reference = stock.forward().clone()
     oracle = fp32_oracle(x, *model.weights[:2], probs, ids)
-    methods = ["direct", "grouped", "free", "owner"]
-    if e == 64:
-        methods.append("builder")
+    methods = ["direct", "grouped", "free", "owner", "builder"]
     jobs, checks = {}, {}
     for name in methods:
         arm = Experiment(model, x, name, cfg)

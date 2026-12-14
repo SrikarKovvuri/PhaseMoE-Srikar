@@ -32,7 +32,7 @@ HELD = range(201, 206)
 
 def methods(e, t, *, screen=False, real=False):
     tags = ["A", "direct", "grouped"]
-    if e == 64 and t <= 8:
+    if (e == 64 or not screen) and t <= 8:
         tags.append("builder")
     if not screen and t in (2, 4, 8):
         tags.append("owner")
@@ -152,6 +152,10 @@ def confirmation(a, e, t, real):
     cfgs = frozen["configs"]
     specs = matched(e, t, list(cfgs))
     specs.update({"tuned_" + tag: (tag, cfg) for tag, cfg in cfgs.items()})
+    if not real and "owner" in cfgs:
+        specs["owner_tile_free"] = ("free", cfgs["owner"])
+        specs["owner_tile_direct"] = ("direct", cfgs["owner"])
+        specs["owner_tile_grouped"] = ("grouped", cfgs["owner"])
     if real:
         old = json.loads((V / "results/raw/frozen.json").read_text())["2"]["configs"]
         for tag, historical in [("A", "A"), ("builder", "B"), ("D_parallel", "D_parallel")]:
@@ -182,7 +186,12 @@ def real_cases(a, data):
 def synthetic(a, data, model):
     e = a.e
     basis = realizer(model.weights[2])
-    for t in [1, 2, 4, 8, 16] if a.phase == "screen" else [e // 32]:
+    shapes = [e // 32]
+    if a.phase == "screen":
+        shapes = [1, 2, 4, 8, 16]
+    elif a.phase == "neighbors":
+        shapes = [t for t in (2, 4, 8) if t != e // 32]
+    for t in shapes:
         primary = t == e // 32
         if a.phase == "screen":
             specs = matched(e, t, methods(e, t, screen=True))
@@ -192,6 +201,13 @@ def synthetic(a, data, model):
             specs = matched(e, t, methods(e, t, real=True))
             groups = range(5, 10)
             families = [f"overlap_{i}" for i in range(9)]
+        elif a.phase == "neighbors":
+            # Transfer one common geometry from development, without retuning
+            # on these shapes. These are secondary, matched-tile comparisons.
+            cfg = catalog(e, t)[2]
+            specs = {"shipped": ("A", None)}
+            specs.update({tag: (tag, cfg) for tag in methods(e, t) + ["free"]})
+            groups, families = HELD, routes.families(e, t)
         else:
             specs = confirmation(a, e, t, False)
             groups, families = HELD, routes.families(e, t)
@@ -215,7 +231,8 @@ def synthetic(a, data, model):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
-        "phase", choices=["train_real", "real", "overlap", "screen", "train", "confirm"]
+        "phase",
+        choices=["train_real", "real", "overlap", "screen", "train", "confirm", "neighbors"],
     )
     parser.add_argument("--snapshot", type=Path, required=True)
     parser.add_argument("--out", type=Path, default=HERE / "results")

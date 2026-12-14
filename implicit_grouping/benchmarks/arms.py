@@ -4,7 +4,9 @@ from contextlib import ExitStack, contextmanager
 from importlib import import_module
 
 import torch
+import triton
 
+from router_generated_schedule.producers import _separate
 from vllm_main_integration.benchmarks.factory import ModelBlock
 from vllm_main_integration.benchmarks.variants import (
     EXPERTS,
@@ -58,6 +60,33 @@ def grouped(ids, cfg, e):
     return OPS.moe_align_block_size(ids, cfg["BLOCK_SIZE_M"], e, None)
 
 
+def builder(ids, cfg, e):
+    """Widen only the Phase 1 writer's expert axis for the two larger synthetic banks."""
+    bm = cfg["BLOCK_SIZE_M"]
+    if e not in (64, 128, 256) or not 1 <= len(ids) <= min(8, bm) or ids.shape[1] != 8:
+        raise ValueError("Unsupported PhaseMoE builder shape")
+    if e == 64:
+        return standalone(ids, cfg)
+    n = ids.numel()
+    cap = n * bm
+    schedule = tuple(ids.new_empty(size) for size in (cap, n, 1))
+    _separate[(1,)](
+        ids,
+        *schedule,
+        ids,
+        len(ids),
+        bm,
+        cap,
+        triton.next_power_of_2(cap),
+        n,
+        triton.next_power_of_2(n),
+        1,
+        e,
+        num_warps=4,
+    )
+    return schedule
+
+
 class Experiment(Arm):
     """All interventions run only on the local BF16, unquantized OLMoE factory."""
 
@@ -84,9 +113,7 @@ class Experiment(Arm):
         if self.tag == "grouped":
             return grouped(ids, config, experts)
         if self.tag == "builder":
-            if experts != 64 or len(ids) > 8:
-                raise ValueError("Unsupported Phase 1 builder shape")
-            return standalone(ids, config)
+            return builder(ids, config, experts)
         if self.tag == "owner":
             self.use_owner = owner.supported(
                 ids, config, experts, expert_map, native_unique=True, **kw

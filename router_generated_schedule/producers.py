@@ -21,7 +21,7 @@ def _write(
     FORMAT: tl.constexpr,
 ):
     token = tl.arange(0, R)
-    e = tl.arange(0, 64)
+    e = tl.arange(0, slots.shape[1])
     if FORMAT == 2:
         # Only expert e writes word e. Invalid tokens have zero fields.
         bits = slots.to(tl.uint32) << ((token % 8) * 4)[:, None]
@@ -136,12 +136,13 @@ def _separate(
     OCAP: tl.constexpr,
     NOCAP: tl.constexpr,
     FORMAT: tl.constexpr,
+    EXPERTS: tl.constexpr = 64,
 ):
     token = tl.arange(0, 8)
-    e = tl.arange(0, 64)
-    slots = tl.full((8, 64), 0, tl.int32)
+    e = tl.arange(0, EXPERTS)
+    slots = tl.full((8, EXPERTS), 0, tl.int32)
     for s in tl.static_range(8):
-        eid = tl.load(Ids + token * 8 + s, token < T, 64)
+        eid = tl.load(Ids + token * 8 + s, token < T, EXPERTS)
         slots = tl.where(eid[:, None] == e[None, :], s + 1, slots)
     _write(slots, Sorted, Owners, Padded, Words, T, BM, 8, CAP, NCAP, OCAP, NOCAP, FORMAT)
 

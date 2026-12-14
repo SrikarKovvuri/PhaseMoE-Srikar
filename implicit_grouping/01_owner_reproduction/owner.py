@@ -14,7 +14,8 @@ build_owner = import_module("retest_vllm.01_direct_grouped.owner").build_owner
 def reader(t):
     if t == 2:
         return build_owner(op=OPS)
-    raise ValueError(f"No confirmed reader for {t} tokens")
+    prefix = import_module("implicit_grouping.03_generalized_owner.reader").prefix
+    return build_owner(op=OPS, row_addressing=prefix(t))
 
 
 def supported(ids, cfg, experts, expert_map, *, native_unique, **kw):
@@ -24,7 +25,7 @@ def supported(ids, cfg, experts, expert_map, *, native_unique, **kw):
         native_unique
         and ids.ndim == 2
         and ids.shape[1] == 8
-        and ids.shape[0] in (2,)
+        and ids.shape[0] in (2, 4, 8)
         and experts in (64, 128, 256)
         and ids.shape[0] <= cfg["BLOCK_SIZE_M"]
         and cfg["BLOCK_SIZE_M"] in (16, 32)
