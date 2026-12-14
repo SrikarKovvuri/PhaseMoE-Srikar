@@ -56,3 +56,7 @@ jobs:
         run: |
           python -m ruff check retest_vllm
           python -m pytest -q retest_vllm
+      - name: Check PhaseMoE production integration analysis
+        run: |
+          python -m ruff check vllm_main_integration
+          python -m pytest -q vllm_main_integration/results/test_reduce.py

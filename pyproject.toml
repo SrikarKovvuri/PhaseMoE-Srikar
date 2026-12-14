@@ -33,3 +33,5 @@ select = ["E", "F", "I"]
 [tool.ruff.lint.per-file-ignores]
 "src/phasemoe/grouped.py" = ["E741"]
 "scripts/build_midpoint_report.py" = ["E501"]
+# The saved patch uses upstream vLLM's first-party import grouping.
+"vllm_main_integration/01_standalone_metadata/small_align.py" = ["I001"]

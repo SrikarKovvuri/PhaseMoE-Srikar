@@ -1,4 +1,4 @@
-"""Independent heterogeneous follow-up fixed after input census and before timing the first cohort."""
+"""Capture a second cohort with varied request endings before inspecting confirmation results."""
 import argparse
 from pathlib import Path
 
