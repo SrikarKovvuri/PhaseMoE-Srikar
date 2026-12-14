@@ -64,6 +64,13 @@ guarded 62-line production patch, and measures a competing upstream CUDA change.
 The [reproduction guide](vllm_main_integration/REPRODUCE.md) includes the local
 benchmarks and the planned Columbia GPU and full-model serving runs.
 
+The [Phase 1.5 implicit grouping study](implicit_grouping/README.md) tests whether
+expert kernels can find shared rows directly from top-8 IDs. On 60 trained
+two-token OLMoE cases the owner averaged 1.079× over tuned vLLM and 1.078× on
+repeat. The existing standalone builder performed similarly. The study also
+tests synthetic 128- and 256-expert shapes and a small native dispatch change
+that regressed on disjoint routes.
+
 ## What is implemented
 
 - OLMoE-1B-7B dimensions: 64 experts, top-8 routing, hidden width 2048,
