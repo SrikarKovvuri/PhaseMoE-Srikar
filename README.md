@@ -57,6 +57,13 @@ builder saved 47.1 µs and placing that same builder inside the router saved
 a further 6.7 µs per layer. On the remixed batches the respective savings
 were 38.0 and 0.2 µs. [Builder measurements](retest_vllm/baseline/README.md).
 
+The [Phase 1 vLLM integration study](vllm_main_integration/README.md) replays trained
+OLMoE layers 0, 8 and 15 on a pinned vLLM main build. It separates the effect of
+grouping two tokens from faster metadata construction and router fusion, tests a
+guarded 62-line production patch, and measures a competing upstream CUDA change.
+The [reproduction guide](vllm_main_integration/REPRODUCE.md) includes the local
+benchmarks and the planned Columbia GPU and full-model serving runs.
+
 ## What is implemented
 
 - OLMoE-1B-7B dimensions: 64 experts, top-8 routing, hidden width 2048,

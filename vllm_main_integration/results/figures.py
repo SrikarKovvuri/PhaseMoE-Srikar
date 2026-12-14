@@ -162,8 +162,8 @@ def render(raw, processed, stages_path, dest):
     save(
         fig,
         "04_stages",
-        "CUPTI or profiler kernel durations. Profiler overhead and gaps between kernels "
-        "distinguish their sum from end-to-end latency.",
+        "CUPTI kernel durations. Laptop clocks varied during the trace. Compare stages "
+        "within each bar. Unprofiled paired runs measure end-to-end latency.",
     )
     m = []
     for r in read(raw / "production_metadata.json.gz")["rows"]:
