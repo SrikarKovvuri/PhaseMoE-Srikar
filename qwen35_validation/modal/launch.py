@@ -98,7 +98,7 @@ def worker(stage, outputs, weights, states, cache, extra, local):
                 model = temp
                 print("Staged", len(files), "files", int(deadline - time.time()), flush=True)
             common = ["--model", str(model)]
-            if stage == "followup":
+            if stage in ("followup", "validation"):
                 # Frozen choices only. Reuse this new allocation for three serial
                 # processes so the GPU is never held during a client-side download.
                 if not Path("/out/block/selection.json").is_file():
@@ -118,6 +118,23 @@ def worker(stage, outputs, weights, states, cache, extra, local):
                     ["benchmarks.kernel.run", *block, "--split", "unseen"],
                     ["diagnostics", *block],
                 ]
+                if stage == "validation":
+                    commands.append(
+                        [
+                            "benchmarks.serving.run",
+                            *common,
+                            "--stage",
+                            "replicate",
+                            "--selection",
+                            "/out/block/selection.json",
+                            "--out",
+                            "/out/serving",
+                            "--secondary",
+                            "yes",
+                            "--diagnostics",
+                            "no",
+                        ]
+                    )
             elif stage in ("capture", "unseen"):
                 commands = [
                     [
@@ -152,6 +169,10 @@ def worker(stage, outputs, weights, states, cache, extra, local):
             commands[0].extend(extra)
         try:
             for mod, *args in commands:
+                if stage == "validation" and mod == "benchmarks.serving.run":
+                    if deadline - time.time() < 565:
+                        print("Reserved window too short for four new engines", flush=True)
+                        return 2
                 if time.time() >= deadline - 45:
                     raise TimeoutError("No setup window left")
                 print("Starting", mod, *args, flush=True)
@@ -171,7 +192,7 @@ def worker(stage, outputs, weights, states, cache, extra, local):
                             outputs.commit()
                     if proc.returncode:
                         return proc.returncode
-                    if stage == "followup":
+                    if stage in ("followup", "validation"):
                         outputs.commit()
                         if mod == "integrations.capture":
                             states.commit()
@@ -288,6 +309,7 @@ def main():
                 "controls",
                 "repeat",
                 "followup",
+                "validation",
                 "pull",
             }
         ),
@@ -311,9 +333,11 @@ def main():
     if a.stage == "prepare":
         pull("environment")
         pull("workloads")
-    elif a.stage == "followup":
+    elif a.stage in ("followup", "validation"):
         pull("capture")
         pull("block")
+        if a.stage == "validation":
+            pull("serving/replicate")
     elif a.stage in ("capture", "unseen"):
         pull("capture")
     elif a.stage in SERVING:
