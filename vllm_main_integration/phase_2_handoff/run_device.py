@@ -41,10 +41,27 @@ def main():
             str(a.snapshot.resolve()),
         ],
     ]
-    for phase in ("train", "select", "stress", "confirm", "shapes", "overlap"):
+    development = ROOT / "retest_vllm/inputs/states.safetensors"
+    for phase in (
+        "train",
+        "select",
+        "stress",
+        "confirm",
+        "external",
+        "shapes",
+        "overlap",
+        "matrices",
+    ):
         cmd = [sys.executable, "-m", module + "benchmarks.run", phase, *args, *settings]
         if phase in ("train", "select"):
-            cmd.extend(["--inputs", str(ROOT / "retest_vllm/inputs/states.safetensors")])
+            cmd.extend(["--inputs", str(development)])
+        elif phase == "external":
+            cmd.extend(
+                [
+                    "--inputs",
+                    str(ROOT / "vllm_main_integration/baseline/external/states.safetensors"),
+                ]
+            )
         cmds.append(cmd)
     for phase in ("trace", "cache"):
         cmds.append(
@@ -55,6 +72,8 @@ def main():
                 phase,
                 "--snapshot",
                 str(a.snapshot.resolve()),
+                "--inputs",
+                str(development),
                 "--out",
                 str(out / "profiling"),
             ]
