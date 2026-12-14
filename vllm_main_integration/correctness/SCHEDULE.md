@@ -18,3 +18,5 @@ Run from PhaseMoE with the pinned stock wheel installed and the candidate overla
 PYTHONPATH="$RUN/candidate:." "$RT" -m vllm_main_integration.correctness.schedule_probe --out "$OUT/production_metadata.json.gz"
 "$RT" -m vllm_main_integration.correctness.report_schedule "$OUT/production_metadata.json.gz" "$OUT/schedule_trials.csv"
 ```
+
+CUDA 13.5 Compute Sanitizer 2026.4.0.0 was unpacked locally and invoked with memcheck and an error exit code on the same GPU stress runner. The WSL driver refused to initialize the WDDM debugger interface, so the tool collected no memory-access verdict. Host administration settings were left intact. [Sanitizer diagnostic](memcheck.log) · [Attempt archive](../results/raw/sanitized_schedule.json.gz).
