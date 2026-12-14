@@ -55,9 +55,11 @@ For granular control, replace `all` with individual stages. The main command inc
 | l40s_kernel | L40S | 720 | Development, selection, confirmation and profiles |
 | l40s_serving | L40S | 2600 | Full-model serving |
 | l40s_boundary | L40S | 1500 | Optional locked-pair follow-up and counter probe |
-| h100_kernel | H100 | 720 | Independent selection, confirmation, profiles and counter probe |
-| h100_serving | H100 | 2500 | Full-model serving |
+| h100_kernel | H100 | 1080 | Independent selection, confirmation, profiles and counter probe |
+| h100_serving | H100 | 3200 | Full-model serving with automatic and matched controls |
 | h100_boundary | H100 | 1500 | Optional locked-pair follow-up |
+| h100_replicate | H100 | 480 | Fresh E256/T8 routing cases and targeted counters |
+| l40s_replicate | L40S | 360 | Fresh E256/T8 routing cases and targeted counters |
 
 Use `--seconds` on a single stage to change its wall ceiling. Preflight freezes a manifest using the time left and measured startup cost. Hardware availability and cold caches can change that decision. Check the saved manifest before comparing runs. When a job fails, inspect its saved evidence before rerunning. The same command resumes completed raw files. The launcher will skip complete stages with `--resume`. If only download failed, use `python -X utf8 -m cross_hardware_validation.modal.launch pull`. It requests no GPU. An unresolved reservation requires checking Modal app state and charge records before any further allocation.
 

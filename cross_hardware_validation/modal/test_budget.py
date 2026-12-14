@@ -10,14 +10,14 @@ def test_initial_allocations_fit_and_stop():
     for stage, seconds in (
         ("prepare", 720),
         ("l40s_kernel", 720),
-        ("l40s_serving", 2000),
-        ("h100_kernel", 720),
-        ("h100_serving", 2200),
+        ("l40s_serving", 2600),
+        ("h100_kernel", 1080),
+        ("h100_serving", 3200),
     ):
         amount = project(entries, stage, seconds, 0)
         entries.append(dict(stage=stage, estimate_usd=amount, status="complete"))
     assert sum(r["estimate_usd"] for r in entries) + OVERHEAD < CAP
-    extra = project(entries, "h100_serving", 3200, 0)
+    extra = project(entries, "h100_serving", 1500, 0)
     entries.append(dict(stage="h100_serving", estimate_usd=extra, status="complete"))
     with pytest.raises(RuntimeError):
         project(entries, "h100_serving", 3200, 0)

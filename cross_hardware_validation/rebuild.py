@@ -25,6 +25,8 @@ def main():
         folder = ROOT / "results" / device
         for task in ("audit", "reduce", "uncertainty"):
             run("benchmarks.kernel." + task, "--root", folder / "kernel")
+        if (folder / "replicate/raw").is_dir():
+            run("benchmarks.kernel.replicate", "--out", folder / "replicate", "--audit")
         run(
             "profiling.compare", "--root", folder / "kernel",
             "--out", ROOT / "profiling" / (device + ".json"),

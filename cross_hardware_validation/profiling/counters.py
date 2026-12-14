@@ -29,44 +29,59 @@ def diagnostic(a):
     from cross_hardware_validation.benchmarks.kernel.device import Bundle
     from cross_hardware_validation.benchmarks.kernel.run import states
     from implicit_grouping.benchmarks.arms import Experiment
+    from implicit_grouping.benchmarks.run import generated, realizer
 
-    source = a.out / "selection.json"
-    if not source.is_file():
-        source = a.out.parent / "kernel" / "selection.json"
-    specs = frozen_specs(read(source))
+    root = a.out.parent / "kernel" if a.out.name != "kernel" else a.out
     trace = a.out / "counters"
+    selected = []
+    # Same inputs as the original CUPTI profiles. Record order for mapping NCU IDs.
+    cases = [(64, 8, "varied", 2), (64, 0, "templated", 6)]
+    if a.out.name == "replicate":
+        cases.insert(0, (256, 0, "uniform", 301))
     with torch.inference_mode():
-        bundle = Bundle(a.snapshot, 64, 0, trace / "factory.json")
-        # Triton only. On Hopper this can be a controlled comparison.
-        with bundle.model.context(2):
-            sequence = []
-            for group in (2, 6):
-                x = states("templated", "decode", 2, group, 0)[0]
+        for e, layer, cohort, group in cases:
+            t = e // 32
+            tag = f"e{e}_t{t}_{cohort}"
+            config = "selection.json" if e == 64 else "selection_e256_t8.json"
+            specs = frozen_specs(read(root / config))
+            bundle = Bundle(a.snapshot if e == 64 else None, e, layer, trace / (tag + ".json"))
+            if e == 64:
+                x = states(cohort, "decode", 2, group, layer)[0]
+            else:
+                basis = realizer(bundle.model.weights[2])
+                x = generated(e, t, "uniform", group, basis)[0][0]
+            with bundle.model.context(t):
                 for arm in ("A", "Bm", "Dm"):
                     if arm not in specs:
                         continue
-                    tag, cfg = specs[arm]
-                    exp = Experiment(bundle.model, x, tag, cfg)
+                    method, cfg = specs[arm]
+                    exp = Experiment(bundle.model, x, method, cfg)
                     with exp.active():
                         for _ in range(4):
                             exp.forward()
-                    if arm == "Dm" and not exp.use_owner:
-                        raise RuntimeError("Implicit grouping fell back")
-                    _, _, ids = exp.native_route()
-                    sequence.append((group, arm, ids.tolist(), exp))
-            write(
-                trace / "targets.json",
-                [dict(group=g, arm=k, ids=ids, order=["FC1", "FC2"]) for g, k, ids, _ in sequence],
-            )
-            for _, _, _, exp in sequence:
-                with exp.active():
-                    for _ in range(3):
+                        if arm == "Dm" and not exp.use_owner:
+                            raise RuntimeError("Implicit grouping fell back")
+                        _, _, ids = exp.native_route()
+                        selected.append(
+                            dict(
+                                workload=tag,
+                                group=group,
+                                arm=arm,
+                                layer=layer,
+                                ids=ids.tolist(),
+                                order=["FC1", "FC2"],
+                            )
+                        )
+                        write(trace / "targets.json", selected)
+                        for _ in range(3):
+                            exp.forward()
+                        torch.cuda.synchronize()
+                        torch.cuda.cudart().cudaProfilerStart()
                         exp.forward()
-                    torch.cuda.synchronize()
-                    torch.cuda.cudart().cudaProfilerStart()
-                    exp.forward()
-                    torch.cuda.synchronize()
-                    torch.cuda.cudart().cudaProfilerStop()
+                        torch.cuda.synchronize()
+                        torch.cuda.cudart().cudaProfilerStop()
+                    del exp
+            del bundle
 
 
 def invoke(cmd, seconds, log):
@@ -88,7 +103,7 @@ def collect(a):
     output = a.out / "counters"
     output.mkdir(parents=True, exist_ok=True)
     ncu = shutil.which("ncu")
-    limit = 100 if a.out.name == "counters" else 26
+    limit = 100 if a.out.name == "replicate" else 26
     info = dict(ncu=ncu, metrics=METRICS, time_limit_s=limit)
     try:
         if not ncu:
@@ -120,7 +135,7 @@ def collect(a):
             "--kernel-name",
             "regex:fused_moe_kernel",
             "--launch-count",
-            "12",
+            "18",
             sys.executable,
             "-m",
             "cross_hardware_validation.profiling.counters",

@@ -26,7 +26,7 @@ def profiles(root):
             events = next(x["events"] for x in obj["samples"] if x["method"] == arm)
             shapes = []
             for e in events:
-                if e["stage"] not in ("FC1", "FC2"):
+                if e["stage"] not in ("FC1", "FC2", "FC1+SwiGLU"):
                     continue
                 grid = "x".join(map(str, e.get("grid", [])))
                 rg = e.get("registers per thread", "?")
@@ -37,11 +37,17 @@ def profiles(root):
                 shape=path.name.split(".")[0],
                 arm=arm,
                 launches=profile.get("kernels"),
-                projection_us=profile.get("projection"),
+                projection_us=profile.get("projection")
+                or (
+                    profile.get(events[0]["stage"])
+                    if events[0]["kernel"].startswith("nvjet_sm90_")
+                    else None
+                ),
                 selection_us=profile.get("selection"),
                 metadata_us=profile.get("metadata"),
                 fused_selector_us=profile.get("selection+metadata"),
                 fc1_us=profile.get("FC1"),
+                fc1_swiglu_us=profile.get("FC1+SwiGLU"),
                 activation_us=profile.get("SwiGLU"),
                 fc2_us=profile.get("FC2"),
                 reduction_us=profile.get("reduction"),

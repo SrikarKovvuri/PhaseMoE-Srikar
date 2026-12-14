@@ -27,11 +27,11 @@ STAGES = {
     "prepare": 720,
     "l40s_kernel": 720,
     "l40s_serving": 2600,
-    "h100_kernel": 720,
-    "h100_serving": 2500,
+    "h100_kernel": 1080,
+    "h100_serving": 3200,
 }
 SUPPLEMENT = {"l40s_boundary": 1500, "h100_boundary": 1500}
-PROBES = {"l40s_counters": 180, "h100_counters": 180}
+PROBES = {"l40s_replicate": 360, "h100_replicate": 480}
 
 
 def runtime():
@@ -166,8 +166,8 @@ def worker(stage, seconds, weights, outputs, cache):
                 "--out",
                 str(dest),
             ]
-            if phase == "counters":
-                args[0] = module + "profiling.counters"
+            if phase == "replicate":
+                args[0] = module + "benchmarks.kernel.replicate"
                 if not (basedir / "kernel/selection.json").exists():
                     raise RuntimeError("Need the original frozen choices")
             elif phase in ("serving", "boundary"):
@@ -201,8 +201,10 @@ def worker(stage, seconds, weights, outputs, cache):
                 except subprocess.TimeoutExpired:
                     outputs.commit()
             rc = proc.returncode
-            counters = stage.endswith("_kernel") or stage == "l40s_boundary"
-            if rc == 0 and counters and deadline - time.time() >= 55:
+            repeat = stage.endswith("_replicate")
+            counters = stage.endswith("_kernel") or stage == "l40s_boundary" or repeat
+            probe_limit = 115 if repeat else 35
+            if rc == 0 and counters and deadline - time.time() >= probe_limit + 25:
                 # A missing NCU permission must never invalidate the paired measurements.
                 probe = subprocess.Popen(
                     [sys.executable, "-u", "-m", module + "profiling.counters", *args[1:5]],
@@ -210,7 +212,7 @@ def worker(stage, seconds, weights, outputs, cache):
                     start_new_session=True,
                 )
                 try:
-                    print("Counter probe exit", probe.wait(timeout=35), flush=True)
+                    print("Counter probe exit", probe.wait(timeout=probe_limit), flush=True)
                 except subprocess.TimeoutExpired:
                     os.killpg(probe.pid, signal.SIGKILL)
                     probe.wait()
@@ -347,7 +349,7 @@ def main():
                 raise RuntimeError("No completed kernel selection")
             if stage.endswith("boundary") and stage.replace("boundary", "serving") not in done:
                 raise RuntimeError("Complete the primary serving run before the supplement")
-            if stage.endswith("counters") and stage.replace("counters", "kernel") not in done:
+            if stage.endswith("replicate") and stage.replace("replicate", "kernel") not in done:
                 raise RuntimeError("Finish the corresponding block study before profiling")
             invoke(stage, args.seconds or (STAGES | SUPPLEMENT | PROBES)[stage], archive, ledger)
             pull("environment" if stage == "prepare" else stage.replace("_", "/"))
