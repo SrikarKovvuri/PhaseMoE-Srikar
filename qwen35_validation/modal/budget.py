@@ -18,7 +18,7 @@ from cross_hardware_validation.modal.budget import (
 BASE = Path(__file__).resolve().parents[1]
 COST = BASE / "results/cost.json"
 TARGET = 6.0
-SERVING = {"screen", "confirm", "replicate", "diagnose", "all"}
+SERVING = {"screen", "confirm", "replicate", "diagnose", "all", "recheck"}
 
 
 def service_estimate(runs, receipt=None):
@@ -59,9 +59,20 @@ def reconcile(previous, runs, current, stage, seconds, gpu, receipt=None):
     # The $15 check above always charges the full client window, even when
     # service timestamps show that the GPU had stopped during a disconnect.
     target_spent = max(service_estimate(runs, receipt), current - old)
-    if requested + protected > min(before, TARGET - target_spent):
+    target = TARGET
+    if stage == "recheck":
+        if (
+            not any(r["stage"] == "validation" and r["status"] == "failed" for r in runs)
+            or any(r["stage"] == stage for r in runs)
+            or seconds > 900
+        ):
+            raise RuntimeError("Only one bounded recheck after incomplete validation")
+        # Extra allowance solely for all four serving arms on the same GPU.
+        # The original cumulative cap and shutdown reserve remain binding.
+        target = 7.20
+    if requested + protected > min(before, target - target_spent):
         raise RuntimeError(
-            f"Available {before:.3f}, incremental {TARGET - target_spent:.3f}, "
+            f"Available {before:.3f}, incremental {target - target_spent:.3f}, "
             f"requested {requested:.3f}, protected {protected:.3f}"
         )
     return dict(
@@ -72,7 +83,8 @@ def reconcile(previous, runs, current, stage, seconds, gpu, receipt=None):
         phase2_usd=round(old, 6),
         metered_before=current,
         remaining_before_usd=round(before, 6),
-        phase3_remaining_before_usd=round(TARGET - target_spent, 6),
+        phase3_remaining_before_usd=round(target - target_spent, 6),
+        phase3_limit_usd=target,
         serving_reserve_usd=round(protected, 6),
         reserved_usd=round(requested, 6),
         estimate_usd=round(requested, 6),

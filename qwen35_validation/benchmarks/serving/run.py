@@ -77,9 +77,13 @@ def decide(args, stage, selection):
     if not choice["exact"][primary]:
         arms.append("B")
     arms.append(primary)
-    if stage == "replicate":
+    if stage in ("replicate", "recheck"):
         if args.secondary == "yes" and choice["secondary"]:
             arms.append(choice["secondary"])
+        if stage == "recheck":
+            if arms != list("ABDE"):
+                raise ValueError("Recheck needs both reference deployments and both finalists")
+            return list("ABED")
         return arms
     secondary = choice["secondary"]
     if secondary and len(arms) == 2 and args.secondary != "no":
@@ -135,7 +139,9 @@ def main():
     p.add_argument("--selection", type=Path, default=Path("/out/block/selection.json"))
     p.add_argument("--out", type=Path, default=Path("/out/serving"))
     p.add_argument(
-        "--stage", choices=("screen", "confirm", "replicate", "all", "diagnose"), required=True
+        "--stage",
+        choices=("screen", "confirm", "replicate", "recheck", "all", "diagnose"),
+        required=True,
     )
     p.add_argument("--memory", type=float, default=0.945)
     p.add_argument("--length", type=int, default=2048)

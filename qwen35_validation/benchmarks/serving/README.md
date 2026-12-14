@@ -11,6 +11,8 @@ python -m qwen35_validation.benchmarks.serving.run --stage replicate --secondary
 python -m qwen35_validation.benchmarks.serving.reduce --root /out/serving/screen
 python -m qwen35_validation.benchmarks.serving.reduce --root /out/serving/confirm
 python -m qwen35_validation.benchmarks.serving.reduce --root /out/serving/replicate
+# If the separate full-warmup recheck was run
+python -m qwen35_validation.benchmarks.serving.reduce --root /out/serving/recheck
 python -m qwen35_validation.benchmarks.serving.plots \
     --root qwen35_validation/results/serving --out qwen35_validation/results/comparison
 python -m pytest -q qwen35_validation/benchmarks/serving
@@ -47,6 +49,8 @@ For each correct candidate, average six ratios against A. These are throughput a
 Confirmation runs five paired trials. Each trial rotates the starting group of held-out requests. C8 uses 32 prompts with 128 generated tokens each. Shorter C4 and C6 controls use eight and twelve requests respectively with 64 outputs. Deployment order reverses after two trials, and adjacent identical engines stay loaded. Trial ranges and descriptive whole-trial bootstrap intervals reflect repeated requests sharing warm deployments. The separate `replicate` stage uses only unseen prompts, under frozen settings on a fresh allocation. Never pool it with confirmation.
 
 Independent serving replication uses one sequential warm deployment per arm, with five request orders per deployment. The original balanced confirmation is the primary serving comparison. Calling `replicate --secondary yes` includes the second correct development finalist. The screen already evaluates all eligible variants. The replication order and smaller prompt set limit inferences about very small performance differences.
+
+The [conditional recheck](../../REPRODUCE.md#recovering-an-incomplete-serving-repeat) preserves the incomplete first attempt under `replicate`. It verifies the identical 32-request replica manifest, switches the order of the two finalists, and runs each full first-round task once before collecting any timed data. Those priming samples are retained outside the trial count in `priming/`. Five repetitions use four distinct group rotations on the unseen split, since the fifth rotation wraps to the initial one.
 
 ## Attribution and output
 

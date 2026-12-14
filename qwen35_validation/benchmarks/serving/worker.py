@@ -170,6 +170,14 @@ async def run(a):
         write(record, rec)
         admitted = await gate(llm, folder, job, data["check"], status)
         if admitted["admitted"] and not diagnostic:
+            if m["stage"] == "recheck":
+                # The short warmup can miss GDN shapes during continuous refill.
+                # Run a full matched pass once, outside all measured trials.
+                for cell, task in m["trials"]["0"].items():
+                    remaining()
+                    warmup = await stream(llm, task, bank, "prime-" + cell)
+                    ok(warmup)
+                    write(folder / "priming" / f"{a.name}_{cell}.json.gz", warmup)
             for rep in job["reps"]:
                 for cell, task in m["trials"][str(rep)].items():
                     remaining()

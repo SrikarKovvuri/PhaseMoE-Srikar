@@ -51,6 +51,8 @@ def test_manifests_and_arms(tmp_path):
     replica = deployments("replicate", ["A", "B", "D", "E"])
     assert [r["arm"] for r in replica] == list("ABDE")
     assert all(r["reps"] == list(range(5)) for r in replica)
+    assert plans(cache, "recheck") == plans(cache, "replicate")
+    assert [r["arm"] for r in deployments("recheck", list("ABED"))] == list("ABED")
     assert [j["arm"] for j in jobs] == list("ACECA")
     for arm in "ACE":
         assert [r for j in jobs if j["arm"] == arm for r in j["reps"]] == list(range(5))

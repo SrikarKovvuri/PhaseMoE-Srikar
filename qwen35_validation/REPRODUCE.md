@@ -48,6 +48,19 @@ The `followup` stage combines `unseen`, `repeat` and `controls` sequentially on 
 
 The optional `validation` stage adds unseen serving after those three tasks when the remaining window supports it. Its four arms are the automatic and matched controls followed by the two frozen finalists. It uses the same prompts per arm, five rotated request orders and a single warm deployment of each variant. These paired repeated measurements can detect an allocation-specific effect, although deployment order can confound small differences. We reserve a new worker window before the stage, with a separate timeout guard inside the worker. `--local` keeps the local-weight loading mode consistent for all serving deployments.
 
+### Recovering an incomplete serving repeat
+
+The original validation worker ran short of time after the control deployments. No results are joined across workers. Recover the first attempt separately before comparing all four paths together on a fresh worker. The conditional recheck reuses the exact request manifest, runs A, B, E and D sequentially, and adds one complete untimed pass at each concurrency to every warm deployment. It preserves the original frozen selection. Compilation warnings can occur on previously unseen refill shapes even after short warmups.
+
+```bash
+python -X utf8 -m qwen35_validation.modal.launch pull --scope capture
+python -X utf8 -m qwen35_validation.modal.launch pull --scope block
+python -X utf8 -m qwen35_validation.modal.launch pull --scope serving/replicate
+python -X utf8 -u -m qwen35_validation.modal.launch recheck --seconds 900 --local --secondary yes --diagnostics no
+```
+
+The guard admits one such recovery after a failed validation stage. It checks a $7.20 incremental ceiling for that reservation only, with the same $15 cumulative cap and $1.50 reserve. Skip the recovery after a successful repeat. If using a different spending limit, check the total before launching any worker.
+
 ## Timing and interpretation
 
 Qwen uses the letters A through E as defined in the [plan](PLAN.md). In block tables N is unchanged forced Triton, B is tuned direct and suffix m is the same shipped tile across the compatible variants. In serving B is the unchanged forced Triton control. The measured state of the automatic backend takes priority over the name of a candidate. For example, independent attention and shared expert operations stay in the live graph. An isolated routed-only timing excludes the router, shared expert, attention and scheduling. All timing samples from a single replay case remain paired.

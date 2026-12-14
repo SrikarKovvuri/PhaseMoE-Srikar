@@ -5,6 +5,20 @@ from .budget import reconcile
 OLD = {"runs": [{"status": "complete", "estimate_usd": 5.67}], "reserved_or_estimated": 5.67}
 
 
+def test_incomplete_validation_allows_one_bounded_same_device_recheck():
+    rows = [dict(status="failed", stage="validation", estimate_usd=5.51)]
+    r = reconcile(OLD, rows, 9.2, "recheck", 900, "h100")
+    assert r["reserved_usd"] < r["remaining_before_usd"]
+    for history, current, seconds in (
+        ([], 9, 900),
+        (rows, 13, 900),
+        (rows, 9, 901),
+        (rows + [dict(r, status="failed")], 9, 120),
+    ):
+        with pytest.raises(RuntimeError):
+            reconcile(OLD, history, current, "recheck", seconds, "h100")
+
+
 def test_reconciles_once_and_holds_serving_reserve():
     row = reconcile(OLD, [], 4.65, "capture", 500, "h100")
     assert row["remaining_before_usd"] == 7.83 and row["serving_reserve_usd"] == 3

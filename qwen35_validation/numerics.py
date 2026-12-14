@@ -104,7 +104,9 @@ def main():
     a.out.mkdir(parents=True, exist_ok=True)
     rows = list(teacher(a.root / "screen"))
     observations = [
-        row for stage in ("screen", "confirm", "replicate") for row in live(a.root / stage)
+        row
+        for stage in ("screen", "confirm", "replicate", "recheck")
+        for row in live(a.root / stage)
     ]
     if observations:
         with (a.out / "live_agreement.csv").open("w", newline="") as f:
@@ -116,7 +118,7 @@ def main():
             w = csv.DictWriter(f, fieldnames=list(rows[0]), lineterminator="\n")
             w.writeheader()
             w.writerows(rows)
-    for base in ("screen", "confirm", "replicate"):
+    for base in ("screen", "confirm", "replicate", "recheck"):
         if not (a.root / base / "manifest.json").exists():
             continue
         summary = read(a.root / base / "audit.json")

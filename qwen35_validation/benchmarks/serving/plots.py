@@ -25,7 +25,10 @@ from .plan import CONCURRENCY, TRAFFIC
 
 ROOT = Path(__file__).resolve().parents[2]
 STAGES = dict(
-    screen="Development screen", confirm="Held-out confirmation", replicate="Unseen prompts"
+    screen="Development screen",
+    confirm="Held-out confirmation",
+    replicate="Unseen prompts · first attempt",
+    recheck="Unseen prompts · full warmup",
 )
 NAMES = dict(
     A="A · Auto",

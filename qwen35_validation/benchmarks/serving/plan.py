@@ -61,7 +61,7 @@ def deployments(stage, arms):
         return [dict(arm=a, variant=a, reps=[0]) for a in arms] + [
             dict(arm="A", variant="noise", reps=[0])
         ]
-    if stage == "replicate":
+    if stage in ("replicate", "recheck"):
         # The independent allocation is a separate deployment-order sensitivity
         # check. Five paired request orders share one warm deployment per arm.
         return [dict(arm=a, variant=a, reps=list(range(5))) for a in arms]
@@ -97,6 +97,10 @@ def freeze(folder, stage, data, args, selection, arms):
         prev = read(folder.parent / "screen" / "manifest.json")
         if any(prev[k] != record[k] for k in ("settings", "workloads", "selection")):
             raise ValueError("Confirmation settings must match screen")
+    if stage == "recheck":
+        original = read(folder.parent / "replicate" / "manifest.json")
+        if original["trials"] != record["trials"] or set(original["arms"]) != set(arms):
+            raise ValueError("Recheck must reuse the original unseen requests and variants")
     if path.exists() and read(path) != record:
         # Allow a memory-related startup recovery only before collecting any
         # measurements. Preserve the original failed startup manifest.
