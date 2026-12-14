@@ -1,0 +1,272 @@
+{
+  "launched": [
+    {
+      "arm": "stock",
+      "name": "diag_stock",
+      "reps": null,
+      "start": 1797277091.5030646,
+      "state": "complete",
+      "exit": 0,
+      "seconds": 195.71144106399998
+    },
+    {
+      "arm": "phase",
+      "name": "diag_phase",
+      "reps": null,
+      "start": 1797277287.2262366,
+      "state": "complete",
+      "exit": 0,
+      "seconds": 62.96754883699998
+    },
+    {
+      "arm": "stock",
+      "name": "timed_0_stock",
+      "reps": [
+        0
+      ],
+      "start": 1797277350.2377992,
+      "state": "complete",
+      "exit": 0,
+      "seconds": 99.57780559100001
+    },
+    {
+      "arm": "phase",
+      "name": "timed_1_phase",
+      "reps": [
+        0,
+        1
+      ],
+      "start": 1797277450.6665773,
+      "state": "complete",
+      "exit": 0,
+      "seconds": 161.703822952
+    },
+    {
+      "arm": "stock",
+      "name": "timed_2_stock",
+      "reps": [
+        1,
+        2
+      ],
+      "start": 1797277612.6898174,
+      "state": "complete",
+      "exit": 0,
+      "seconds": 158.31546813700004
+    },
+    {
+      "arm": "phase",
+      "name": "timed_3_phase",
+      "reps": [
+        2
+      ],
+      "start": 1797277771.3756268,
+      "state": "complete",
+      "exit": 0,
+      "seconds": 99.08177968799998
+    }
+  ],
+  "primary": "phase",
+  "status": "complete",
+  "controlled": false,
+  "minimal_geometry": "tuned",
+  "deadline_s": 2506,
+  "selection": {
+    "stock": {
+      "BLOCK_SIZE_M": 16,
+      "BLOCK_SIZE_N": 64,
+      "BLOCK_SIZE_K": 128,
+      "GROUP_SIZE_M": 1,
+      "SPLIT_K": 1,
+      "num_warps": 4,
+      "num_stages": 4
+    },
+    "shipped": {
+      "BLOCK_SIZE_M": 16,
+      "BLOCK_SIZE_N": 64,
+      "BLOCK_SIZE_K": 128,
+      "GROUP_SIZE_M": 1,
+      "SPLIT_K": 1,
+      "num_warps": 4,
+      "num_stages": 4
+    },
+    "candidate": "E",
+    "tile": {
+      "BLOCK_SIZE_M": 16,
+      "BLOCK_SIZE_N": 64,
+      "BLOCK_SIZE_K": 128,
+      "GROUP_SIZE_M": 1,
+      "SPLIT_K": 1,
+      "num_warps": 4,
+      "num_stages": 4
+    },
+    "candidate_ranking": [
+      "E",
+      "D",
+      "C",
+      "B"
+    ],
+    "configs": {
+      "A": {
+        "BLOCK_SIZE_M": 16,
+        "BLOCK_SIZE_N": 64,
+        "BLOCK_SIZE_K": 128,
+        "GROUP_SIZE_M": 1,
+        "SPLIT_K": 1,
+        "num_warps": 4,
+        "num_stages": 4
+      },
+      "B": {
+        "BLOCK_SIZE_M": 16,
+        "BLOCK_SIZE_N": 64,
+        "BLOCK_SIZE_K": 128,
+        "GROUP_SIZE_M": 1,
+        "SPLIT_K": 1,
+        "num_warps": 4,
+        "num_stages": 4
+      },
+      "C": {
+        "BLOCK_SIZE_M": 16,
+        "BLOCK_SIZE_N": 64,
+        "BLOCK_SIZE_K": 128,
+        "GROUP_SIZE_M": 1,
+        "SPLIT_K": 1,
+        "num_warps": 4,
+        "num_stages": 4
+      },
+      "D": {
+        "BLOCK_SIZE_M": 16,
+        "BLOCK_SIZE_N": 64,
+        "BLOCK_SIZE_K": 128,
+        "GROUP_SIZE_M": 1,
+        "SPLIT_K": 1,
+        "num_warps": 4,
+        "num_stages": 4
+      },
+      "E": {
+        "BLOCK_SIZE_M": 16,
+        "BLOCK_SIZE_N": 64,
+        "BLOCK_SIZE_K": 128,
+        "GROUP_SIZE_M": 1,
+        "SPLIT_K": 1,
+        "num_warps": 4,
+        "num_stages": 4
+      }
+    },
+    "scores_us": {
+      "A": 258.5600018501282,
+      "B": 265.08800126612186,
+      "C": 259.4560030847788,
+      "D": 258.5519999265671,
+      "E": 254.46400046348572
+    },
+    "disjoint_ratio": {
+      "A": 1.0,
+      "B": 1.0221310302170281,
+      "C": 1.0,
+      "D": 0.9999467091960061,
+      "E": 0.9863481177817159
+    },
+    "invalid": [],
+    "selected": {
+      "A": "A_0",
+      "B": "B_0",
+      "C": "C_0",
+      "D": "D_0",
+      "E": "E_0"
+    },
+    "catalog": [
+      {
+        "BLOCK_SIZE_M": 16,
+        "BLOCK_SIZE_N": 64,
+        "BLOCK_SIZE_K": 128,
+        "GROUP_SIZE_M": 1,
+        "SPLIT_K": 1,
+        "num_warps": 4,
+        "num_stages": 4
+      },
+      {
+        "BLOCK_SIZE_M": 16,
+        "BLOCK_SIZE_N": 64,
+        "BLOCK_SIZE_K": 32,
+        "GROUP_SIZE_M": 1,
+        "SPLIT_K": 1,
+        "num_warps": 4,
+        "num_stages": 2
+      },
+      {
+        "BLOCK_SIZE_M": 16,
+        "BLOCK_SIZE_N": 64,
+        "BLOCK_SIZE_K": 64,
+        "GROUP_SIZE_M": 1,
+        "SPLIT_K": 1,
+        "num_warps": 4,
+        "num_stages": 2
+      },
+      {
+        "BLOCK_SIZE_M": 16,
+        "BLOCK_SIZE_N": 128,
+        "BLOCK_SIZE_K": 64,
+        "GROUP_SIZE_M": 1,
+        "SPLIT_K": 1,
+        "num_warps": 4,
+        "num_stages": 2
+      },
+      {
+        "BLOCK_SIZE_M": 32,
+        "BLOCK_SIZE_N": 64,
+        "BLOCK_SIZE_K": 32,
+        "GROUP_SIZE_M": 1,
+        "SPLIT_K": 1,
+        "num_warps": 4,
+        "num_stages": 2
+      },
+      {
+        "BLOCK_SIZE_M": 16,
+        "BLOCK_SIZE_N": 128,
+        "BLOCK_SIZE_K": 64,
+        "GROUP_SIZE_M": 1,
+        "SPLIT_K": 1,
+        "num_warps": 8,
+        "num_stages": 3
+      }
+    ],
+    "cost_us": {
+      "A_0": 258.5600018501282,
+      "B_0": 265.08800126612186,
+      "C_0": 259.4560030847788,
+      "D_0": 258.5519999265671,
+      "E_0": 254.46400046348572,
+      "A_1": 289.5359992980957,
+      "B_1": 295.9359958767891,
+      "C_1": 290.1719994843006,
+      "D_1": 289.65599834918976,
+      "E_1": 284.7960013896227,
+      "A_2": 288.5119915008545,
+      "B_2": 294.9120104312897,
+      "C_2": 289.7839993238449,
+      "D_2": 289.40799832344055,
+      "E_2": 284.2879965901375,
+      "A_3": 289.66399654746056,
+      "B_3": 296.44399136304855,
+      "C_3": 290.0480031967163,
+      "D_3": 289.7879984229803,
+      "E_3": 284.7999967634678,
+      "A_4": 289.66400027275085,
+      "B_4": 296.1919903755188,
+      "C_4": 290.3040014207363,
+      "D_4": 290.0440003722906,
+      "E_4": 284.91999953985214,
+      "A_5": 288.1239950656891,
+      "B_5": 295.0279973447323,
+      "C_5": 289.01199996471405,
+      "D_5": 288.12799602746964,
+      "E_5": 283.25200639665127
+    },
+    "supported": true,
+    "backend": "TRITON",
+    "controlled": false,
+    "smoke": false
+  },
+  "seconds": 779.47809334,
+  "estimated_timing_seconds": 1402.1268099768158
+}
