@@ -1,0 +1,14 @@
+{
+  "deployment": "00_A",
+  "admitted": true,
+  "auto": {
+    "exact_tokens": true,
+    "tokens": 1024,
+    "first_differences": [],
+    "comparable_logprobs": 1024,
+    "max_abs_logprob": 0.0
+  },
+  "triton": null,
+  "graph_ok": true,
+  "auto_exact": true
+}

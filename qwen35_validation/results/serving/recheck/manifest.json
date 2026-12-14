@@ -1,0 +1,2366 @@
+{
+  "stage": "recheck",
+  "settings": {
+    "capacity": 16,
+    "length": 2048,
+    "memory": 0.945,
+    "batch_tokens": 2048,
+    "capture_sizes": [
+      1,
+      2,
+      4,
+      6,
+      8,
+      16
+    ]
+  },
+  "selection": {
+    "configs": {
+      "B": {
+        "BLOCK_SIZE_M": 16,
+        "BLOCK_SIZE_N": 128,
+        "BLOCK_SIZE_K": 64,
+        "GROUP_SIZE_M": 1,
+        "num_warps": 8,
+        "num_stages": 3
+      },
+      "C": {
+        "BLOCK_SIZE_M": 16,
+        "BLOCK_SIZE_N": 64,
+        "BLOCK_SIZE_K": 128,
+        "GROUP_SIZE_M": 1,
+        "num_warps": 4,
+        "num_stages": 3
+      },
+      "D": {
+        "BLOCK_SIZE_M": 16,
+        "BLOCK_SIZE_N": 64,
+        "BLOCK_SIZE_K": 128,
+        "GROUP_SIZE_M": 1,
+        "num_warps": 4,
+        "num_stages": 3
+      },
+      "E": {
+        "BLOCK_SIZE_M": 16,
+        "BLOCK_SIZE_N": 64,
+        "BLOCK_SIZE_K": 128,
+        "GROUP_SIZE_M": 1,
+        "num_warps": 4,
+        "num_stages": 3
+      }
+    },
+    "grid": [
+      {
+        "BLOCK_SIZE_M": 16,
+        "BLOCK_SIZE_N": 128,
+        "BLOCK_SIZE_K": 128,
+        "GROUP_SIZE_M": 1,
+        "num_warps": 8,
+        "num_stages": 3
+      },
+      {
+        "BLOCK_SIZE_M": 16,
+        "BLOCK_SIZE_N": 64,
+        "BLOCK_SIZE_K": 128,
+        "GROUP_SIZE_M": 1,
+        "num_warps": 4,
+        "num_stages": 4
+      },
+      {
+        "BLOCK_SIZE_M": 16,
+        "BLOCK_SIZE_N": 64,
+        "BLOCK_SIZE_K": 128,
+        "GROUP_SIZE_M": 1,
+        "num_warps": 4,
+        "num_stages": 3
+      },
+      {
+        "BLOCK_SIZE_M": 16,
+        "BLOCK_SIZE_N": 128,
+        "BLOCK_SIZE_K": 64,
+        "GROUP_SIZE_M": 1,
+        "num_warps": 8,
+        "num_stages": 3
+      },
+      {
+        "BLOCK_SIZE_M": 16,
+        "BLOCK_SIZE_N": 64,
+        "BLOCK_SIZE_K": 64,
+        "GROUP_SIZE_M": 1,
+        "num_warps": 4,
+        "num_stages": 2
+      },
+      {
+        "BLOCK_SIZE_M": 16,
+        "BLOCK_SIZE_N": 128,
+        "BLOCK_SIZE_K": 128,
+        "GROUP_SIZE_M": 1,
+        "num_warps": 4,
+        "num_stages": 3
+      },
+      {
+        "BLOCK_SIZE_M": 32,
+        "BLOCK_SIZE_N": 64,
+        "BLOCK_SIZE_K": 64,
+        "GROUP_SIZE_M": 1,
+        "num_warps": 4,
+        "num_stages": 2
+      },
+      {
+        "BLOCK_SIZE_M": 16,
+        "BLOCK_SIZE_N": 32,
+        "BLOCK_SIZE_K": 64,
+        "GROUP_SIZE_M": 1,
+        "num_warps": 4,
+        "num_stages": 3
+      }
+    ],
+    "shipped": {
+      "BLOCK_SIZE_M": 16,
+      "BLOCK_SIZE_N": 128,
+      "BLOCK_SIZE_K": 128,
+      "GROUP_SIZE_M": 1,
+      "num_warps": 8,
+      "num_stages": 3
+    },
+    "relative_time": {
+      "B": [
+        {
+          "event": 1.0249015787658124,
+          "wall": 1.0235900555134572
+        },
+        {
+          "event": 1.0358915788802876,
+          "wall": 1.0347678609649014
+        },
+        {
+          "event": 1.028599412932472,
+          "wall": 1.0276403444258002
+        },
+        {
+          "event": 1.0157705501881507,
+          "wall": 1.0152742221132738
+        },
+        {
+          "event": 1.0273707398793255,
+          "wall": 1.0274147856388998
+        },
+        {
+          "event": 1.0261384646915015,
+          "wall": 1.0244586257486834
+        },
+        {
+          "event": 1.0323431541062862,
+          "wall": 1.0304869485196375
+        },
+        {
+          "event": 1.0649258506950532,
+          "wall": 1.0610212688930314
+        }
+      ],
+      "C": [
+        {
+          "event": 1.024851975999566,
+          "wall": 1.0228300856305013
+        },
+        {
+          "event": 1.0185127703417738,
+          "wall": 1.0178120763243657
+        },
+        {
+          "event": 0.9986516063428376,
+          "wall": 0.9985983269040702
+        },
+        {
+          "event": 1.0297211602483038,
+          "wall": 1.0272979302551117
+        },
+        {
+          "event": 1.0402573646469586,
+          "wall": 1.037975161665779
+        },
+        {
+          "event": 1.0267675435129926,
+          "wall": 1.026120866765309
+        },
+        {
+          "event": 1.0500549984731729,
+          "wall": 1.0482366277199677
+        },
+        {
+          "event": 1.074120377233815,
+          "wall": 1.0685340118386637
+        }
+      ],
+      "D": [
+        {
+          "event": 1.0111366433892568,
+          "wall": 1.0101096168212638
+        },
+        {
+          "event": 0.9964921254379617,
+          "wall": 0.9975468454170948
+        },
+        {
+          "event": 0.9772757674998016,
+          "wall": 0.9801279970281442
+        },
+        {
+          "event": 1.0097229156946266,
+          "wall": 1.0093570961254237
+        },
+        {
+          "event": 1.0184498291423798,
+          "wall": 1.0176684110435104
+        },
+        {
+          "event": 1.0076934451458157,
+          "wall": 1.0077668512779359
+        },
+        {
+          "event": 1.027757951700798,
+          "wall": 1.0259895813885718
+        },
+        {
+          "event": 1.0537195037179192,
+          "wall": 1.050325686999341
+        }
+      ],
+      "E": [
+        {
+          "event": 0.9991155868474062,
+          "wall": 0.9998970398374991
+        },
+        {
+          "event": 0.991256684657155,
+          "wall": 0.9929431994575451
+        },
+        {
+          "event": 0.9756161787128687,
+          "wall": 0.9785386051015889
+        },
+        {
+          "event": 0.9943379760312141,
+          "wall": 0.9954348629016656
+        },
+        {
+          "event": 1.0154734969478938,
+          "wall": 1.0151307970597243
+        },
+        {
+          "event": 1.0010329494538819,
+          "wall": 1.0006698193719523
+        },
+        {
+          "event": 1.0272814748195125,
+          "wall": 1.0253575150570025
+        },
+        {
+          "event": 1.043908809402046,
+          "wall": 1.042207917559894
+        }
+      ]
+    },
+    "candidate": "D",
+    "control": "D",
+    "tile": {
+      "BLOCK_SIZE_M": 16,
+      "BLOCK_SIZE_N": 64,
+      "BLOCK_SIZE_K": 128,
+      "GROUP_SIZE_M": 1,
+      "num_warps": 4,
+      "num_stages": 3
+    },
+    "eligible_by_arm": {
+      "B": [
+        8
+      ],
+      "C": [
+        8
+      ],
+      "D": [
+        8,
+        7
+      ],
+      "E": [
+        8
+      ]
+    },
+    "eligible_sizes": [
+      8,
+      7
+    ],
+    "selection_relative_time": {
+      "A": {
+        "event": 1.0,
+        "wall": 1.0
+      },
+      "B": {
+        "event": 1.0184461839275174,
+        "wall": 1.0160909260886568
+      },
+      "C": {
+        "event": 1.0021089342257805,
+        "wall": 1.0020382160901387
+      },
+      "D": {
+        "event": 0.9845169139880848,
+        "wall": 0.985452443375557
+      },
+      "E": {
+        "event": 0.9776170737253567,
+        "wall": 0.9799063906701213
+      }
+    },
+    "selection_rule": "Fastest grouped T8 event time relative to A, prefer C then D then E within 1%. T8 always evaluated. Add T4\u20137 only when supported and faster than automatic in both development clocks.",
+    "layers": {
+      "development_overlap": {
+        "0": 0.20703125,
+        "1": 0.24609375,
+        "2": 0.26953125,
+        "3": 0.232421875,
+        "4": 0.271484375,
+        "5": 0.283203125,
+        "6": 0.30078125,
+        "7": 0.255859375,
+        "8": 0.275390625,
+        "9": 0.287109375,
+        "10": 0.2890625,
+        "11": 0.279296875,
+        "12": 0.28515625,
+        "13": 0.248046875,
+        "14": 0.23828125,
+        "15": 0.294921875,
+        "16": 0.28125,
+        "17": 0.2421875,
+        "18": 0.23828125,
+        "19": 0.220703125,
+        "20": 0.228515625,
+        "21": 0.23828125,
+        "22": 0.220703125,
+        "23": 0.248046875,
+        "24": 0.263671875,
+        "25": 0.240234375,
+        "26": 0.23828125,
+        "27": 0.24609375,
+        "28": 0.23828125,
+        "29": 0.23828125,
+        "30": 0.20703125,
+        "31": 0.203125,
+        "32": 0.23046875,
+        "33": 0.212890625,
+        "34": 0.232421875,
+        "35": 0.22265625,
+        "36": 0.212890625,
+        "37": 0.212890625,
+        "38": 0.236328125,
+        "39": 0.236328125
+      },
+      "representatives": {
+        "low": 31,
+        "median": 29,
+        "high": 6
+      },
+      "timed": [
+        0,
+        9,
+        19,
+        29,
+        39,
+        31,
+        6
+      ]
+    },
+    "passed": true
+  },
+  "workloads": "2acfa3e431b31542c6f1eea0858f0756ef6fa5b79728ea5794fe9f4ff2d0c64c",
+  "trials": {
+    "0": {
+      "decode_c4": {
+        "concurrency": 4,
+        "repetition": 0,
+        "family": "decode",
+        "requests": [
+          {
+            "id": "NEW00",
+            "token_hash": "66d3a54e5f2943e82dd2fd198b8a668e03c1d56113b90661785c6fd1929f52e1",
+            "input": 70,
+            "n": 64,
+            "at": 0
+          },
+          {
+            "id": "NEW01",
+            "token_hash": "8d53cda3f4362872ec590af7e760a04c043a5e9ff5d2060f496ad047cd9b3909",
+            "input": 70,
+            "n": 64,
+            "at": 0
+          },
+          {
+            "id": "NEW02",
+            "token_hash": "55ab8c0a8a224cb1e53eda4f1a8871c4031b39a9a60d31d6fadb170f36c6537b",
+            "input": 76,
+            "n": 64,
+            "at": 0
+          },
+          {
+            "id": "NEW03",
+            "token_hash": "80984476743cb0d7489aefe24fbbcc5155544c7fa5fcc402b91d6fe90c6b048b",
+            "input": 250,
+            "n": 64,
+            "at": 0
+          },
+          {
+            "id": "NEW04",
+            "token_hash": "c6be6ec570eb931f83b8bfd1eb45f01befd6f5248206831d2fd2d9adc6d17650",
+            "input": 77,
+            "n": 64,
+            "at": 0
+          },
+          {
+            "id": "NEW05",
+            "token_hash": "ed6578ad0adf82292bbcaa023cb18ffa758b4afbb739822f84aebc4109e2d73a",
+            "input": 107,
+            "n": 64,
+            "at": 0
+          },
+          {
+            "id": "NEW06",
+            "token_hash": "75c79d40d6bf880075d26ba6bae0ddf520a206bacc14359cffbf1d03716b1875",
+            "input": 71,
+            "n": 64,
+            "at": 0
+          },
+          {
+            "id": "NEW07",
+            "token_hash": "ff13e5df75393e00842d23896363cec728c8c01abe5ae3c49e1c544c36945176",
+            "input": 94,
+            "n": 64,
+            "at": 0
+          }
+        ]
+      },
+      "decode_c6": {
+        "concurrency": 6,
+        "repetition": 0,
+        "family": "decode",
+        "requests": [
+          {
+            "id": "NEW00",
+            "token_hash": "66d3a54e5f2943e82dd2fd198b8a668e03c1d56113b90661785c6fd1929f52e1",
+            "input": 70,
+            "n": 64,
+            "at": 0
+          },
+          {
+            "id": "NEW01",
+            "token_hash": "8d53cda3f4362872ec590af7e760a04c043a5e9ff5d2060f496ad047cd9b3909",
+            "input": 70,
+            "n": 64,
+            "at": 0
+          },
+          {
+            "id": "NEW02",
+            "token_hash": "55ab8c0a8a224cb1e53eda4f1a8871c4031b39a9a60d31d6fadb170f36c6537b",
+            "input": 76,
+            "n": 64,
+            "at": 0
+          },
+          {
+            "id": "NEW03",
+            "token_hash": "80984476743cb0d7489aefe24fbbcc5155544c7fa5fcc402b91d6fe90c6b048b",
+            "input": 250,
+            "n": 64,
+            "at": 0
+          },
+          {
+            "id": "NEW04",
+            "token_hash": "c6be6ec570eb931f83b8bfd1eb45f01befd6f5248206831d2fd2d9adc6d17650",
+            "input": 77,
+            "n": 64,
+            "at": 0
+          },
+          {
+            "id": "NEW05",
+            "token_hash": "ed6578ad0adf82292bbcaa023cb18ffa758b4afbb739822f84aebc4109e2d73a",
+            "input": 107,
+            "n": 64,
+            "at": 0
+          },
+          {
+            "id": "NEW06",
+            "token_hash": "75c79d40d6bf880075d26ba6bae0ddf520a206bacc14359cffbf1d03716b1875",
+            "input": 71,
+            "n": 64,
+            "at": 0
+          },
+          {
+            "id": "NEW07",
+            "token_hash": "ff13e5df75393e00842d23896363cec728c8c01abe5ae3c49e1c544c36945176",
+            "input": 94,
+            "n": 64,
+            "at": 0
+          },
+          {
+            "id": "NEW08",
+            "token_hash": "db7c140062d97c6cc1b736ddcad5d974462dd62b170c4a6674f0dd08877b09b1",
+            "input": 80,
+            "n": 64,
+            "at": 0
+          },
+          {
+            "id": "NEW09",
+            "token_hash": "eb45d15d55e0848b6ca0216fbb51433a9ae6385d7b7f550e932dcdf239d15cbc",
+            "input": 189,
+            "n": 64,
+            "at": 0
+          },
+          {
+            "id": "NEW10",
+            "token_hash": "e635475228c617d1a44e294928961529f2d3c5f187a30ec767c7911ca9517a85",
+            "input": 71,
+            "n": 64,
+            "at": 0
+          },
+          {
+            "id": "NEW11",
+            "token_hash": "a4ab789f23cef99cc12b7e0ea52c8bb0f00da693e7a4dec3e61f9ecac52c339f",
+            "input": 79,
+            "n": 64,
+            "at": 0
+          }
+        ]
+      },
+      "decode_c8": {
+        "concurrency": 8,
+        "repetition": 0,
+        "family": "decode",
+        "requests": [
+          {
+            "id": "NEW00",
+            "token_hash": "66d3a54e5f2943e82dd2fd198b8a668e03c1d56113b90661785c6fd1929f52e1",
+            "input": 70,
+            "n": 128,
+            "at": 0
+          },
+          {
+            "id": "NEW01",
+            "token_hash": "8d53cda3f4362872ec590af7e760a04c043a5e9ff5d2060f496ad047cd9b3909",
+            "input": 70,
+            "n": 128,
+            "at": 0
+          },
+          {
+            "id": "NEW02",
+            "token_hash": "55ab8c0a8a224cb1e53eda4f1a8871c4031b39a9a60d31d6fadb170f36c6537b",
+            "input": 76,
+            "n": 128,
+            "at": 0
+          },
+          {
+            "id": "NEW03",
+            "token_hash": "80984476743cb0d7489aefe24fbbcc5155544c7fa5fcc402b91d6fe90c6b048b",
+            "input": 250,
+            "n": 128,
+            "at": 0
+          },
+          {
+            "id": "NEW04",
+            "token_hash": "c6be6ec570eb931f83b8bfd1eb45f01befd6f5248206831d2fd2d9adc6d17650",
+            "input": 77,
+            "n": 128,
+            "at": 0
+          },
+          {
+            "id": "NEW05",
+            "token_hash": "ed6578ad0adf82292bbcaa023cb18ffa758b4afbb739822f84aebc4109e2d73a",
+            "input": 107,
+            "n": 128,
+            "at": 0
+          },
+          {
+            "id": "NEW06",
+            "token_hash": "75c79d40d6bf880075d26ba6bae0ddf520a206bacc14359cffbf1d03716b1875",
+            "input": 71,
+            "n": 128,
+            "at": 0
+          },
+          {
+            "id": "NEW07",
+            "token_hash": "ff13e5df75393e00842d23896363cec728c8c01abe5ae3c49e1c544c36945176",
+            "input": 94,
+            "n": 128,
+            "at": 0
+          },
+          {
+            "id": "NEW08",
+            "token_hash": "db7c140062d97c6cc1b736ddcad5d974462dd62b170c4a6674f0dd08877b09b1",
+            "input": 80,
+            "n": 128,
+            "at": 0
+          },
+          {
+            "id": "NEW09",
+            "token_hash": "eb45d15d55e0848b6ca0216fbb51433a9ae6385d7b7f550e932dcdf239d15cbc",
+            "input": 189,
+            "n": 128,
+            "at": 0
+          },
+          {
+            "id": "NEW10",
+            "token_hash": "e635475228c617d1a44e294928961529f2d3c5f187a30ec767c7911ca9517a85",
+            "input": 71,
+            "n": 128,
+            "at": 0
+          },
+          {
+            "id": "NEW11",
+            "token_hash": "a4ab789f23cef99cc12b7e0ea52c8bb0f00da693e7a4dec3e61f9ecac52c339f",
+            "input": 79,
+            "n": 128,
+            "at": 0
+          },
+          {
+            "id": "NEW12",
+            "token_hash": "6f34048a0dbcdb39c16d92579d4699dfe8de90ac9bec639778b7b7741f7d7499",
+            "input": 76,
+            "n": 128,
+            "at": 0
+          },
+          {
+            "id": "NEW13",
+            "token_hash": "1d32bd17b08702e7f9d3af04fa7bad1d32b5339cd37233be106e164c5f2de111",
+            "input": 81,
+            "n": 128,
+            "at": 0
+          },
+          {
+            "id": "NEW14",
+            "token_hash": "461f8c2e65491ec4c1f626d2fbadcc68ca18fa4e46a476060b6eb964bb8cd591",
+            "input": 72,
+            "n": 128,
+            "at": 0
+          },
+          {
+            "id": "NEW15",
+            "token_hash": "7e3d1a0fab115b86e38caab1bb3d38c6559d226e88abf58842c3c30604f1b081",
+            "input": 202,
+            "n": 128,
+            "at": 0
+          },
+          {
+            "id": "NEW16",
+            "token_hash": "4bb0b2385d6139477350e5783291d7240170cdc6402aab4ad70317d939045fcb",
+            "input": 78,
+            "n": 128,
+            "at": 0
+          },
+          {
+            "id": "NEW17",
+            "token_hash": "61d987a5a4e7e939b47eacde05faffb8c749c4dcb87581760729066a9c925301",
+            "input": 122,
+            "n": 128,
+            "at": 0
+          },
+          {
+            "id": "NEW18",
+            "token_hash": "b5c437baa574295551501426cbc732ba60b708efd65496b0def8a57147e4bc8a",
+            "input": 69,
+            "n": 128,
+            "at": 0
+          },
+          {
+            "id": "NEW19",
+            "token_hash": "522ec3785bf42e7f78c298e52f3a473f8d08b053ef356e288ae256b6cfa7f5b6",
+            "input": 66,
+            "n": 128,
+            "at": 0
+          },
+          {
+            "id": "NEW20",
+            "token_hash": "75ef972963aa4d8c51364593579c21a632cd565aa51045c57666bd4f35ac2075",
+            "input": 77,
+            "n": 128,
+            "at": 0
+          },
+          {
+            "id": "NEW21",
+            "token_hash": "181b6f7a433b712c9c9d11eca4d1009f6ff9e5a10e5d84cd2758c00467fee47e",
+            "input": 247,
+            "n": 128,
+            "at": 0
+          },
+          {
+            "id": "NEW22",
+            "token_hash": "4ddb6902191f29935d29e7ba67c5b9ffc68ccb53000ba7f851b6492217dbb8e5",
+            "input": 73,
+            "n": 128,
+            "at": 0
+          },
+          {
+            "id": "NEW23",
+            "token_hash": "2871846c32b56ee23a638a50d2973e8eceeb8c1d4ab59dc27dea53d0e0e13e6b",
+            "input": 127,
+            "n": 128,
+            "at": 0
+          },
+          {
+            "id": "NEW24",
+            "token_hash": "a03cd06fda60294cf058b36a5cd0e4c1414318b500c8821f3b9b774836ab650d",
+            "input": 73,
+            "n": 128,
+            "at": 0
+          },
+          {
+            "id": "NEW25",
+            "token_hash": "bc2c96d0d679dbd5b32ade35f1b35e7adf8b7b98a5f5cc20a7ee56b75f8e9905",
+            "input": 220,
+            "n": 128,
+            "at": 0
+          },
+          {
+            "id": "NEW26",
+            "token_hash": "9428097cad3208e38eb4b365d309a09dd3017561c7c84227643fafe0152a3b78",
+            "input": 78,
+            "n": 128,
+            "at": 0
+          },
+          {
+            "id": "NEW27",
+            "token_hash": "9af7354825f6e0e2bdad2dedf7f19a7df700978bd0b1df91fb6c1b000f7f2140",
+            "input": 124,
+            "n": 128,
+            "at": 0
+          },
+          {
+            "id": "NEW28",
+            "token_hash": "e75c062840b99ac6dfc6951751982f001367685c5fa27d58c11ce6d2b7d4069e",
+            "input": 73,
+            "n": 128,
+            "at": 0
+          },
+          {
+            "id": "NEW29",
+            "token_hash": "364e5d54b23c5a1a89a80f1d4c00df0389649c3be3b501d70dce07de2967aef3",
+            "input": 195,
+            "n": 128,
+            "at": 0
+          },
+          {
+            "id": "NEW30",
+            "token_hash": "af77c122a1d69e5af599801ed89ac71b1b0f14963451c0b0c4581dc5ce401db6",
+            "input": 73,
+            "n": 128,
+            "at": 0
+          },
+          {
+            "id": "NEW31",
+            "token_hash": "1a63b992932d80136dbd96ca0f1f4f9a96ed8021ff28529f7310ae6815dd18ec",
+            "input": 78,
+            "n": 128,
+            "at": 0
+          }
+        ]
+      }
+    },
+    "1": {
+      "decode_c6": {
+        "concurrency": 6,
+        "repetition": 1,
+        "family": "decode",
+        "requests": [
+          {
+            "id": "NEW08",
+            "token_hash": "db7c140062d97c6cc1b736ddcad5d974462dd62b170c4a6674f0dd08877b09b1",
+            "input": 80,
+            "n": 64,
+            "at": 0
+          },
+          {
+            "id": "NEW09",
+            "token_hash": "eb45d15d55e0848b6ca0216fbb51433a9ae6385d7b7f550e932dcdf239d15cbc",
+            "input": 189,
+            "n": 64,
+            "at": 0
+          },
+          {
+            "id": "NEW10",
+            "token_hash": "e635475228c617d1a44e294928961529f2d3c5f187a30ec767c7911ca9517a85",
+            "input": 71,
+            "n": 64,
+            "at": 0
+          },
+          {
+            "id": "NEW11",
+            "token_hash": "a4ab789f23cef99cc12b7e0ea52c8bb0f00da693e7a4dec3e61f9ecac52c339f",
+            "input": 79,
+            "n": 64,
+            "at": 0
+          },
+          {
+            "id": "NEW12",
+            "token_hash": "6f34048a0dbcdb39c16d92579d4699dfe8de90ac9bec639778b7b7741f7d7499",
+            "input": 76,
+            "n": 64,
+            "at": 0
+          },
+          {
+            "id": "NEW13",
+            "token_hash": "1d32bd17b08702e7f9d3af04fa7bad1d32b5339cd37233be106e164c5f2de111",
+            "input": 81,
+            "n": 64,
+            "at": 0
+          },
+          {
+            "id": "NEW14",
+            "token_hash": "461f8c2e65491ec4c1f626d2fbadcc68ca18fa4e46a476060b6eb964bb8cd591",
+            "input": 72,
+            "n": 64,
+            "at": 0
+          },
+          {
+            "id": "NEW15",
+            "token_hash": "7e3d1a0fab115b86e38caab1bb3d38c6559d226e88abf58842c3c30604f1b081",
+            "input": 202,
+            "n": 64,
+            "at": 0
+          },
+          {
+            "id": "NEW16",
+            "token_hash": "4bb0b2385d6139477350e5783291d7240170cdc6402aab4ad70317d939045fcb",
+            "input": 78,
+            "n": 64,
+            "at": 0
+          },
+          {
+            "id": "NEW17",
+            "token_hash": "61d987a5a4e7e939b47eacde05faffb8c749c4dcb87581760729066a9c925301",
+            "input": 122,
+            "n": 64,
+            "at": 0
+          },
+          {
+            "id": "NEW18",
+            "token_hash": "b5c437baa574295551501426cbc732ba60b708efd65496b0def8a57147e4bc8a",
+            "input": 69,
+            "n": 64,
+            "at": 0
+          },
+          {
+            "id": "NEW19",
+            "token_hash": "522ec3785bf42e7f78c298e52f3a473f8d08b053ef356e288ae256b6cfa7f5b6",
+            "input": 66,
+            "n": 64,
+            "at": 0
+          }
+        ]
+      },
+      "decode_c8": {
+        "concurrency": 8,
+        "repetition": 1,
+        "family": "decode",
+        "requests": [
+          {
+            "id": "NEW08",
+            "token_hash": "db7c140062d97c6cc1b736ddcad5d974462dd62b170c4a6674f0dd08877b09b1",
+            "input": 80,
+            "n": 128,
+            "at": 0
+          },
+          {
+            "id": "NEW09",
+            "token_hash": "eb45d15d55e0848b6ca0216fbb51433a9ae6385d7b7f550e932dcdf239d15cbc",
+            "input": 189,
+            "n": 128,
+            "at": 0
+          },
+          {
+            "id": "NEW10",
+            "token_hash": "e635475228c617d1a44e294928961529f2d3c5f187a30ec767c7911ca9517a85",
+            "input": 71,
+            "n": 128,
+            "at": 0
+          },
+          {
+            "id": "NEW11",
+            "token_hash": "a4ab789f23cef99cc12b7e0ea52c8bb0f00da693e7a4dec3e61f9ecac52c339f",
+            "input": 79,
+            "n": 128,
+            "at": 0
+          },
+          {
+            "id": "NEW12",
+            "token_hash": "6f34048a0dbcdb39c16d92579d4699dfe8de90ac9bec639778b7b7741f7d7499",
+            "input": 76,
+            "n": 128,
+            "at": 0
+          },
+          {
+            "id": "NEW13",
+            "token_hash": "1d32bd17b08702e7f9d3af04fa7bad1d32b5339cd37233be106e164c5f2de111",
+            "input": 81,
+            "n": 128,
+            "at": 0
+          },
+          {
+            "id": "NEW14",
+            "token_hash": "461f8c2e65491ec4c1f626d2fbadcc68ca18fa4e46a476060b6eb964bb8cd591",
+            "input": 72,
+            "n": 128,
+            "at": 0
+          },
+          {
+            "id": "NEW15",
+            "token_hash": "7e3d1a0fab115b86e38caab1bb3d38c6559d226e88abf58842c3c30604f1b081",
+            "input": 202,
+            "n": 128,
+            "at": 0
+          },
+          {
+            "id": "NEW16",
+            "token_hash": "4bb0b2385d6139477350e5783291d7240170cdc6402aab4ad70317d939045fcb",
+            "input": 78,
+            "n": 128,
+            "at": 0
+          },
+          {
+            "id": "NEW17",
+            "token_hash": "61d987a5a4e7e939b47eacde05faffb8c749c4dcb87581760729066a9c925301",
+            "input": 122,
+            "n": 128,
+            "at": 0
+          },
+          {
+            "id": "NEW18",
+            "token_hash": "b5c437baa574295551501426cbc732ba60b708efd65496b0def8a57147e4bc8a",
+            "input": 69,
+            "n": 128,
+            "at": 0
+          },
+          {
+            "id": "NEW19",
+            "token_hash": "522ec3785bf42e7f78c298e52f3a473f8d08b053ef356e288ae256b6cfa7f5b6",
+            "input": 66,
+            "n": 128,
+            "at": 0
+          },
+          {
+            "id": "NEW20",
+            "token_hash": "75ef972963aa4d8c51364593579c21a632cd565aa51045c57666bd4f35ac2075",
+            "input": 77,
+            "n": 128,
+            "at": 0
+          },
+          {
+            "id": "NEW21",
+            "token_hash": "181b6f7a433b712c9c9d11eca4d1009f6ff9e5a10e5d84cd2758c00467fee47e",
+            "input": 247,
+            "n": 128,
+            "at": 0
+          },
+          {
+            "id": "NEW22",
+            "token_hash": "4ddb6902191f29935d29e7ba67c5b9ffc68ccb53000ba7f851b6492217dbb8e5",
+            "input": 73,
+            "n": 128,
+            "at": 0
+          },
+          {
+            "id": "NEW23",
+            "token_hash": "2871846c32b56ee23a638a50d2973e8eceeb8c1d4ab59dc27dea53d0e0e13e6b",
+            "input": 127,
+            "n": 128,
+            "at": 0
+          },
+          {
+            "id": "NEW24",
+            "token_hash": "a03cd06fda60294cf058b36a5cd0e4c1414318b500c8821f3b9b774836ab650d",
+            "input": 73,
+            "n": 128,
+            "at": 0
+          },
+          {
+            "id": "NEW25",
+            "token_hash": "bc2c96d0d679dbd5b32ade35f1b35e7adf8b7b98a5f5cc20a7ee56b75f8e9905",
+            "input": 220,
+            "n": 128,
+            "at": 0
+          },
+          {
+            "id": "NEW26",
+            "token_hash": "9428097cad3208e38eb4b365d309a09dd3017561c7c84227643fafe0152a3b78",
+            "input": 78,
+            "n": 128,
+            "at": 0
+          },
+          {
+            "id": "NEW27",
+            "token_hash": "9af7354825f6e0e2bdad2dedf7f19a7df700978bd0b1df91fb6c1b000f7f2140",
+            "input": 124,
+            "n": 128,
+            "at": 0
+          },
+          {
+            "id": "NEW28",
+            "token_hash": "e75c062840b99ac6dfc6951751982f001367685c5fa27d58c11ce6d2b7d4069e",
+            "input": 73,
+            "n": 128,
+            "at": 0
+          },
+          {
+            "id": "NEW29",
+            "token_hash": "364e5d54b23c5a1a89a80f1d4c00df0389649c3be3b501d70dce07de2967aef3",
+            "input": 195,
+            "n": 128,
+            "at": 0
+          },
+          {
+            "id": "NEW30",
+            "token_hash": "af77c122a1d69e5af599801ed89ac71b1b0f14963451c0b0c4581dc5ce401db6",
+            "input": 73,
+            "n": 128,
+            "at": 0
+          },
+          {
+            "id": "NEW31",
+            "token_hash": "1a63b992932d80136dbd96ca0f1f4f9a96ed8021ff28529f7310ae6815dd18ec",
+            "input": 78,
+            "n": 128,
+            "at": 0
+          },
+          {
+            "id": "NEW00",
+            "token_hash": "66d3a54e5f2943e82dd2fd198b8a668e03c1d56113b90661785c6fd1929f52e1",
+            "input": 70,
+            "n": 128,
+            "at": 0
+          },
+          {
+            "id": "NEW01",
+            "token_hash": "8d53cda3f4362872ec590af7e760a04c043a5e9ff5d2060f496ad047cd9b3909",
+            "input": 70,
+            "n": 128,
+            "at": 0
+          },
+          {
+            "id": "NEW02",
+            "token_hash": "55ab8c0a8a224cb1e53eda4f1a8871c4031b39a9a60d31d6fadb170f36c6537b",
+            "input": 76,
+            "n": 128,
+            "at": 0
+          },
+          {
+            "id": "NEW03",
+            "token_hash": "80984476743cb0d7489aefe24fbbcc5155544c7fa5fcc402b91d6fe90c6b048b",
+            "input": 250,
+            "n": 128,
+            "at": 0
+          },
+          {
+            "id": "NEW04",
+            "token_hash": "c6be6ec570eb931f83b8bfd1eb45f01befd6f5248206831d2fd2d9adc6d17650",
+            "input": 77,
+            "n": 128,
+            "at": 0
+          },
+          {
+            "id": "NEW05",
+            "token_hash": "ed6578ad0adf82292bbcaa023cb18ffa758b4afbb739822f84aebc4109e2d73a",
+            "input": 107,
+            "n": 128,
+            "at": 0
+          },
+          {
+            "id": "NEW06",
+            "token_hash": "75c79d40d6bf880075d26ba6bae0ddf520a206bacc14359cffbf1d03716b1875",
+            "input": 71,
+            "n": 128,
+            "at": 0
+          },
+          {
+            "id": "NEW07",
+            "token_hash": "ff13e5df75393e00842d23896363cec728c8c01abe5ae3c49e1c544c36945176",
+            "input": 94,
+            "n": 128,
+            "at": 0
+          }
+        ]
+      },
+      "decode_c4": {
+        "concurrency": 4,
+        "repetition": 1,
+        "family": "decode",
+        "requests": [
+          {
+            "id": "NEW08",
+            "token_hash": "db7c140062d97c6cc1b736ddcad5d974462dd62b170c4a6674f0dd08877b09b1",
+            "input": 80,
+            "n": 64,
+            "at": 0
+          },
+          {
+            "id": "NEW09",
+            "token_hash": "eb45d15d55e0848b6ca0216fbb51433a9ae6385d7b7f550e932dcdf239d15cbc",
+            "input": 189,
+            "n": 64,
+            "at": 0
+          },
+          {
+            "id": "NEW10",
+            "token_hash": "e635475228c617d1a44e294928961529f2d3c5f187a30ec767c7911ca9517a85",
+            "input": 71,
+            "n": 64,
+            "at": 0
+          },
+          {
+            "id": "NEW11",
+            "token_hash": "a4ab789f23cef99cc12b7e0ea52c8bb0f00da693e7a4dec3e61f9ecac52c339f",
+            "input": 79,
+            "n": 64,
+            "at": 0
+          },
+          {
+            "id": "NEW12",
+            "token_hash": "6f34048a0dbcdb39c16d92579d4699dfe8de90ac9bec639778b7b7741f7d7499",
+            "input": 76,
+            "n": 64,
+            "at": 0
+          },
+          {
+            "id": "NEW13",
+            "token_hash": "1d32bd17b08702e7f9d3af04fa7bad1d32b5339cd37233be106e164c5f2de111",
+            "input": 81,
+            "n": 64,
+            "at": 0
+          },
+          {
+            "id": "NEW14",
+            "token_hash": "461f8c2e65491ec4c1f626d2fbadcc68ca18fa4e46a476060b6eb964bb8cd591",
+            "input": 72,
+            "n": 64,
+            "at": 0
+          },
+          {
+            "id": "NEW15",
+            "token_hash": "7e3d1a0fab115b86e38caab1bb3d38c6559d226e88abf58842c3c30604f1b081",
+            "input": 202,
+            "n": 64,
+            "at": 0
+          }
+        ]
+      }
+    },
+    "2": {
+      "decode_c6": {
+        "concurrency": 6,
+        "repetition": 2,
+        "family": "decode",
+        "requests": [
+          {
+            "id": "NEW16",
+            "token_hash": "4bb0b2385d6139477350e5783291d7240170cdc6402aab4ad70317d939045fcb",
+            "input": 78,
+            "n": 64,
+            "at": 0
+          },
+          {
+            "id": "NEW17",
+            "token_hash": "61d987a5a4e7e939b47eacde05faffb8c749c4dcb87581760729066a9c925301",
+            "input": 122,
+            "n": 64,
+            "at": 0
+          },
+          {
+            "id": "NEW18",
+            "token_hash": "b5c437baa574295551501426cbc732ba60b708efd65496b0def8a57147e4bc8a",
+            "input": 69,
+            "n": 64,
+            "at": 0
+          },
+          {
+            "id": "NEW19",
+            "token_hash": "522ec3785bf42e7f78c298e52f3a473f8d08b053ef356e288ae256b6cfa7f5b6",
+            "input": 66,
+            "n": 64,
+            "at": 0
+          },
+          {
+            "id": "NEW20",
+            "token_hash": "75ef972963aa4d8c51364593579c21a632cd565aa51045c57666bd4f35ac2075",
+            "input": 77,
+            "n": 64,
+            "at": 0
+          },
+          {
+            "id": "NEW21",
+            "token_hash": "181b6f7a433b712c9c9d11eca4d1009f6ff9e5a10e5d84cd2758c00467fee47e",
+            "input": 247,
+            "n": 64,
+            "at": 0
+          },
+          {
+            "id": "NEW22",
+            "token_hash": "4ddb6902191f29935d29e7ba67c5b9ffc68ccb53000ba7f851b6492217dbb8e5",
+            "input": 73,
+            "n": 64,
+            "at": 0
+          },
+          {
+            "id": "NEW23",
+            "token_hash": "2871846c32b56ee23a638a50d2973e8eceeb8c1d4ab59dc27dea53d0e0e13e6b",
+            "input": 127,
+            "n": 64,
+            "at": 0
+          },
+          {
+            "id": "NEW24",
+            "token_hash": "a03cd06fda60294cf058b36a5cd0e4c1414318b500c8821f3b9b774836ab650d",
+            "input": 73,
+            "n": 64,
+            "at": 0
+          },
+          {
+            "id": "NEW25",
+            "token_hash": "bc2c96d0d679dbd5b32ade35f1b35e7adf8b7b98a5f5cc20a7ee56b75f8e9905",
+            "input": 220,
+            "n": 64,
+            "at": 0
+          },
+          {
+            "id": "NEW26",
+            "token_hash": "9428097cad3208e38eb4b365d309a09dd3017561c7c84227643fafe0152a3b78",
+            "input": 78,
+            "n": 64,
+            "at": 0
+          },
+          {
+            "id": "NEW27",
+            "token_hash": "9af7354825f6e0e2bdad2dedf7f19a7df700978bd0b1df91fb6c1b000f7f2140",
+            "input": 124,
+            "n": 64,
+            "at": 0
+          }
+        ]
+      },
+      "decode_c4": {
+        "concurrency": 4,
+        "repetition": 2,
+        "family": "decode",
+        "requests": [
+          {
+            "id": "NEW16",
+            "token_hash": "4bb0b2385d6139477350e5783291d7240170cdc6402aab4ad70317d939045fcb",
+            "input": 78,
+            "n": 64,
+            "at": 0
+          },
+          {
+            "id": "NEW17",
+            "token_hash": "61d987a5a4e7e939b47eacde05faffb8c749c4dcb87581760729066a9c925301",
+            "input": 122,
+            "n": 64,
+            "at": 0
+          },
+          {
+            "id": "NEW18",
+            "token_hash": "b5c437baa574295551501426cbc732ba60b708efd65496b0def8a57147e4bc8a",
+            "input": 69,
+            "n": 64,
+            "at": 0
+          },
+          {
+            "id": "NEW19",
+            "token_hash": "522ec3785bf42e7f78c298e52f3a473f8d08b053ef356e288ae256b6cfa7f5b6",
+            "input": 66,
+            "n": 64,
+            "at": 0
+          },
+          {
+            "id": "NEW20",
+            "token_hash": "75ef972963aa4d8c51364593579c21a632cd565aa51045c57666bd4f35ac2075",
+            "input": 77,
+            "n": 64,
+            "at": 0
+          },
+          {
+            "id": "NEW21",
+            "token_hash": "181b6f7a433b712c9c9d11eca4d1009f6ff9e5a10e5d84cd2758c00467fee47e",
+            "input": 247,
+            "n": 64,
+            "at": 0
+          },
+          {
+            "id": "NEW22",
+            "token_hash": "4ddb6902191f29935d29e7ba67c5b9ffc68ccb53000ba7f851b6492217dbb8e5",
+            "input": 73,
+            "n": 64,
+            "at": 0
+          },
+          {
+            "id": "NEW23",
+            "token_hash": "2871846c32b56ee23a638a50d2973e8eceeb8c1d4ab59dc27dea53d0e0e13e6b",
+            "input": 127,
+            "n": 64,
+            "at": 0
+          }
+        ]
+      },
+      "decode_c8": {
+        "concurrency": 8,
+        "repetition": 2,
+        "family": "decode",
+        "requests": [
+          {
+            "id": "NEW16",
+            "token_hash": "4bb0b2385d6139477350e5783291d7240170cdc6402aab4ad70317d939045fcb",
+            "input": 78,
+            "n": 128,
+            "at": 0
+          },
+          {
+            "id": "NEW17",
+            "token_hash": "61d987a5a4e7e939b47eacde05faffb8c749c4dcb87581760729066a9c925301",
+            "input": 122,
+            "n": 128,
+            "at": 0
+          },
+          {
+            "id": "NEW18",
+            "token_hash": "b5c437baa574295551501426cbc732ba60b708efd65496b0def8a57147e4bc8a",
+            "input": 69,
+            "n": 128,
+            "at": 0
+          },
+          {
+            "id": "NEW19",
+            "token_hash": "522ec3785bf42e7f78c298e52f3a473f8d08b053ef356e288ae256b6cfa7f5b6",
+            "input": 66,
+            "n": 128,
+            "at": 0
+          },
+          {
+            "id": "NEW20",
+            "token_hash": "75ef972963aa4d8c51364593579c21a632cd565aa51045c57666bd4f35ac2075",
+            "input": 77,
+            "n": 128,
+            "at": 0
+          },
+          {
+            "id": "NEW21",
+            "token_hash": "181b6f7a433b712c9c9d11eca4d1009f6ff9e5a10e5d84cd2758c00467fee47e",
+            "input": 247,
+            "n": 128,
+            "at": 0
+          },
+          {
+            "id": "NEW22",
+            "token_hash": "4ddb6902191f29935d29e7ba67c5b9ffc68ccb53000ba7f851b6492217dbb8e5",
+            "input": 73,
+            "n": 128,
+            "at": 0
+          },
+          {
+            "id": "NEW23",
+            "token_hash": "2871846c32b56ee23a638a50d2973e8eceeb8c1d4ab59dc27dea53d0e0e13e6b",
+            "input": 127,
+            "n": 128,
+            "at": 0
+          },
+          {
+            "id": "NEW24",
+            "token_hash": "a03cd06fda60294cf058b36a5cd0e4c1414318b500c8821f3b9b774836ab650d",
+            "input": 73,
+            "n": 128,
+            "at": 0
+          },
+          {
+            "id": "NEW25",
+            "token_hash": "bc2c96d0d679dbd5b32ade35f1b35e7adf8b7b98a5f5cc20a7ee56b75f8e9905",
+            "input": 220,
+            "n": 128,
+            "at": 0
+          },
+          {
+            "id": "NEW26",
+            "token_hash": "9428097cad3208e38eb4b365d309a09dd3017561c7c84227643fafe0152a3b78",
+            "input": 78,
+            "n": 128,
+            "at": 0
+          },
+          {
+            "id": "NEW27",
+            "token_hash": "9af7354825f6e0e2bdad2dedf7f19a7df700978bd0b1df91fb6c1b000f7f2140",
+            "input": 124,
+            "n": 128,
+            "at": 0
+          },
+          {
+            "id": "NEW28",
+            "token_hash": "e75c062840b99ac6dfc6951751982f001367685c5fa27d58c11ce6d2b7d4069e",
+            "input": 73,
+            "n": 128,
+            "at": 0
+          },
+          {
+            "id": "NEW29",
+            "token_hash": "364e5d54b23c5a1a89a80f1d4c00df0389649c3be3b501d70dce07de2967aef3",
+            "input": 195,
+            "n": 128,
+            "at": 0
+          },
+          {
+            "id": "NEW30",
+            "token_hash": "af77c122a1d69e5af599801ed89ac71b1b0f14963451c0b0c4581dc5ce401db6",
+            "input": 73,
+            "n": 128,
+            "at": 0
+          },
+          {
+            "id": "NEW31",
+            "token_hash": "1a63b992932d80136dbd96ca0f1f4f9a96ed8021ff28529f7310ae6815dd18ec",
+            "input": 78,
+            "n": 128,
+            "at": 0
+          },
+          {
+            "id": "NEW00",
+            "token_hash": "66d3a54e5f2943e82dd2fd198b8a668e03c1d56113b90661785c6fd1929f52e1",
+            "input": 70,
+            "n": 128,
+            "at": 0
+          },
+          {
+            "id": "NEW01",
+            "token_hash": "8d53cda3f4362872ec590af7e760a04c043a5e9ff5d2060f496ad047cd9b3909",
+            "input": 70,
+            "n": 128,
+            "at": 0
+          },
+          {
+            "id": "NEW02",
+            "token_hash": "55ab8c0a8a224cb1e53eda4f1a8871c4031b39a9a60d31d6fadb170f36c6537b",
+            "input": 76,
+            "n": 128,
+            "at": 0
+          },
+          {
+            "id": "NEW03",
+            "token_hash": "80984476743cb0d7489aefe24fbbcc5155544c7fa5fcc402b91d6fe90c6b048b",
+            "input": 250,
+            "n": 128,
+            "at": 0
+          },
+          {
+            "id": "NEW04",
+            "token_hash": "c6be6ec570eb931f83b8bfd1eb45f01befd6f5248206831d2fd2d9adc6d17650",
+            "input": 77,
+            "n": 128,
+            "at": 0
+          },
+          {
+            "id": "NEW05",
+            "token_hash": "ed6578ad0adf82292bbcaa023cb18ffa758b4afbb739822f84aebc4109e2d73a",
+            "input": 107,
+            "n": 128,
+            "at": 0
+          },
+          {
+            "id": "NEW06",
+            "token_hash": "75c79d40d6bf880075d26ba6bae0ddf520a206bacc14359cffbf1d03716b1875",
+            "input": 71,
+            "n": 128,
+            "at": 0
+          },
+          {
+            "id": "NEW07",
+            "token_hash": "ff13e5df75393e00842d23896363cec728c8c01abe5ae3c49e1c544c36945176",
+            "input": 94,
+            "n": 128,
+            "at": 0
+          },
+          {
+            "id": "NEW08",
+            "token_hash": "db7c140062d97c6cc1b736ddcad5d974462dd62b170c4a6674f0dd08877b09b1",
+            "input": 80,
+            "n": 128,
+            "at": 0
+          },
+          {
+            "id": "NEW09",
+            "token_hash": "eb45d15d55e0848b6ca0216fbb51433a9ae6385d7b7f550e932dcdf239d15cbc",
+            "input": 189,
+            "n": 128,
+            "at": 0
+          },
+          {
+            "id": "NEW10",
+            "token_hash": "e635475228c617d1a44e294928961529f2d3c5f187a30ec767c7911ca9517a85",
+            "input": 71,
+            "n": 128,
+            "at": 0
+          },
+          {
+            "id": "NEW11",
+            "token_hash": "a4ab789f23cef99cc12b7e0ea52c8bb0f00da693e7a4dec3e61f9ecac52c339f",
+            "input": 79,
+            "n": 128,
+            "at": 0
+          },
+          {
+            "id": "NEW12",
+            "token_hash": "6f34048a0dbcdb39c16d92579d4699dfe8de90ac9bec639778b7b7741f7d7499",
+            "input": 76,
+            "n": 128,
+            "at": 0
+          },
+          {
+            "id": "NEW13",
+            "token_hash": "1d32bd17b08702e7f9d3af04fa7bad1d32b5339cd37233be106e164c5f2de111",
+            "input": 81,
+            "n": 128,
+            "at": 0
+          },
+          {
+            "id": "NEW14",
+            "token_hash": "461f8c2e65491ec4c1f626d2fbadcc68ca18fa4e46a476060b6eb964bb8cd591",
+            "input": 72,
+            "n": 128,
+            "at": 0
+          },
+          {
+            "id": "NEW15",
+            "token_hash": "7e3d1a0fab115b86e38caab1bb3d38c6559d226e88abf58842c3c30604f1b081",
+            "input": 202,
+            "n": 128,
+            "at": 0
+          }
+        ]
+      }
+    },
+    "3": {
+      "decode_c6": {
+        "concurrency": 6,
+        "repetition": 3,
+        "family": "decode",
+        "requests": [
+          {
+            "id": "NEW24",
+            "token_hash": "a03cd06fda60294cf058b36a5cd0e4c1414318b500c8821f3b9b774836ab650d",
+            "input": 73,
+            "n": 64,
+            "at": 0
+          },
+          {
+            "id": "NEW25",
+            "token_hash": "bc2c96d0d679dbd5b32ade35f1b35e7adf8b7b98a5f5cc20a7ee56b75f8e9905",
+            "input": 220,
+            "n": 64,
+            "at": 0
+          },
+          {
+            "id": "NEW26",
+            "token_hash": "9428097cad3208e38eb4b365d309a09dd3017561c7c84227643fafe0152a3b78",
+            "input": 78,
+            "n": 64,
+            "at": 0
+          },
+          {
+            "id": "NEW27",
+            "token_hash": "9af7354825f6e0e2bdad2dedf7f19a7df700978bd0b1df91fb6c1b000f7f2140",
+            "input": 124,
+            "n": 64,
+            "at": 0
+          },
+          {
+            "id": "NEW28",
+            "token_hash": "e75c062840b99ac6dfc6951751982f001367685c5fa27d58c11ce6d2b7d4069e",
+            "input": 73,
+            "n": 64,
+            "at": 0
+          },
+          {
+            "id": "NEW29",
+            "token_hash": "364e5d54b23c5a1a89a80f1d4c00df0389649c3be3b501d70dce07de2967aef3",
+            "input": 195,
+            "n": 64,
+            "at": 0
+          },
+          {
+            "id": "NEW30",
+            "token_hash": "af77c122a1d69e5af599801ed89ac71b1b0f14963451c0b0c4581dc5ce401db6",
+            "input": 73,
+            "n": 64,
+            "at": 0
+          },
+          {
+            "id": "NEW31",
+            "token_hash": "1a63b992932d80136dbd96ca0f1f4f9a96ed8021ff28529f7310ae6815dd18ec",
+            "input": 78,
+            "n": 64,
+            "at": 0
+          },
+          {
+            "id": "NEW00",
+            "token_hash": "66d3a54e5f2943e82dd2fd198b8a668e03c1d56113b90661785c6fd1929f52e1",
+            "input": 70,
+            "n": 64,
+            "at": 0
+          },
+          {
+            "id": "NEW01",
+            "token_hash": "8d53cda3f4362872ec590af7e760a04c043a5e9ff5d2060f496ad047cd9b3909",
+            "input": 70,
+            "n": 64,
+            "at": 0
+          },
+          {
+            "id": "NEW02",
+            "token_hash": "55ab8c0a8a224cb1e53eda4f1a8871c4031b39a9a60d31d6fadb170f36c6537b",
+            "input": 76,
+            "n": 64,
+            "at": 0
+          },
+          {
+            "id": "NEW03",
+            "token_hash": "80984476743cb0d7489aefe24fbbcc5155544c7fa5fcc402b91d6fe90c6b048b",
+            "input": 250,
+            "n": 64,
+            "at": 0
+          }
+        ]
+      },
+      "decode_c8": {
+        "concurrency": 8,
+        "repetition": 3,
+        "family": "decode",
+        "requests": [
+          {
+            "id": "NEW24",
+            "token_hash": "a03cd06fda60294cf058b36a5cd0e4c1414318b500c8821f3b9b774836ab650d",
+            "input": 73,
+            "n": 128,
+            "at": 0
+          },
+          {
+            "id": "NEW25",
+            "token_hash": "bc2c96d0d679dbd5b32ade35f1b35e7adf8b7b98a5f5cc20a7ee56b75f8e9905",
+            "input": 220,
+            "n": 128,
+            "at": 0
+          },
+          {
+            "id": "NEW26",
+            "token_hash": "9428097cad3208e38eb4b365d309a09dd3017561c7c84227643fafe0152a3b78",
+            "input": 78,
+            "n": 128,
+            "at": 0
+          },
+          {
+            "id": "NEW27",
+            "token_hash": "9af7354825f6e0e2bdad2dedf7f19a7df700978bd0b1df91fb6c1b000f7f2140",
+            "input": 124,
+            "n": 128,
+            "at": 0
+          },
+          {
+            "id": "NEW28",
+            "token_hash": "e75c062840b99ac6dfc6951751982f001367685c5fa27d58c11ce6d2b7d4069e",
+            "input": 73,
+            "n": 128,
+            "at": 0
+          },
+          {
+            "id": "NEW29",
+            "token_hash": "364e5d54b23c5a1a89a80f1d4c00df0389649c3be3b501d70dce07de2967aef3",
+            "input": 195,
+            "n": 128,
+            "at": 0
+          },
+          {
+            "id": "NEW30",
+            "token_hash": "af77c122a1d69e5af599801ed89ac71b1b0f14963451c0b0c4581dc5ce401db6",
+            "input": 73,
+            "n": 128,
+            "at": 0
+          },
+          {
+            "id": "NEW31",
+            "token_hash": "1a63b992932d80136dbd96ca0f1f4f9a96ed8021ff28529f7310ae6815dd18ec",
+            "input": 78,
+            "n": 128,
+            "at": 0
+          },
+          {
+            "id": "NEW00",
+            "token_hash": "66d3a54e5f2943e82dd2fd198b8a668e03c1d56113b90661785c6fd1929f52e1",
+            "input": 70,
+            "n": 128,
+            "at": 0
+          },
+          {
+            "id": "NEW01",
+            "token_hash": "8d53cda3f4362872ec590af7e760a04c043a5e9ff5d2060f496ad047cd9b3909",
+            "input": 70,
+            "n": 128,
+            "at": 0
+          },
+          {
+            "id": "NEW02",
+            "token_hash": "55ab8c0a8a224cb1e53eda4f1a8871c4031b39a9a60d31d6fadb170f36c6537b",
+            "input": 76,
+            "n": 128,
+            "at": 0
+          },
+          {
+            "id": "NEW03",
+            "token_hash": "80984476743cb0d7489aefe24fbbcc5155544c7fa5fcc402b91d6fe90c6b048b",
+            "input": 250,
+            "n": 128,
+            "at": 0
+          },
+          {
+            "id": "NEW04",
+            "token_hash": "c6be6ec570eb931f83b8bfd1eb45f01befd6f5248206831d2fd2d9adc6d17650",
+            "input": 77,
+            "n": 128,
+            "at": 0
+          },
+          {
+            "id": "NEW05",
+            "token_hash": "ed6578ad0adf82292bbcaa023cb18ffa758b4afbb739822f84aebc4109e2d73a",
+            "input": 107,
+            "n": 128,
+            "at": 0
+          },
+          {
+            "id": "NEW06",
+            "token_hash": "75c79d40d6bf880075d26ba6bae0ddf520a206bacc14359cffbf1d03716b1875",
+            "input": 71,
+            "n": 128,
+            "at": 0
+          },
+          {
+            "id": "NEW07",
+            "token_hash": "ff13e5df75393e00842d23896363cec728c8c01abe5ae3c49e1c544c36945176",
+            "input": 94,
+            "n": 128,
+            "at": 0
+          },
+          {
+            "id": "NEW08",
+            "token_hash": "db7c140062d97c6cc1b736ddcad5d974462dd62b170c4a6674f0dd08877b09b1",
+            "input": 80,
+            "n": 128,
+            "at": 0
+          },
+          {
+            "id": "NEW09",
+            "token_hash": "eb45d15d55e0848b6ca0216fbb51433a9ae6385d7b7f550e932dcdf239d15cbc",
+            "input": 189,
+            "n": 128,
+            "at": 0
+          },
+          {
+            "id": "NEW10",
+            "token_hash": "e635475228c617d1a44e294928961529f2d3c5f187a30ec767c7911ca9517a85",
+            "input": 71,
+            "n": 128,
+            "at": 0
+          },
+          {
+            "id": "NEW11",
+            "token_hash": "a4ab789f23cef99cc12b7e0ea52c8bb0f00da693e7a4dec3e61f9ecac52c339f",
+            "input": 79,
+            "n": 128,
+            "at": 0
+          },
+          {
+            "id": "NEW12",
+            "token_hash": "6f34048a0dbcdb39c16d92579d4699dfe8de90ac9bec639778b7b7741f7d7499",
+            "input": 76,
+            "n": 128,
+            "at": 0
+          },
+          {
+            "id": "NEW13",
+            "token_hash": "1d32bd17b08702e7f9d3af04fa7bad1d32b5339cd37233be106e164c5f2de111",
+            "input": 81,
+            "n": 128,
+            "at": 0
+          },
+          {
+            "id": "NEW14",
+            "token_hash": "461f8c2e65491ec4c1f626d2fbadcc68ca18fa4e46a476060b6eb964bb8cd591",
+            "input": 72,
+            "n": 128,
+            "at": 0
+          },
+          {
+            "id": "NEW15",
+            "token_hash": "7e3d1a0fab115b86e38caab1bb3d38c6559d226e88abf58842c3c30604f1b081",
+            "input": 202,
+            "n": 128,
+            "at": 0
+          },
+          {
+            "id": "NEW16",
+            "token_hash": "4bb0b2385d6139477350e5783291d7240170cdc6402aab4ad70317d939045fcb",
+            "input": 78,
+            "n": 128,
+            "at": 0
+          },
+          {
+            "id": "NEW17",
+            "token_hash": "61d987a5a4e7e939b47eacde05faffb8c749c4dcb87581760729066a9c925301",
+            "input": 122,
+            "n": 128,
+            "at": 0
+          },
+          {
+            "id": "NEW18",
+            "token_hash": "b5c437baa574295551501426cbc732ba60b708efd65496b0def8a57147e4bc8a",
+            "input": 69,
+            "n": 128,
+            "at": 0
+          },
+          {
+            "id": "NEW19",
+            "token_hash": "522ec3785bf42e7f78c298e52f3a473f8d08b053ef356e288ae256b6cfa7f5b6",
+            "input": 66,
+            "n": 128,
+            "at": 0
+          },
+          {
+            "id": "NEW20",
+            "token_hash": "75ef972963aa4d8c51364593579c21a632cd565aa51045c57666bd4f35ac2075",
+            "input": 77,
+            "n": 128,
+            "at": 0
+          },
+          {
+            "id": "NEW21",
+            "token_hash": "181b6f7a433b712c9c9d11eca4d1009f6ff9e5a10e5d84cd2758c00467fee47e",
+            "input": 247,
+            "n": 128,
+            "at": 0
+          },
+          {
+            "id": "NEW22",
+            "token_hash": "4ddb6902191f29935d29e7ba67c5b9ffc68ccb53000ba7f851b6492217dbb8e5",
+            "input": 73,
+            "n": 128,
+            "at": 0
+          },
+          {
+            "id": "NEW23",
+            "token_hash": "2871846c32b56ee23a638a50d2973e8eceeb8c1d4ab59dc27dea53d0e0e13e6b",
+            "input": 127,
+            "n": 128,
+            "at": 0
+          }
+        ]
+      },
+      "decode_c4": {
+        "concurrency": 4,
+        "repetition": 3,
+        "family": "decode",
+        "requests": [
+          {
+            "id": "NEW24",
+            "token_hash": "a03cd06fda60294cf058b36a5cd0e4c1414318b500c8821f3b9b774836ab650d",
+            "input": 73,
+            "n": 64,
+            "at": 0
+          },
+          {
+            "id": "NEW25",
+            "token_hash": "bc2c96d0d679dbd5b32ade35f1b35e7adf8b7b98a5f5cc20a7ee56b75f8e9905",
+            "input": 220,
+            "n": 64,
+            "at": 0
+          },
+          {
+            "id": "NEW26",
+            "token_hash": "9428097cad3208e38eb4b365d309a09dd3017561c7c84227643fafe0152a3b78",
+            "input": 78,
+            "n": 64,
+            "at": 0
+          },
+          {
+            "id": "NEW27",
+            "token_hash": "9af7354825f6e0e2bdad2dedf7f19a7df700978bd0b1df91fb6c1b000f7f2140",
+            "input": 124,
+            "n": 64,
+            "at": 0
+          },
+          {
+            "id": "NEW28",
+            "token_hash": "e75c062840b99ac6dfc6951751982f001367685c5fa27d58c11ce6d2b7d4069e",
+            "input": 73,
+            "n": 64,
+            "at": 0
+          },
+          {
+            "id": "NEW29",
+            "token_hash": "364e5d54b23c5a1a89a80f1d4c00df0389649c3be3b501d70dce07de2967aef3",
+            "input": 195,
+            "n": 64,
+            "at": 0
+          },
+          {
+            "id": "NEW30",
+            "token_hash": "af77c122a1d69e5af599801ed89ac71b1b0f14963451c0b0c4581dc5ce401db6",
+            "input": 73,
+            "n": 64,
+            "at": 0
+          },
+          {
+            "id": "NEW31",
+            "token_hash": "1a63b992932d80136dbd96ca0f1f4f9a96ed8021ff28529f7310ae6815dd18ec",
+            "input": 78,
+            "n": 64,
+            "at": 0
+          }
+        ]
+      }
+    },
+    "4": {
+      "decode_c4": {
+        "concurrency": 4,
+        "repetition": 4,
+        "family": "decode",
+        "requests": [
+          {
+            "id": "NEW00",
+            "token_hash": "66d3a54e5f2943e82dd2fd198b8a668e03c1d56113b90661785c6fd1929f52e1",
+            "input": 70,
+            "n": 64,
+            "at": 0
+          },
+          {
+            "id": "NEW01",
+            "token_hash": "8d53cda3f4362872ec590af7e760a04c043a5e9ff5d2060f496ad047cd9b3909",
+            "input": 70,
+            "n": 64,
+            "at": 0
+          },
+          {
+            "id": "NEW02",
+            "token_hash": "55ab8c0a8a224cb1e53eda4f1a8871c4031b39a9a60d31d6fadb170f36c6537b",
+            "input": 76,
+            "n": 64,
+            "at": 0
+          },
+          {
+            "id": "NEW03",
+            "token_hash": "80984476743cb0d7489aefe24fbbcc5155544c7fa5fcc402b91d6fe90c6b048b",
+            "input": 250,
+            "n": 64,
+            "at": 0
+          },
+          {
+            "id": "NEW04",
+            "token_hash": "c6be6ec570eb931f83b8bfd1eb45f01befd6f5248206831d2fd2d9adc6d17650",
+            "input": 77,
+            "n": 64,
+            "at": 0
+          },
+          {
+            "id": "NEW05",
+            "token_hash": "ed6578ad0adf82292bbcaa023cb18ffa758b4afbb739822f84aebc4109e2d73a",
+            "input": 107,
+            "n": 64,
+            "at": 0
+          },
+          {
+            "id": "NEW06",
+            "token_hash": "75c79d40d6bf880075d26ba6bae0ddf520a206bacc14359cffbf1d03716b1875",
+            "input": 71,
+            "n": 64,
+            "at": 0
+          },
+          {
+            "id": "NEW07",
+            "token_hash": "ff13e5df75393e00842d23896363cec728c8c01abe5ae3c49e1c544c36945176",
+            "input": 94,
+            "n": 64,
+            "at": 0
+          }
+        ]
+      },
+      "decode_c8": {
+        "concurrency": 8,
+        "repetition": 4,
+        "family": "decode",
+        "requests": [
+          {
+            "id": "NEW00",
+            "token_hash": "66d3a54e5f2943e82dd2fd198b8a668e03c1d56113b90661785c6fd1929f52e1",
+            "input": 70,
+            "n": 128,
+            "at": 0
+          },
+          {
+            "id": "NEW01",
+            "token_hash": "8d53cda3f4362872ec590af7e760a04c043a5e9ff5d2060f496ad047cd9b3909",
+            "input": 70,
+            "n": 128,
+            "at": 0
+          },
+          {
+            "id": "NEW02",
+            "token_hash": "55ab8c0a8a224cb1e53eda4f1a8871c4031b39a9a60d31d6fadb170f36c6537b",
+            "input": 76,
+            "n": 128,
+            "at": 0
+          },
+          {
+            "id": "NEW03",
+            "token_hash": "80984476743cb0d7489aefe24fbbcc5155544c7fa5fcc402b91d6fe90c6b048b",
+            "input": 250,
+            "n": 128,
+            "at": 0
+          },
+          {
+            "id": "NEW04",
+            "token_hash": "c6be6ec570eb931f83b8bfd1eb45f01befd6f5248206831d2fd2d9adc6d17650",
+            "input": 77,
+            "n": 128,
+            "at": 0
+          },
+          {
+            "id": "NEW05",
+            "token_hash": "ed6578ad0adf82292bbcaa023cb18ffa758b4afbb739822f84aebc4109e2d73a",
+            "input": 107,
+            "n": 128,
+            "at": 0
+          },
+          {
+            "id": "NEW06",
+            "token_hash": "75c79d40d6bf880075d26ba6bae0ddf520a206bacc14359cffbf1d03716b1875",
+            "input": 71,
+            "n": 128,
+            "at": 0
+          },
+          {
+            "id": "NEW07",
+            "token_hash": "ff13e5df75393e00842d23896363cec728c8c01abe5ae3c49e1c544c36945176",
+            "input": 94,
+            "n": 128,
+            "at": 0
+          },
+          {
+            "id": "NEW08",
+            "token_hash": "db7c140062d97c6cc1b736ddcad5d974462dd62b170c4a6674f0dd08877b09b1",
+            "input": 80,
+            "n": 128,
+            "at": 0
+          },
+          {
+            "id": "NEW09",
+            "token_hash": "eb45d15d55e0848b6ca0216fbb51433a9ae6385d7b7f550e932dcdf239d15cbc",
+            "input": 189,
+            "n": 128,
+            "at": 0
+          },
+          {
+            "id": "NEW10",
+            "token_hash": "e635475228c617d1a44e294928961529f2d3c5f187a30ec767c7911ca9517a85",
+            "input": 71,
+            "n": 128,
+            "at": 0
+          },
+          {
+            "id": "NEW11",
+            "token_hash": "a4ab789f23cef99cc12b7e0ea52c8bb0f00da693e7a4dec3e61f9ecac52c339f",
+            "input": 79,
+            "n": 128,
+            "at": 0
+          },
+          {
+            "id": "NEW12",
+            "token_hash": "6f34048a0dbcdb39c16d92579d4699dfe8de90ac9bec639778b7b7741f7d7499",
+            "input": 76,
+            "n": 128,
+            "at": 0
+          },
+          {
+            "id": "NEW13",
+            "token_hash": "1d32bd17b08702e7f9d3af04fa7bad1d32b5339cd37233be106e164c5f2de111",
+            "input": 81,
+            "n": 128,
+            "at": 0
+          },
+          {
+            "id": "NEW14",
+            "token_hash": "461f8c2e65491ec4c1f626d2fbadcc68ca18fa4e46a476060b6eb964bb8cd591",
+            "input": 72,
+            "n": 128,
+            "at": 0
+          },
+          {
+            "id": "NEW15",
+            "token_hash": "7e3d1a0fab115b86e38caab1bb3d38c6559d226e88abf58842c3c30604f1b081",
+            "input": 202,
+            "n": 128,
+            "at": 0
+          },
+          {
+            "id": "NEW16",
+            "token_hash": "4bb0b2385d6139477350e5783291d7240170cdc6402aab4ad70317d939045fcb",
+            "input": 78,
+            "n": 128,
+            "at": 0
+          },
+          {
+            "id": "NEW17",
+            "token_hash": "61d987a5a4e7e939b47eacde05faffb8c749c4dcb87581760729066a9c925301",
+            "input": 122,
+            "n": 128,
+            "at": 0
+          },
+          {
+            "id": "NEW18",
+            "token_hash": "b5c437baa574295551501426cbc732ba60b708efd65496b0def8a57147e4bc8a",
+            "input": 69,
+            "n": 128,
+            "at": 0
+          },
+          {
+            "id": "NEW19",
+            "token_hash": "522ec3785bf42e7f78c298e52f3a473f8d08b053ef356e288ae256b6cfa7f5b6",
+            "input": 66,
+            "n": 128,
+            "at": 0
+          },
+          {
+            "id": "NEW20",
+            "token_hash": "75ef972963aa4d8c51364593579c21a632cd565aa51045c57666bd4f35ac2075",
+            "input": 77,
+            "n": 128,
+            "at": 0
+          },
+          {
+            "id": "NEW21",
+            "token_hash": "181b6f7a433b712c9c9d11eca4d1009f6ff9e5a10e5d84cd2758c00467fee47e",
+            "input": 247,
+            "n": 128,
+            "at": 0
+          },
+          {
+            "id": "NEW22",
+            "token_hash": "4ddb6902191f29935d29e7ba67c5b9ffc68ccb53000ba7f851b6492217dbb8e5",
+            "input": 73,
+            "n": 128,
+            "at": 0
+          },
+          {
+            "id": "NEW23",
+            "token_hash": "2871846c32b56ee23a638a50d2973e8eceeb8c1d4ab59dc27dea53d0e0e13e6b",
+            "input": 127,
+            "n": 128,
+            "at": 0
+          },
+          {
+            "id": "NEW24",
+            "token_hash": "a03cd06fda60294cf058b36a5cd0e4c1414318b500c8821f3b9b774836ab650d",
+            "input": 73,
+            "n": 128,
+            "at": 0
+          },
+          {
+            "id": "NEW25",
+            "token_hash": "bc2c96d0d679dbd5b32ade35f1b35e7adf8b7b98a5f5cc20a7ee56b75f8e9905",
+            "input": 220,
+            "n": 128,
+            "at": 0
+          },
+          {
+            "id": "NEW26",
+            "token_hash": "9428097cad3208e38eb4b365d309a09dd3017561c7c84227643fafe0152a3b78",
+            "input": 78,
+            "n": 128,
+            "at": 0
+          },
+          {
+            "id": "NEW27",
+            "token_hash": "9af7354825f6e0e2bdad2dedf7f19a7df700978bd0b1df91fb6c1b000f7f2140",
+            "input": 124,
+            "n": 128,
+            "at": 0
+          },
+          {
+            "id": "NEW28",
+            "token_hash": "e75c062840b99ac6dfc6951751982f001367685c5fa27d58c11ce6d2b7d4069e",
+            "input": 73,
+            "n": 128,
+            "at": 0
+          },
+          {
+            "id": "NEW29",
+            "token_hash": "364e5d54b23c5a1a89a80f1d4c00df0389649c3be3b501d70dce07de2967aef3",
+            "input": 195,
+            "n": 128,
+            "at": 0
+          },
+          {
+            "id": "NEW30",
+            "token_hash": "af77c122a1d69e5af599801ed89ac71b1b0f14963451c0b0c4581dc5ce401db6",
+            "input": 73,
+            "n": 128,
+            "at": 0
+          },
+          {
+            "id": "NEW31",
+            "token_hash": "1a63b992932d80136dbd96ca0f1f4f9a96ed8021ff28529f7310ae6815dd18ec",
+            "input": 78,
+            "n": 128,
+            "at": 0
+          }
+        ]
+      },
+      "decode_c6": {
+        "concurrency": 6,
+        "repetition": 4,
+        "family": "decode",
+        "requests": [
+          {
+            "id": "NEW00",
+            "token_hash": "66d3a54e5f2943e82dd2fd198b8a668e03c1d56113b90661785c6fd1929f52e1",
+            "input": 70,
+            "n": 64,
+            "at": 0
+          },
+          {
+            "id": "NEW01",
+            "token_hash": "8d53cda3f4362872ec590af7e760a04c043a5e9ff5d2060f496ad047cd9b3909",
+            "input": 70,
+            "n": 64,
+            "at": 0
+          },
+          {
+            "id": "NEW02",
+            "token_hash": "55ab8c0a8a224cb1e53eda4f1a8871c4031b39a9a60d31d6fadb170f36c6537b",
+            "input": 76,
+            "n": 64,
+            "at": 0
+          },
+          {
+            "id": "NEW03",
+            "token_hash": "80984476743cb0d7489aefe24fbbcc5155544c7fa5fcc402b91d6fe90c6b048b",
+            "input": 250,
+            "n": 64,
+            "at": 0
+          },
+          {
+            "id": "NEW04",
+            "token_hash": "c6be6ec570eb931f83b8bfd1eb45f01befd6f5248206831d2fd2d9adc6d17650",
+            "input": 77,
+            "n": 64,
+            "at": 0
+          },
+          {
+            "id": "NEW05",
+            "token_hash": "ed6578ad0adf82292bbcaa023cb18ffa758b4afbb739822f84aebc4109e2d73a",
+            "input": 107,
+            "n": 64,
+            "at": 0
+          },
+          {
+            "id": "NEW06",
+            "token_hash": "75c79d40d6bf880075d26ba6bae0ddf520a206bacc14359cffbf1d03716b1875",
+            "input": 71,
+            "n": 64,
+            "at": 0
+          },
+          {
+            "id": "NEW07",
+            "token_hash": "ff13e5df75393e00842d23896363cec728c8c01abe5ae3c49e1c544c36945176",
+            "input": 94,
+            "n": 64,
+            "at": 0
+          },
+          {
+            "id": "NEW08",
+            "token_hash": "db7c140062d97c6cc1b736ddcad5d974462dd62b170c4a6674f0dd08877b09b1",
+            "input": 80,
+            "n": 64,
+            "at": 0
+          },
+          {
+            "id": "NEW09",
+            "token_hash": "eb45d15d55e0848b6ca0216fbb51433a9ae6385d7b7f550e932dcdf239d15cbc",
+            "input": 189,
+            "n": 64,
+            "at": 0
+          },
+          {
+            "id": "NEW10",
+            "token_hash": "e635475228c617d1a44e294928961529f2d3c5f187a30ec767c7911ca9517a85",
+            "input": 71,
+            "n": 64,
+            "at": 0
+          },
+          {
+            "id": "NEW11",
+            "token_hash": "a4ab789f23cef99cc12b7e0ea52c8bb0f00da693e7a4dec3e61f9ecac52c339f",
+            "input": 79,
+            "n": 64,
+            "at": 0
+          }
+        ]
+      }
+    }
+  },
+  "arms": [
+    "A",
+    "B",
+    "E",
+    "D"
+  ],
+  "deployments": [
+    {
+      "arm": "A",
+      "variant": "A",
+      "reps": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "arm": "B",
+      "variant": "B",
+      "reps": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "arm": "E",
+      "variant": "E",
+      "reps": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "arm": "D",
+      "variant": "D",
+      "reps": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    }
+  ]
+}
