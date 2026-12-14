@@ -35,6 +35,8 @@ def main():
                 continue
             for task in ("reduce", "audit"):
                 run("benchmarks.serving." + task, "--root", trial)
+    run("profiling.tables")
+    run("correctness.locked")
     run("kernel_tables")
     run("serving_tables")
     if not args.no_plots:
