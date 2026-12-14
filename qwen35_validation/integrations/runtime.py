@@ -3,12 +3,14 @@
 import hashlib
 import inspect
 import textwrap
+from contextvars import ContextVar
 from pathlib import Path
 
 import torch
 from vllm.model_executor.layers.fused_moe.experts import triton_moe
 from vllm.model_executor.layers.fused_moe.routed_experts import RoutedExperts
 from vllm.model_executor.layers.fused_moe.router.fused_topk_router import FusedTopKRouter
+from vllm.model_executor.layers.fused_moe.runner.moe_runner import MoERunner
 from vllm.model_executor.models.qwen3_next import Qwen3NextSparseMoeBlock
 from vllm.v1.worker.gpu.model_runner import GPUModelRunner
 
@@ -53,7 +55,7 @@ class Runtime:
         self.captured_by_t = {}
         self.scheduler = None
         self.backends, self.routes, self.options = {}, {}, {}
-        self.layer = None
+        self.current = ContextVar("qwen_runner_layer", default=None)
         self.trace = None
         hf = cfg.model_config.hf_text_config
         signature = (
@@ -81,7 +83,7 @@ class Runtime:
             self.trace = Trace(self, cfg.scheduler_config.max_num_batched_tokens)
             hook_runner(self.trace)
             self.hook_routes()
-        if self.arm != "A":
+        if self.arm not in ("A", "B"):
             from qwen35_validation.benchmarks.kernel.patch import install
 
             self.patches = install(
@@ -139,15 +141,16 @@ class Runtime:
         )
 
     def observe(self, t, path, activated, reason):
-        if self.layer is None:
+        layer = self.current.get()
+        if layer is None:
             return
         if activated:
             if t == 8:
-                self.used_layers.add(self.layer)
+                self.used_layers.add(layer)
             if torch.cuda.is_current_stream_capturing():
-                self.captured_by_t.setdefault(str(t), set()).add(self.layer)
+                self.captured_by_t.setdefault(str(t), set()).add(layer)
                 if t == 8:
-                    self.capture_layers.add(self.layer)
+                    self.capture_layers.add(layer)
         if self.trace is not None:
             self.trace.path = str(path), bool(activated), str(reason or "")
 
@@ -169,60 +172,79 @@ class Runtime:
         check(native, "43eed006bb609db7b18415a669d5fed4dbe7173cbe00ad187c8272621665e377")
 
         def modular(module, x, topk_weights, topk_ids, *args, **kwargs):
-            if self.layer is not None:
-                self.trace.record_routes(self.layer, topk_weights, topk_ids)
+            layer = self.current.get()
+            if layer is not None:
+                self.trace.record_routes(layer, topk_weights, topk_ids)
             return native(module, x, topk_weights, topk_ids, *args, **kwargs)
 
         RoutedExperts.forward_modular = modular
 
     def inspect_block(self, block, layer):
-        runner = block.experts
+        if (
+            block.shared_expert is None
+            or block.is_fused_shared_expert_enabled
+            or block.replicate_shared_expert
+        ):
+            raise RuntimeError("Expected a separate gated shared expert")
+        self.inspect_runner(block.experts, layer)
+        self.routes[str(layer)].update(
+            shared=type(block.shared_expert).__name__,
+            shared_gate=type(block.shared_expert_gate).__name__,
+        )
+
+    def inspect_runner(self, runner, layer):
         method = runner.routed_experts.quant_method
         compute = getattr(getattr(method, "moe_kernel", None), "fused_experts", None)
         if (
             runner.is_monolithic
-            or block.shared_expert is None
-            or block.is_fused_shared_expert_enabled
-            or block.replicate_shared_expert
             or runner._shared_experts is None
-            or block.gate.weight.shape != (256, 2048)
+            or runner.gate is None
+            or runner.gate.weight.shape != (256, 2048)
             or runner.router.top_k != 8
-            or (self.arm != "A" and type(runner.router) is not FusedTopKRouter)
+            or (self.arm not in ("A", "B") and type(runner.router) is not FusedTopKRouter)
             or runner.routed_experts.use_ep
         ):
             raise RuntimeError("Expected modular Qwen execution with separate gated shared expert")
         self.backends[str(layer)] = type(compute).__name__
         self.routes[str(layer)] = dict(
-            gate=type(block.gate).__name__,
-            gate_dtype=str(block.gate.weight.dtype),
+            gate=type(runner.gate).__name__,
+            gate_dtype=str(runner.gate.weight.dtype),
             router=type(runner.router).__name__,
             renormalize=bool(runner.router.renormalize),
             scoring=getattr(runner.router, "scoring_func", None),
-            shared=type(block.shared_expert).__name__,
-            shared_gate=type(block.shared_expert_gate).__name__,
         )
 
     def hook_block(self):
-        native = Qwen3NextSparseMoeBlock.forward
-        check(native, "d52cda88976e79713a4ade993c5e4458a2f55cdafd522205eb893496eb819425")
+        eager_reference = self.setup["states"] is not None
+        if eager_reference:
+            native = Qwen3NextSparseMoeBlock.forward
+            check(native, "d52cda88976e79713a4ade993c5e4458a2f55cdafd522205eb893496eb819425")
+        else:
+            native = MoERunner._forward_impl
+            check(native, "3dd19a101628de463300d1193f481cfc3f971395608e617095ae460ec0960fa1")
 
         def block(module, hidden_states, *args, **kwargs):
-            # The MoERunner opaque op can return a pair. The surrounding
-            # sparse block returns the true combined output after gating.
-            layer = module.experts.layer_id
+            # Collect actual combined outputs only for eager reference capture.
+            # Graph deployments bind the layer inside the opaque op, including
+            # when capture happens after Python model tracing has completed.
+            layer = module.experts.layer_id if eager_reference else module.layer_id
             if str(layer) not in self.backends:
-                self.inspect_block(module, layer)
-            if self.layer is not None:
-                raise RuntimeError("Overlapping Python forwards are unsupported")
-            self.layer = layer
+                if eager_reference:
+                    self.inspect_block(module, layer)
+                else:
+                    self.inspect_runner(module, layer)
+            token = self.current.set(layer)
             try:
                 if self.trace is not None:
                     self.trace.begin_block(layer, hidden_states, self.backends[str(layer)])
                 y = native(module, hidden_states, *args, **kwargs)
                 if self.trace is not None:
-                    self.trace.end_block(layer, y)
+                    self.trace.end_block(layer, y if eager_reference else hidden_states)
                 return y
             finally:
-                self.layer = None
+                self.current.reset(token)
 
-        Qwen3NextSparseMoeBlock.forward = block
+        if eager_reference:
+            Qwen3NextSparseMoeBlock.forward = block
+        else:
+            MoERunner._forward_impl = block

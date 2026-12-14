@@ -22,7 +22,7 @@ def configure(arm, selection, output, diagnostic=False, *, states=None):
         raise ValueError(arm)
     if states is not None and (arm != "A" or not diagnostic):
         raise ValueError("Reference capture requires an automatic diagnostic worker")
-    tile = None if arm == "A" else selection["configs"][arm]
+    tile = None if arm in ("A", "B") else selection["configs"][arm]
     eligible = selection.get("eligible_by_arm", {}).get(arm, [8])
     if arm == selection.get("candidate"):
         eligible = selection.get("eligible_sizes", eligible)
@@ -107,8 +107,7 @@ class Worker:
         self._qwen_study = Runtime(self.vllm_config, json.loads(os.environ[KEY]))
 
     def phasemoe_status(self):
-        if not self._qwen_study.backends:
-            self._qwen_study.inventory(self.get_model())
+        self._qwen_study.inventory(self.get_model())
         return self._qwen_study.status()
 
     def phasemoe_mark(self, tag, capture=None):

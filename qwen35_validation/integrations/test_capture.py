@@ -16,6 +16,8 @@ def test_selection(tmp_path, monkeypatch):
     selected = dict(candidate="D", configs={"D": dict(BLOCK_SIZE_M=16)}, eligible_sizes=[4, 6, 8])
     configure("D", selected, tmp_path)
     assert json.loads(os.environ[KEY])["eligible_sizes"] == [4, 6, 8]
+    configure("B", {}, tmp_path)
+    assert json.loads(os.environ[KEY])["tile"] is None
     with pytest.raises(ValueError):
         configure("D", selected, tmp_path, True, states=tmp_path)
     with pytest.raises(ValueError):
