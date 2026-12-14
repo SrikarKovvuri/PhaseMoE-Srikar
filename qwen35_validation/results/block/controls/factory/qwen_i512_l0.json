@@ -1,0 +1,451 @@
+{
+  "automatic": {
+    "backend": "FlashInfer CuTeDSL",
+    "compute": "FlashInferCuteDSLSm90Experts",
+    "block": "Qwen3NextSparseMoeBlock",
+    "router": "FusedTopKRouter",
+    "gate": "GateLinear",
+    "renormalize": true,
+    "scoring": "softmax",
+    "shared": "Qwen3MoeMLP",
+    "gate_dtype": "torch.bfloat16",
+    "top_k": 8,
+    "processed_shapes": [
+      [
+        256,
+        1024,
+        2048
+      ],
+      [
+        256,
+        2048,
+        512
+      ]
+    ],
+    "processed_strides": [
+      [
+        2097152,
+        2048,
+        1
+      ],
+      [
+        1048576,
+        512,
+        1
+      ]
+    ]
+  },
+  "triton": {
+    "backend": "TRITON",
+    "compute": "TritonExperts",
+    "block": "Qwen3NextSparseMoeBlock",
+    "router": "FusedTopKRouter",
+    "gate": "GateLinear",
+    "renormalize": true,
+    "scoring": "softmax",
+    "shared": "Qwen3MoeMLP",
+    "gate_dtype": "torch.bfloat16",
+    "top_k": 8,
+    "processed_shapes": [
+      [
+        256,
+        1024,
+        2048
+      ],
+      [
+        256,
+        2048,
+        512
+      ]
+    ],
+    "processed_strides": [
+      [
+        2097152,
+        2048,
+        1
+      ],
+      [
+        1048576,
+        512,
+        1
+      ]
+    ]
+  },
+  "layer": 0,
+  "synthetic": false,
+  "width": 512,
+  "warmups": {
+    "8": {
+      "autotune": true,
+      "tactics": [
+        {
+          "op": "CuteDslFusedMoE::run_moe_sm90::Swiglu",
+          "selected": "(64, ((64, 64), 1), ((64, 64), (1, 1), False))",
+          "tactic": [
+            64,
+            [
+              [
+                64,
+                64
+              ],
+              1
+            ],
+            [
+              [
+                64,
+                64
+              ],
+              [
+                1,
+                1
+              ],
+              false
+            ]
+          ]
+        }
+      ],
+      "shared": "MULTI_STREAM_OVERLAPPED"
+    },
+    "4": {
+      "autotune": true,
+      "tactics": [
+        {
+          "op": "CuteDslFusedMoE::run_moe_sm90::Swiglu",
+          "selected": "(64, ((64, 64), 1), ((64, 128), (1, 2), False))",
+          "tactic": [
+            64,
+            [
+              [
+                64,
+                64
+              ],
+              1
+            ],
+            [
+              [
+                64,
+                128
+              ],
+              [
+                1,
+                2
+              ],
+              false
+            ]
+          ]
+        }
+      ],
+      "shared": "MULTI_STREAM_OVERLAPPED"
+    },
+    "6": {
+      "autotune": true,
+      "tactics": [
+        {
+          "op": "CuteDslFusedMoE::run_moe_sm90::Swiglu",
+          "selected": "(64, ((64, 64), 1), ((64, 64), (1, 1), False))",
+          "tactic": [
+            64,
+            [
+              [
+                64,
+                64
+              ],
+              1
+            ],
+            [
+              [
+                64,
+                64
+              ],
+              [
+                1,
+                1
+              ],
+              false
+            ]
+          ]
+        }
+      ],
+      "shared": "MULTI_STREAM_OVERLAPPED"
+    },
+    "7": {
+      "autotune": true,
+      "tactics": [
+        {
+          "op": "CuteDslFusedMoE::run_moe_sm90::Swiglu",
+          "selected": "(64, ((64, 64), 1), ((64, 64), (1, 1), False))",
+          "tactic": [
+            64,
+            [
+              [
+                64,
+                64
+              ],
+              1
+            ],
+            [
+              [
+                64,
+                64
+              ],
+              [
+                1,
+                1
+              ],
+              false
+            ]
+          ]
+        }
+      ],
+      "shared": "MULTI_STREAM_OVERLAPPED"
+    },
+    "9": {
+      "autotune": true,
+      "tactics": [
+        {
+          "op": "CuteDslFusedMoE::run_moe_sm90::Swiglu",
+          "selected": "(64, ((64, 128), 1), ((64, 64), (1, 2), False))",
+          "tactic": [
+            64,
+            [
+              [
+                64,
+                128
+              ],
+              1
+            ],
+            [
+              [
+                64,
+                64
+              ],
+              [
+                1,
+                2
+              ],
+              false
+            ]
+          ]
+        }
+      ],
+      "shared": "MULTI_STREAM_OVERLAPPED"
+    },
+    "1": {
+      "autotune": true,
+      "tactics": [
+        {
+          "op": "CuteDslFusedMoE::run_moe_sm90::Swiglu",
+          "selected": "(64, ((64, 64), 1), ((64, 128), (1, 2), False))",
+          "tactic": [
+            64,
+            [
+              [
+                64,
+                64
+              ],
+              1
+            ],
+            [
+              [
+                64,
+                128
+              ],
+              [
+                1,
+                2
+              ],
+              false
+            ]
+          ]
+        }
+      ],
+      "shared": "MULTI_STREAM_OVERLAPPED"
+    },
+    "2": {
+      "autotune": true,
+      "tactics": [
+        {
+          "op": "CuteDslFusedMoE::run_moe_sm90::Swiglu",
+          "selected": "(64, ((64, 64), 1), ((64, 128), (1, 2), False))",
+          "tactic": [
+            64,
+            [
+              [
+                64,
+                64
+              ],
+              1
+            ],
+            [
+              [
+                64,
+                128
+              ],
+              [
+                1,
+                2
+              ],
+              false
+            ]
+          ]
+        }
+      ],
+      "shared": "MULTI_STREAM_OVERLAPPED"
+    },
+    "3": {
+      "autotune": true,
+      "tactics": [
+        {
+          "op": "CuteDslFusedMoE::run_moe_sm90::Swiglu",
+          "selected": "(64, ((64, 64), 1), ((64, 128), (1, 2), False))",
+          "tactic": [
+            64,
+            [
+              [
+                64,
+                64
+              ],
+              1
+            ],
+            [
+              [
+                64,
+                128
+              ],
+              [
+                1,
+                2
+              ],
+              false
+            ]
+          ]
+        }
+      ],
+      "shared": "MULTI_STREAM_OVERLAPPED"
+    },
+    "12": {
+      "autotune": true,
+      "tactics": [
+        {
+          "op": "CuteDslFusedMoE::run_moe_sm90::Swiglu",
+          "selected": "(64, ((64, 128), 1), ((64, 64), (1, 2), False))",
+          "tactic": [
+            64,
+            [
+              [
+                64,
+                128
+              ],
+              1
+            ],
+            [
+              [
+                64,
+                64
+              ],
+              [
+                1,
+                2
+              ],
+              false
+            ]
+          ]
+        }
+      ],
+      "shared": "MULTI_STREAM_OVERLAPPED"
+    },
+    "16": {
+      "autotune": true,
+      "tactics": [
+        {
+          "op": "CuteDslFusedMoE::run_moe_sm90::Swiglu",
+          "selected": "(64, ((64, 128), 1), ((64, 64), (1, 2), False))",
+          "tactic": [
+            64,
+            [
+              [
+                64,
+                128
+              ],
+              1
+            ],
+            [
+              [
+                64,
+                64
+              ],
+              [
+                1,
+                2
+              ],
+              false
+            ]
+          ]
+        }
+      ],
+      "shared": "MULTI_STREAM_OVERLAPPED"
+    },
+    "32": {
+      "autotune": true,
+      "tactics": [
+        {
+          "op": "CuteDslFusedMoE::run_moe_sm90::Swiglu",
+          "selected": "(64, ((64, 128), 1), ((64, 128), (1, 2), False))",
+          "tactic": [
+            64,
+            [
+              [
+                64,
+                128
+              ],
+              1
+            ],
+            [
+              [
+                64,
+                128
+              ],
+              [
+                1,
+                2
+              ],
+              false
+            ]
+          ]
+        }
+      ],
+      "shared": "MULTI_STREAM_OVERLAPPED"
+    },
+    "64": {
+      "autotune": true,
+      "tactics": [
+        {
+          "op": "CuteDslFusedMoE::run_moe_sm90::Swiglu",
+          "selected": "(64, ((64, 64), 1), ((64, 128), (1, 2), False))",
+          "tactic": [
+            64,
+            [
+              [
+                64,
+                64
+              ],
+              1
+            ],
+            [
+              [
+                64,
+                128
+              ],
+              [
+                1,
+                2
+              ],
+              false
+            ]
+          ]
+        }
+      ],
+      "shared": "MULTI_STREAM_OVERLAPPED"
+    }
+  }
+}

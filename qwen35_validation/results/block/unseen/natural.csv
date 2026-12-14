@@ -1,0 +1,801 @@
+split,phase,layer,step,group,t,active,overlap,arm,backend,path,activated,useful_row_tiles,event_us,wall_us,passed
+unseen,natural,0,1,0,8,25,0.609375,A,FlashInfer CuTeDSL,FlashInfer CuTeDSL,False,,95.29600292444229,108.571,True
+unseen,natural,0,1,0,8,25,0.609375,B,TRITON,direct,True,64,101.6639992594719,114.907,True
+unseen,natural,0,1,0,8,25,0.609375,C,TRITON,grouped,True,25,97.53599762916565,110.687,True
+unseen,natural,0,1,0,8,25,0.609375,D,TRITON,builder,True,25,94.2080020904541,107.49,True
+unseen,natural,0,1,0,8,25,0.609375,E,TRITON,owner,True,25,93.59999746084213,106.969,True
+unseen,natural,0,1,0,8,25,0.609375,Bm,TRITON,direct,True,64,119.00799721479416,132.246,True
+unseen,natural,0,1,0,8,25,0.609375,Cm,TRITON,grouped,True,25,98.59199821949005,111.961,True
+unseen,natural,0,1,0,8,25,0.609375,Dm,TRITON,builder,True,25,94.94400024414062,108.332,True
+unseen,natural,0,1,0,8,25,0.609375,Em,TRITON,owner,True,25,96.47999703884125,109.552,True
+unseen,natural,0,1,0,8,25,0.609375,N,TRITON,direct,False,64,119.23199892044067,132.239,True
+unseen,natural,0,16,0,8,60,0.0625,A,FlashInfer CuTeDSL,FlashInfer CuTeDSL,False,,170.52799463272095,183.591,True
+unseen,natural,0,16,0,8,60,0.0625,B,TRITON,direct,True,64,167.9999977350235,181.407,True
+unseen,natural,0,16,0,8,60,0.0625,C,TRITON,grouped,True,60,169.95200514793396,183.469,True
+unseen,natural,0,16,0,8,60,0.0625,D,TRITON,builder,True,60,167.55199432373047,180.756,True
+unseen,natural,0,16,0,8,60,0.0625,E,TRITON,owner,True,60,166.36799275875092,179.63,True
+unseen,natural,0,16,0,8,60,0.0625,Bm,TRITON,direct,True,64,167.13599860668182,180.815,True
+unseen,natural,0,16,0,8,60,0.0625,Cm,TRITON,grouped,True,60,168.47999393939972,181.951,True
+unseen,natural,0,16,0,8,60,0.0625,Dm,TRITON,builder,True,60,165.50399363040924,179.171,True
+unseen,natural,0,16,0,8,60,0.0625,Em,TRITON,owner,True,60,166.143998503685,179.383,True
+unseen,natural,0,16,0,8,60,0.0625,N,TRITON,direct,False,64,166.72000288963318,180.077,True
+unseen,natural,0,64,0,8,52,0.1875,A,FlashInfer CuTeDSL,FlashInfer CuTeDSL,False,,153.3759981393814,166.381,True
+unseen,natural,0,64,0,8,52,0.1875,B,TRITON,direct,True,64,151.2320041656494,164.058,True
+unseen,natural,0,64,0,8,52,0.1875,C,TRITON,grouped,True,52,152.19199657440186,165.204,True
+unseen,natural,0,64,0,8,52,0.1875,D,TRITON,builder,True,52,149.47199821472168,162.71,True
+unseen,natural,0,64,0,8,52,0.1875,E,TRITON,owner,True,52,147.23199605941772,160.481,True
+unseen,natural,0,64,0,8,52,0.1875,Bm,TRITON,direct,True,64,160.3199988603592,173.167,True
+unseen,natural,0,64,0,8,52,0.1875,Cm,TRITON,grouped,True,52,159.5200002193451,173.39,True
+unseen,natural,0,64,0,8,52,0.1875,Dm,TRITON,builder,True,52,157.50400722026825,170.61,True
+unseen,natural,0,64,0,8,52,0.1875,Em,TRITON,owner,True,52,155.83999454975128,168.866,True
+unseen,natural,0,64,0,8,52,0.1875,N,TRITON,direct,False,64,161.18399798870087,173.844,True
+unseen,natural,0,128,0,8,55,0.140625,A,FlashInfer CuTeDSL,FlashInfer CuTeDSL,False,,156.38400614261627,169.924,True
+unseen,natural,0,128,0,8,55,0.140625,B,TRITON,direct,True,64,161.21600568294525,174.581,True
+unseen,natural,0,128,0,8,55,0.140625,C,TRITON,grouped,True,55,158.9760035276413,171.963,True
+unseen,natural,0,128,0,8,55,0.140625,D,TRITON,builder,True,55,156.67200088500977,169.597,True
+unseen,natural,0,128,0,8,55,0.140625,E,TRITON,owner,True,55,155.07200360298157,167.783,True
+unseen,natural,0,128,0,8,55,0.140625,Bm,TRITON,direct,True,64,165.75999557971954,178.696,True
+unseen,natural,0,128,0,8,55,0.140625,Cm,TRITON,grouped,True,55,164.000004529953,177.068,True
+unseen,natural,0,128,0,8,55,0.140625,Dm,TRITON,builder,True,55,161.6320013999939,174.375,True
+unseen,natural,0,128,0,8,55,0.140625,Em,TRITON,owner,True,55,161.21600568294525,174.476,True
+unseen,natural,0,128,0,8,55,0.140625,N,TRITON,direct,False,64,165.66400229930878,178.425,True
+unseen,natural,0,1,1,8,35,0.453125,A,FlashInfer CuTeDSL,FlashInfer CuTeDSL,False,,115.93600362539291,128.91,True
+unseen,natural,0,1,1,8,35,0.453125,B,TRITON,direct,True,64,122.01599776744843,135.033,True
+unseen,natural,0,1,1,8,35,0.453125,C,TRITON,grouped,True,35,117.0239970088005,129.885,True
+unseen,natural,0,1,1,8,35,0.453125,D,TRITON,builder,True,35,114.27199840545654,127.37,True
+unseen,natural,0,1,1,8,35,0.453125,E,TRITON,owner,True,35,112.70400136709213,125.463,True
+unseen,natural,0,1,1,8,35,0.453125,Bm,TRITON,direct,True,64,139.48799669742584,152.863,True
+unseen,natural,0,1,1,8,35,0.453125,Cm,TRITON,grouped,True,35,119.4240003824234,132.398,True
+unseen,natural,0,1,1,8,35,0.453125,Dm,TRITON,builder,True,35,116.35199934244156,129.424,True
+unseen,natural,0,1,1,8,35,0.453125,Em,TRITON,owner,True,35,115.99999666213989,128.972,True
+unseen,natural,0,1,1,8,35,0.453125,N,TRITON,direct,False,64,138.68799805641174,151.608,True
+unseen,natural,0,16,1,8,55,0.140625,A,FlashInfer CuTeDSL,FlashInfer CuTeDSL,False,,157.27999806404114,170.271,True
+unseen,natural,0,16,1,8,55,0.140625,B,TRITON,direct,True,64,158.27199816703796,171.517,True
+unseen,natural,0,16,1,8,55,0.140625,C,TRITON,grouped,True,55,158.2079976797104,171.011,True
+unseen,natural,0,16,1,8,55,0.140625,D,TRITON,builder,True,55,155.2319973707199,167.874,True
+unseen,natural,0,16,1,8,55,0.140625,E,TRITON,owner,True,55,154.94400262832642,167.92,True
+unseen,natural,0,16,1,8,55,0.140625,Bm,TRITON,direct,True,64,165.82399606704712,179.182,True
+unseen,natural,0,16,1,8,55,0.140625,Cm,TRITON,grouped,True,55,164.000004529953,177.178,True
+unseen,natural,0,16,1,8,55,0.140625,Dm,TRITON,builder,True,55,161.21600568294525,174.26,True
+unseen,natural,0,16,1,8,55,0.140625,Em,TRITON,owner,True,55,160.51200032234192,174.204,True
+unseen,natural,0,16,1,8,55,0.140625,N,TRITON,direct,False,64,167.00799763202667,180.443,True
+unseen,natural,0,64,1,8,61,0.046875,A,FlashInfer CuTeDSL,FlashInfer CuTeDSL,False,,172.92800545692444,185.691,True
+unseen,natural,0,64,1,8,61,0.046875,B,TRITON,direct,True,64,172.2559928894043,184.976,True
+unseen,natural,0,64,1,8,61,0.046875,C,TRITON,grouped,True,61,172.35200107097626,185.451,True
+unseen,natural,0,64,1,8,61,0.046875,D,TRITON,builder,True,61,169.27999258041382,182.138,True
+unseen,natural,0,64,1,8,61,0.046875,E,TRITON,owner,True,61,169.11999881267548,182.172,True
+unseen,natural,0,64,1,8,61,0.046875,Bm,TRITON,direct,True,64,172.8000044822693,185.345,True
+unseen,natural,0,64,1,8,61,0.046875,Cm,TRITON,grouped,True,61,172.38399386405945,185.589,True
+unseen,natural,0,64,1,8,61,0.046875,Dm,TRITON,builder,True,61,169.72799599170685,183.347,True
+unseen,natural,0,64,1,8,61,0.046875,Em,TRITON,owner,True,61,167.04000532627106,180.274,True
+unseen,natural,0,64,1,8,61,0.046875,N,TRITON,direct,False,64,172.38399386405945,185.111,True
+unseen,natural,0,128,1,8,59,0.078125,A,FlashInfer CuTeDSL,FlashInfer CuTeDSL,False,,168.38400065898895,182.431,True
+unseen,natural,0,128,1,8,59,0.078125,B,TRITON,direct,True,64,168.67199540138245,182.653,True
+unseen,natural,0,128,1,8,59,0.078125,C,TRITON,grouped,True,59,166.87999665737152,180.473,True
+unseen,natural,0,128,1,8,59,0.078125,D,TRITON,builder,True,59,165.3120070695877,178.713,True
+unseen,natural,0,128,1,8,59,0.078125,E,TRITON,owner,True,59,163.96799683570862,177.425,True
+unseen,natural,0,128,1,8,59,0.078125,Bm,TRITON,direct,True,64,172.09599912166595,185.852,True
+unseen,natural,0,128,1,8,59,0.078125,Cm,TRITON,grouped,True,59,167.93599724769592,181.574,True
+unseen,natural,0,128,1,8,59,0.078125,Dm,TRITON,builder,True,59,164.41600024700165,177.709,True
+unseen,natural,0,128,1,8,59,0.078125,Em,TRITON,owner,True,59,163.87200355529785,177.435,True
+unseen,natural,0,128,1,8,59,0.078125,N,TRITON,direct,False,64,172.12800681591034,186.096,True
+unseen,natural,0,1,2,8,27,0.578125,A,FlashInfer CuTeDSL,FlashInfer CuTeDSL,False,,97.72799909114838,110.923,True
+unseen,natural,0,1,2,8,27,0.578125,B,TRITON,direct,True,64,107.39199817180634,120.984,True
+unseen,natural,0,1,2,8,27,0.578125,C,TRITON,grouped,True,27,100.3199964761734,113.893,True
+unseen,natural,0,1,2,8,27,0.578125,D,TRITON,builder,True,27,98.24000298976898,111.56,True
+unseen,natural,0,1,2,8,27,0.578125,E,TRITON,owner,True,27,96.16000205278397,109.579,True
+unseen,natural,0,1,2,8,27,0.578125,Bm,TRITON,direct,True,64,121.0239976644516,134.786,True
+unseen,natural,0,1,2,8,27,0.578125,Cm,TRITON,grouped,True,27,104.8320010304451,118.431,True
+unseen,natural,0,1,2,8,27,0.578125,Dm,TRITON,builder,True,27,101.24800354242325,114.557,True
+unseen,natural,0,1,2,8,27,0.578125,Em,TRITON,owner,True,27,101.59999877214432,115.081,True
+unseen,natural,0,1,2,8,27,0.578125,N,TRITON,direct,False,64,121.50400131940842,134.979,True
+unseen,natural,0,16,2,8,51,0.203125,A,FlashInfer CuTeDSL,FlashInfer CuTeDSL,False,,151.32799744606018,164.715,True
+unseen,natural,0,16,2,8,51,0.203125,B,TRITON,direct,True,64,152.38399803638458,165.77,True
+unseen,natural,0,16,2,8,51,0.203125,C,TRITON,grouped,True,51,149.31200444698334,162.509,True
+unseen,natural,0,16,2,8,51,0.203125,D,TRITON,builder,True,51,146.7839926481247,159.889,True
+unseen,natural,0,16,2,8,51,0.203125,E,TRITON,owner,True,51,146.01600170135498,159.107,True
+unseen,natural,0,16,2,8,51,0.203125,Bm,TRITON,direct,True,64,156.12800419330597,168.667,True
+unseen,natural,0,16,2,8,51,0.203125,Cm,TRITON,grouped,True,51,157.21599757671356,170.186,True
+unseen,natural,0,16,2,8,51,0.203125,Dm,TRITON,builder,True,51,154.55999970436096,167.555,True
+unseen,natural,0,16,2,8,51,0.203125,Em,TRITON,owner,True,51,151.5520066022873,164.617,True
+unseen,natural,0,16,2,8,51,0.203125,N,TRITON,direct,False,64,156.12800419330597,170.038,True
+unseen,natural,0,64,2,8,61,0.046875,A,FlashInfer CuTeDSL,FlashInfer CuTeDSL,False,,173.0239987373352,186.012,True
+unseen,natural,0,64,2,8,61,0.046875,B,TRITON,direct,True,64,173.18400740623474,186.623,True
+unseen,natural,0,64,2,8,61,0.046875,C,TRITON,grouped,True,61,172.19200730323792,185.522,True
+unseen,natural,0,64,2,8,61,0.046875,D,TRITON,builder,True,61,169.98399794101715,183.331,True
+unseen,natural,0,64,2,8,61,0.046875,E,TRITON,owner,True,61,168.99199783802032,182.243,True
+unseen,natural,0,64,2,8,61,0.046875,Bm,TRITON,direct,True,64,172.0000058412552,185.54,True
+unseen,natural,0,64,2,8,61,0.046875,Cm,TRITON,grouped,True,61,171.424001455307,184.952,True
+unseen,natural,0,64,2,8,61,0.046875,Dm,TRITON,builder,True,61,168.32000017166138,182.0,True
+unseen,natural,0,64,2,8,61,0.046875,Em,TRITON,owner,True,61,167.58400201797485,181.365,True
+unseen,natural,0,64,2,8,61,0.046875,N,TRITON,direct,False,64,171.6800034046173,185.263,True
+unseen,natural,0,128,2,8,58,0.09375,A,FlashInfer CuTeDSL,FlashInfer CuTeDSL,False,,166.143998503685,179.379,True
+unseen,natural,0,128,2,8,58,0.09375,B,TRITON,direct,True,64,167.00799763202667,180.598,True
+unseen,natural,0,128,2,8,58,0.09375,C,TRITON,grouped,True,58,164.5440012216568,178.272,True
+unseen,natural,0,128,2,8,58,0.09375,D,TRITON,builder,True,58,162.75200247764587,176.188,True
+unseen,natural,0,128,2,8,58,0.09375,E,TRITON,owner,True,58,161.8880033493042,175.565,True
+unseen,natural,0,128,2,8,58,0.09375,Bm,TRITON,direct,True,64,170.68800330162048,184.173,True
+unseen,natural,0,128,2,8,58,0.09375,Cm,TRITON,grouped,True,58,166.6560024023056,180.049,True
+unseen,natural,0,128,2,8,58,0.09375,Dm,TRITON,builder,True,58,164.2879992723465,177.94,True
+unseen,natural,0,128,2,8,58,0.09375,Em,TRITON,owner,True,58,163.16799819469452,176.697,True
+unseen,natural,0,128,2,8,58,0.09375,N,TRITON,direct,False,64,170.52799463272095,183.91,True
+unseen,natural,0,1,3,8,23,0.640625,A,FlashInfer CuTeDSL,FlashInfer CuTeDSL,False,,86.40000224113464,99.664,True
+unseen,natural,0,1,3,8,23,0.640625,B,TRITON,direct,True,64,99.04000163078308,112.46,True
+unseen,natural,0,1,3,8,23,0.640625,C,TRITON,grouped,True,23,92.76799857616425,106.376,True
+unseen,natural,0,1,3,8,23,0.640625,D,TRITON,builder,True,23,89.82399851083755,103.113,True
+unseen,natural,0,1,3,8,23,0.640625,E,TRITON,owner,True,23,89.88799899816513,103.25,True
+unseen,natural,0,1,3,8,23,0.640625,Bm,TRITON,direct,True,64,118.75200271606445,132.009,True
+unseen,natural,0,1,3,8,23,0.640625,Cm,TRITON,grouped,True,23,91.20000153779984,104.493,True
+unseen,natural,0,1,3,8,23,0.640625,Dm,TRITON,builder,True,23,88.22400122880936,101.509,True
+unseen,natural,0,1,3,8,23,0.640625,Em,TRITON,owner,True,23,91.74399822950363,104.96,True
+unseen,natural,0,1,3,8,23,0.640625,N,TRITON,direct,False,64,118.75200271606445,132.216,True
+unseen,natural,0,16,3,8,55,0.140625,A,FlashInfer CuTeDSL,FlashInfer CuTeDSL,False,,156.63999319076538,170.478,True
+unseen,natural,0,16,3,8,55,0.140625,B,TRITON,direct,True,64,161.0880047082901,174.665,True
+unseen,natural,0,16,3,8,55,0.140625,C,TRITON,grouped,True,55,158.65600109100342,172.033,True
+unseen,natural,0,16,3,8,55,0.140625,D,TRITON,builder,True,55,155.45600652694702,168.869,True
+unseen,natural,0,16,3,8,55,0.140625,E,TRITON,owner,True,55,154.78399395942688,168.147,True
+unseen,natural,0,16,3,8,55,0.140625,Bm,TRITON,direct,True,64,163.03999722003937,176.517,True
+unseen,natural,0,16,3,8,55,0.140625,Cm,TRITON,grouped,True,55,164.41600024700165,178.123,True
+unseen,natural,0,16,3,8,55,0.140625,Dm,TRITON,builder,True,55,161.3440066576004,175.03,True
+unseen,natural,0,16,3,8,55,0.140625,Em,TRITON,owner,True,55,161.28000617027283,174.862,True
+unseen,natural,0,16,3,8,55,0.140625,N,TRITON,direct,False,64,163.71199488639832,176.992,True
+unseen,natural,0,64,3,8,54,0.15625,A,FlashInfer CuTeDSL,FlashInfer CuTeDSL,False,,155.7759940624237,169.415,True
+unseen,natural,0,64,3,8,54,0.15625,B,TRITON,direct,True,64,160.64000129699707,173.733,True
+unseen,natural,0,64,3,8,54,0.15625,C,TRITON,grouped,True,54,155.93600273132324,169.3,True
+unseen,natural,0,64,3,8,54,0.15625,D,TRITON,builder,True,54,152.99199521541595,166.261,True
+unseen,natural,0,64,3,8,54,0.15625,E,TRITON,owner,True,54,151.74399316310883,165.668,True
+unseen,natural,0,64,3,8,54,0.15625,Bm,TRITON,direct,True,64,160.8320027589798,174.241,True
+unseen,natural,0,64,3,8,54,0.15625,Cm,TRITON,grouped,True,54,164.06400501728058,177.301,True
+unseen,natural,0,64,3,8,54,0.15625,Dm,TRITON,builder,True,54,161.18399798870087,174.867,True
+unseen,natural,0,64,3,8,54,0.15625,Em,TRITON,owner,True,54,160.41600704193115,173.965,True
+unseen,natural,0,64,3,8,54,0.15625,N,TRITON,direct,False,64,160.76800227165222,174.009,True
+unseen,natural,0,128,3,8,52,0.1875,A,FlashInfer CuTeDSL,FlashInfer CuTeDSL,False,,152.19199657440186,165.95,True
+unseen,natural,0,128,3,8,52,0.1875,B,TRITON,direct,True,64,157.4079990386963,170.836,True
+unseen,natural,0,128,3,8,52,0.1875,C,TRITON,grouped,True,52,150.81599354743958,164.192,True
+unseen,natural,0,128,3,8,52,0.1875,D,TRITON,builder,True,52,148.00000190734863,161.61,True
+unseen,natural,0,128,3,8,52,0.1875,E,TRITON,owner,True,52,149.4079977273941,163.071,True
+unseen,natural,0,128,3,8,52,0.1875,Bm,TRITON,direct,True,64,168.19199919700623,181.395,True
+unseen,natural,0,128,3,8,52,0.1875,Cm,TRITON,grouped,True,52,160.288006067276,173.92,True
+unseen,natural,0,128,3,8,52,0.1875,Dm,TRITON,builder,True,52,157.44000673294067,170.971,True
+unseen,natural,0,128,3,8,52,0.1875,Em,TRITON,owner,True,52,156.25600516796112,170.028,True
+unseen,natural,0,128,3,8,52,0.1875,N,TRITON,direct,False,64,167.93599724769592,180.888,True
+unseen,natural,9,1,0,8,25,0.609375,A,FlashInfer CuTeDSL,FlashInfer CuTeDSL,False,,95.45599669218063,108.747,True
+unseen,natural,9,1,0,8,25,0.609375,B,TRITON,direct,True,64,101.56799852848053,114.847,True
+unseen,natural,9,1,0,8,25,0.609375,C,TRITON,grouped,True,25,94.71999853849411,108.152,True
+unseen,natural,9,1,0,8,25,0.609375,D,TRITON,builder,True,25,92.86399930715561,106.145,True
+unseen,natural,9,1,0,8,25,0.609375,E,TRITON,owner,True,25,92.03200042247772,105.587,True
+unseen,natural,9,1,0,8,25,0.609375,Bm,TRITON,direct,True,64,121.08799815177917,134.476,True
+unseen,natural,9,1,0,8,25,0.609375,Cm,TRITON,grouped,True,25,96.38399630784988,109.899,True
+unseen,natural,9,1,0,8,25,0.609375,Dm,TRITON,builder,True,25,93.50399672985077,107.031,True
+unseen,natural,9,1,0,8,25,0.609375,Em,TRITON,owner,True,25,94.04800087213516,107.65,True
+unseen,natural,9,1,0,8,25,0.609375,N,TRITON,direct,False,64,121.95199728012085,135.641,True
+unseen,natural,9,16,0,8,55,0.140625,A,FlashInfer CuTeDSL,FlashInfer CuTeDSL,False,,156.3519984483719,169.435,True
+unseen,natural,9,16,0,8,55,0.140625,B,TRITON,direct,True,64,158.52800011634827,171.613,True
+unseen,natural,9,16,0,8,55,0.140625,C,TRITON,grouped,True,55,155.8080017566681,169.288,True
+unseen,natural,9,16,0,8,55,0.140625,D,TRITON,builder,True,55,153.3759981393814,167.248,True
+unseen,natural,9,16,0,8,55,0.140625,E,TRITON,owner,True,55,152.76800096035004,166.225,True
+unseen,natural,9,16,0,8,55,0.140625,Bm,TRITON,direct,True,64,161.3759994506836,174.921,True
+unseen,natural,9,16,0,8,55,0.140625,Cm,TRITON,grouped,True,55,162.23999857902527,175.804,True
+unseen,natural,9,16,0,8,55,0.140625,Dm,TRITON,builder,True,55,159.0079963207245,172.207,True
+unseen,natural,9,16,0,8,55,0.140625,Em,TRITON,owner,True,55,158.91200304031372,172.471,True
+unseen,natural,9,16,0,8,55,0.140625,N,TRITON,direct,False,64,161.18399798870087,174.618,True
+unseen,natural,9,64,0,8,54,0.15625,A,FlashInfer CuTeDSL,FlashInfer CuTeDSL,False,,155.7759940624237,169.587,True
+unseen,natural,9,64,0,8,54,0.15625,B,TRITON,direct,True,64,155.32800555229187,169.173,True
+unseen,natural,9,64,0,8,54,0.15625,C,TRITON,grouped,True,54,154.2080044746399,167.803,True
+unseen,natural,9,64,0,8,54,0.15625,D,TRITON,builder,True,54,151.93599462509155,165.301,True
+unseen,natural,9,64,0,8,54,0.15625,E,TRITON,owner,True,54,151.5520066022873,165.382,True
+unseen,natural,9,64,0,8,54,0.15625,Bm,TRITON,direct,True,64,163.71199488639832,177.193,True
+unseen,natural,9,64,0,8,54,0.15625,Cm,TRITON,grouped,True,54,162.59199380874634,176.479,True
+unseen,natural,9,64,0,8,54,0.15625,Dm,TRITON,builder,True,54,159.4880074262619,173.281,True
+unseen,natural,9,64,0,8,54,0.15625,Em,TRITON,owner,True,54,159.2639982700348,173.045,True
+unseen,natural,9,64,0,8,54,0.15625,N,TRITON,direct,False,64,163.58399391174316,177.211,True
+unseen,natural,9,128,0,8,56,0.125,A,FlashInfer CuTeDSL,FlashInfer CuTeDSL,False,,159.32799875736237,172.703,True
+unseen,natural,9,128,0,8,56,0.125,B,TRITON,direct,True,64,160.7999950647354,174.505,True
+unseen,natural,9,128,0,8,56,0.125,C,TRITON,grouped,True,56,160.38399934768677,173.214,True
+unseen,natural,9,128,0,8,56,0.125,D,TRITON,builder,True,56,156.38400614261627,169.835,True
+unseen,natural,9,128,0,8,56,0.125,E,TRITON,owner,True,56,156.2879979610443,169.264,True
+unseen,natural,9,128,0,8,56,0.125,Bm,TRITON,direct,True,64,162.11199760437012,175.326,True
+unseen,natural,9,128,0,8,56,0.125,Cm,TRITON,grouped,True,56,163.93600404262543,177.157,True
+unseen,natural,9,128,0,8,56,0.125,Dm,TRITON,builder,True,56,161.15200519561768,174.174,True
+unseen,natural,9,128,0,8,56,0.125,Em,TRITON,owner,True,56,160.7999950647354,174.613,True
+unseen,natural,9,128,0,8,56,0.125,N,TRITON,direct,False,64,161.98399662971497,174.768,True
+unseen,natural,9,1,1,8,28,0.5625,A,FlashInfer CuTeDSL,FlashInfer CuTeDSL,False,,100.0640019774437,113.901,True
+unseen,natural,9,1,1,8,28,0.5625,B,TRITON,direct,True,64,105.82400113344193,119.296,True
+unseen,natural,9,1,1,8,28,0.5625,C,TRITON,grouped,True,28,100.89600086212158,114.667,True
+unseen,natural,9,1,1,8,28,0.5625,D,TRITON,builder,True,28,97.6639986038208,111.299,True
+unseen,natural,9,1,1,8,28,0.5625,E,TRITON,owner,True,28,97.18400239944458,110.896,True
+unseen,natural,9,1,1,8,28,0.5625,Bm,TRITON,direct,True,64,121.91999703645706,135.605,True
+unseen,natural,9,1,1,8,28,0.5625,Cm,TRITON,grouped,True,28,104.51199859380722,117.861,True
+unseen,natural,9,1,1,8,28,0.5625,Dm,TRITON,builder,True,28,101.34399682283401,114.79,True
+unseen,natural,9,1,1,8,28,0.5625,Em,TRITON,owner,True,28,101.1200025677681,115.072,True
+unseen,natural,9,1,1,8,28,0.5625,N,TRITON,direct,False,64,122.6240023970604,136.511,True
+unseen,natural,9,16,1,8,57,0.109375,A,FlashInfer CuTeDSL,FlashInfer CuTeDSL,False,,160.7999950647354,174.18,True
+unseen,natural,9,16,1,8,57,0.109375,B,TRITON,direct,True,64,162.88000345230103,176.445,True
+unseen,natural,9,16,1,8,57,0.109375,C,TRITON,grouped,True,57,161.72799468040466,175.592,True
+unseen,natural,9,16,1,8,57,0.109375,D,TRITON,builder,True,57,158.62399339675903,172.439,True
+unseen,natural,9,16,1,8,57,0.109375,E,TRITON,owner,True,57,157.53600001335144,170.919,True
+unseen,natural,9,16,1,8,57,0.109375,Bm,TRITON,direct,True,64,167.64800250530243,181.444,True
+unseen,natural,9,16,1,8,57,0.109375,Cm,TRITON,grouped,True,57,164.63999450206757,177.966,True
+unseen,natural,9,16,1,8,57,0.109375,Dm,TRITON,builder,True,57,161.28000617027283,174.563,True
+unseen,natural,9,16,1,8,57,0.109375,Em,TRITON,owner,True,57,161.31199896335602,174.641,True
+unseen,natural,9,16,1,8,57,0.109375,N,TRITON,direct,False,64,167.71200299263,181.926,True
+unseen,natural,9,64,1,8,58,0.09375,A,FlashInfer CuTeDSL,FlashInfer CuTeDSL,False,,166.6879951953888,180.065,True
+unseen,natural,9,64,1,8,58,0.09375,B,TRITON,direct,True,64,165.6000018119812,179.379,True
+unseen,natural,9,64,1,8,58,0.09375,C,TRITON,grouped,True,58,163.83999586105347,177.429,True
+unseen,natural,9,64,1,8,58,0.09375,D,TRITON,builder,True,58,161.40800714492798,175.032,True
+unseen,natural,9,64,1,8,58,0.09375,E,TRITON,owner,True,58,160.7999950647354,174.488,True
+unseen,natural,9,64,1,8,58,0.09375,Bm,TRITON,direct,True,64,165.40800034999847,178.664,True
+unseen,natural,9,64,1,8,58,0.09375,Cm,TRITON,grouped,True,58,164.99200463294983,178.267,True
+unseen,natural,9,64,1,8,58,0.09375,Dm,TRITON,builder,True,58,162.01600432395935,175.377,True
+unseen,natural,9,64,1,8,58,0.09375,Em,TRITON,owner,True,58,162.23999857902527,175.483,True
+unseen,natural,9,64,1,8,58,0.09375,N,TRITON,direct,False,64,165.27999937534332,178.782,True
+unseen,natural,9,128,1,8,58,0.09375,A,FlashInfer CuTeDSL,FlashInfer CuTeDSL,False,,166.07999801635742,180.366,True
+unseen,natural,9,128,1,8,58,0.09375,B,TRITON,direct,True,64,164.2879992723465,177.782,True
+unseen,natural,9,128,1,8,58,0.09375,C,TRITON,grouped,True,58,165.15199840068817,178.983,True
+unseen,natural,9,128,1,8,58,0.09375,D,TRITON,builder,True,58,161.98399662971497,175.832,True
+unseen,natural,9,128,1,8,58,0.09375,E,TRITON,owner,True,58,160.96000373363495,174.646,True
+unseen,natural,9,128,1,8,58,0.09375,Bm,TRITON,direct,True,64,164.89599645137787,178.117,True
+unseen,natural,9,128,1,8,58,0.09375,Cm,TRITON,grouped,True,58,166.59200191497803,180.426,True
+unseen,natural,9,128,1,8,58,0.09375,Dm,TRITON,builder,True,58,164.12800550460815,177.437,True
+unseen,natural,9,128,1,8,58,0.09375,Em,TRITON,owner,True,58,163.2000058889389,176.611,True
+unseen,natural,9,128,1,8,58,0.09375,N,TRITON,direct,False,64,164.76799547672272,178.522,True
+unseen,natural,9,1,2,8,26,0.59375,A,FlashInfer CuTeDSL,FlashInfer CuTeDSL,False,,97.53599762916565,111.526,True
+unseen,natural,9,1,2,8,26,0.59375,B,TRITON,direct,True,64,103.32799702882767,116.778,True
+unseen,natural,9,1,2,8,26,0.59375,C,TRITON,grouped,True,26,97.24800288677216,110.909,True
+unseen,natural,9,1,2,8,26,0.59375,D,TRITON,builder,True,26,94.40000355243683,108.214,True
+unseen,natural,9,1,2,8,26,0.59375,E,TRITON,owner,True,26,93.12000125646591,106.855,True
+unseen,natural,9,1,2,8,26,0.59375,Bm,TRITON,direct,True,64,118.84800344705582,132.304,True
+unseen,natural,9,1,2,8,26,0.59375,Cm,TRITON,grouped,True,26,100.38399696350098,114.172,True
+unseen,natural,9,1,2,8,26,0.59375,Dm,TRITON,builder,True,26,97.4079966545105,111.038,True
+unseen,natural,9,1,2,8,26,0.59375,Em,TRITON,owner,True,26,98.08000177145004,112.287,True
+unseen,natural,9,1,2,8,26,0.59375,N,TRITON,direct,False,64,119.19999867677689,132.789,True
+unseen,natural,9,16,2,8,56,0.125,A,FlashInfer CuTeDSL,FlashInfer CuTeDSL,False,,158.24000537395477,172.033,True
+unseen,natural,9,16,2,8,56,0.125,B,TRITON,direct,True,64,161.28000617027283,174.79,True
+unseen,natural,9,16,2,8,56,0.125,C,TRITON,grouped,True,56,160.5760008096695,173.84,True
+unseen,natural,9,16,2,8,56,0.125,D,TRITON,builder,True,56,157.72800147533417,170.795,True
+unseen,natural,9,16,2,8,56,0.125,E,TRITON,owner,True,56,155.32800555229187,168.767,True
+unseen,natural,9,16,2,8,56,0.125,Bm,TRITON,direct,True,64,163.87200355529785,177.215,True
+unseen,natural,9,16,2,8,56,0.125,Cm,TRITON,grouped,True,56,163.71199488639832,176.869,True
+unseen,natural,9,16,2,8,56,0.125,Dm,TRITON,builder,True,56,161.47199273109436,174.583,True
+unseen,natural,9,16,2,8,56,0.125,Em,TRITON,owner,True,56,160.92799603939056,174.001,True
+unseen,natural,9,16,2,8,56,0.125,N,TRITON,direct,False,64,164.41600024700165,177.434,True
+unseen,natural,9,64,2,8,56,0.125,A,FlashInfer CuTeDSL,FlashInfer CuTeDSL,False,,159.13599729537964,173.144,True
+unseen,natural,9,64,2,8,56,0.125,B,TRITON,direct,True,64,159.90400314331055,173.209,True
+unseen,natural,9,64,2,8,56,0.125,C,TRITON,grouped,True,56,159.58400070667267,173.26,True
+unseen,natural,9,64,2,8,56,0.125,D,TRITON,builder,True,56,156.09599649906158,170.282,True
+unseen,natural,9,64,2,8,56,0.125,E,TRITON,owner,True,56,156.6080003976822,170.252,True
+unseen,natural,9,64,2,8,56,0.125,Bm,TRITON,direct,True,64,164.15999829769135,177.822,True
+unseen,natural,9,64,2,8,56,0.125,Cm,TRITON,grouped,True,56,163.93600404262543,177.425,True
+unseen,natural,9,64,2,8,56,0.125,Dm,TRITON,builder,True,56,160.3199988603592,174.195,True
+unseen,natural,9,64,2,8,56,0.125,Em,TRITON,owner,True,56,161.18399798870087,174.737,True
+unseen,natural,9,64,2,8,56,0.125,N,TRITON,direct,False,64,164.60800170898438,178.743,True
+unseen,natural,9,128,2,8,56,0.125,A,FlashInfer CuTeDSL,FlashInfer CuTeDSL,False,,158.4639996290207,172.366,True
+unseen,natural,9,128,2,8,56,0.125,B,TRITON,direct,True,64,161.1199975013733,174.837,True
+unseen,natural,9,128,2,8,56,0.125,C,TRITON,grouped,True,56,158.65600109100342,172.307,True
+unseen,natural,9,128,2,8,56,0.125,D,TRITON,builder,True,56,156.00000321865082,169.833,True
+unseen,natural,9,128,2,8,56,0.125,E,TRITON,owner,True,56,155.90399503707886,169.552,True
+unseen,natural,9,128,2,8,56,0.125,Bm,TRITON,direct,True,64,163.35999965667725,177.149,True
+unseen,natural,9,128,2,8,56,0.125,Cm,TRITON,grouped,True,56,164.09599781036377,177.247,True
+unseen,natural,9,128,2,8,56,0.125,Dm,TRITON,builder,True,56,160.12799739837646,173.892,True
+unseen,natural,9,128,2,8,56,0.125,Em,TRITON,owner,True,56,160.38399934768677,174.692,True
+unseen,natural,9,128,2,8,56,0.125,N,TRITON,direct,False,64,163.39200735092163,177.3,True
+unseen,natural,9,1,3,8,24,0.625,A,FlashInfer CuTeDSL,FlashInfer CuTeDSL,False,,88.44800293445587,101.573,True
+unseen,natural,9,1,3,8,24,0.625,B,TRITON,direct,True,64,97.98400104045868,111.111,True
+unseen,natural,9,1,3,8,24,0.625,C,TRITON,grouped,True,24,92.06400066614151,105.165,True
+unseen,natural,9,1,3,8,24,0.625,D,TRITON,builder,True,24,89.75999802350998,102.943,True
+unseen,natural,9,1,3,8,24,0.625,E,TRITON,owner,True,24,90.17600119113922,103.229,True
+unseen,natural,9,1,3,8,24,0.625,Bm,TRITON,direct,True,64,115.13599753379822,128.156,True
+unseen,natural,9,1,3,8,24,0.625,Cm,TRITON,grouped,True,24,94.71999853849411,107.811,True
+unseen,natural,9,1,3,8,24,0.625,Dm,TRITON,builder,True,24,90.08000046014786,103.025,True
+unseen,natural,9,1,3,8,24,0.625,Em,TRITON,owner,True,24,93.24800223112106,106.156,True
+unseen,natural,9,1,3,8,24,0.625,N,TRITON,direct,False,64,115.29599875211716,128.394,True
+unseen,natural,9,16,3,8,48,0.25,A,FlashInfer CuTeDSL,FlashInfer CuTeDSL,False,,141.50400459766388,155.193,True
+unseen,natural,9,16,3,8,48,0.25,B,TRITON,direct,True,64,147.39200472831726,161.493,True
+unseen,natural,9,16,3,8,48,0.25,C,TRITON,grouped,True,48,145.1520025730133,158.769,True
+unseen,natural,9,16,3,8,48,0.25,D,TRITON,builder,True,48,141.40799641609192,155.192,True
+unseen,natural,9,16,3,8,48,0.25,E,TRITON,owner,True,48,141.31200313568115,155.403,True
+unseen,natural,9,16,3,8,48,0.25,Bm,TRITON,direct,True,64,154.23999726772308,167.895,True
+unseen,natural,9,16,3,8,48,0.25,Cm,TRITON,grouped,True,48,142.2400027513504,155.783,True
+unseen,natural,9,16,3,8,48,0.25,Dm,TRITON,builder,True,48,139.67999815940857,153.445,True
+unseen,natural,9,16,3,8,48,0.25,Em,TRITON,owner,True,48,140.3840035200119,153.855,True
+unseen,natural,9,16,3,8,48,0.25,N,TRITON,direct,False,64,155.008003115654,169.095,True
+unseen,natural,9,64,3,8,54,0.15625,A,FlashInfer CuTeDSL,FlashInfer CuTeDSL,False,,156.0640037059784,169.767,True
+unseen,natural,9,64,3,8,54,0.15625,B,TRITON,direct,True,64,158.1760048866272,171.746,True
+unseen,natural,9,64,3,8,54,0.15625,C,TRITON,grouped,True,54,154.33600544929504,167.983,True
+unseen,natural,9,64,3,8,54,0.15625,D,TRITON,builder,True,54,151.5520066022873,165.621,True
+unseen,natural,9,64,3,8,54,0.15625,E,TRITON,owner,True,54,151.36000514030457,164.826,True
+unseen,natural,9,64,3,8,54,0.15625,Bm,TRITON,direct,True,64,163.96799683570862,177.483,True
+unseen,natural,9,64,3,8,54,0.15625,Cm,TRITON,grouped,True,54,163.4880006313324,176.912,True
+unseen,natural,9,64,3,8,54,0.15625,Dm,TRITON,builder,True,54,160.3199988603592,174.154,True
+unseen,natural,9,64,3,8,54,0.15625,Em,TRITON,owner,True,54,159.2320054769516,173.087,True
+unseen,natural,9,64,3,8,54,0.15625,N,TRITON,direct,False,64,162.7199947834015,176.66,True
+unseen,natural,9,128,3,8,54,0.15625,A,FlashInfer CuTeDSL,FlashInfer CuTeDSL,False,,154.7199934720993,167.769,True
+unseen,natural,9,128,3,8,54,0.15625,B,TRITON,direct,True,64,158.2079976797104,171.813,True
+unseen,natural,9,128,3,8,54,0.15625,C,TRITON,grouped,True,54,154.27200496196747,167.497,True
+unseen,natural,9,128,3,8,54,0.15625,D,TRITON,builder,True,54,151.8079936504364,164.951,True
+unseen,natural,9,128,3,8,54,0.15625,E,TRITON,owner,True,54,150.56000649929047,163.827,True
+unseen,natural,9,128,3,8,54,0.15625,Bm,TRITON,direct,True,64,160.5760008096695,174.095,True
+unseen,natural,9,128,3,8,54,0.15625,Cm,TRITON,grouped,True,54,162.84799575805664,176.23,True
+unseen,natural,9,128,3,8,54,0.15625,Dm,TRITON,builder,True,54,159.71200168132782,173.007,True
+unseen,natural,9,128,3,8,54,0.15625,Em,TRITON,owner,True,54,159.42400693893433,173.171,True
+unseen,natural,9,128,3,8,54,0.15625,N,TRITON,direct,False,64,161.47199273109436,174.566,True
+unseen,natural,19,1,0,8,32,0.5,A,FlashInfer CuTeDSL,FlashInfer CuTeDSL,False,,105.8880016207695,118.915,True
+unseen,natural,19,1,0,8,32,0.5,B,TRITON,direct,True,64,112.96000331640244,126.37,True
+unseen,natural,19,1,0,8,32,0.5,C,TRITON,grouped,True,32,108.19199681282043,121.573,True
+unseen,natural,19,1,0,8,32,0.5,D,TRITON,builder,True,32,105.47199845314026,118.663,True
+unseen,natural,19,1,0,8,32,0.5,E,TRITON,owner,True,32,104.76800054311752,118.057,True
+unseen,natural,19,1,0,8,32,0.5,Bm,TRITON,direct,True,64,124.15999919176102,138.067,True
+unseen,natural,19,1,0,8,32,0.5,Cm,TRITON,grouped,True,32,110.17599701881409,123.564,True
+unseen,natural,19,1,0,8,32,0.5,Dm,TRITON,builder,True,32,106.9440022110939,120.166,True
+unseen,natural,19,1,0,8,32,0.5,Em,TRITON,owner,True,32,107.96800255775452,121.527,True
+unseen,natural,19,1,0,8,32,0.5,N,TRITON,direct,False,64,124.83199685811996,137.838,True
+unseen,natural,19,16,0,8,61,0.046875,A,FlashInfer CuTeDSL,FlashInfer CuTeDSL,False,,171.9679981470108,185.92,True
+unseen,natural,19,16,0,8,61,0.046875,B,TRITON,direct,True,64,168.70400309562683,182.76,True
+unseen,natural,19,16,0,8,61,0.046875,C,TRITON,grouped,True,61,171.00800573825836,184.66,True
+unseen,natural,19,16,0,8,61,0.046875,D,TRITON,builder,True,61,168.2880073785782,182.176,True
+unseen,natural,19,16,0,8,61,0.046875,E,TRITON,owner,True,61,167.71200299263,180.969,True
+unseen,natural,19,16,0,8,61,0.046875,Bm,TRITON,direct,True,64,170.23999989032745,184.072,True
+unseen,natural,19,16,0,8,61,0.046875,Cm,TRITON,grouped,True,61,169.3439930677414,182.993,True
+unseen,natural,19,16,0,8,61,0.046875,Dm,TRITON,builder,True,61,167.58400201797485,181.602,True
+unseen,natural,19,16,0,8,61,0.046875,Em,TRITON,owner,True,61,166.9439971446991,180.783,True
+unseen,natural,19,16,0,8,61,0.046875,N,TRITON,direct,False,64,170.78399658203125,183.924,True
+unseen,natural,19,64,0,8,51,0.203125,A,FlashInfer CuTeDSL,FlashInfer CuTeDSL,False,,150.91200172901154,164.134,True
+unseen,natural,19,64,0,8,51,0.203125,B,TRITON,direct,True,64,150.62400698661804,164.131,True
+unseen,natural,19,64,0,8,51,0.203125,C,TRITON,grouped,True,51,147.87200093269348,161.124,True
+unseen,natural,19,64,0,8,51,0.203125,D,TRITON,builder,True,51,144.896000623703,158.297,True
+unseen,natural,19,64,0,8,51,0.203125,E,TRITON,owner,True,51,144.54400539398193,157.27,True
+unseen,natural,19,64,0,8,51,0.203125,Bm,TRITON,direct,True,64,155.29599785804749,168.203,True
+unseen,natural,19,64,0,8,51,0.203125,Cm,TRITON,grouped,True,51,152.67199277877808,165.718,True
+unseen,natural,19,64,0,8,51,0.203125,Dm,TRITON,builder,True,51,149.72800016403198,162.626,True
+unseen,natural,19,64,0,8,51,0.203125,Em,TRITON,owner,True,51,151.74399316310883,164.687,True
+unseen,natural,19,64,0,8,51,0.203125,N,TRITON,direct,False,64,154.7520011663437,168.264,True
+unseen,natural,19,128,0,8,52,0.1875,A,FlashInfer CuTeDSL,FlashInfer CuTeDSL,False,,152.92799472808838,166.756,True
+unseen,natural,19,128,0,8,52,0.1875,B,TRITON,direct,True,64,155.58399260044098,169.41,True
+unseen,natural,19,128,0,8,52,0.1875,C,TRITON,grouped,True,52,149.56800639629364,163.25,True
+unseen,natural,19,128,0,8,52,0.1875,D,TRITON,builder,True,52,147.23199605941772,160.703,True
+unseen,natural,19,128,0,8,52,0.1875,E,TRITON,owner,True,52,146.14400267601013,159.654,True
+unseen,natural,19,128,0,8,52,0.1875,Bm,TRITON,direct,True,64,157.6640009880066,171.645,True
+unseen,natural,19,128,0,8,52,0.1875,Cm,TRITON,grouped,True,52,159.19999778270721,173.04,True
+unseen,natural,19,128,0,8,52,0.1875,Dm,TRITON,builder,True,52,154.94400262832642,168.908,True
+unseen,natural,19,128,0,8,52,0.1875,Em,TRITON,owner,True,52,153.43999862670898,167.162,True
+unseen,natural,19,128,0,8,52,0.1875,N,TRITON,direct,False,64,157.47199952602386,171.147,True
+unseen,natural,19,1,1,8,36,0.4375,A,FlashInfer CuTeDSL,FlashInfer CuTeDSL,False,,117.34399944543839,130.539,True
+unseen,natural,19,1,1,8,36,0.4375,B,TRITON,direct,True,64,122.11199849843979,135.463,True
+unseen,natural,19,1,1,8,36,0.4375,C,TRITON,grouped,True,36,117.0559972524643,130.365,True
+unseen,natural,19,1,1,8,36,0.4375,D,TRITON,builder,True,36,114.3999993801117,127.329,True
+unseen,natural,19,1,1,8,36,0.4375,E,TRITON,owner,True,36,113.69600147008896,127.11,True
+unseen,natural,19,1,1,8,36,0.4375,Bm,TRITON,direct,True,64,133.27999413013458,147.511,True
+unseen,natural,19,1,1,8,36,0.4375,Cm,TRITON,grouped,True,36,120.35199999809265,133.607,True
+unseen,natural,19,1,1,8,36,0.4375,Dm,TRITON,builder,True,36,117.66400188207626,130.509,True
+unseen,natural,19,1,1,8,36,0.4375,Em,TRITON,owner,True,36,114.9120032787323,128.229,True
+unseen,natural,19,1,1,8,36,0.4375,N,TRITON,direct,False,64,133.85599851608276,147.308,True
+unseen,natural,19,16,1,8,53,0.171875,A,FlashInfer CuTeDSL,FlashInfer CuTeDSL,False,,155.07200360298157,169.451,True
+unseen,natural,19,16,1,8,53,0.171875,B,TRITON,direct,True,64,154.4959992170334,169.299,True
+unseen,natural,19,16,1,8,53,0.171875,C,TRITON,grouped,True,53,153.21600437164307,167.831,True
+unseen,natural,19,16,1,8,53,0.171875,D,TRITON,builder,True,53,149.6960073709488,163.613,True
+unseen,natural,19,16,1,8,53,0.171875,E,TRITON,owner,True,53,148.41599762439728,162.811,True
+unseen,natural,19,16,1,8,53,0.171875,Bm,TRITON,direct,True,64,165.21599888801575,179.797,True
+unseen,natural,19,16,1,8,53,0.171875,Cm,TRITON,grouped,True,53,161.21600568294525,175.485,True
+unseen,natural,19,16,1,8,53,0.171875,Dm,TRITON,builder,True,53,158.01599621772766,172.441,True
+unseen,natural,19,16,1,8,53,0.171875,Em,TRITON,owner,True,53,156.54399991035461,170.795,True
+unseen,natural,19,16,1,8,53,0.171875,N,TRITON,direct,False,64,164.48000073432922,178.591,True
+unseen,natural,19,64,1,8,56,0.125,A,FlashInfer CuTeDSL,FlashInfer CuTeDSL,False,,158.4639996290207,172.222,True
+unseen,natural,19,64,1,8,56,0.125,B,TRITON,direct,True,64,160.51200032234192,174.272,True
+unseen,natural,19,64,1,8,56,0.125,C,TRITON,grouped,True,56,160.41600704193115,173.316,True
+unseen,natural,19,64,1,8,56,0.125,D,TRITON,builder,True,56,156.44800662994385,170.22,True
+unseen,natural,19,64,1,8,56,0.125,E,TRITON,owner,True,56,155.87200224399567,169.546,True
+unseen,natural,19,64,1,8,56,0.125,Bm,TRITON,direct,True,64,165.8560037612915,179.343,True
+unseen,natural,19,64,1,8,56,0.125,Cm,TRITON,grouped,True,56,163.61600160598755,177.059,True
+unseen,natural,19,64,1,8,56,0.125,Dm,TRITON,builder,True,56,161.1199975013733,174.669,True
+unseen,natural,19,64,1,8,56,0.125,Em,TRITON,owner,True,56,159.743994474411,173.124,True
+unseen,natural,19,64,1,8,56,0.125,N,TRITON,direct,False,64,165.3759926557541,178.738,True
+unseen,natural,19,128,1,8,56,0.125,A,FlashInfer CuTeDSL,FlashInfer CuTeDSL,False,,159.84000265598297,172.794,True
+unseen,natural,19,128,1,8,56,0.125,B,TRITON,direct,True,64,160.35200655460358,173.507,True
+unseen,natural,19,128,1,8,56,0.125,C,TRITON,grouped,True,56,160.35200655460358,173.634,True
+unseen,natural,19,128,1,8,56,0.125,D,TRITON,builder,True,56,157.53600001335144,170.913,True
+unseen,natural,19,128,1,8,56,0.125,E,TRITON,owner,True,56,156.63999319076538,170.427,True
+unseen,natural,19,128,1,8,56,0.125,Bm,TRITON,direct,True,64,162.1440052986145,176.003,True
+unseen,natural,19,128,1,8,56,0.125,Cm,TRITON,grouped,True,56,163.87200355529785,177.339,True
+unseen,natural,19,128,1,8,56,0.125,Dm,TRITON,builder,True,56,161.1199975013733,174.711,True
+unseen,natural,19,128,1,8,56,0.125,Em,TRITON,owner,True,56,159.4880074262619,172.897,True
+unseen,natural,19,128,1,8,56,0.125,N,TRITON,direct,False,64,162.81600296497345,176.713,True
+unseen,natural,19,1,2,8,30,0.53125,A,FlashInfer CuTeDSL,FlashInfer CuTeDSL,False,,101.69599950313568,114.84,True
+unseen,natural,19,1,2,8,30,0.53125,B,TRITON,direct,True,64,110.72000116109848,123.911,True
+unseen,natural,19,1,2,8,30,0.53125,C,TRITON,grouped,True,30,103.74400019645691,117.078,True
+unseen,natural,19,1,2,8,30,0.53125,D,TRITON,builder,True,30,100.80000013113022,113.796,True
+unseen,natural,19,1,2,8,30,0.53125,E,TRITON,owner,True,30,100.5759984254837,113.713,True
+unseen,natural,19,1,2,8,30,0.53125,Bm,TRITON,direct,True,64,128.48000228405,141.38,True
+unseen,natural,19,1,2,8,30,0.53125,Cm,TRITON,grouped,True,30,107.39199817180634,120.605,True
+unseen,natural,19,1,2,8,30,0.53125,Dm,TRITON,builder,True,30,104.54399883747101,117.847,True
+unseen,natural,19,1,2,8,30,0.53125,Em,TRITON,owner,True,30,105.05600273609161,117.837,True
+unseen,natural,19,1,2,8,30,0.53125,N,TRITON,direct,False,64,128.4160017967224,141.577,True
+unseen,natural,19,16,2,8,47,0.265625,A,FlashInfer CuTeDSL,FlashInfer CuTeDSL,False,,139.3599957227707,152.566,True
+unseen,natural,19,16,2,8,47,0.265625,B,TRITON,direct,True,64,144.86399292945862,157.843,True
+unseen,natural,19,16,2,8,47,0.265625,C,TRITON,grouped,True,47,143.16800236701965,156.232,True
+unseen,natural,19,16,2,8,47,0.265625,D,TRITON,builder,True,47,140.1599943637848,153.249,True
+unseen,natural,19,16,2,8,47,0.265625,E,TRITON,owner,True,47,139.64800536632538,152.565,True
+unseen,natural,19,16,2,8,47,0.265625,Bm,TRITON,direct,True,64,155.2319973707199,168.329,True
+unseen,natural,19,16,2,8,47,0.265625,Cm,TRITON,grouped,True,47,138.7840062379837,151.495,True
+unseen,natural,19,16,2,8,47,0.265625,Dm,TRITON,builder,True,47,136.4160031080246,149.793,True
+unseen,natural,19,16,2,8,47,0.265625,Em,TRITON,owner,True,47,137.05599308013916,150.112,True
+unseen,natural,19,16,2,8,47,0.265625,N,TRITON,direct,False,64,155.71199357509613,168.5,True
+unseen,natural,19,64,2,8,52,0.1875,A,FlashInfer CuTeDSL,FlashInfer CuTeDSL,False,,153.18399667739868,166.676,True
+unseen,natural,19,64,2,8,52,0.1875,B,TRITON,direct,True,64,154.59200739860535,167.594,True
+unseen,natural,19,64,2,8,52,0.1875,C,TRITON,grouped,True,52,150.07999539375305,163.364,True
+unseen,natural,19,64,2,8,52,0.1875,D,TRITON,builder,True,52,147.8399932384491,161.146,True
+unseen,natural,19,64,2,8,52,0.1875,E,TRITON,owner,True,52,146.81600034236908,160.573,True
+unseen,natural,19,64,2,8,52,0.1875,Bm,TRITON,direct,True,64,159.10400450229645,172.771,True
+unseen,natural,19,64,2,8,52,0.1875,Cm,TRITON,grouped,True,52,159.36000645160675,172.87,True
+unseen,natural,19,64,2,8,52,0.1875,Dm,TRITON,builder,True,52,156.47999942302704,169.783,True
+unseen,natural,19,64,2,8,52,0.1875,Em,TRITON,owner,True,52,155.5519998073578,169.217,True
+unseen,natural,19,64,2,8,52,0.1875,N,TRITON,direct,False,64,160.5439931154251,173.769,True
+unseen,natural,19,128,2,8,56,0.125,A,FlashInfer CuTeDSL,FlashInfer CuTeDSL,False,,159.42400693893433,173.462,True
+unseen,natural,19,128,2,8,56,0.125,B,TRITON,direct,True,64,159.19999778270721,172.842,True
+unseen,natural,19,128,2,8,56,0.125,C,TRITON,grouped,True,56,160.47999262809753,174.14,True
+unseen,natural,19,128,2,8,56,0.125,D,TRITON,builder,True,56,157.02399611473083,171.004,True
+unseen,natural,19,128,2,8,56,0.125,E,TRITON,owner,True,56,157.31200575828552,171.684,True
+unseen,natural,19,128,2,8,56,0.125,Bm,TRITON,direct,True,64,162.9759967327118,176.981,True
+unseen,natural,19,128,2,8,56,0.125,Cm,TRITON,grouped,True,56,165.27999937534332,178.876,True
+unseen,natural,19,128,2,8,56,0.125,Dm,TRITON,builder,True,56,161.53599321842194,175.523,True
+unseen,natural,19,128,2,8,56,0.125,Em,TRITON,owner,True,56,161.15200519561768,175.036,True
+unseen,natural,19,128,2,8,56,0.125,N,TRITON,direct,False,64,163.5199934244156,177.439,True
+unseen,natural,19,1,3,8,31,0.515625,A,FlashInfer CuTeDSL,FlashInfer CuTeDSL,False,,104.35199737548828,117.283,True
+unseen,natural,19,1,3,8,31,0.515625,B,TRITON,direct,True,64,113.76000195741653,127.043,True
+unseen,natural,19,1,3,8,31,0.515625,C,TRITON,grouped,True,31,106.52799904346466,119.785,True
+unseen,natural,19,1,3,8,31,0.515625,D,TRITON,builder,True,31,103.71199995279312,117.1,True
+unseen,natural,19,1,3,8,31,0.515625,E,TRITON,owner,True,31,103.32799702882767,117.034,True
+unseen,natural,19,1,3,8,31,0.515625,Bm,TRITON,direct,True,64,125.15200674533844,138.215,True
+unseen,natural,19,1,3,8,31,0.515625,Cm,TRITON,grouped,True,31,108.73600095510483,122.403,True
+unseen,natural,19,1,3,8,31,0.515625,Dm,TRITON,builder,True,31,105.8880016207695,119.437,True
+unseen,natural,19,1,3,8,31,0.515625,Em,TRITON,owner,True,31,107.00800269842148,120.623,True
+unseen,natural,19,1,3,8,31,0.515625,N,TRITON,direct,False,64,125.08800625801086,138.239,True
+unseen,natural,19,16,3,8,48,0.25,A,FlashInfer CuTeDSL,FlashInfer CuTeDSL,False,,142.14399456977844,156.878,True
+unseen,natural,19,16,3,8,48,0.25,B,TRITON,direct,True,64,148.80000054836273,162.989,True
+unseen,natural,19,16,3,8,48,0.25,C,TRITON,grouped,True,48,144.96000111103058,159.392,True
+unseen,natural,19,16,3,8,48,0.25,D,TRITON,builder,True,48,141.79199934005737,155.674,True
+unseen,natural,19,16,3,8,48,0.25,E,TRITON,owner,True,48,141.50400459766388,155.568,True
+unseen,natural,19,16,3,8,48,0.25,Bm,TRITON,direct,True,64,152.41600573062897,166.606,True
+unseen,natural,19,16,3,8,48,0.25,Cm,TRITON,grouped,True,48,142.0159935951233,156.133,True
+unseen,natural,19,16,3,8,48,0.25,Dm,TRITON,builder,True,48,139.26400244235992,153.257,True
+unseen,natural,19,16,3,8,48,0.25,Em,TRITON,owner,True,48,139.42399621009827,153.504,True
+unseen,natural,19,16,3,8,48,0.25,N,TRITON,direct,False,64,153.1520038843155,167.312,True
+unseen,natural,19,64,3,8,52,0.1875,A,FlashInfer CuTeDSL,FlashInfer CuTeDSL,False,,152.67199277877808,166.446,True
+unseen,natural,19,64,3,8,52,0.1875,B,TRITON,direct,True,64,155.008003115654,168.263,True
+unseen,natural,19,64,3,8,52,0.1875,C,TRITON,grouped,True,52,149.85600113868713,163.087,True
+unseen,natural,19,64,3,8,52,0.1875,D,TRITON,builder,True,52,146.65600657463074,160.091,True
+unseen,natural,19,64,3,8,52,0.1875,E,TRITON,owner,True,52,146.7519998550415,160.402,True
+unseen,natural,19,64,3,8,52,0.1875,Bm,TRITON,direct,True,64,155.42399883270264,169.397,True
+unseen,natural,19,64,3,8,52,0.1875,Cm,TRITON,grouped,True,52,157.69599378108978,171.469,True
+unseen,natural,19,64,3,8,52,0.1875,Dm,TRITON,builder,True,52,155.5519998073578,168.528,True
+unseen,natural,19,64,3,8,52,0.1875,Em,TRITON,owner,True,52,154.08000349998474,167.523,True
+unseen,natural,19,64,3,8,52,0.1875,N,TRITON,direct,False,64,156.8319946527481,169.998,True
+unseen,natural,19,128,3,8,53,0.171875,A,FlashInfer CuTeDSL,FlashInfer CuTeDSL,False,,154.59200739860535,168.432,True
+unseen,natural,19,128,3,8,53,0.171875,B,TRITON,direct,True,64,157.4079990386963,171.013,True
+unseen,natural,19,128,3,8,53,0.171875,C,TRITON,grouped,True,53,152.0639955997467,165.486,True
+unseen,natural,19,128,3,8,53,0.171875,D,TRITON,builder,True,53,149.47199821472168,163.033,True
+unseen,natural,19,128,3,8,53,0.171875,E,TRITON,owner,True,53,148.67199957370758,161.761,True
+unseen,natural,19,128,3,8,53,0.171875,Bm,TRITON,direct,True,64,162.52799332141876,175.817,True
+unseen,natural,19,128,3,8,53,0.171875,Cm,TRITON,grouped,True,53,159.61599349975586,173.269,True
+unseen,natural,19,128,3,8,53,0.171875,Dm,TRITON,builder,True,53,157.02399611473083,169.871,True
+unseen,natural,19,128,3,8,53,0.171875,Em,TRITON,owner,True,53,157.60000050067902,170.645,True
+unseen,natural,19,128,3,8,53,0.171875,N,TRITON,direct,False,64,161.5999937057495,175.963,True
+unseen,natural,29,1,0,8,35,0.453125,A,FlashInfer CuTeDSL,FlashInfer CuTeDSL,False,,115.87200313806534,129.559,True
+unseen,natural,29,1,0,8,35,0.453125,B,TRITON,direct,True,64,119.00799721479416,132.975,True
+unseen,natural,29,1,0,8,35,0.453125,C,TRITON,grouped,True,35,115.87200313806534,129.589,True
+unseen,natural,29,1,0,8,35,0.453125,D,TRITON,builder,True,35,113.34399878978729,127.043,True
+unseen,natural,29,1,0,8,35,0.453125,E,TRITON,owner,True,35,111.35999858379364,125.135,True
+unseen,natural,29,1,0,8,35,0.453125,Bm,TRITON,direct,True,64,134.97599959373474,149.094,True
+unseen,natural,29,1,0,8,35,0.453125,Cm,TRITON,grouped,True,35,117.11999773979187,130.947,True
+unseen,natural,29,1,0,8,35,0.453125,Dm,TRITON,builder,True,35,114.43199962377548,128.521,True
+unseen,natural,29,1,0,8,35,0.453125,Em,TRITON,owner,True,35,112.44799941778183,126.108,True
+unseen,natural,29,1,0,8,35,0.453125,N,TRITON,direct,False,64,134.5279961824417,148.51,True
+unseen,natural,29,16,0,8,55,0.140625,A,FlashInfer CuTeDSL,FlashInfer CuTeDSL,False,,157.151997089386,171.381,True
+unseen,natural,29,16,0,8,55,0.140625,B,TRITON,direct,True,64,160.38399934768677,174.084,True
+unseen,natural,29,16,0,8,55,0.140625,C,TRITON,grouped,True,55,158.24000537395477,171.883,True
+unseen,natural,29,16,0,8,55,0.140625,D,TRITON,builder,True,55,155.03999590873718,168.8,True
+unseen,natural,29,16,0,8,55,0.140625,E,TRITON,owner,True,55,153.6639928817749,167.419,True
+unseen,natural,29,16,0,8,55,0.140625,Bm,TRITON,direct,True,64,161.82400286197662,175.679,True
+unseen,natural,29,16,0,8,55,0.140625,Cm,TRITON,grouped,True,55,164.0319973230362,178.106,True
+unseen,natural,29,16,0,8,55,0.140625,Dm,TRITON,builder,True,55,161.05599701404572,175.153,True
+unseen,natural,29,16,0,8,55,0.140625,Em,TRITON,owner,True,55,160.70400178432465,174.182,True
+unseen,natural,29,16,0,8,55,0.140625,N,TRITON,direct,False,64,162.1759980916977,176.574,True
+unseen,natural,29,64,0,8,55,0.140625,A,FlashInfer CuTeDSL,FlashInfer CuTeDSL,False,,156.8319946527481,170.614,True
+unseen,natural,29,64,0,8,55,0.140625,B,TRITON,direct,True,64,158.65600109100342,172.954,True
+unseen,natural,29,64,0,8,55,0.140625,C,TRITON,grouped,True,55,157.02399611473083,170.808,True
+unseen,natural,29,64,0,8,55,0.140625,D,TRITON,builder,True,55,154.27200496196747,167.829,True
+unseen,natural,29,64,0,8,55,0.140625,E,TRITON,owner,True,55,153.76000106334686,167.874,True
+unseen,natural,29,64,0,8,55,0.140625,Bm,TRITON,direct,True,64,160.92799603939056,174.993,True
+unseen,natural,29,64,0,8,55,0.140625,Cm,TRITON,grouped,True,55,162.7199947834015,176.568,True
+unseen,natural,29,64,0,8,55,0.140625,Dm,TRITON,builder,True,55,160.12799739837646,173.103,True
+unseen,natural,29,64,0,8,55,0.140625,Em,TRITON,owner,True,55,159.90400314331055,174.034,True
+unseen,natural,29,64,0,8,55,0.140625,N,TRITON,direct,False,64,161.72799468040466,175.121,True
+unseen,natural,29,128,0,8,55,0.140625,A,FlashInfer CuTeDSL,FlashInfer CuTeDSL,False,,157.4079990386963,172.252,True
+unseen,natural,29,128,0,8,55,0.140625,B,TRITON,direct,True,64,159.7760021686554,174.31,True
+unseen,natural,29,128,0,8,55,0.140625,C,TRITON,grouped,True,55,158.75199437141418,172.995,True
+unseen,natural,29,128,0,8,55,0.140625,D,TRITON,builder,True,55,155.45600652694702,169.883,True
+unseen,natural,29,128,0,8,55,0.140625,E,TRITON,owner,True,55,154.4640064239502,169.585,True
+unseen,natural,29,128,0,8,55,0.140625,Bm,TRITON,direct,True,64,162.59199380874634,177.244,True
+unseen,natural,29,128,0,8,55,0.140625,Cm,TRITON,grouped,True,55,164.95999693870544,179.268,True
+unseen,natural,29,128,0,8,55,0.140625,Dm,TRITON,builder,True,55,162.33600676059723,176.398,True
+unseen,natural,29,128,0,8,55,0.140625,Em,TRITON,owner,True,55,160.47999262809753,174.609,True
+unseen,natural,29,128,0,8,55,0.140625,N,TRITON,direct,False,64,163.93600404262543,178.026,True
+unseen,natural,29,1,1,8,45,0.296875,A,FlashInfer CuTeDSL,FlashInfer CuTeDSL,False,,137.02400028705597,150.365,True
+unseen,natural,29,1,1,8,45,0.296875,B,TRITON,direct,True,64,138.14400136470795,151.434,True
+unseen,natural,29,1,1,8,45,0.296875,C,TRITON,grouped,True,45,142.0159935951233,155.222,True
+unseen,natural,29,1,1,8,45,0.296875,D,TRITON,builder,True,45,139.64800536632538,153.146,True
+unseen,natural,29,1,1,8,45,0.296875,E,TRITON,owner,True,45,139.23199474811554,152.865,True
+unseen,natural,29,1,1,8,45,0.296875,Bm,TRITON,direct,True,64,150.68799257278442,164.037,True
+unseen,natural,29,1,1,8,45,0.296875,Cm,TRITON,grouped,True,45,135.42400300502777,148.805,True
+unseen,natural,29,1,1,8,45,0.296875,Dm,TRITON,builder,True,45,132.7359974384308,146.458,True
+unseen,natural,29,1,1,8,45,0.296875,Em,TRITON,owner,True,45,132.60799646377563,145.916,True
+unseen,natural,29,1,1,8,45,0.296875,N,TRITON,direct,False,64,152.5759994983673,166.012,True
+unseen,natural,29,16,1,8,52,0.1875,A,FlashInfer CuTeDSL,FlashInfer CuTeDSL,False,,154.55999970436096,168.482,True
+unseen,natural,29,16,1,8,52,0.1875,B,TRITON,direct,True,64,152.70400047302246,166.278,True
+unseen,natural,29,16,1,8,52,0.1875,C,TRITON,grouped,True,52,149.79200065135956,163.697,True
+unseen,natural,29,16,1,8,52,0.1875,D,TRITON,builder,True,52,147.45600521564484,161.584,True
+unseen,natural,29,16,1,8,52,0.1875,E,TRITON,owner,True,52,146.7200070619583,160.815,True
+unseen,natural,29,16,1,8,52,0.1875,Bm,TRITON,direct,True,64,157.47199952602386,171.63,True
+unseen,natural,29,16,1,8,52,0.1875,Cm,TRITON,grouped,True,52,158.39999914169312,172.468,True
+unseen,natural,29,16,1,8,52,0.1875,Dm,TRITON,builder,True,52,155.39200603961945,169.229,True
+unseen,natural,29,16,1,8,52,0.1875,Em,TRITON,owner,True,52,154.01600301265717,167.869,True
+unseen,natural,29,16,1,8,52,0.1875,N,TRITON,direct,False,64,157.6319932937622,171.445,True
+unseen,natural,29,64,1,8,54,0.15625,A,FlashInfer CuTeDSL,FlashInfer CuTeDSL,False,,155.5519998073578,169.607,True
+unseen,natural,29,64,1,8,54,0.15625,B,TRITON,direct,True,64,157.02399611473083,170.771,True
+unseen,natural,29,64,1,8,54,0.15625,C,TRITON,grouped,True,54,155.87200224399567,169.513,True
+unseen,natural,29,64,1,8,54,0.15625,D,TRITON,builder,True,54,153.21600437164307,166.571,True
+unseen,natural,29,64,1,8,54,0.15625,E,TRITON,owner,True,54,151.67999267578125,165.565,True
+unseen,natural,29,64,1,8,54,0.15625,Bm,TRITON,direct,True,64,163.39200735092163,177.248,True
+unseen,natural,29,64,1,8,54,0.15625,Cm,TRITON,grouped,True,54,164.44799304008484,177.964,True
+unseen,natural,29,64,1,8,54,0.15625,Dm,TRITON,builder,True,54,160.99199652671814,174.919,True
+unseen,natural,29,64,1,8,54,0.15625,Em,TRITON,owner,True,54,159.93599593639374,173.539,True
+unseen,natural,29,64,1,8,54,0.15625,N,TRITON,direct,False,64,164.41600024700165,178.513,True
+unseen,natural,29,128,1,8,61,0.046875,A,FlashInfer CuTeDSL,FlashInfer CuTeDSL,False,,172.95999825000763,186.741,True
+unseen,natural,29,128,1,8,61,0.046875,B,TRITON,direct,True,64,169.91999745368958,183.002,True
+unseen,natural,29,128,1,8,61,0.046875,C,TRITON,grouped,True,61,170.3680008649826,183.794,True
+unseen,natural,29,128,1,8,61,0.046875,D,TRITON,builder,True,61,168.09600591659546,181.235,True
+unseen,natural,29,128,1,8,61,0.046875,E,TRITON,owner,True,61,167.7439957857132,180.632,True
+unseen,natural,29,128,1,8,61,0.046875,Bm,TRITON,direct,True,64,169.0240055322647,183.087,True
+unseen,natural,29,128,1,8,61,0.046875,Cm,TRITON,grouped,True,61,168.86399686336517,182.408,True
+unseen,natural,29,128,1,8,61,0.046875,Dm,TRITON,builder,True,61,165.79200327396393,179.062,True
+unseen,natural,29,128,1,8,61,0.046875,Em,TRITON,owner,True,61,166.36799275875092,179.863,True
+unseen,natural,29,128,1,8,61,0.046875,N,TRITON,direct,False,64,169.50400173664093,183.194,True
+unseen,natural,29,1,2,8,37,0.421875,A,FlashInfer CuTeDSL,FlashInfer CuTeDSL,False,,118.49600076675415,131.443,True
+unseen,natural,29,1,2,8,37,0.421875,B,TRITON,direct,True,64,125.11999905109406,138.925,True
+unseen,natural,29,1,2,8,37,0.421875,C,TRITON,grouped,True,37,118.27199906110764,131.68,True
+unseen,natural,29,1,2,8,37,0.421875,D,TRITON,builder,True,37,115.84000289440155,129.375,True
+unseen,natural,29,1,2,8,37,0.421875,E,TRITON,owner,True,37,114.97599631547928,128.437,True
+unseen,natural,29,1,2,8,37,0.421875,Bm,TRITON,direct,True,64,137.472003698349,151.254,True
+unseen,natural,29,1,2,8,37,0.421875,Cm,TRITON,grouped,True,37,121.47200107574463,134.787,True
+unseen,natural,29,1,2,8,37,0.421875,Dm,TRITON,builder,True,37,118.367999792099,131.479,True
+unseen,natural,29,1,2,8,37,0.421875,Em,TRITON,owner,True,37,117.5680011510849,131.122,True
+unseen,natural,29,1,2,8,37,0.421875,N,TRITON,direct,False,64,137.56799697875977,150.497,True
+unseen,natural,29,16,2,8,52,0.1875,A,FlashInfer CuTeDSL,FlashInfer CuTeDSL,False,,153.1199961900711,166.869,True
+unseen,natural,29,16,2,8,52,0.1875,B,TRITON,direct,True,64,154.78399395942688,168.367,True
+unseen,natural,29,16,2,8,52,0.1875,C,TRITON,grouped,True,52,149.4079977273941,163.327,True
+unseen,natural,29,16,2,8,52,0.1875,D,TRITON,builder,True,52,146.88000082969666,160.586,True
+unseen,natural,29,16,2,8,52,0.1875,E,TRITON,owner,True,52,147.16799557209015,160.968,True
+unseen,natural,29,16,2,8,52,0.1875,Bm,TRITON,direct,True,64,162.30399906635284,175.636,True
+unseen,natural,29,16,2,8,52,0.1875,Cm,TRITON,grouped,True,52,158.91200304031372,172.396,True
+unseen,natural,29,16,2,8,52,0.1875,Dm,TRITON,builder,True,52,156.00000321865082,169.595,True
+unseen,natural,29,16,2,8,52,0.1875,Em,TRITON,owner,True,52,154.4959992170334,168.042,True
+unseen,natural,29,16,2,8,52,0.1875,N,TRITON,direct,False,64,162.91199624538422,175.769,True
+unseen,natural,29,64,2,8,53,0.171875,A,FlashInfer CuTeDSL,FlashInfer CuTeDSL,False,,154.59200739860535,168.204,True
+unseen,natural,29,64,2,8,53,0.171875,B,TRITON,direct,True,64,155.07200360298157,168.869,True
+unseen,natural,29,64,2,8,53,0.171875,C,TRITON,grouped,True,53,151.5520066022873,164.983,True
+unseen,natural,29,64,2,8,53,0.171875,D,TRITON,builder,True,53,148.92800152301788,162.442,True
+unseen,natural,29,64,2,8,53,0.171875,E,TRITON,owner,True,53,148.47999811172485,161.78,True
+unseen,natural,29,64,2,8,53,0.171875,Bm,TRITON,direct,True,64,163.7759953737259,177.337,True
+unseen,natural,29,64,2,8,53,0.171875,Cm,TRITON,grouped,True,53,160.5760008096695,174.569,True
+unseen,natural,29,64,2,8,53,0.171875,Dm,TRITON,builder,True,53,157.3760062456131,171.2,True
+unseen,natural,29,64,2,8,53,0.171875,Em,TRITON,owner,True,53,155.90399503707886,169.582,True
+unseen,natural,29,64,2,8,53,0.171875,N,TRITON,direct,False,64,163.455992937088,177.061,True
+unseen,natural,29,128,2,8,54,0.15625,A,FlashInfer CuTeDSL,FlashInfer CuTeDSL,False,,156.00000321865082,169.599,True
+unseen,natural,29,128,2,8,54,0.15625,B,TRITON,direct,True,64,155.64799308776855,169.395,True
+unseen,natural,29,128,2,8,54,0.15625,C,TRITON,grouped,True,54,154.4319987297058,168.283,True
+unseen,natural,29,128,2,8,54,0.15625,D,TRITON,builder,True,54,151.90400183200836,165.437,True
+unseen,natural,29,128,2,8,54,0.15625,E,TRITON,owner,True,54,150.27199685573578,163.738,True
+unseen,natural,29,128,2,8,54,0.15625,Bm,TRITON,direct,True,64,161.18399798870087,174.54,True
+unseen,natural,29,128,2,8,54,0.15625,Cm,TRITON,grouped,True,54,162.7199947834015,176.217,True
+unseen,natural,29,128,2,8,54,0.15625,Dm,TRITON,builder,True,54,159.67999398708344,172.894,True
+unseen,natural,29,128,2,8,54,0.15625,Em,TRITON,owner,True,54,159.16800498962402,172.472,True
+unseen,natural,29,128,2,8,54,0.15625,N,TRITON,direct,False,64,160.67199409008026,174.321,True
+unseen,natural,29,1,3,8,36,0.4375,A,FlashInfer CuTeDSL,FlashInfer CuTeDSL,False,,116.92799627780914,130.483,True
+unseen,natural,29,1,3,8,36,0.4375,B,TRITON,direct,True,64,121.56800180673599,134.951,True
+unseen,natural,29,1,3,8,36,0.4375,C,TRITON,grouped,True,36,117.18399822711945,130.415,True
+unseen,natural,29,1,3,8,36,0.4375,D,TRITON,builder,True,36,114.49600011110306,128.134,True
+unseen,natural,29,1,3,8,36,0.4375,E,TRITON,owner,True,36,113.0559965968132,126.333,True
+unseen,natural,29,1,3,8,36,0.4375,Bm,TRITON,direct,True,64,135.45599579811096,149.843,True
+unseen,natural,29,1,3,8,36,0.4375,Cm,TRITON,grouped,True,36,120.7680031657219,134.276,True
+unseen,natural,29,1,3,8,36,0.4375,Dm,TRITON,builder,True,36,117.8240031003952,131.685,True
+unseen,natural,29,1,3,8,36,0.4375,Em,TRITON,owner,True,36,115.32799899578094,129.004,True
+unseen,natural,29,1,3,8,36,0.4375,N,TRITON,direct,False,64,137.08800077438354,150.87,True
+unseen,natural,29,16,3,8,44,0.3125,A,FlashInfer CuTeDSL,FlashInfer CuTeDSL,False,,134.20799374580383,147.989,True
+unseen,natural,29,16,3,8,44,0.3125,B,TRITON,direct,True,64,137.7280056476593,151.481,True
+unseen,natural,29,16,3,8,44,0.3125,C,TRITON,grouped,True,44,139.39200341701508,153.155,True
+unseen,natural,29,16,3,8,44,0.3125,D,TRITON,builder,True,44,137.56799697875977,151.651,True
+unseen,natural,29,16,3,8,44,0.3125,E,TRITON,owner,True,44,134.5279961824417,148.14,True
+unseen,natural,29,16,3,8,44,0.3125,Bm,TRITON,direct,True,64,148.41599762439728,162.455,True
+unseen,natural,29,16,3,8,44,0.3125,Cm,TRITON,grouped,True,44,133.760005235672,147.209,True
+unseen,natural,29,16,3,8,44,0.3125,Dm,TRITON,builder,True,44,130.2720010280609,143.875,True
+unseen,natural,29,16,3,8,44,0.3125,Em,TRITON,owner,True,44,131.16799294948578,144.705,True
+unseen,natural,29,16,3,8,44,0.3125,N,TRITON,direct,False,64,148.0959951877594,162.178,True
+unseen,natural,29,64,3,8,56,0.125,A,FlashInfer CuTeDSL,FlashInfer CuTeDSL,False,,158.11200439929962,171.764,True
+unseen,natural,29,64,3,8,56,0.125,B,TRITON,direct,True,64,162.1759980916977,175.578,True
+unseen,natural,29,64,3,8,56,0.125,C,TRITON,grouped,True,56,159.45599973201752,172.834,True
+unseen,natural,29,64,3,8,56,0.125,D,TRITON,builder,True,56,157.56799280643463,170.997,True
+unseen,natural,29,64,3,8,56,0.125,E,TRITON,owner,True,56,155.83999454975128,169.369,True
+unseen,natural,29,64,3,8,56,0.125,Bm,TRITON,direct,True,64,164.8319959640503,178.471,True
+unseen,natural,29,64,3,8,56,0.125,Cm,TRITON,grouped,True,56,164.51199352741241,177.977,True
+unseen,natural,29,64,3,8,56,0.125,Dm,TRITON,builder,True,56,161.47199273109436,175.268,True
+unseen,natural,29,64,3,8,56,0.125,Em,TRITON,owner,True,56,161.02400422096252,175.032,True
+unseen,natural,29,64,3,8,56,0.125,N,TRITON,direct,False,64,164.22399878501892,177.761,True
+unseen,natural,29,128,3,8,51,0.203125,A,FlashInfer CuTeDSL,FlashInfer CuTeDSL,False,,151.36000514030457,164.558,True
+unseen,natural,29,128,3,8,51,0.203125,B,TRITON,direct,True,64,153.50399911403656,167.084,True
+unseen,natural,29,128,3,8,51,0.203125,C,TRITON,grouped,True,51,149.72800016403198,163.237,True
+unseen,natural,29,128,3,8,51,0.203125,D,TRITON,builder,True,51,146.7200070619583,160.241,True
+unseen,natural,29,128,3,8,51,0.203125,E,TRITON,owner,True,51,145.1839953660965,158.623,True
+unseen,natural,29,128,3,8,51,0.203125,Bm,TRITON,direct,True,64,158.81599485874176,172.775,True
+unseen,natural,29,128,3,8,51,0.203125,Cm,TRITON,grouped,True,51,153.9520025253296,167.847,True
+unseen,natural,29,128,3,8,51,0.203125,Dm,TRITON,builder,True,51,148.8640010356903,162.38,True
+unseen,natural,29,128,3,8,51,0.203125,Em,TRITON,owner,True,51,152.67199277877808,165.968,True
+unseen,natural,29,128,3,8,51,0.203125,N,TRITON,direct,False,64,158.9439958333969,172.343,True
+unseen,natural,39,1,0,8,39,0.390625,A,FlashInfer CuTeDSL,FlashInfer CuTeDSL,False,,121.40800058841705,134.619,True
+unseen,natural,39,1,0,8,39,0.390625,B,TRITON,direct,True,64,127.36000120639801,140.723,True
+unseen,natural,39,1,0,8,39,0.390625,C,TRITON,grouped,True,39,122.079998254776,135.551,True
+unseen,natural,39,1,0,8,39,0.390625,D,TRITON,builder,True,39,119.77600306272507,132.597,True
+unseen,natural,39,1,0,8,39,0.390625,E,TRITON,owner,True,39,119.32799965143204,132.677,True
+unseen,natural,39,1,0,8,39,0.390625,Bm,TRITON,direct,True,64,136.9599997997284,149.943,True
+unseen,natural,39,1,0,8,39,0.390625,Cm,TRITON,grouped,True,39,124.22399967908859,137.939,True
+unseen,natural,39,1,0,8,39,0.390625,Dm,TRITON,builder,True,39,121.05599790811539,134.092,True
+unseen,natural,39,1,0,8,39,0.390625,Em,TRITON,owner,True,39,120.12799829244614,133.291,True
+unseen,natural,39,1,0,8,39,0.390625,N,TRITON,direct,False,64,136.99199259281158,149.811,True
+unseen,natural,39,16,0,8,57,0.109375,A,FlashInfer CuTeDSL,FlashInfer CuTeDSL,False,,160.0639969110489,173.617,True
+unseen,natural,39,16,0,8,57,0.109375,B,TRITON,direct,True,64,162.62400150299072,175.58,True
+unseen,natural,39,16,0,8,57,0.109375,C,TRITON,grouped,True,57,161.9199961423874,175.583,True
+unseen,natural,39,16,0,8,57,0.109375,D,TRITON,builder,True,57,160.288006067276,173.779,True
+unseen,natural,39,16,0,8,57,0.109375,E,TRITON,owner,True,57,158.75199437141418,172.314,True
+unseen,natural,39,16,0,8,57,0.109375,Bm,TRITON,direct,True,64,163.10399770736694,176.791,True
+unseen,natural,39,16,0,8,57,0.109375,Cm,TRITON,grouped,True,57,164.73600268363953,178.142,True
+unseen,natural,39,16,0,8,57,0.109375,Dm,TRITON,builder,True,57,162.1759980916977,175.426,True
+unseen,natural,39,16,0,8,57,0.109375,Em,TRITON,owner,True,57,161.6639941930771,175.423,True
+unseen,natural,39,16,0,8,57,0.109375,N,TRITON,direct,False,64,162.78399527072906,176.401,True
+unseen,natural,39,64,0,8,50,0.21875,A,FlashInfer CuTeDSL,FlashInfer CuTeDSL,False,,149.72800016403198,163.4,True
+unseen,natural,39,64,0,8,50,0.21875,B,TRITON,direct,True,64,148.3519971370697,161.703,True
+unseen,natural,39,64,0,8,50,0.21875,C,TRITON,grouped,True,50,145.9520012140274,159.618,True
+unseen,natural,39,64,0,8,50,0.21875,D,TRITON,builder,True,50,142.94399321079254,155.967,True
+unseen,natural,39,64,0,8,50,0.21875,E,TRITON,owner,True,50,142.2400027513504,155.859,True
+unseen,natural,39,64,0,8,50,0.21875,Bm,TRITON,direct,True,64,157.82399475574493,171.248,True
+unseen,natural,39,64,0,8,50,0.21875,Cm,TRITON,grouped,True,50,146.91199362277985,160.39,True
+unseen,natural,39,64,0,8,50,0.21875,Dm,TRITON,builder,True,50,144.80000734329224,158.661,True
+unseen,natural,39,64,0,8,50,0.21875,Em,TRITON,owner,True,50,143.99999380111694,157.808,True
+unseen,natural,39,64,0,8,50,0.21875,N,TRITON,direct,False,64,157.50400722026825,170.814,True
+unseen,natural,39,128,0,8,54,0.15625,A,FlashInfer CuTeDSL,FlashInfer CuTeDSL,False,,155.13600409030914,168.124,True
+unseen,natural,39,128,0,8,54,0.15625,B,TRITON,direct,True,64,159.07199680805206,172.224,True
+unseen,natural,39,128,0,8,54,0.15625,C,TRITON,grouped,True,54,154.30399775505066,167.498,True
+unseen,natural,39,128,0,8,54,0.15625,D,TRITON,builder,True,54,151.0079950094223,163.957,True
+unseen,natural,39,128,0,8,54,0.15625,E,TRITON,owner,True,54,150.91200172901154,163.84,True
+unseen,natural,39,128,0,8,54,0.15625,Bm,TRITON,direct,True,64,164.06400501728058,177.909,True
+unseen,natural,39,128,0,8,54,0.15625,Cm,TRITON,grouped,True,54,162.6880019903183,175.679,True
+unseen,natural,39,128,0,8,54,0.15625,Dm,TRITON,builder,True,54,159.64800119400024,173.131,True
+unseen,natural,39,128,0,8,54,0.15625,Em,TRITON,owner,True,54,158.36800634860992,171.718,True
+unseen,natural,39,128,0,8,54,0.15625,N,TRITON,direct,False,64,164.70399498939514,177.573,True
+unseen,natural,39,1,1,8,47,0.265625,A,FlashInfer CuTeDSL,FlashInfer CuTeDSL,False,,139.8400068283081,153.094,True
+unseen,natural,39,1,1,8,47,0.265625,B,TRITON,direct,True,64,147.2959965467453,160.664,True
+unseen,natural,39,1,1,8,47,0.265625,C,TRITON,grouped,True,47,144.1279947757721,157.689,True
+unseen,natural,39,1,1,8,47,0.265625,D,TRITON,builder,True,47,140.44800400733948,154.313,True
+unseen,natural,39,1,1,8,47,0.265625,E,TRITON,owner,True,47,140.28799533843994,154.134,True
+unseen,natural,39,1,1,8,47,0.265625,Bm,TRITON,direct,True,64,162.4639928340912,176.528,True
+unseen,natural,39,1,1,8,47,0.265625,Cm,TRITON,grouped,True,47,139.3280029296875,152.795,True
+unseen,natural,39,1,1,8,47,0.265625,Dm,TRITON,builder,True,47,136.73600554466248,150.663,True
+unseen,natural,39,1,1,8,47,0.265625,Em,TRITON,owner,True,47,136.76799833774567,150.466,True
+unseen,natural,39,1,1,8,47,0.265625,N,TRITON,direct,False,64,161.69600188732147,175.255,True
+unseen,natural,39,16,1,8,43,0.328125,A,FlashInfer CuTeDSL,FlashInfer CuTeDSL,False,,133.2480013370514,146.708,True
+unseen,natural,39,16,1,8,43,0.328125,B,TRITON,direct,True,64,137.472003698349,150.866,True
+unseen,natural,39,16,1,8,43,0.328125,C,TRITON,grouped,True,43,137.5039964914322,150.732,True
+unseen,natural,39,16,1,8,43,0.328125,D,TRITON,builder,True,43,134.5600038766861,148.011,True
+unseen,natural,39,16,1,8,43,0.328125,E,TRITON,owner,True,43,132.79999792575836,146.156,True
+unseen,natural,39,16,1,8,43,0.328125,Bm,TRITON,direct,True,64,150.04800260066986,163.322,True
+unseen,natural,39,16,1,8,43,0.328125,Cm,TRITON,grouped,True,43,131.9040060043335,145.243,True
+unseen,natural,39,16,1,8,43,0.328125,Dm,TRITON,builder,True,43,128.7360042333603,142.667,True
+unseen,natural,39,16,1,8,43,0.328125,Em,TRITON,owner,True,43,129.82399761676788,143.149,True
+unseen,natural,39,16,1,8,43,0.328125,N,TRITON,direct,False,64,150.52799880504608,164.15,True
+unseen,natural,39,64,1,8,53,0.171875,A,FlashInfer CuTeDSL,FlashInfer CuTeDSL,False,,154.30399775505066,167.731,True
+unseen,natural,39,64,1,8,53,0.171875,B,TRITON,direct,True,64,156.38400614261627,169.693,True
+unseen,natural,39,64,1,8,53,0.171875,C,TRITON,grouped,True,53,152.44799852371216,166.267,True
+unseen,natural,39,64,1,8,53,0.171875,D,TRITON,builder,True,53,149.82399344444275,163.216,True
+unseen,natural,39,64,1,8,53,0.171875,E,TRITON,owner,True,53,149.34399724006653,163.216,True
+unseen,natural,39,64,1,8,53,0.171875,Bm,TRITON,direct,True,64,163.42400014400482,177.126,True
+unseen,natural,39,64,1,8,53,0.171875,Cm,TRITON,grouped,True,53,160.70400178432465,174.81,True
+unseen,natural,39,64,1,8,53,0.171875,Dm,TRITON,builder,True,53,157.8879952430725,171.776,True
+unseen,natural,39,64,1,8,53,0.171875,Em,TRITON,owner,True,53,156.8640023469925,170.387,True
+unseen,natural,39,64,1,8,53,0.171875,N,TRITON,direct,False,64,164.15999829769135,177.484,True
+unseen,natural,39,128,1,8,53,0.171875,A,FlashInfer CuTeDSL,FlashInfer CuTeDSL,False,,154.2080044746399,167.753,True
+unseen,natural,39,128,1,8,53,0.171875,B,TRITON,direct,True,64,156.73600137233734,170.56,True
+unseen,natural,39,128,1,8,53,0.171875,C,TRITON,grouped,True,53,151.93599462509155,165.232,True
+unseen,natural,39,128,1,8,53,0.171875,D,TRITON,builder,True,53,150.04800260066986,163.352,True
+unseen,natural,39,128,1,8,53,0.171875,E,TRITON,owner,True,53,148.67199957370758,161.759,True
+unseen,natural,39,128,1,8,53,0.171875,Bm,TRITON,direct,True,64,165.79200327396393,179.388,True
+unseen,natural,39,128,1,8,53,0.171875,Cm,TRITON,grouped,True,53,160.47999262809753,174.082,True
+unseen,natural,39,128,1,8,53,0.171875,Dm,TRITON,builder,True,53,157.24800527095795,171.052,True
+unseen,natural,39,128,1,8,53,0.171875,Em,TRITON,owner,True,53,156.38400614261627,169.774,True
+unseen,natural,39,128,1,8,53,0.171875,N,TRITON,direct,False,64,166.07999801635742,179.799,True
+unseen,natural,39,1,2,8,39,0.390625,A,FlashInfer CuTeDSL,FlashInfer CuTeDSL,False,,121.85599654912949,135.139,True
+unseen,natural,39,1,2,8,39,0.390625,B,TRITON,direct,True,64,130.36799430847168,144.076,True
+unseen,natural,39,1,2,8,39,0.390625,C,TRITON,grouped,True,39,122.8799968957901,136.823,True
+unseen,natural,39,1,2,8,39,0.390625,D,TRITON,builder,True,39,120.2239990234375,133.86,True
+unseen,natural,39,1,2,8,39,0.390625,E,TRITON,owner,True,39,119.48800086975098,132.916,True
+unseen,natural,39,1,2,8,39,0.390625,Bm,TRITON,direct,True,64,139.1039937734604,152.677,True
+unseen,natural,39,1,2,8,39,0.390625,Cm,TRITON,grouped,True,39,124.44800138473511,137.773,True
+unseen,natural,39,1,2,8,39,0.390625,Dm,TRITON,builder,True,39,121.69600278139114,135.239,True
+unseen,natural,39,1,2,8,39,0.390625,Em,TRITON,owner,True,39,121.98399752378464,135.713,True
+unseen,natural,39,1,2,8,39,0.390625,N,TRITON,direct,False,64,140.47999680042267,153.314,True
+unseen,natural,39,16,2,8,56,0.125,A,FlashInfer CuTeDSL,FlashInfer CuTeDSL,False,,159.13599729537964,172.829,True
+unseen,natural,39,16,2,8,56,0.125,B,TRITON,direct,True,64,161.82400286197662,175.64,True
+unseen,natural,39,16,2,8,56,0.125,C,TRITON,grouped,True,56,159.42400693893433,173.175,True
+unseen,natural,39,16,2,8,56,0.125,D,TRITON,builder,True,56,156.63999319076538,170.136,True
+unseen,natural,39,16,2,8,56,0.125,E,TRITON,owner,True,56,156.41599893569946,169.648,True
+unseen,natural,39,16,2,8,56,0.125,Bm,TRITON,direct,True,64,162.30399906635284,176.804,True
+unseen,natural,39,16,2,8,56,0.125,Cm,TRITON,grouped,True,56,163.29599916934967,177.115,True
+unseen,natural,39,16,2,8,56,0.125,Dm,TRITON,builder,True,56,160.67199409008026,174.762,True
+unseen,natural,39,16,2,8,56,0.125,Em,TRITON,owner,True,56,160.22400557994843,173.967,True
+unseen,natural,39,16,2,8,56,0.125,N,TRITON,direct,False,64,163.455992937088,177.294,True
+unseen,natural,39,64,2,8,58,0.09375,A,FlashInfer CuTeDSL,FlashInfer CuTeDSL,False,,166.55999422073364,180.304,True
+unseen,natural,39,64,2,8,58,0.09375,B,TRITON,direct,True,64,165.43999314308167,179.387,True
+unseen,natural,39,64,2,8,58,0.09375,C,TRITON,grouped,True,58,164.5440012216568,177.976,True
+unseen,natural,39,64,2,8,58,0.09375,D,TRITON,builder,True,58,162.04799711704254,175.653,True
+unseen,natural,39,64,2,8,58,0.09375,E,TRITON,owner,True,58,161.40800714492798,174.704,True
+unseen,natural,39,64,2,8,58,0.09375,Bm,TRITON,direct,True,64,166.87999665737152,181.081,True
+unseen,natural,39,64,2,8,58,0.09375,Cm,TRITON,grouped,True,58,166.84800386428833,180.975,True
+unseen,natural,39,64,2,8,58,0.09375,Dm,TRITON,builder,True,58,162.9440039396286,177.19,True
+unseen,natural,39,64,2,8,58,0.09375,Em,TRITON,owner,True,58,163.07200491428375,177.149,True
+unseen,natural,39,64,2,8,58,0.09375,N,TRITON,direct,False,64,167.35999286174774,181.866,True
+unseen,natural,39,128,2,8,57,0.109375,A,FlashInfer CuTeDSL,FlashInfer CuTeDSL,False,,160.22400557994843,174.084,True
+unseen,natural,39,128,2,8,57,0.109375,B,TRITON,direct,True,64,162.7199947834015,176.524,True
+unseen,natural,39,128,2,8,57,0.109375,C,TRITON,grouped,True,57,163.03999722003937,176.321,True
+unseen,natural,39,128,2,8,57,0.109375,D,TRITON,builder,True,57,160.51200032234192,174.152,True
+unseen,natural,39,128,2,8,57,0.109375,E,TRITON,owner,True,57,159.32799875736237,173.037,True
+unseen,natural,39,128,2,8,57,0.109375,Bm,TRITON,direct,True,64,171.1360067129135,184.673,True
+unseen,natural,39,128,2,8,57,0.109375,Cm,TRITON,grouped,True,57,165.47200083732605,179.062,True
+unseen,natural,39,128,2,8,57,0.109375,Dm,TRITON,builder,True,57,162.33600676059723,175.934,True
+unseen,natural,39,128,2,8,57,0.109375,Em,TRITON,owner,True,57,162.01600432395935,175.963,True
+unseen,natural,39,128,2,8,57,0.109375,N,TRITON,direct,False,64,171.51999473571777,184.724,True
+unseen,natural,39,1,3,8,36,0.4375,A,FlashInfer CuTeDSL,FlashInfer CuTeDSL,False,,118.43200027942657,132.484,True
+unseen,natural,39,1,3,8,36,0.4375,B,TRITON,direct,True,64,122.56000190973282,135.981,True
+unseen,natural,39,1,3,8,36,0.4375,C,TRITON,grouped,True,36,116.99199676513672,130.754,True
+unseen,natural,39,1,3,8,36,0.4375,D,TRITON,builder,True,36,114.49600011110306,128.1,True
+unseen,natural,39,1,3,8,36,0.4375,E,TRITON,owner,True,36,113.53600025177002,127.471,True
+unseen,natural,39,1,3,8,36,0.4375,Bm,TRITON,direct,True,64,135.29600203037262,148.678,True
+unseen,natural,39,1,3,8,36,0.4375,Cm,TRITON,grouped,True,36,121.05599790811539,134.907,True
+unseen,natural,39,1,3,8,36,0.4375,Dm,TRITON,builder,True,36,118.01599711179733,131.932,True
+unseen,natural,39,1,3,8,36,0.4375,Em,TRITON,owner,True,36,116.19199812412262,129.971,True
+unseen,natural,39,1,3,8,36,0.4375,N,TRITON,direct,False,64,135.48800349235535,149.083,True
+unseen,natural,39,16,3,8,46,0.28125,A,FlashInfer CuTeDSL,FlashInfer CuTeDSL,False,,137.69599795341492,151.072,True
+unseen,natural,39,16,3,8,46,0.28125,B,TRITON,direct,True,64,142.0159935951233,155.107,True
+unseen,natural,39,16,3,8,46,0.28125,C,TRITON,grouped,True,46,143.00799369812012,156.761,True
+unseen,natural,39,16,3,8,46,0.28125,D,TRITON,builder,True,46,139.96799290180206,153.182,True
+unseen,natural,39,16,3,8,46,0.28125,E,TRITON,owner,True,46,138.17599415779114,151.034,True
+unseen,natural,39,16,3,8,46,0.28125,Bm,TRITON,direct,True,64,147.2959965467453,161.464,True
+unseen,natural,39,16,3,8,46,0.28125,Cm,TRITON,grouped,True,46,137.43999600410461,151.154,True
+unseen,natural,39,16,3,8,46,0.28125,Dm,TRITON,builder,True,46,134.783998131752,148.031,True
+unseen,natural,39,16,3,8,46,0.28125,Em,TRITON,owner,True,46,134.49600338935852,148.038,True
+unseen,natural,39,16,3,8,46,0.28125,N,TRITON,direct,False,64,150.59199929237366,163.883,True
+unseen,natural,39,64,3,8,56,0.125,A,FlashInfer CuTeDSL,FlashInfer CuTeDSL,False,,159.4880074262619,173.343,True
+unseen,natural,39,64,3,8,56,0.125,B,TRITON,direct,True,64,161.79199516773224,175.351,True
+unseen,natural,39,64,3,8,56,0.125,C,TRITON,grouped,True,56,159.2320054769516,173.559,True
+unseen,natural,39,64,3,8,56,0.125,D,TRITON,builder,True,56,156.92800283432007,170.279,True
+unseen,natural,39,64,3,8,56,0.125,E,TRITON,owner,True,56,155.20000457763672,168.451,True
+unseen,natural,39,64,3,8,56,0.125,Bm,TRITON,direct,True,64,163.03999722003937,176.406,True
+unseen,natural,39,64,3,8,56,0.125,Cm,TRITON,grouped,True,56,164.19200599193573,177.694,True
+unseen,natural,39,64,3,8,56,0.125,Dm,TRITON,builder,True,56,160.863995552063,174.282,True
+unseen,natural,39,64,3,8,56,0.125,Em,TRITON,owner,True,56,160.288006067276,173.866,True
+unseen,natural,39,64,3,8,56,0.125,N,TRITON,direct,False,64,162.81600296497345,176.888,True
+unseen,natural,39,128,3,8,43,0.328125,A,FlashInfer CuTeDSL,FlashInfer CuTeDSL,False,,133.56800377368927,147.5,True
+unseen,natural,39,128,3,8,43,0.328125,B,TRITON,direct,True,64,140.79999923706055,154.102,True
+unseen,natural,39,128,3,8,43,0.328125,C,TRITON,grouped,True,43,137.08800077438354,150.665,True
+unseen,natural,39,128,3,8,43,0.328125,D,TRITON,builder,True,43,135.0719928741455,148.6,True
+unseen,natural,39,128,3,8,43,0.328125,E,TRITON,owner,True,43,132.57600367069244,145.899,True
+unseen,natural,39,128,3,8,43,0.328125,Bm,TRITON,direct,True,64,156.6080003976822,170.215,True
+unseen,natural,39,128,3,8,43,0.328125,Cm,TRITON,grouped,True,43,131.8719983100891,145.179,True
+unseen,natural,39,128,3,8,43,0.328125,Dm,TRITON,builder,True,43,128.35200130939484,142.202,True
+unseen,natural,39,128,3,8,43,0.328125,Em,TRITON,owner,True,43,128.67200374603271,141.912,True
+unseen,natural,39,128,3,8,43,0.328125,N,TRITON,direct,False,64,157.53600001335144,171.263,True

@@ -15,7 +15,21 @@ from .rebatch import METHODS
 
 BASE = Path(__file__).resolve().parent
 ARMS = ("A", "N", "Bm", "Cm", "Dm", "Em", "B", "C", "D", "E")
-PAIRS = ("A/E", "A/D", "A/C", "B/C", "C/D", "D/E", "N/E", "Bm/Cm", "Cm/Dm", "Dm/Em")
+PAIRS = (
+    "A/E",
+    "A/D",
+    "A/C",
+    "B/C",
+    "B/D",
+    "B/E",
+    "C/D",
+    "D/E",
+    "N/D",
+    "N/E",
+    "Bm/Cm",
+    "Cm/Dm",
+    "Dm/Em",
+)
 COLORS = dict(A="#213958", B="#c77822", C="#6656ab", D="#167e9c", E="#008162", N="#888b94")
 
 
@@ -142,6 +156,8 @@ def results(root, out):
         entry = overview(samples, "scaling")
         for a in ("A", "N", "B", "C", "D", "E"):
             info = samples[0]["dispatch"][a]
+            assert all(r["dispatch"][a]["path"] == info["path"] for r in samples)
+            assert all(r["dispatch"][a]["active"] == info["active"] for r in samples)
             entry[a + "_path"] = info["path"]
             entry[a + "_eligible"] = info["active"]
         lines.append(entry)
@@ -187,10 +203,13 @@ def controls(root, out):
     if not rows:
         return
     if later:
+        assert set(later) == {1, 2, 3, 4, 6, 7, 8, 9, 12, 16, 32, 64}
+        assert all(len(v) == (15 if t <= 9 else 3) for t, v in later.items())
         table(
             out / "late_scaling.csv",
             [overview(data, "step64") for _, data in sorted(later.items())],
         )
+    assert set(partition) == {(layer, step) for layer in PRIMARY for step in (1, 16, 64, 128)}
     for cases in partition.values():
         by = {k: [r for r in cases if r["route"] == k] for k in METHODS}
 
@@ -212,6 +231,13 @@ def controls(root, out):
         by_method[key].append(r)
     for g in range(5):
         pairs = [r for r in rows if r["family"] != "partition" and r["group"] == g]
+        assert len(pairs) == 4
+        assert {(r["family"], r["width"], r["route"]) for r in pairs} == {
+            ("width", 512, "uniform"),
+            ("width", 1024, "uniform"),
+            ("route", 512, "uniform"),
+            ("route", 512, "learned"),
+        }
         assert len({(r["x_sha256"], r["weights_sha256"]) for r in pairs}) == 1
         assert len({r["ids_sha256"] for r in pairs if r["route"] == "uniform"}) == 1
     table(

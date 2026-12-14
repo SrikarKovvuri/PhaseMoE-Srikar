@@ -1,5 +1,5 @@
 {
-  "input_sha256": "abbf205255d589916ce9657b263f25bf6955464508adac6cb47bafbb418e17a5",
+  "input_sha256": "4b35f7d0b9943c405c38dfe315b4310c67fe087258f0a96fdc17f1d15e888887",
   "source_sha256": {
     "manifest": "da6e17550933f8c73a064cf2b567ad07195b1acbfe3312dbafe590ce92d51b57",
     "model_config": "43794fb330522d058bda1093c1f4ce1a6d7f13ea12bb1abfe4d10a428a564b2b",
@@ -24,7 +24,19 @@
     "heldout_g4.accepted.json": "35758d3d317ff83f45e6a24ac012ac2f0b383230bcc23e8afbdeafaa1897306c",
     "heldout_g4.json": "cb233ce4fafe8b8696a9ccd2909b35e00a976b35c7a97cf0ad42ac357a3b021c",
     "heldout_g4.raw.json.gz": "553764641046d9770d7219df534abc8d3b1007067dae17a7210cccc6097f9c85",
-    "cases.jsonl": "2c1c238e93d4a6f8bdb6b133cd7dc037ce67a8cb1ca1c3d19ef5c19ffb58367d"
+    "unseen_g0.accepted.json": "48e090839e71a599021bcc14eba99dd0ae9c77689d90be9e33944a952cb8066c",
+    "unseen_g0.json": "67bf65401fdbc2e899695cd6a7e00189b5f1b026c16fc7ec17efb823f18ee37f",
+    "unseen_g0.raw.json.gz": "7481b09e5823bc8954d3883237acd7e2c4d0b8fecf664100010845440e29b344",
+    "unseen_g1.accepted.json": "195167da9e81820bb83dc986037ba37ea2fd14f51b0d3b9f4e96db04622489c2",
+    "unseen_g1.json": "dc86dd9a11fc532cb46b2ce14ea89e1e3b6bee3d8339b2326c9f122ffe609bb0",
+    "unseen_g1.raw.json.gz": "2a75cfee2ca3d878c70fb4719b8d48a84c7058a781438f4840fd4dc23e41fe93",
+    "unseen_g2.accepted.json": "2f117161e64ee99887f24bfcfcfacfa01e2f0a35984530d8dbb59c4f03b5bc97",
+    "unseen_g2.json": "be6164e30336d563fdb3d2e8800842b5356464fde2872f957ce22b0dfbd39963",
+    "unseen_g2.raw.json.gz": "6b165af54c15ce7cc42445daffc23f8632d8b28042afc3a71b476aa4fea052e0",
+    "unseen_g3.accepted.json": "ec9e5e083f162019be6e8dc08a5271a829acc50794cd3e61492bc751535258eb",
+    "unseen_g3.json": "b7b5dda93574c7c5c1410c9134ada7caba13bb2c06e60ac759e081da6b0f66be",
+    "unseen_g3.raw.json.gz": "6cc13981df4108bb11ec0cb20375f15231b8e464f8552818053d4283de39f022",
+    "cases.jsonl": "b31230c5ff9855ad01b8d1d9b7131a7ca94aad4f21b00fa2f60ad14ba2c13378"
   },
   "frozen_groups": {
     "dev": [
@@ -37,19 +49,26 @@
       2,
       3,
       4
+    ],
+    "unseen": [
+      0,
+      1,
+      2,
+      3
     ]
   },
   "config_eos_token": 248044,
   "prompts_producing_config_eos": {
     "dev": 1,
-    "heldout": 6
+    "heldout": 6,
+    "unseen": 4
   },
-  "ordered_cases": 1120,
-  "verified_uniform_subset_cases": 1120,
+  "ordered_cases": 1760,
+  "verified_uniform_subset_cases": 1760,
   "paths": {
-    "FlashInferCuteDSLSm90Experts": 36120
+    "FlashInferCuteDSLSm90Experts": 56760
   },
-  "checked_decode_layer_invocations": 35840,
+  "checked_decode_layer_invocations": 56320,
   "uniform_t8": 0.10279951896882267,
   "heldout_mean_unique": 53.3942578125,
   "heldout_repeat_fraction": 0.1657147216796875,

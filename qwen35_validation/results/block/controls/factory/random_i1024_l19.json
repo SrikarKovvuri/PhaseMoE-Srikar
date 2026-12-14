@@ -1,0 +1,110 @@
+{
+  "automatic": {
+    "backend": "FlashInfer CuTeDSL",
+    "compute": "FlashInferCuteDSLSm90Experts",
+    "block": "Qwen3NextSparseMoeBlock",
+    "router": "FusedTopKRouter",
+    "gate": "GateLinear",
+    "renormalize": true,
+    "scoring": "softmax",
+    "shared": "Qwen3MoeMLP",
+    "gate_dtype": "torch.bfloat16",
+    "top_k": 8,
+    "processed_shapes": [
+      [
+        256,
+        2048,
+        2048
+      ],
+      [
+        256,
+        2048,
+        1024
+      ]
+    ],
+    "processed_strides": [
+      [
+        4194304,
+        2048,
+        1
+      ],
+      [
+        2097152,
+        1024,
+        1
+      ]
+    ]
+  },
+  "triton": {
+    "backend": "TRITON",
+    "compute": "TritonExperts",
+    "block": "Qwen3NextSparseMoeBlock",
+    "router": "FusedTopKRouter",
+    "gate": "GateLinear",
+    "renormalize": true,
+    "scoring": "softmax",
+    "shared": "Qwen3MoeMLP",
+    "gate_dtype": "torch.bfloat16",
+    "top_k": 8,
+    "processed_shapes": [
+      [
+        256,
+        2048,
+        2048
+      ],
+      [
+        256,
+        2048,
+        1024
+      ]
+    ],
+    "processed_strides": [
+      [
+        4194304,
+        2048,
+        1
+      ],
+      [
+        2097152,
+        1024,
+        1
+      ]
+    ]
+  },
+  "layer": 19,
+  "synthetic": true,
+  "width": 1024,
+  "warmups": {
+    "8": {
+      "autotune": true,
+      "tactics": [
+        {
+          "op": "CuteDslFusedMoE::run_moe_sm90::Swiglu",
+          "selected": "(64, ((64, 64), 1), ((64, 64), (1, 2), False))",
+          "tactic": [
+            64,
+            [
+              [
+                64,
+                64
+              ],
+              1
+            ],
+            [
+              [
+                64,
+                64
+              ],
+              [
+                1,
+                2
+              ],
+              false
+            ]
+          ]
+        }
+      ],
+      "shared": "MULTI_STREAM_OVERLAPPED"
+    }
+  }
+}
