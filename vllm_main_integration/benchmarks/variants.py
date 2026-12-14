@@ -17,8 +17,11 @@ from vllm.model_executor.layers.fused_moe.fused_globalize_align_block_size impor
 )
 
 from router_generated_schedule.native import allocate_assignment
-from router_generated_schedule.producers import produce, write_schedule
+from router_generated_schedule.producers import write_schedule
 
+custom_routes = importlib.import_module(
+    "vllm_main_integration.02_integrated_router.producer"
+).custom_routes
 EXPERTS = importlib.import_module("vllm.model_executor.layers.fused_moe.experts.triton_moe")
 OPS = importlib.import_module("vllm.model_executor.layers.fused_moe.fused_moe")
 NATIVE_PREP = EXPERTS._prepare_expert_assignment
@@ -60,28 +63,6 @@ def grouped(ids, cfg):
 
 def direct(ids, cfg):
     return (None, ids.view(-1), ids.new_full((1,), ids.numel() * cfg["BLOCK_SIZE_M"]))
-
-
-def custom_routes(x, gate, cfg, tag, diagnostic=False):
-    p = x.new_empty((len(x), 8), dtype=torch.float32)
-    ids = x.new_empty((len(x), 8), dtype=torch.int32)
-    integrated = tag.startswith("D")
-    parallel = tag.endswith("parallel")
-    logits = x.new_empty((len(x), 64)) if parallel or diagnostic else x
-    schedule = allocate_assignment(ids, cfg) if integrated else None
-    produce(
-        "D" if integrated else "C",
-        x,
-        gate,
-        logits,
-        p,
-        ids,
-        *(schedule or ()),
-        bm=cfg["BLOCK_SIZE_M"],
-        parallel=parallel,
-        diagnostic=diagnostic,
-    )
-    return logits, p, ids, schedule
 
 
 def replace(stack, obj, name, value):

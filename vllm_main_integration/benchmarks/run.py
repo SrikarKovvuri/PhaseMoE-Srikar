@@ -204,7 +204,12 @@ def main():
             str(p.relative_to(HERE)): hashlib.sha256(
                 p.read_bytes().replace(b"\r\n", b"\n")
             ).hexdigest()
-            for folder in ("benchmarks", "01_standalone_metadata", "03_two_token_grouping")
+            for folder in (
+                "benchmarks",
+                "01_standalone_metadata",
+                "02_integrated_router",
+                "03_two_token_grouping",
+            )
             for p in sorted((HERE / folder).glob("*.py"))
         }
         data["python_executable"] = sys.executable
