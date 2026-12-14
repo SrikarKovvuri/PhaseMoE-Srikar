@@ -76,6 +76,13 @@ and H100, including complete OLMoE serving. The strongest grouping gains were
 on synthetic 256-expert batches. The verified L40S serving gain was 0.29%
 at concurrency two.
 
+[Phase 3](qwen35_validation/) tests the original BF16 Qwen3.5-35B-A3B
+checkpoint on H100. At eight decode rows, implicit grouping sped up the
+complete MoE block by 8.84% and 9.63% over unchanged Triton on two GPUs.
+Its advantage over a separate schedule builder was 0.43% and 0.60%.
+Automatic vLLM already grouped experts with FlashInfer. Full-model
+generation differed across backends, limiting the production claim.
+
 ## What is implemented
 
 - OLMoE-1B-7B dimensions: 64 experts, top-8 routing, hidden width 2048,
