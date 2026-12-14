@@ -60,3 +60,7 @@ jobs:
         run: |
           python -m ruff check vllm_main_integration
           python -m pytest -q vllm_main_integration/results/test_reduce.py
+      - name: Check datacenter experiment policies and analysis on CPU
+        run: |
+          python -m ruff check cross_hardware_validation
+          python -m pytest -q cross_hardware_validation

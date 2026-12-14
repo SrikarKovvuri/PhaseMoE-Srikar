@@ -181,6 +181,19 @@ def worker(stage, seconds, weights, outputs, cache):
                 except subprocess.TimeoutExpired:
                     outputs.commit()
             rc = proc.returncode
+            if rc == 0 and stage.endswith("_kernel") and deadline - time.time() >= 55:
+                # A missing NCU permission must never invalidate the paired measurements.
+                probe = subprocess.Popen(
+                    [sys.executable, "-u", "-m", module + "profiling.counters", *args[1:]],
+                    env=env,
+                    start_new_session=True,
+                )
+                try:
+                    print("Counter probe exit", probe.wait(timeout=35), flush=True)
+                except subprocess.TimeoutExpired:
+                    os.killpg(probe.pid, signal.SIGKILL)
+                    probe.wait()
+                    print("Counter probe timed out", flush=True)
         finally:
             if proc.poll() is None:
                 os.killpg(proc.pid, signal.SIGKILL)
@@ -243,16 +256,20 @@ def invoke(stage, seconds, archive, ledger):
         raise RuntimeError(f"Remote stage {stage} failed with {result['exit']}")
 
 
-def pull():
+def pull(scope=None):
     volume = modal.Volume.from_name(PROJECT + "-outputs")
     for f in volume.listdir("/", recursive=True):
         if f.type.name != "FILE":
             continue
         rel = Path(f.path.lstrip("/"))
+        if scope and not rel.is_relative_to(scope):
+            continue
+        if rel.suffix in (".tmp", ".partial", ".part"):
+            continue
         if (
             ".." in rel.parts
             or rel.is_absolute()
-            or rel.suffix not in (".csv", ".json", ".gz", ".txt", ".md", ".jsonl")
+            or rel.suffix not in (".csv", ".json", ".gz", ".txt", ".md", ".jsonl", ".log")
         ):
             raise ValueError(f"Unexpected output {rel}")
         dest = ROOT / "results" / rel
@@ -300,7 +317,7 @@ def main():
             if stage.endswith("serving") and stage.replace("serving", "kernel") not in done:
                 raise RuntimeError("No completed kernel selection")
             invoke(stage, args.seconds or STAGES[stage], archive, ledger)
-            pull()
+            pull("environment" if stage == "prepare" else stage.replace("_", "/"))
 
 
 if __name__ == "__main__":
