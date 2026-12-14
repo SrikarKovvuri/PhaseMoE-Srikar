@@ -1,0 +1,1006 @@
+{
+  "metadata": {
+    "dataset": "anon8231489123/ShareGPT_Vicuna_unfiltered",
+    "revision": "192ab2185289094fc556ec8ce5ce1e8e587154ca",
+    "file": "ShareGPT_V3_unfiltered_cleaned_split.json",
+    "byte_prefix": 8388608,
+    "prefix_sha256": "32704163627e469fbd36235270fb8c0cbf12559f9b8190feb4548f11c2690e6c",
+    "tokenizer": "Qwen3_5Tokenizer",
+    "enable_thinking": false,
+    "tokenizer_sha256": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42"
+  },
+  "dev": [
+    {
+      "n": 80,
+      "category": "facts",
+      "source": "curated-00",
+      "sha256": "4203c0fe8c1ce8b1c9e6f613408d9a4a94e864229a31f6584df8bdb52e6f0653",
+      "token_hash": "9397a9284f3690234d9564eb84124e2f3c4f1fd2a7612dda2cda42218c3f2d3e",
+      "id": "DEV00",
+      "group": 0
+    },
+    {
+      "n": 154,
+      "category": "sharegpt",
+      "source": "tESxx1y_0",
+      "sha256": "c3ac0c63bfade5dfd38da5f4af8d143dfe32e3ffa5417c32d3de55888a925b3f",
+      "token_hash": "41bd321291d12ae8e21e30bd0b4cfdfd6066bc945e89a4c2b13c6726e5114f9b",
+      "id": "DEV01",
+      "group": 0
+    },
+    {
+      "n": 86,
+      "category": "math",
+      "source": "curated-01",
+      "sha256": "7af580ae1cd5cf593555c6466a3fe6b1966366250ec551fc1e319c1f9b71bb31",
+      "token_hash": "2b132cbc6ec18e7d6f04aa5f2bbefaedc15d45b4ae2c7644e13f2edf24b78378",
+      "id": "DEV02",
+      "group": 0
+    },
+    {
+      "n": 201,
+      "category": "sharegpt",
+      "source": "RdpVWQm_0",
+      "sha256": "aa811238156b0273029d2e63471770c35cc47193fe3f7b4f753995aecfb06b4a",
+      "token_hash": "7f5b4c16041af2e77ba9fd1276abc96889357718ad385c50c66dbec39dba23d6",
+      "id": "DEV03",
+      "group": 0
+    },
+    {
+      "n": 76,
+      "category": "coding",
+      "source": "curated-02",
+      "sha256": "c623c5467488082ff35b0a39f1374b5f60f4053fe6d35a6ebc9310e6988e4bb6",
+      "token_hash": "02b1defbd32e5d7e4ef03316943b231be501cd7837102c484c3294d6157ff7e2",
+      "id": "DEV04",
+      "group": 0
+    },
+    {
+      "n": 155,
+      "category": "sharegpt",
+      "source": "TYHN2rK_0",
+      "sha256": "c8b73c929ba29cf9c9626b522131944b5799acf2c2d7a76c406776a17c7fa26b",
+      "token_hash": "d7cc59eb6d2c62c5039f015079ace5f69cd922f8e683a529d9b98ec6f2329c1c",
+      "id": "DEV05",
+      "group": 0
+    },
+    {
+      "n": 81,
+      "category": "prose",
+      "source": "curated-03",
+      "sha256": "cc51249e2a9d53955906d8fcff0bcf97073c7300e7b2bfedae642188e9afa98d",
+      "token_hash": "6903e7213f2fd5bac2a2505496df21d1bac08ee9baaaa98661666a99ed053bf5",
+      "id": "DEV06",
+      "group": 0
+    },
+    {
+      "n": 76,
+      "category": "sharegpt",
+      "source": "jpxZ990_0",
+      "sha256": "b38e7b9315ed02d479ee303dd40f3cdea6747c64982be7fe83458241418993e9",
+      "token_hash": "b8cfda6bc5f726e203edcc8fd80ca072e9447d9507b82417455a6b6b39d4cb81",
+      "id": "DEV07",
+      "group": 0
+    },
+    {
+      "n": 82,
+      "category": "coding",
+      "source": "curated-04",
+      "sha256": "3702814a5bad5e65bbdfe004261e426ef00ebc276f8e0d940e25f4a52079a155",
+      "token_hash": "d41fdf2daf2342a09020897f4a154832bc9d4007be8a9e2b2569ec50ca81a9c3",
+      "id": "DEV08",
+      "group": 1
+    },
+    {
+      "n": 111,
+      "category": "sharegpt",
+      "source": "WC5I3VQ_0",
+      "sha256": "82c77626eb344fdf7d9573ad25ee590ef7b2265c30212e5d885cab111abe273f",
+      "token_hash": "9367a4a45cf3556f16dfb511073f25fe72bf9ffda493d77e84e310c65a3ed805",
+      "id": "DEV09",
+      "group": 1
+    },
+    {
+      "n": 83,
+      "category": "reasoning",
+      "source": "curated-05",
+      "sha256": "03ec4bdfbe473c8675669cc854e4365bf864984b135094c21a0b9ad737d70700",
+      "token_hash": "7a0b87e27b674461bf5cf9f7323aeec0e73b7ae5af0cdeed58468b4b8895d351",
+      "id": "DEV10",
+      "group": 1
+    },
+    {
+      "n": 149,
+      "category": "sharegpt",
+      "source": "0kMM1sV_0",
+      "sha256": "fe5608e69682bc96b28b1b8fbe8448205b609f67a80e7b3408179c2adda98cee",
+      "token_hash": "d34ba66929ee113522517c98059b55475183438ed489a9431ebc99c41198bd56",
+      "id": "DEV11",
+      "group": 1
+    },
+    {
+      "n": 82,
+      "category": "prose",
+      "source": "curated-06",
+      "sha256": "2ade8113b3ea722adf6d50fd95a1285f327c96dfe7fd76887a07e68f340d8b31",
+      "token_hash": "09556ce18a0b03d4d77ca9743472d53e4f6b8d7860230baadaf064204c03310f",
+      "id": "DEV12",
+      "group": 1
+    },
+    {
+      "n": 74,
+      "category": "sharegpt",
+      "source": "A5AbcES_0",
+      "sha256": "878b52c30fe92b658ee578a65fbf51026422b9c5c4492382b7f0fb041f4a6bb1",
+      "token_hash": "faf54ca1ab17f8b767ce9db43553ee5cba70f0091389bbbdd43dc4d13649e457",
+      "id": "DEV13",
+      "group": 1
+    },
+    {
+      "n": 81,
+      "category": "facts",
+      "source": "curated-07",
+      "sha256": "b7c38c7d5d1c6e4c7fc268d71b5929bd0213fcbf6673cd52677c27e0c52f9275",
+      "token_hash": "dd17ad41133ca1893d00180a4b758260d6c468ebd0aa3ce06c61a754e4dd9211",
+      "id": "DEV14",
+      "group": 1
+    },
+    {
+      "n": 90,
+      "category": "sharegpt",
+      "source": "n9q3eN1_0",
+      "sha256": "3bd1f4333c4ceb9a4d9944d7399332676efb5c5e6307c141bdc96f2bf81dbae3",
+      "token_hash": "4391e878808d6474cdb1f23735b18e643a6a13843be318ba99f6d13878d156a2",
+      "id": "DEV15",
+      "group": 1
+    }
+  ],
+  "heldout": [
+    {
+      "n": 79,
+      "category": "coding",
+      "source": "curated-08",
+      "sha256": "832c52f041a14f739c595f5ee08e863a8c264a08cc273d13465c4dab23b24dd4",
+      "token_hash": "253fc39dc29e9b81ff2473fc1aa1caa83bfeabe8f4440b58016ef341ce0b0984",
+      "id": "HLD00",
+      "group": 0
+    },
+    {
+      "n": 74,
+      "category": "sharegpt",
+      "source": "fr02yt9_0",
+      "sha256": "a312b6ec86e67c8f1e03a055db39c05be61544bc5232e048c6e6d41b08faf7e9",
+      "token_hash": "215c1478edd736167d65a6258289680e2120f0d92e15e539ed708b263e8c6fef",
+      "id": "HLD01",
+      "group": 0
+    },
+    {
+      "n": 75,
+      "category": "math",
+      "source": "curated-09",
+      "sha256": "4e3c6a5373d3015855f7535a692ca5b3cf7a50eed6f37d9003a41d3468b78ca6",
+      "token_hash": "8e6189b2d38c34ca0261ea87505cbcb8c2fc61d1267bd3bfa986b07dbc7369d1",
+      "id": "HLD02",
+      "group": 0
+    },
+    {
+      "n": 174,
+      "category": "sharegpt",
+      "source": "wVh8KSX_0",
+      "sha256": "1cf8e23d448c681bf4064092aaf8bda0536eafabd9f9266c1cd73b8ab0981918",
+      "token_hash": "d8c6b4d6ad41633b996e4f6f9a69095c7174387c657aa218ee8e093f32796e36",
+      "id": "HLD03",
+      "group": 0
+    },
+    {
+      "n": 85,
+      "category": "prose",
+      "source": "curated-10",
+      "sha256": "05a4f7a67532e4fdccf04da64c73b4063ca78ce64d90d01d3ada317a9c58a974",
+      "token_hash": "0dc0d7b7a1648938b625e79b2db895927acd656c05191089e40271898b4713ef",
+      "id": "HLD04",
+      "group": 0
+    },
+    {
+      "n": 137,
+      "category": "sharegpt",
+      "source": "ApLmJ9k_0",
+      "sha256": "20fdb5594ff870fcf3e7dd663531e81b8bb76be152531d4f4152a975331871b6",
+      "token_hash": "52fc5dbbee5f1b2d1d7b74c7dbe63ad201353655ebe8a1a0aaa9966c937445dd",
+      "id": "HLD05",
+      "group": 0
+    },
+    {
+      "n": 82,
+      "category": "facts",
+      "source": "curated-11",
+      "sha256": "9d6752adeba4299acc2bbf85fdc0cd86a0e35227309edeaa4c82225c267e702b",
+      "token_hash": "3d9177ea8c37f53ca79847e2cca7a6a4153152d0968065e9e17da5a24285ad6f",
+      "id": "HLD06",
+      "group": 0
+    },
+    {
+      "n": 117,
+      "category": "sharegpt",
+      "source": "giIkWR9_0",
+      "sha256": "1ef548718c67707a0216c3185faae9271a23bdf7346219961f4be846a3c41d0a",
+      "token_hash": "f0b4e93054be60ad8830e184bc4f92ea6c8675d0aa9f30b943f9d02ea1301767",
+      "id": "HLD07",
+      "group": 0
+    },
+    {
+      "n": 78,
+      "category": "prose",
+      "source": "curated-12",
+      "sha256": "6a43d8da285730b992f7827374324d30e9ae8c4c092634ca18cfd78f36c77f26",
+      "token_hash": "9c05e3c03eec3acdcd8580806abe6288070dd449d6aca0a19de2daaaab46fbd0",
+      "id": "HLD08",
+      "group": 1
+    },
+    {
+      "n": 80,
+      "category": "sharegpt",
+      "source": "IJ4n5em_0",
+      "sha256": "755147104f4547b4d56f8b3c60fb76303cebdab225fcfa38c3b13e1261ae3700",
+      "token_hash": "8e3f2452303c283d57f38eec779674b99dfd492a8ebeed60b0d9cad27fd97eea",
+      "id": "HLD09",
+      "group": 1
+    },
+    {
+      "n": 77,
+      "category": "coding",
+      "source": "curated-13",
+      "sha256": "ddbd83e03f460b201eb2aba012bb7f6de9568a9dc5afe19137c96e9becea8a34",
+      "token_hash": "1019aaa39c048f14e86b97422890e954b786634f4c72cb1e25e3df43f13b7972",
+      "id": "HLD10",
+      "group": 1
+    },
+    {
+      "n": 178,
+      "category": "sharegpt",
+      "source": "gcVkCKD_0",
+      "sha256": "8a3ddd7042c95e0c54b2d501c417315c8b33cad6cf8a7af51c6343b94867030f",
+      "token_hash": "296be97bbab604c35115d968a75294c2cdd42ce0dd5a2ccb1eb66b3e74414415",
+      "id": "HLD11",
+      "group": 1
+    },
+    {
+      "n": 80,
+      "category": "math",
+      "source": "curated-14",
+      "sha256": "3d7bdfb9f8ebe1b3102e3aec309ccd4f2e1382a5d6dd6c750fc3186f57f70398",
+      "token_hash": "d7d8a9dc4de82a5f216b2dfa5f2cc06c051e34c1b8b31b7820d691c588f5fd04",
+      "id": "HLD12",
+      "group": 1
+    },
+    {
+      "n": 110,
+      "category": "sharegpt",
+      "source": "xkkfAkE_0",
+      "sha256": "1a4c8b2d1ea05a8b6282b531e28f5e344d28cac816f29f6b5789fce12280cecb",
+      "token_hash": "27913172c10a182b45c8120b4cf0f8a7d067cdc05b945ab26841ebaaf1843806",
+      "id": "HLD13",
+      "group": 1
+    },
+    {
+      "n": 91,
+      "category": "coding",
+      "source": "curated-15",
+      "sha256": "a77a62d97631e436c6dc5188d1dc59a2dfd9954ad5c19849841d8feda8bf1752",
+      "token_hash": "4d5c337988c0c5701a66144c6c8f3d6bc718ce4171615c1121bf7d1ec8db30df",
+      "id": "HLD14",
+      "group": 1
+    },
+    {
+      "n": 177,
+      "category": "sharegpt",
+      "source": "EzgAd4c_0",
+      "sha256": "5788bc93d8b09bf6c0aef3ed831922d3a4df9815c524e4f17d8fcae5e05c7acf",
+      "token_hash": "8f66a30029fcc5d6dc07d2c9219f7e7f6a2b8860f2c87de2299d9a1a12178803",
+      "id": "HLD15",
+      "group": 1
+    },
+    {
+      "n": 76,
+      "category": "reasoning",
+      "source": "curated-16",
+      "sha256": "33574bd12019b4151e59c7b1164637740508d8107ef5db6aa3b7953dd0f37198",
+      "token_hash": "dbcfa16457ceddd45d3676deddbb85a0e7ec04296e0cf54f60933f1672bda8c9",
+      "id": "HLD16",
+      "group": 2
+    },
+    {
+      "n": 74,
+      "category": "sharegpt",
+      "source": "pUfLfZd_0",
+      "sha256": "a0cebd5b04230f4f61a74c05900df4c7852ca4eebe951e9f9dafa5a67708eabb",
+      "token_hash": "e60e77f6d7fa0e8b140aec80adc70f0715eee78e271661dd6631af31866ed62b",
+      "id": "HLD17",
+      "group": 2
+    },
+    {
+      "n": 77,
+      "category": "facts",
+      "source": "curated-17",
+      "sha256": "0cd27eabf5d6175b9a5f42e859e4cdf06060def583547c3c99ef7150a05aadc6",
+      "token_hash": "2bdf1ec63aee62149ba6e7223fe013652efd8fd54b9299e747d86a9e4aa6583f",
+      "id": "HLD18",
+      "group": 2
+    },
+    {
+      "n": 80,
+      "category": "sharegpt",
+      "source": "9upl0WF_0",
+      "sha256": "36442b2aa3af84914f41b36af327651e0960f20945c0c47941d9c1c62f27a1d5",
+      "token_hash": "b0cfc2096d5c936f5dbcab9f98b3e6eb16e0c480204d813abd61804761cc0333",
+      "id": "HLD19",
+      "group": 2
+    },
+    {
+      "n": 77,
+      "category": "math",
+      "source": "curated-18",
+      "sha256": "891a6eb89631b5db22b926a61f5e9bf74e9da5ac544c0dcfd881d17a4e787270",
+      "token_hash": "2c44f64ac9d350f0050f8e043a97ae7447fd0580afde26617502a6ba686d6def",
+      "id": "HLD20",
+      "group": 2
+    },
+    {
+      "n": 95,
+      "category": "sharegpt",
+      "source": "zGF0EmX_0",
+      "sha256": "2cab7d7aa3986ffb52a62b9e806a44e6b7bdc626d10f97c73dcb05bd3a67dc5c",
+      "token_hash": "6722fe8cb4056965f7e3d671e002e1020f42e763a5ece6fe2201c7bb33fb8c3b",
+      "id": "HLD21",
+      "group": 2
+    },
+    {
+      "n": 81,
+      "category": "coding",
+      "source": "curated-19",
+      "sha256": "46c5309943be277a8fa54b7e19a7086b006a0afe8122b6a3ebf412d341063323",
+      "token_hash": "58ca1e213cb9fb6d3f0e82ee6429f57ffb17cf586c8b0cc02ff965f7acae5f4c",
+      "id": "HLD22",
+      "group": 2
+    },
+    {
+      "n": 144,
+      "category": "sharegpt",
+      "source": "kamEIjb_0",
+      "sha256": "fe1b57c4e7854ab06ea7bcaccc9323fede772ba917cb18db2fa059bdf1b1183c",
+      "token_hash": "e5643969fc8927e2f943625d9ef65e9bd94d55c339ac3154db5b840a5c920055",
+      "id": "HLD23",
+      "group": 2
+    },
+    {
+      "n": 93,
+      "category": "reasoning",
+      "source": "curated-20",
+      "sha256": "b94a271d454117447218186b1f3710fd6ff5011e6da52a14a258dd91a5970b29",
+      "token_hash": "0ffb493556e3dd82995acbe4f72ae84a30e5bd8c219b6444477582b1e468d3c7",
+      "id": "HLD24",
+      "group": 3
+    },
+    {
+      "n": 76,
+      "category": "sharegpt",
+      "source": "IIDZM1w_0",
+      "sha256": "0a4421df6a44a35b0d5a00023c4810fac2f7ac0cb186b47f9c38c813c2cc89cd",
+      "token_hash": "b2ef4024e7b5091f0cf19e3e46a6ed1bc2f1dd48d80320565da217019e1e610a",
+      "id": "HLD25",
+      "group": 3
+    },
+    {
+      "n": 78,
+      "category": "prose",
+      "source": "curated-21",
+      "sha256": "216ae8395dfc6a0b94f3bb876d160f2606d83d3b65c6b9d7dc1f15522f58ca13",
+      "token_hash": "e82a2e50b750f30f9761cb41a0c5e6ef44dc3fcdc68773f3d008f486b3bd3da3",
+      "id": "HLD26",
+      "group": 3
+    },
+    {
+      "n": 139,
+      "category": "sharegpt",
+      "source": "cNbbNar_0",
+      "sha256": "e9091b55374cdebaa3c49b2cb7a9323f6ba95301c8c4a8deb02ba1965e6f8345",
+      "token_hash": "ff067d2fbb23e9550af9c7526786196a18d3cb903d1310d1f7e2327b79d00ac1",
+      "id": "HLD27",
+      "group": 3
+    },
+    {
+      "n": 80,
+      "category": "facts",
+      "source": "curated-22",
+      "sha256": "d012f98c7b91215bd91acc9b6544dcd446236e718215664e6bda565a1f92f2cb",
+      "token_hash": "986619d7ccd5c7ecc1d8ab54b38bc40b6a7c8b8d5de6cb6c9e474abf61c8e7ac",
+      "id": "HLD28",
+      "group": 3
+    },
+    {
+      "n": 97,
+      "category": "sharegpt",
+      "source": "3G3L5RF_0",
+      "sha256": "8d139799fbba3fd4dc332e86b85d9e12d2084066eeb7d0d607c5c589b29efafe",
+      "token_hash": "9b4a0fd2d9efda1385ef47179db5bc3b4324ae54a1ee0565381043fe4ce51ad9",
+      "id": "HLD29",
+      "group": 3
+    },
+    {
+      "n": 86,
+      "category": "coding",
+      "source": "curated-23",
+      "sha256": "c53d98ea2e62a1237fc01ad8a43065a10131fe4bd358bf0d23b764aa1e99f5fb",
+      "token_hash": "9380d6bd6f90b247c5d078012b3ccf3d9bd2d0b762408b573f1c4a09863e1661",
+      "id": "HLD30",
+      "group": 3
+    },
+    {
+      "n": 75,
+      "category": "sharegpt",
+      "source": "4gp654Z_0",
+      "sha256": "f2e23d2a081a90837f16f8fd8447a44e00a457f4c02761a38958ede5de8e87d8",
+      "token_hash": "7c98be743108155fe073be2684b2c11c852f1bbc773712cb60509c891f73f1b4",
+      "id": "HLD31",
+      "group": 3
+    },
+    {
+      "n": 85,
+      "category": "math",
+      "source": "curated-24",
+      "sha256": "f31bd5a0da161b8c02a907961a7d020bff7e6cca56d528fa195a94c46d06a7ac",
+      "token_hash": "f49d33bf77ca68db03537391fc539bef05f0c1d91330f50504f80df1c23f483b",
+      "id": "HLD32",
+      "group": 4
+    },
+    {
+      "n": 157,
+      "category": "sharegpt",
+      "source": "TxJPMXe_0",
+      "sha256": "6289130d0b9a985bba4d94a65e74fdba897fc2e2fcbb2f851c52f7ea71e11b56",
+      "token_hash": "3c6786cd8d21ed86457d8006db8290d77ca526331e67c3650012c8c8ef089dcf",
+      "id": "HLD33",
+      "group": 4
+    },
+    {
+      "n": 78,
+      "category": "coding",
+      "source": "curated-25",
+      "sha256": "fd894bc907c66007c8de55ca80fd561351be3e16efb6dfd5c128423194e7f582",
+      "token_hash": "39ae532c9e75b28d8e438fdcf47f59ba5fb7ed72c0fdeea452b657a2638e8d9a",
+      "id": "HLD34",
+      "group": 4
+    },
+    {
+      "n": 69,
+      "category": "sharegpt",
+      "source": "sxjC1OE_0",
+      "sha256": "1b7e4a050b2e0b1f0982d6b73e584a70fb3b4d332b7e93ce2384570ef9d75c98",
+      "token_hash": "82285bec585336c2c208d366163f7c41c63d79ac8b09972f811264c731821958",
+      "id": "HLD35",
+      "group": 4
+    },
+    {
+      "n": 77,
+      "category": "prose",
+      "source": "curated-26",
+      "sha256": "e325828fbe22596a916c50d2e1d953d34aa591b71e82301d591d7be56fd95a7d",
+      "token_hash": "94fbb74a71a95bfd02e7692b9c77b752237ca9b432eb0596e44617dbd85e395b",
+      "id": "HLD36",
+      "group": 4
+    },
+    {
+      "n": 154,
+      "category": "sharegpt",
+      "source": "ylVmsUp_0",
+      "sha256": "db46e799d20ea3cdf8948b46154cb5031f6cf97c8a70ddf180b14e58e26368df",
+      "token_hash": "887dd13874fe04da99bc5dc8a186d20a2eedaf688b2e021965bfb2bdc7a7d702",
+      "id": "HLD37",
+      "group": 4
+    },
+    {
+      "n": 75,
+      "category": "reasoning",
+      "source": "curated-27",
+      "sha256": "a1449293bd455c740436c6eb3f7c330897ad6ff8d25513f17844a87915384a03",
+      "token_hash": "2f9240b65d471333804aac7fc5dd2096755443c3b9a2158a6a7e16972b1a308a",
+      "id": "HLD38",
+      "group": 4
+    },
+    {
+      "n": 101,
+      "category": "sharegpt",
+      "source": "7CszOst_0",
+      "sha256": "b5a2c4fb9a14ed72a4f6f0789964f1951c7bfe25a03c97b050a12b6ab7ee2c4c",
+      "token_hash": "6c8d0533af4522a3099c94923a499798a4bbb889f2e33b91806e72052573717d",
+      "id": "HLD39",
+      "group": 4
+    }
+  ],
+  "unseen": [
+    {
+      "n": 70,
+      "category": "facts",
+      "source": "curated-28",
+      "sha256": "5f29c75e3f2037bda64fbc7a32c672381e80c609a7de4cdd136f0e0ae2985fb7",
+      "token_hash": "66d3a54e5f2943e82dd2fd198b8a668e03c1d56113b90661785c6fd1929f52e1",
+      "id": "NEW00",
+      "group": 0
+    },
+    {
+      "n": 70,
+      "category": "sharegpt",
+      "source": "QDt2R1o_0",
+      "sha256": "ec4a35b3f9b37f7015b41cbf35ddb8f741cb0d71755062682a0ea98c5c59e58b",
+      "token_hash": "8d53cda3f4362872ec590af7e760a04c043a5e9ff5d2060f496ad047cd9b3909",
+      "id": "NEW01",
+      "group": 0
+    },
+    {
+      "n": 76,
+      "category": "math",
+      "source": "curated-29",
+      "sha256": "a974c99bff80efcab6c25d451d8e275b6efce45d6d71c00b9e6180bd37360108",
+      "token_hash": "55ab8c0a8a224cb1e53eda4f1a8871c4031b39a9a60d31d6fadb170f36c6537b",
+      "id": "NEW02",
+      "group": 0
+    },
+    {
+      "n": 250,
+      "category": "sharegpt",
+      "source": "kNWoiso_0",
+      "sha256": "65a9383b054ca7790da6c366d050426dcc97aa0425f8148aa7d2bf84c8f9ade8",
+      "token_hash": "80984476743cb0d7489aefe24fbbcc5155544c7fa5fcc402b91d6fe90c6b048b",
+      "id": "NEW03",
+      "group": 0
+    },
+    {
+      "n": 77,
+      "category": "reasoning",
+      "source": "curated-30",
+      "sha256": "31671d4eac4d1d6a11a2d1f9d7bd42da4ee45b9d5d2983351a4f4046953c155b",
+      "token_hash": "c6be6ec570eb931f83b8bfd1eb45f01befd6f5248206831d2fd2d9adc6d17650",
+      "id": "NEW04",
+      "group": 0
+    },
+    {
+      "n": 107,
+      "category": "sharegpt",
+      "source": "6kuCDjT_0",
+      "sha256": "43197ce2b95d42bf9cdeac7cbf3d2c2a2b78010c8e3d84213e11f3a0fb1fbdfd",
+      "token_hash": "ed6578ad0adf82292bbcaa023cb18ffa758b4afbb739822f84aebc4109e2d73a",
+      "id": "NEW05",
+      "group": 0
+    },
+    {
+      "n": 71,
+      "category": "coding",
+      "source": "curated-31",
+      "sha256": "f2a8dd128551066c654386af24336bdc24e4cc783e717df11c9f3ac5ffc315ee",
+      "token_hash": "75c79d40d6bf880075d26ba6bae0ddf520a206bacc14359cffbf1d03716b1875",
+      "id": "NEW06",
+      "group": 0
+    },
+    {
+      "n": 94,
+      "category": "sharegpt",
+      "source": "0FSHjIq_0",
+      "sha256": "f690ab627a069b7e454a6cb57fe1403d388c1f437acac58b721dc665b09632d0",
+      "token_hash": "ff13e5df75393e00842d23896363cec728c8c01abe5ae3c49e1c544c36945176",
+      "id": "NEW07",
+      "group": 0
+    },
+    {
+      "n": 80,
+      "category": "prose",
+      "source": "curated-32",
+      "sha256": "1d7a8cf959f7eb282e3936e2f08dbbaf7717a2c470f74642cd3812ccfbf33598",
+      "token_hash": "db7c140062d97c6cc1b736ddcad5d974462dd62b170c4a6674f0dd08877b09b1",
+      "id": "NEW08",
+      "group": 1
+    },
+    {
+      "n": 189,
+      "category": "sharegpt",
+      "source": "ln2Tm5q_0",
+      "sha256": "977feb4066455c7de6ebc55a997d18f75dc959403b24015fe20ab38bd0436327",
+      "token_hash": "eb45d15d55e0848b6ca0216fbb51433a9ae6385d7b7f550e932dcdf239d15cbc",
+      "id": "NEW09",
+      "group": 1
+    },
+    {
+      "n": 71,
+      "category": "facts",
+      "source": "curated-33",
+      "sha256": "11f11b55d8f7432db7c4fbc305555fa82b186ad24bf7c5530371516154f67d84",
+      "token_hash": "e635475228c617d1a44e294928961529f2d3c5f187a30ec767c7911ca9517a85",
+      "id": "NEW10",
+      "group": 1
+    },
+    {
+      "n": 79,
+      "category": "sharegpt",
+      "source": "pHugzAa_0",
+      "sha256": "7b97e3603250c12af19597f45cafb298be12b58a886000be17a8933cfeb4c671",
+      "token_hash": "a4ab789f23cef99cc12b7e0ea52c8bb0f00da693e7a4dec3e61f9ecac52c339f",
+      "id": "NEW11",
+      "group": 1
+    },
+    {
+      "n": 76,
+      "category": "math",
+      "source": "curated-34",
+      "sha256": "54629fe18a91d9440e659fbd230b7b1381304c663922ded37f0a847fe19f3a56",
+      "token_hash": "6f34048a0dbcdb39c16d92579d4699dfe8de90ac9bec639778b7b7741f7d7499",
+      "id": "NEW12",
+      "group": 1
+    },
+    {
+      "n": 81,
+      "category": "sharegpt",
+      "source": "6FGnX6d_0",
+      "sha256": "3478a65204aae2999aa0eef50ccdb94ab01ff58b7253150b1d97c7d7fb62111d",
+      "token_hash": "1d32bd17b08702e7f9d3af04fa7bad1d32b5339cd37233be106e164c5f2de111",
+      "id": "NEW13",
+      "group": 1
+    },
+    {
+      "n": 72,
+      "category": "coding",
+      "source": "curated-35",
+      "sha256": "364fdb400a8acc3611d669aefa4f9ad99f78ab6707587f6b02cc2be1e30e05f1",
+      "token_hash": "461f8c2e65491ec4c1f626d2fbadcc68ca18fa4e46a476060b6eb964bb8cd591",
+      "id": "NEW14",
+      "group": 1
+    },
+    {
+      "n": 202,
+      "category": "sharegpt",
+      "source": "YUCSaXf_0",
+      "sha256": "46811df8d71fc126a43ee132ac52098db33d8ae794412cb1cb9258b2ffeab79b",
+      "token_hash": "7e3d1a0fab115b86e38caab1bb3d38c6559d226e88abf58842c3c30604f1b081",
+      "id": "NEW15",
+      "group": 1
+    },
+    {
+      "n": 78,
+      "category": "reasoning",
+      "source": "curated-36",
+      "sha256": "0062a658713fd01f92e75a26b6060717cd0856303e51f1957c06c1a4f0416826",
+      "token_hash": "4bb0b2385d6139477350e5783291d7240170cdc6402aab4ad70317d939045fcb",
+      "id": "NEW16",
+      "group": 2
+    },
+    {
+      "n": 122,
+      "category": "sharegpt",
+      "source": "2SgUqI0_0",
+      "sha256": "55cea488b4aee67112e2f981e69b07e89955c7ddcaa79ad83af4f7097033eff1",
+      "token_hash": "61d987a5a4e7e939b47eacde05faffb8c749c4dcb87581760729066a9c925301",
+      "id": "NEW17",
+      "group": 2
+    },
+    {
+      "n": 69,
+      "category": "facts",
+      "source": "curated-37",
+      "sha256": "c2bbf9e5c653001a60ecb809afa67318f502d22f21c44ef43f9b1b629b4da79c",
+      "token_hash": "b5c437baa574295551501426cbc732ba60b708efd65496b0def8a57147e4bc8a",
+      "id": "NEW18",
+      "group": 2
+    },
+    {
+      "n": 66,
+      "category": "sharegpt",
+      "source": "rvPOOxa_0",
+      "sha256": "3d67633bbcaad9dcdebc26a56ba59a432729a7f3fc9c2b427ad7a75873f434d2",
+      "token_hash": "522ec3785bf42e7f78c298e52f3a473f8d08b053ef356e288ae256b6cfa7f5b6",
+      "id": "NEW19",
+      "group": 2
+    },
+    {
+      "n": 77,
+      "category": "coding",
+      "source": "curated-38",
+      "sha256": "5b617c72492c03a8bdd2257e2c4ec87432d0bcb0e0fe28acd00670e916801f2d",
+      "token_hash": "75ef972963aa4d8c51364593579c21a632cd565aa51045c57666bd4f35ac2075",
+      "id": "NEW20",
+      "group": 2
+    },
+    {
+      "n": 247,
+      "category": "sharegpt",
+      "source": "VTFubr1_0",
+      "sha256": "12d91b6dae6658fc278dd996aa1453b9a8a0cccca9e979c852eeca9af1d958c0",
+      "token_hash": "181b6f7a433b712c9c9d11eca4d1009f6ff9e5a10e5d84cd2758c00467fee47e",
+      "id": "NEW21",
+      "group": 2
+    },
+    {
+      "n": 73,
+      "category": "prose",
+      "source": "curated-39",
+      "sha256": "5783808947fd11f3be1da4146c20ec28fb804b8c928e2c72685aa5dd1cf81aa3",
+      "token_hash": "4ddb6902191f29935d29e7ba67c5b9ffc68ccb53000ba7f851b6492217dbb8e5",
+      "id": "NEW22",
+      "group": 2
+    },
+    {
+      "n": 127,
+      "category": "sharegpt",
+      "source": "k0KpHD9_0",
+      "sha256": "f6f111ecb0f40698c328e69a98dcde988f20a897d4d617e8cb7c28f998cadddf",
+      "token_hash": "2871846c32b56ee23a638a50d2973e8eceeb8c1d4ab59dc27dea53d0e0e13e6b",
+      "id": "NEW23",
+      "group": 2
+    },
+    {
+      "n": 73,
+      "category": "math",
+      "source": "curated-40",
+      "sha256": "c9ec940cbc123c10d290156a02701186fc831e92d47e6b680b54bb204a89acb1",
+      "token_hash": "a03cd06fda60294cf058b36a5cd0e4c1414318b500c8821f3b9b774836ab650d",
+      "id": "NEW24",
+      "group": 3
+    },
+    {
+      "n": 220,
+      "category": "sharegpt",
+      "source": "YYgwO3d_0",
+      "sha256": "779c3aca4b8365dbd2a5c754804b1eea1e2cdba3b368c5b63dd0c067be03b0de",
+      "token_hash": "bc2c96d0d679dbd5b32ade35f1b35e7adf8b7b98a5f5cc20a7ee56b75f8e9905",
+      "id": "NEW25",
+      "group": 3
+    },
+    {
+      "n": 78,
+      "category": "reasoning",
+      "source": "curated-41",
+      "sha256": "533eb021dde8021656fcf62e231e35f86f1da2b78e1e0091bbe48d44737ef69e",
+      "token_hash": "9428097cad3208e38eb4b365d309a09dd3017561c7c84227643fafe0152a3b78",
+      "id": "NEW26",
+      "group": 3
+    },
+    {
+      "n": 124,
+      "category": "sharegpt",
+      "source": "5PrPANu_0",
+      "sha256": "49007b7dbc1244939f5a3138d88463f51250566208a269ec1eb169433473d1f0",
+      "token_hash": "9af7354825f6e0e2bdad2dedf7f19a7df700978bd0b1df91fb6c1b000f7f2140",
+      "id": "NEW27",
+      "group": 3
+    },
+    {
+      "n": 73,
+      "category": "coding",
+      "source": "curated-42",
+      "sha256": "a30b3743cccf096316e2bd4d48775a909ee16d92ce3e54c82acca5163b043888",
+      "token_hash": "e75c062840b99ac6dfc6951751982f001367685c5fa27d58c11ce6d2b7d4069e",
+      "id": "NEW28",
+      "group": 3
+    },
+    {
+      "n": 195,
+      "category": "sharegpt",
+      "source": "B4xQ2e2_0",
+      "sha256": "f5489cbe26483ddd9d879909fd5b1680a0e421991c07f0981cf16ddab19546cf",
+      "token_hash": "364e5d54b23c5a1a89a80f1d4c00df0389649c3be3b501d70dce07de2967aef3",
+      "id": "NEW29",
+      "group": 3
+    },
+    {
+      "n": 73,
+      "category": "facts",
+      "source": "curated-43",
+      "sha256": "a63c91f6b2a4c7d3022959ba7b3773d44adbe63a2cac3920f85badd85663f6cb",
+      "token_hash": "af77c122a1d69e5af599801ed89ac71b1b0f14963451c0b0c4581dc5ce401db6",
+      "id": "NEW30",
+      "group": 3
+    },
+    {
+      "n": 78,
+      "category": "sharegpt",
+      "source": "WxwTPwJ_0",
+      "sha256": "82cbf8764767911a6ab6a6ad952dd76ceacac6ec61a2cfa0ce4daaca0bb0374e",
+      "token_hash": "1a63b992932d80136dbd96ca0f1f4f9a96ed8021ff28529f7310ae6815dd18ec",
+      "id": "NEW31",
+      "group": 3
+    }
+  ],
+  "prefill": [
+    {
+      "n": 717,
+      "category": "synthetic-log",
+      "source": "log-0",
+      "sha256": "bffd177f2339be095cda3d175ce35191760f8252bc7286b358d47762293af512",
+      "token_hash": "aa88bdeb7ffd77bfd1637f61f61c691b2d7cb019845214aa4d8057d9eafddf19",
+      "id": "LOG00"
+    },
+    {
+      "n": 682,
+      "category": "synthetic-log",
+      "source": "log-1",
+      "sha256": "5fbe0e717545b50903935e2724c38422cc293377e61ba2545c1756b5e1c94692",
+      "token_hash": "d39cf45035f54a08013afbaf63a6f2b9342cf36af3035d304494a78020d12da4",
+      "id": "LOG01"
+    },
+    {
+      "n": 680,
+      "category": "synthetic-log",
+      "source": "log-2",
+      "sha256": "b6adb3578adbe9dfd59939f485573e97f68ab7d7828e618ba9d64e8bdfa7e482",
+      "token_hash": "ae8815f8bc793058ef53b13eb5dce3f6b1c022b346248ea214e3c97b6d5b7be7",
+      "id": "LOG02"
+    },
+    {
+      "n": 651,
+      "category": "synthetic-log",
+      "source": "log-3",
+      "sha256": "811e9dae44d7c76f769e46fc2509c9025a24827051c95040a39694a713439398",
+      "token_hash": "77e57d80c1980fe8251954eac7b0408e2c33aaaa1b524bcecd7b3fdc031c3701",
+      "id": "LOG03"
+    },
+    {
+      "n": 704,
+      "category": "synthetic-log",
+      "source": "log-4",
+      "sha256": "b5f3a3d915dc44a2893ade01f77c209cbc814df62cf8a127b1de36cb88d88202",
+      "token_hash": "53bb4b810107701fa07cad913ff63c5a6886771c95774bb099231584e6fd5c7f",
+      "id": "LOG04"
+    },
+    {
+      "n": 679,
+      "category": "synthetic-log",
+      "source": "log-5",
+      "sha256": "48ddee6da446d72d294556fbce18d6faea97a75c7d1cb9bc2375d69fff840170",
+      "token_hash": "f6ed47fbda492132c942265af051d362ee43fae62b1f786214a6fb851caeb551",
+      "id": "LOG05"
+    },
+    {
+      "n": 680,
+      "category": "synthetic-log",
+      "source": "log-6",
+      "sha256": "994033a44a17151cb1d5101979b910c766cad9a5c06a7ff8a80cec7fddd583f2",
+      "token_hash": "594500ac809a652045c19f61b15fa522ee1af726dcdd39d16e0fea7f1a6c2a24",
+      "id": "LOG06"
+    },
+    {
+      "n": 681,
+      "category": "synthetic-log",
+      "source": "log-7",
+      "sha256": "0eae50a1a0ed44ab7fe121bdd0308e0bfdde800ac5aaaf9db35bb4cf3ef4ca6d",
+      "token_hash": "8135fef93718a2ac6edbe7fd3372d1bf8c69fbef5568defcfddc22bbc9e36ef1",
+      "id": "LOG07"
+    },
+    {
+      "n": 662,
+      "category": "synthetic-log",
+      "source": "log-8",
+      "sha256": "3b5fa84a2ba4b488d265223346841b6ae32ebfa9b9e57506d870158891016ffc",
+      "token_hash": "c8890f4fa373a25b91ea3cc790b55bf2181ad36a932fad5aad3545c417b05c06",
+      "id": "LOG08"
+    },
+    {
+      "n": 694,
+      "category": "synthetic-log",
+      "source": "log-9",
+      "sha256": "3e9bc955a7f7d208da23df9570fd93c9632e8f7044da4a7d96532d3e0bc5dbab",
+      "token_hash": "d29abf781ff2dc14caa5f7ecdaf600114e033a3ea5b05aa7f0481c86d67f7f0d",
+      "id": "LOG09"
+    },
+    {
+      "n": 660,
+      "category": "synthetic-log",
+      "source": "log-10",
+      "sha256": "3347c634302d7acda053d130fbb8f78aab94d0e96e64d03fe9d53d8321ad3696",
+      "token_hash": "ed4c225d844d69e8b1ae3d2356b08b4dd5976bc2b70238397fd51407f3340dd5",
+      "id": "LOG10"
+    },
+    {
+      "n": 654,
+      "category": "synthetic-log",
+      "source": "log-11",
+      "sha256": "71a7ea55e0059e3016847e797a5676bdfff9b8d5933906f88b5b3d3f11ae57bd",
+      "token_hash": "cb20f6c8a789208d1abe749c0b1379e3d1d24f0f43fd3c9f6269c4a435d824a1",
+      "id": "LOG11"
+    },
+    {
+      "n": 673,
+      "category": "synthetic-log",
+      "source": "log-12",
+      "sha256": "115fbf338aafdd579ac0f62601915e339b68d9d03e2f642892dbd9396c4d3dca",
+      "token_hash": "db565dcdf5853e1fd5d1d76518be1026de5d61ec9b7d383dc20be43829d3833b",
+      "id": "LOG12"
+    },
+    {
+      "n": 659,
+      "category": "synthetic-log",
+      "source": "log-13",
+      "sha256": "c15fa5511863bc9bbd243225788b92358a01a47bedaeaaaab730944da5370d11",
+      "token_hash": "b2d48d6fda0c8a186f5a4d84f228224ee0cb9b5a2d9ebdb00d6f4ba496e008eb",
+      "id": "LOG13"
+    },
+    {
+      "n": 661,
+      "category": "synthetic-log",
+      "source": "log-14",
+      "sha256": "fcf41d9b59ab02c08518d545bb79af8dc75f0679444b84623e08911c5f011b36",
+      "token_hash": "fffb830d517796a5ef4340b601fc1cf7c65d668d35369705afdca3cb2e266daa",
+      "id": "LOG14"
+    },
+    {
+      "n": 679,
+      "category": "synthetic-log",
+      "source": "log-15",
+      "sha256": "9fd447473d3fd5acf19b2a678cec1c1cbe9fe505c6315e6ebd16acbb814870ca",
+      "token_hash": "e184d05ab01723127c7f90d4debc3d87cf5ac2583ff3aecedbbf6427661c573e",
+      "id": "LOG15"
+    }
+  ],
+  "check": [
+    {
+      "n": 22,
+      "category": "numerical",
+      "source": "gate-0",
+      "sha256": "4ce2efef469a384f4404c776a62d4d9f943c714ad74d4367122c3940a3dfe771",
+      "token_hash": "ce01b62b71232fd1715e4c648a72e1db8f332c7b7120739148ce9ad9c80c4846",
+      "id": "CHK00"
+    },
+    {
+      "n": 26,
+      "category": "numerical",
+      "source": "gate-1",
+      "sha256": "e319553e47a4f0e5778c14ced1419d2fa70a02ad3a6423b1be92fd8a9322a65a",
+      "token_hash": "a657ebdf0ae73fb63e8dae33f3dd90fb3295b53cdddbbb929c827ab2772d4e5c",
+      "id": "CHK01"
+    },
+    {
+      "n": 24,
+      "category": "numerical",
+      "source": "gate-2",
+      "sha256": "07658d46aa512855abe3d09e29dc201359d1356a1371661ba40b8bb02504de9d",
+      "token_hash": "e331128d3982f07d0ec3951a2b2c49510625737824b82fd829734de1382e84ec",
+      "id": "CHK02"
+    },
+    {
+      "n": 22,
+      "category": "numerical",
+      "source": "gate-3",
+      "sha256": "d0371734d3ca1e189c136e1e81e16b92e1572d802b881027d8da372bd115c7db",
+      "token_hash": "a6273ea8d2ba3df22d07a9dea8522156f5d171db9367f0fa7bc9943cca713e6c",
+      "id": "CHK03"
+    },
+    {
+      "n": 21,
+      "category": "numerical",
+      "source": "gate-4",
+      "sha256": "76d6650a05858b69dfa48aab3dba3da2d68451ef9057b0efaaf5b476d608a08e",
+      "token_hash": "128a4f579a876f54216c60e227cdea016dbdd23c0e7009ec90ca16220658026e",
+      "id": "CHK04"
+    },
+    {
+      "n": 23,
+      "category": "numerical",
+      "source": "gate-5",
+      "sha256": "2d66652028e7008eabb55c94b6e9405373ce9a4ec507c76f83a21d0df07ea1f3",
+      "token_hash": "b05e88e8afdcf442afe8064ea3ccecbb427f7ed38320fa889fc845d11995e4e0",
+      "id": "CHK05"
+    },
+    {
+      "n": 21,
+      "category": "numerical",
+      "source": "gate-6",
+      "sha256": "c6abfffc7bb9569f6726459edbf26f4d2660818107b0510d8ef1180fbb520703",
+      "token_hash": "c3a635aee9375b7edbe2d966d3fc9ab92c6946bdc891cc352248e8a7a8d6afe8",
+      "id": "CHK06"
+    },
+    {
+      "n": 25,
+      "category": "numerical",
+      "source": "gate-7",
+      "sha256": "175d7759b92b1ebcac6c7c581c630223027c1d0d5bab64ec8163e7e3e196087f",
+      "token_hash": "9179622f1aab8c29d77163007db72238d2263fe82f1b4a166a6460cf595acd23",
+      "id": "CHK07"
+    }
+  ]
+}
