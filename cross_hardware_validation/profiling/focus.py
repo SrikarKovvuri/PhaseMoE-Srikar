@@ -41,7 +41,7 @@ def stages(events, arm):
         if "_parallel_project" in s:
             names[i] = "projection"
         elif "_router" in s:
-            names[i] = "selection+metadata" if arm == "E" else "selection"
+            names[i] = "selection+metadata" if arm in ("E", "Em") else "selection"
         elif "small_batch_expert" in s:
             names[i] = "metadata"
     return names
@@ -54,8 +54,6 @@ def profile(bundle, x, specs):
         jobs["auto"] = bundle.auto_graph(x)
     with bundle.model.context(len(x)):
         for name, (tag, cfg) in specs.items():
-            if name not in ("shipped", "A", "B", "C", "D", "E", "separate"):
-                continue
             arm = Experiment(bundle.model, x, tag, cfg or base)
 
             def context(arm=arm, cfg=cfg):

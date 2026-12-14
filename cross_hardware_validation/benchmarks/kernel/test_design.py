@@ -8,10 +8,18 @@ from cross_hardware_validation.benchmarks.kernel.design import (
     choose,
     frozen_specs,
     jobs,
+    search_space,
     write,
 )
 from cross_hardware_validation.benchmarks.kernel.reduce import reduce
 from cross_hardware_validation.benchmarks.kernel.uncertainty import contrasts
+
+
+def test_sm90_sweep_varies_stages_and_warps_separately():
+    base = dict(BLOCK_SIZE_M=16, BLOCK_SIZE_N=64, BLOCK_SIZE_K=128, num_stages=4, num_warps=4)
+    options = search_space([base], sm90=True)
+    assert dict(base, num_stages=3) in options and dict(base, num_warps=8) in options
+    assert len(jobs(options, "ABCDE")) == len(options) * 5
 
 
 def row(specs, us, split="tune", group=1):

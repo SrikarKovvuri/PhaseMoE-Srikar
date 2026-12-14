@@ -111,7 +111,9 @@ class Study:
         dest = self.root / ("selection.json" if label == "real_t2" else f"selection_{label}.json")
         if dest.is_file():
             return read(dest)
-        tiles = search_space(catalog(self.e, self.t))
+        tiles = search_space(
+            catalog(self.e, self.t), sm90=torch.cuda.get_device_capability() == (9, 0)
+        )
         if self.smoke:
             tiles = tiles[:2]
         tags = "ABCDE" if self.e == 64 else "ABCD"
@@ -181,6 +183,15 @@ class Study:
         except Exception as exc:
             print("CUPTI unavailable", name, repr(exc), flush=True)
             write(dest, dict(unavailable=repr(exc)))
+        if torch.cuda.get_device_capability() == (9, 0) and name != "real_t2_disjoint":
+            from cross_hardware_validation.profiling.instructions import collect
+
+            try:
+                evidence = collect(self.bundle, x, specs)
+            except Exception as exc:
+                print("Instruction inspection unavailable", repr(exc), flush=True)
+                evidence = dict(error=repr(exc))
+            write(self.root / "instructions" / (name + ".json"), evidence)
 
     def real(self):
         self.begin("real", 64, 2)
@@ -289,6 +300,12 @@ def main(a):
         if not a.real_only:
             study.synthetic()
             reduce(a.out)
+    if os.environ.get("CUTE_DSL_DUMP_DIR"):
+        from cross_hardware_validation.profiling.instructions import production_dumps
+
+        dump = production_dumps(Path(os.environ["CUTE_DSL_DUMP_DIR"]))
+        write(a.out / "instructions" / "cute.json", dump)
+        print("CuTeDSL PTX artifacts", len(dump), flush=True)
     print("Phase 2A complete", flush=True)
 
 

@@ -35,7 +35,7 @@ def latency(row, name, clock="event"):
     return median(samples(row, name, clock))
 
 
-def search_space(tiles):
+def search_space(tiles, *, sm90=False):
     # The original catalog includes the device default, four portable geometries,
     # and now one higher-occupancy alternative with eight warps.
     base = tiles[0]
@@ -48,7 +48,15 @@ def search_space(tiles):
         num_warps=8,
         num_stages=3,
     )
-    return tiles if extra in tiles else [*tiles, extra]
+    catalog = list(tiles)
+    proposals = [extra]
+    if sm90:
+        # Vary staging and warp count independently at the shipped tile.
+        proposals.extend((dict(base, num_stages=3), dict(base, num_warps=8)))
+    for item in proposals:
+        if item not in catalog:
+            catalog.append(item)
+    return catalog
 
 
 def jobs(tiles, tags):

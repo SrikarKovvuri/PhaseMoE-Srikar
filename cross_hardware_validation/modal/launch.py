@@ -154,6 +154,10 @@ def worker(stage, seconds, weights, outputs, cache):
             if len(sku.splitlines()) != 1 or device.upper() not in sku.upper():
                 raise RuntimeError("GPU mismatch: " + sku)
             print("Allocated", sku, flush=True)
+            if stage == "h100_kernel":
+                dump = Path("/tmp/phase-cute")
+                dump.mkdir(exist_ok=True)
+                env.update(CUTE_DSL_KEEP="ptx", CUTE_DSL_DUMP_DIR=str(dump))
             args = [
                 module + "benchmarks." + ("kernel" if phase == "kernel" else "serving") + ".run",
                 "--snapshot",
@@ -176,6 +180,8 @@ def worker(stage, seconds, weights, outputs, cache):
                 ]
                 if phase == "boundary":
                     args.append("--boundary")
+            elif stage == "h100_kernel":
+                args += ["--optional-seconds", "0"]
         proc = subprocess.Popen(
             [sys.executable, "-u", "-m", *args], env=env, start_new_session=True
         )

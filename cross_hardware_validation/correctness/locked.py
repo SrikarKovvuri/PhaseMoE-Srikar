@@ -71,7 +71,7 @@ def inspect(folder, arm):
         yield [dict(**info, **r) for r in results], dict(
             **info,
             last_comparable_step=min(cutoff, 127),
-            same_trace=changes["same_trace"],
+            same_trace=changes["aligned"],
             rows=changes.get("comparable_rows", 0),
             exact=changes.get("exact"),
             order_only=changes.get("order_only"),
