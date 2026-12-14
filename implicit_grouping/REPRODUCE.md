@@ -1,0 +1,62 @@
+# Local reproduction
+
+Run from the repository root with an idle RTX 4060 Laptop GPU and the [Phase 1 pinned interpreter and wheel](../vllm_main_integration/environment/README.md). Use an unchanged checkout at `349acd674cd14ca3e41774ebf9e6b134bb35bd07` for `STOCK`. Set `WHL` to the cached official wheel, `RT` to the absolute path to the environment's Python, and `BANK` to the [verified OLMoE snapshot or staged layers](../vllm_main_integration/REPRODUCE.md). Ensure `nvcc`, `git` and `nvidia-smi` are on PATH. Keep the local timezone the same for acquisition and clock reduction. The saved run used WSL and America/New_York. The repository contains all three input cohorts. The GPU measurements use one single-rank factory at a time.
+
+```bash
+set -euo pipefail
+unset PYTHONPATH PHASEMOE_TILES_JSON
+export RT BANK
+export OUT="$PWD/runs/implicit-$(date +%s)"
+export OMP_NUM_THREADS=2 HF_HUB_OFFLINE=1 VLLM_LOGGING_LEVEL=ERROR
+mkdir -p "$OUT/raw"
+"$RT" vllm_main_integration/environment/verify.py --checkout "$STOCK" --wheel "$WHL" --out "$OUT/runtime.json"
+bench() {
+    "$RT" -u -m implicit_grouping.benchmarks.run "$@" --snapshot "$BANK" --out "$OUT"
+}
+probe() {
+    "$RT" -u -m implicit_grouping.benchmarks.secondary "$@" --snapshot "$BANK" --out "$OUT"
+}
+profile() {
+    "$RT" -m implicit_grouping.benchmarks.profile --e "$1" --t "$2" --snapshot "$BANK" --out "$OUT"
+}
+
+profile 64 2
+bench train_real
+bench real
+bench overlap
+for e in 64 128 256; do bench screen --e "$e" --rounds 9; done
+for e in 128 256 64; do bench train --e "$e" --train-rounds 15; done
+for e in 64 128 256; do
+    "$RT" -m implicit_grouping.benchmarks.ownership --e "$e" --tokens 2 4 8 --out "$OUT/ownership_e$e.json"
+done
+for e in 64 128 256; do bench confirm --e "$e"; done
+for e in 64 128 256; do bench neighbors --e "$e"; done
+"$RT" -m implicit_grouping.benchmarks.ownership --e 128 --tokens 2 4 --warp --out "$OUT/ownership_warp.json"
+"$RT" -m implicit_grouping.patches.check --out "$OUT/patch_checks.json"
+probe matched
+probe warp4
+probe router
+for e in 64 128 256; do probe uniform --e "$e"; done
+profile 128 4
+profile 256 8
+bash implicit_grouping/benchmarks/repeat.sh
+```
+
+Each acquisition uses exclusive creation. Use a fresh output directory for a new run. Retain failed archives separately. The secondary matched probes verify that development picked a single common geometry on the local machine. If winners differ, keep the primary measurements and report the failed precondition. The repeat trains anew and reuses the original cases and order. Laptop power is sampled, not locked. No power mode changes are required.
+
+## Rebuild summaries from the archived data
+
+Use Python 3.12 with NumPy and Matplotlib. Set `OUT=implicit_grouping/results` to check the published run, or keep the new output path from above.
+
+```bash
+python -m implicit_grouping.benchmarks.audit --root "$OUT"
+python -m implicit_grouping.benchmarks.reduce --root "$OUT" real overlap screen_e64 screen_e128 screen_e256 \
+    confirm_e64 confirm_e128 confirm_e256 neighbors_e64 neighbors_e128 neighbors_e256 \
+    matched warp4 router uniform_e64 uniform_e128 uniform_e256
+python -m implicit_grouping.benchmarks.plots --root "$OUT"
+python -m implicit_grouping.benchmarks.audit --root "$OUT/repeat"
+python -m implicit_grouping.benchmarks.reduce --root "$OUT/repeat" real confirm_e64 confirm_e128 confirm_e256
+python -m implicit_grouping.benchmarks.compare_periods --root "$OUT"
+```
+
+`pairs.csv` has one row per case and clock. Columns named after methods give median microseconds. In `*_over_owner` and `*_minus_owner`, unprefixed fixed configurations compare with the fixed owner, and tuned arms and the best upstream control compare with the tuned owner. In `families.csv` speedups and savings are medians of within-round ratios and differences, then medians across groups. In `mix.csv` each case contributes its own median latency equally. The `vs_*` columns divide the summed best unchanged latency by summed method latency. The free diagnostic supplies precomputed *grouped* descriptors on every shape. Its schedule is refreshed outside timing when inputs change.

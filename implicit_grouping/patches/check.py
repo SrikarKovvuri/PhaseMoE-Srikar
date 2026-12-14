@@ -1,5 +1,6 @@
 """Apply the optional reader diff to a temporary copy and exercise its exact two functions."""
 
+import argparse
 import ast
 import hashlib
 import importlib.util
@@ -106,9 +107,11 @@ def check(module):
 
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--out", type=Path, default=HERE.parent / "results/patch_checks.json")
+    path = parser.parse_args().out
     with tempfile.TemporaryDirectory() as directory:
         rows = check(load(Path(directory)))
-    path = HERE.parent / "results/patch_checks.json"
     with path.open("x") as out:
         json.dump(rows, out, indent=2)
     print(len(rows), "patch checks passed")

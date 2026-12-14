@@ -1,6 +1,8 @@
 """Plot paired block timings from measured samples. Run after the CPU reduction."""
 
+import argparse
 import csv
+from pathlib import Path
 from statistics import median
 
 import matplotlib.pyplot as plt
@@ -107,5 +109,8 @@ def boundaries():
 
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--root", type=Path, default=ROOT)
+    ROOT = parser.parse_args().root
     overlap()
     boundaries()

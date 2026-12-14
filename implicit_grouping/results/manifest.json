@@ -23,6 +23,14 @@
     "sha256": "3f6f989d3efdb29dc94eec617283828365527afaff80b34df64c79383262fe5c",
     "input_method_checks": 900
   },
+  "matched.json.gz": {
+    "status": "complete",
+    "timing_blocks": 45,
+    "paired_rounds": 2250,
+    "timed_calls": 20250,
+    "sha256": "d7654315cae493dbeacbf8d9625379a6f89adba42e94f9a95bd03a6562b912c2",
+    "input_method_checks": 810
+  },
   "neighbors_e128.json.gz": {
     "status": "complete",
     "timing_blocks": 60,
@@ -55,6 +63,20 @@
     "sha256": "f4a542f28b507a7c5a0a3ccf4b5ea0a8cc4c017137d934db47a54033caf80932",
     "input_method_checks": 720
   },
+  "profile_e128_t4.json.gz": {
+    "status": "complete",
+    "timing_blocks": 0,
+    "paired_rounds": 0,
+    "timed_calls": 0,
+    "sha256": "ce5d147a1ba644244d5262e258c4e6225535dd4d2d9d1d0e6cb0eacd8c3e714f"
+  },
+  "profile_e256_t8.json.gz": {
+    "status": "complete",
+    "timing_blocks": 0,
+    "paired_rounds": 0,
+    "timed_calls": 0,
+    "sha256": "5d9dee133eeb5ab479f8b5a54bdc74d386e550894a51a10e9897c17cbd285a86"
+  },
   "profile_e64_t2.json.gz": {
     "status": "complete",
     "timing_blocks": 0,
@@ -69,6 +91,14 @@
     "timed_calls": 85000,
     "sha256": "b9ae2d5da32b62f82e14b4e7d4626eb0306df30b20cca07414776bd50e4d79a8",
     "input_method_checks": 3400
+  },
+  "router.json.gz": {
+    "status": "complete",
+    "timing_blocks": 60,
+    "paired_rounds": 3000,
+    "timed_calls": 33000,
+    "sha256": "e15c68c9babf5a24f4159381384769c84618b8ae3de1d30f516ea8d716a8f9f2",
+    "input_method_checks": 1320
   },
   "screen_e128.json.gz": {
     "status": "complete",
@@ -125,5 +155,37 @@
     "timed_calls": 612,
     "sha256": "a8d333e1b8d6adbf743a2bf85de3502b64b7e0fdb1257fb0686eea1918d34216",
     "input_method_checks": 136
+  },
+  "uniform_e128.json.gz": {
+    "status": "complete",
+    "timing_blocks": 25,
+    "paired_rounds": 1250,
+    "timed_calls": 8750,
+    "sha256": "648d5fa7c501cdd9dfdeb96a7dafa82dd5ad6e616fb1f6eb3113dfe8e18a939e",
+    "input_method_checks": 350
+  },
+  "uniform_e256.json.gz": {
+    "status": "complete",
+    "timing_blocks": 25,
+    "paired_rounds": 1250,
+    "timed_calls": 8750,
+    "sha256": "2a13e2cf4a9762cb93e73c0446f6aa80a15cf126a7d2a965f34a473337db8c68",
+    "input_method_checks": 350
+  },
+  "uniform_e64.json.gz": {
+    "status": "complete",
+    "timing_blocks": 25,
+    "paired_rounds": 1250,
+    "timed_calls": 8750,
+    "sha256": "e6f7663c946d60da45dde1dcce50404ba5f4b587695255ae91ab2f8d951d6170",
+    "input_method_checks": 350
+  },
+  "warp4.json.gz": {
+    "status": "complete",
+    "timing_blocks": 30,
+    "paired_rounds": 1500,
+    "timed_calls": 12000,
+    "sha256": "b5496a2dd1b5f9ebd590e54e5c1fd4d3920ab7c6fe0c6d7ea179a4ae0ec48745",
+    "input_method_checks": 480
   }
 }
