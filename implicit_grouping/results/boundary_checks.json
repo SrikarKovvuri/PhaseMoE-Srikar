@@ -1,0 +1,3218 @@
+{
+  "sources": {
+    "fused_moe.py": "1bdbae8d4b6c2062b95640857f3922646006bb92e316c83b8317c2fe6a6a5a06",
+    "triton_moe.py": "9602e3d3eb5789c296fbe5c945253409b0654df91c4e72b84f803a2f7ae2708e"
+  },
+  "checks": [
+    {
+      "e": 64,
+      "t": 1,
+      "enabled": false,
+      "grouped": false,
+      "ids": [
+        [
+          60,
+          20,
+          24,
+          40,
+          10,
+          59,
+          5,
+          29
+        ]
+      ],
+      "comparator_bitwise": true,
+      "check": {
+        "passed": true,
+        "native": {
+          "passed": true,
+          "finite": true,
+          "nonfinite_actual": 0,
+          "nonfinite_reference": 0,
+          "atol": 0.02,
+          "rtol": 0.03,
+          "relative_l2_limit": 0.01,
+          "max_abs": 0.0,
+          "mean_abs": 0.0,
+          "rmse": 0.0,
+          "relative_l2": 0.0,
+          "cosine_similarity": 1.0,
+          "max_relative_denominator_floor_1e-4": 0.0,
+          "fraction_outside_element_tolerance": 0.0
+        },
+        "fp32": {
+          "passed": true,
+          "finite": true,
+          "nonfinite_actual": 0,
+          "nonfinite_reference": 0,
+          "atol": 0.02,
+          "rtol": 0.03,
+          "relative_l2_limit": 0.01,
+          "max_abs": 0.00010641664266586304,
+          "mean_abs": 2.235451815124634e-05,
+          "rmse": 2.858253127647681e-05,
+          "relative_l2": 0.003259832110811698,
+          "cosine_similarity": 0.9999946871275125,
+          "max_relative_denominator_floor_1e-4": 0.5978881381452084,
+          "fraction_outside_element_tolerance": 0.0
+        },
+        "bitwise": true
+      }
+    },
+    {
+      "e": 64,
+      "t": 1,
+      "enabled": false,
+      "grouped": false,
+      "ids": [
+        [
+          1,
+          42,
+          7,
+          12,
+          53,
+          30,
+          21,
+          47
+        ]
+      ],
+      "comparator_bitwise": true,
+      "check": {
+        "passed": true,
+        "native": {
+          "passed": true,
+          "finite": true,
+          "nonfinite_actual": 0,
+          "nonfinite_reference": 0,
+          "atol": 0.02,
+          "rtol": 0.03,
+          "relative_l2_limit": 0.01,
+          "max_abs": 0.0,
+          "mean_abs": 0.0,
+          "rmse": 0.0,
+          "relative_l2": 0.0,
+          "cosine_similarity": 0.9999999999999998,
+          "max_relative_denominator_floor_1e-4": 0.0,
+          "fraction_outside_element_tolerance": 0.0
+        },
+        "fp32": {
+          "passed": true,
+          "finite": true,
+          "nonfinite_actual": 0,
+          "nonfinite_reference": 0,
+          "atol": 0.02,
+          "rtol": 0.03,
+          "relative_l2_limit": 0.01,
+          "max_abs": 8.417293429374695e-05,
+          "mean_abs": 1.815352520040392e-05,
+          "rmse": 2.3007804236495117e-05,
+          "relative_l2": 0.003326178409323128,
+          "cosine_similarity": 0.9999944717532937,
+          "max_relative_denominator_floor_1e-4": 0.4909571725875139,
+          "fraction_outside_element_tolerance": 0.0
+        },
+        "bitwise": true
+      }
+    },
+    {
+      "e": 64,
+      "t": 2,
+      "enabled": true,
+      "grouped": true,
+      "ids": [
+        [
+          6,
+          46,
+          18,
+          22,
+          38,
+          51,
+          40,
+          10
+        ],
+        [
+          46,
+          51,
+          18,
+          40,
+          6,
+          22,
+          38,
+          10
+        ]
+      ],
+      "comparator_bitwise": true,
+      "check": {
+        "passed": true,
+        "native": {
+          "passed": true,
+          "finite": true,
+          "nonfinite_actual": 0,
+          "nonfinite_reference": 0,
+          "atol": 0.02,
+          "rtol": 0.03,
+          "relative_l2_limit": 0.01,
+          "max_abs": 0.0,
+          "mean_abs": 0.0,
+          "rmse": 0.0,
+          "relative_l2": 0.0,
+          "cosine_similarity": 0.9999999999999999,
+          "max_relative_denominator_floor_1e-4": 0.0,
+          "fraction_outside_element_tolerance": 0.0
+        },
+        "fp32": {
+          "passed": true,
+          "finite": true,
+          "nonfinite_actual": 0,
+          "nonfinite_reference": 0,
+          "atol": 0.02,
+          "rtol": 0.03,
+          "relative_l2_limit": 0.01,
+          "max_abs": 0.00040668249130249023,
+          "mean_abs": 2.153237713997669e-05,
+          "rmse": 2.8877067921682654e-05,
+          "relative_l2": 0.003168812231489769,
+          "cosine_similarity": 0.9999951443783881,
+          "max_relative_denominator_floor_1e-4": 0.5808458081446588,
+          "fraction_outside_element_tolerance": 0.0
+        },
+        "bitwise": true
+      }
+    },
+    {
+      "e": 64,
+      "t": 2,
+      "enabled": true,
+      "grouped": true,
+      "ids": [
+        [
+          37,
+          22,
+          43,
+          30,
+          2,
+          58,
+          48,
+          33
+        ],
+        [
+          44,
+          27,
+          26,
+          49,
+          60,
+          6,
+          46,
+          41
+        ]
+      ],
+      "comparator_bitwise": true,
+      "check": {
+        "passed": true,
+        "native": {
+          "passed": true,
+          "finite": true,
+          "nonfinite_actual": 0,
+          "nonfinite_reference": 0,
+          "atol": 0.02,
+          "rtol": 0.03,
+          "relative_l2_limit": 0.01,
+          "max_abs": 0.0,
+          "mean_abs": 0.0,
+          "rmse": 0.0,
+          "relative_l2": 0.0,
+          "cosine_similarity": 1.0,
+          "max_relative_denominator_floor_1e-4": 0.0,
+          "fraction_outside_element_tolerance": 0.0
+        },
+        "fp32": {
+          "passed": true,
+          "finite": true,
+          "nonfinite_actual": 0,
+          "nonfinite_reference": 0,
+          "atol": 0.02,
+          "rtol": 0.03,
+          "relative_l2_limit": 0.01,
+          "max_abs": 0.00010995939373970032,
+          "mean_abs": 1.687026419006088e-05,
+          "rmse": 2.183975408235165e-05,
+          "relative_l2": 0.0034093112470099506,
+          "cosine_similarity": 0.9999941883208375,
+          "max_relative_denominator_floor_1e-4": 0.4286784678697586,
+          "fraction_outside_element_tolerance": 0.0
+        },
+        "bitwise": true
+      }
+    },
+    {
+      "e": 64,
+      "t": 4,
+      "enabled": false,
+      "grouped": true,
+      "ids": [
+        [
+          33,
+          21,
+          9,
+          57,
+          25,
+          12,
+          31,
+          41
+        ],
+        [
+          12,
+          41,
+          9,
+          33,
+          57,
+          21,
+          25,
+          31
+        ],
+        [
+          41,
+          33,
+          31,
+          25,
+          9,
+          12,
+          21,
+          57
+        ],
+        [
+          31,
+          41,
+          9,
+          12,
+          57,
+          21,
+          25,
+          33
+        ]
+      ],
+      "comparator_bitwise": true,
+      "check": {
+        "passed": true,
+        "native": {
+          "passed": true,
+          "finite": true,
+          "nonfinite_actual": 0,
+          "nonfinite_reference": 0,
+          "atol": 0.02,
+          "rtol": 0.03,
+          "relative_l2_limit": 0.01,
+          "max_abs": 0.0,
+          "mean_abs": 0.0,
+          "rmse": 0.0,
+          "relative_l2": 0.0,
+          "cosine_similarity": 1.0,
+          "max_relative_denominator_floor_1e-4": 0.0,
+          "fraction_outside_element_tolerance": 0.0
+        },
+        "fp32": {
+          "passed": true,
+          "finite": true,
+          "nonfinite_actual": 0,
+          "nonfinite_reference": 0,
+          "atol": 0.02,
+          "rtol": 0.03,
+          "relative_l2_limit": 0.01,
+          "max_abs": 0.0002665668725967407,
+          "mean_abs": 2.0757420800876503e-05,
+          "rmse": 2.673364320249723e-05,
+          "relative_l2": 0.003135446191828657,
+          "cosine_similarity": 0.9999950895217153,
+          "max_relative_denominator_floor_1e-4": 0.5605467595160007,
+          "fraction_outside_element_tolerance": 0.0
+        },
+        "bitwise": true
+      }
+    },
+    {
+      "e": 64,
+      "t": 4,
+      "enabled": false,
+      "grouped": true,
+      "ids": [
+        [
+          7,
+          49,
+          53,
+          13,
+          15,
+          18,
+          25,
+          2
+        ],
+        [
+          48,
+          4,
+          33,
+          29,
+          47,
+          12,
+          0,
+          39
+        ],
+        [
+          43,
+          20,
+          5,
+          32,
+          40,
+          23,
+          35,
+          34
+        ],
+        [
+          38,
+          57,
+          26,
+          21,
+          55,
+          37,
+          56,
+          22
+        ]
+      ],
+      "comparator_bitwise": true,
+      "check": {
+        "passed": true,
+        "native": {
+          "passed": true,
+          "finite": true,
+          "nonfinite_actual": 0,
+          "nonfinite_reference": 0,
+          "atol": 0.02,
+          "rtol": 0.03,
+          "relative_l2_limit": 0.01,
+          "max_abs": 0.0,
+          "mean_abs": 0.0,
+          "rmse": 0.0,
+          "relative_l2": 0.0,
+          "cosine_similarity": 1.0,
+          "max_relative_denominator_floor_1e-4": 0.0,
+          "fraction_outside_element_tolerance": 0.0
+        },
+        "fp32": {
+          "passed": true,
+          "finite": true,
+          "nonfinite_actual": 0,
+          "nonfinite_reference": 0,
+          "atol": 0.02,
+          "rtol": 0.03,
+          "relative_l2_limit": 0.01,
+          "max_abs": 0.00014276430010795593,
+          "mean_abs": 2.2581593452031257e-05,
+          "rmse": 2.8959015423057147e-05,
+          "relative_l2": 0.0035662455906843938,
+          "cosine_similarity": 0.999993648998331,
+          "max_relative_denominator_floor_1e-4": 0.572939170524478,
+          "fraction_outside_element_tolerance": 0.0
+        },
+        "bitwise": true
+      }
+    },
+    {
+      "e": 64,
+      "t": 8,
+      "enabled": false,
+      "grouped": true,
+      "ids": [
+        [
+          23,
+          26,
+          19,
+          12,
+          14,
+          53,
+          60,
+          7
+        ],
+        [
+          26,
+          53,
+          12,
+          7,
+          23,
+          60,
+          14,
+          19
+        ],
+        [
+          23,
+          53,
+          19,
+          60,
+          14,
+          12,
+          7,
+          26
+        ],
+        [
+          53,
+          26,
+          23,
+          19,
+          12,
+          60,
+          14,
+          7
+        ],
+        [
+          26,
+          23,
+          60,
+          14,
+          7,
+          53,
+          12,
+          19
+        ],
+        [
+          12,
+          7,
+          23,
+          26,
+          14,
+          19,
+          53,
+          60
+        ],
+        [
+          12,
+          19,
+          23,
+          7,
+          60,
+          14,
+          26,
+          53
+        ],
+        [
+          19,
+          26,
+          60,
+          12,
+          7,
+          23,
+          53,
+          14
+        ]
+      ],
+      "comparator_bitwise": true,
+      "check": {
+        "passed": true,
+        "native": {
+          "passed": true,
+          "finite": true,
+          "nonfinite_actual": 0,
+          "nonfinite_reference": 0,
+          "atol": 0.02,
+          "rtol": 0.03,
+          "relative_l2_limit": 0.01,
+          "max_abs": 0.0,
+          "mean_abs": 0.0,
+          "rmse": 0.0,
+          "relative_l2": 0.0,
+          "cosine_similarity": 0.9999999999999998,
+          "max_relative_denominator_floor_1e-4": 0.0,
+          "fraction_outside_element_tolerance": 0.0
+        },
+        "fp32": {
+          "passed": true,
+          "finite": true,
+          "nonfinite_actual": 0,
+          "nonfinite_reference": 0,
+          "atol": 0.02,
+          "rtol": 0.03,
+          "relative_l2_limit": 0.01,
+          "max_abs": 0.0003101080656051636,
+          "mean_abs": 2.6164897132918696e-05,
+          "rmse": 3.376736080526674e-05,
+          "relative_l2": 0.0033616989503172327,
+          "cosine_similarity": 0.9999943809430922,
+          "max_relative_denominator_floor_1e-4": 0.7190101314336061,
+          "fraction_outside_element_tolerance": 0.0
+        },
+        "bitwise": true
+      }
+    },
+    {
+      "e": 64,
+      "t": 8,
+      "enabled": false,
+      "grouped": true,
+      "ids": [
+        [
+          16,
+          58,
+          1,
+          12,
+          19,
+          50,
+          15,
+          31
+        ],
+        [
+          10,
+          56,
+          55,
+          34,
+          45,
+          52,
+          28,
+          23
+        ],
+        [
+          59,
+          39,
+          46,
+          2,
+          36,
+          61,
+          40,
+          32
+        ],
+        [
+          51,
+          37,
+          26,
+          0,
+          63,
+          11,
+          7,
+          35
+        ],
+        [
+          62,
+          13,
+          25,
+          49,
+          20,
+          47,
+          21,
+          57
+        ],
+        [
+          30,
+          41,
+          8,
+          24,
+          33,
+          53,
+          17,
+          14
+        ],
+        [
+          6,
+          43,
+          18,
+          27,
+          22,
+          9,
+          5,
+          3
+        ],
+        [
+          60,
+          38,
+          4,
+          48,
+          42,
+          44,
+          29,
+          54
+        ]
+      ],
+      "comparator_bitwise": true,
+      "check": {
+        "passed": true,
+        "native": {
+          "passed": true,
+          "finite": true,
+          "nonfinite_actual": 0,
+          "nonfinite_reference": 0,
+          "atol": 0.02,
+          "rtol": 0.03,
+          "relative_l2_limit": 0.01,
+          "max_abs": 0.0,
+          "mean_abs": 0.0,
+          "rmse": 0.0,
+          "relative_l2": 0.0,
+          "cosine_similarity": 1.0,
+          "max_relative_denominator_floor_1e-4": 0.0,
+          "fraction_outside_element_tolerance": 0.0
+        },
+        "fp32": {
+          "passed": true,
+          "finite": true,
+          "nonfinite_actual": 0,
+          "nonfinite_reference": 0,
+          "atol": 0.02,
+          "rtol": 0.03,
+          "relative_l2_limit": 0.01,
+          "max_abs": 0.00036597251892089844,
+          "mean_abs": 1.9838541868377746e-05,
+          "rmse": 2.6073961965071808e-05,
+          "relative_l2": 0.0032297981579910992,
+          "cosine_similarity": 0.9999947875757765,
+          "max_relative_denominator_floor_1e-4": 0.5965493619441986,
+          "fraction_outside_element_tolerance": 0.0
+        },
+        "bitwise": true
+      }
+    },
+    {
+      "e": 64,
+      "t": 16,
+      "enabled": false,
+      "grouped": true,
+      "ids": [
+        [
+          58,
+          33,
+          39,
+          48,
+          50,
+          13,
+          53,
+          22
+        ],
+        [
+          13,
+          58,
+          48,
+          53,
+          39,
+          22,
+          33,
+          50
+        ],
+        [
+          58,
+          53,
+          22,
+          39,
+          48,
+          13,
+          33,
+          50
+        ],
+        [
+          53,
+          50,
+          39,
+          22,
+          48,
+          33,
+          58,
+          13
+        ],
+        [
+          48,
+          58,
+          13,
+          33,
+          53,
+          22,
+          50,
+          39
+        ],
+        [
+          13,
+          50,
+          48,
+          22,
+          39,
+          33,
+          58,
+          53
+        ],
+        [
+          39,
+          13,
+          33,
+          48,
+          53,
+          50,
+          58,
+          22
+        ],
+        [
+          33,
+          58,
+          48,
+          22,
+          53,
+          50,
+          13,
+          39
+        ],
+        [
+          13,
+          53,
+          48,
+          58,
+          50,
+          22,
+          39,
+          33
+        ],
+        [
+          58,
+          22,
+          33,
+          53,
+          13,
+          50,
+          39,
+          48
+        ],
+        [
+          50,
+          53,
+          22,
+          13,
+          33,
+          58,
+          48,
+          39
+        ],
+        [
+          53,
+          50,
+          39,
+          22,
+          13,
+          48,
+          58,
+          33
+        ],
+        [
+          22,
+          13,
+          33,
+          53,
+          39,
+          58,
+          48,
+          50
+        ],
+        [
+          39,
+          58,
+          22,
+          48,
+          13,
+          53,
+          50,
+          33
+        ],
+        [
+          50,
+          48,
+          13,
+          58,
+          22,
+          39,
+          33,
+          53
+        ],
+        [
+          22,
+          33,
+          50,
+          58,
+          48,
+          39,
+          13,
+          53
+        ]
+      ],
+      "comparator_bitwise": true,
+      "check": {
+        "passed": true,
+        "native": {
+          "passed": true,
+          "finite": true,
+          "nonfinite_actual": 0,
+          "nonfinite_reference": 0,
+          "atol": 0.02,
+          "rtol": 0.03,
+          "relative_l2_limit": 0.01,
+          "max_abs": 0.0,
+          "mean_abs": 0.0,
+          "rmse": 0.0,
+          "relative_l2": 0.0,
+          "cosine_similarity": 1.0,
+          "max_relative_denominator_floor_1e-4": 0.0,
+          "fraction_outside_element_tolerance": 0.0
+        },
+        "fp32": {
+          "passed": true,
+          "finite": true,
+          "nonfinite_actual": 0,
+          "nonfinite_reference": 0,
+          "atol": 0.02,
+          "rtol": 0.03,
+          "relative_l2_limit": 0.01,
+          "max_abs": 0.00015358440577983856,
+          "mean_abs": 2.021795497175738e-05,
+          "rmse": 2.5845601250709845e-05,
+          "relative_l2": 0.003424379966778591,
+          "cosine_similarity": 0.9999941516678161,
+          "max_relative_denominator_floor_1e-4": 0.6573786959052086,
+          "fraction_outside_element_tolerance": 0.0
+        },
+        "bitwise": true
+      }
+    },
+    {
+      "e": 64,
+      "t": 16,
+      "enabled": false,
+      "grouped": true,
+      "ids": [
+        [
+          51,
+          34,
+          18,
+          12,
+          15,
+          60,
+          8,
+          40
+        ],
+        [
+          51,
+          17,
+          3,
+          48,
+          63,
+          34,
+          42,
+          53
+        ],
+        [
+          11,
+          60,
+          58,
+          22,
+          35,
+          33,
+          51,
+          55
+        ],
+        [
+          25,
+          2,
+          10,
+          24,
+          43,
+          38,
+          49,
+          53
+        ],
+        [
+          58,
+          8,
+          45,
+          33,
+          14,
+          59,
+          24,
+          27
+        ],
+        [
+          63,
+          12,
+          52,
+          2,
+          7,
+          34,
+          56,
+          33
+        ],
+        [
+          8,
+          51,
+          37,
+          46,
+          11,
+          27,
+          50,
+          34
+        ],
+        [
+          52,
+          26,
+          35,
+          17,
+          57,
+          56,
+          47,
+          6
+        ],
+        [
+          26,
+          4,
+          49,
+          23,
+          29,
+          20,
+          47,
+          40
+        ],
+        [
+          51,
+          55,
+          21,
+          60,
+          61,
+          43,
+          17,
+          42
+        ],
+        [
+          58,
+          10,
+          63,
+          8,
+          43,
+          35,
+          7,
+          16
+        ],
+        [
+          1,
+          31,
+          58,
+          19,
+          41,
+          33,
+          62,
+          13
+        ],
+        [
+          35,
+          37,
+          14,
+          55,
+          0,
+          51,
+          48,
+          15
+        ],
+        [
+          61,
+          19,
+          33,
+          5,
+          53,
+          7,
+          22,
+          8
+        ],
+        [
+          59,
+          41,
+          21,
+          32,
+          50,
+          61,
+          33,
+          53
+        ],
+        [
+          6,
+          40,
+          12,
+          50,
+          20,
+          2,
+          37,
+          51
+        ]
+      ],
+      "comparator_bitwise": true,
+      "check": {
+        "passed": true,
+        "native": {
+          "passed": true,
+          "finite": true,
+          "nonfinite_actual": 0,
+          "nonfinite_reference": 0,
+          "atol": 0.02,
+          "rtol": 0.03,
+          "relative_l2_limit": 0.01,
+          "max_abs": 0.0,
+          "mean_abs": 0.0,
+          "rmse": 0.0,
+          "relative_l2": 0.0,
+          "cosine_similarity": 0.9999999999999999,
+          "max_relative_denominator_floor_1e-4": 0.0,
+          "fraction_outside_element_tolerance": 0.0
+        },
+        "fp32": {
+          "passed": true,
+          "finite": true,
+          "nonfinite_actual": 0,
+          "nonfinite_reference": 0,
+          "atol": 0.02,
+          "rtol": 0.03,
+          "relative_l2_limit": 0.01,
+          "max_abs": 0.0002641752362251282,
+          "mean_abs": 2.1678697951665882e-05,
+          "rmse": 2.8198118335278158e-05,
+          "relative_l2": 0.00335534490763173,
+          "cosine_similarity": 0.9999943720016371,
+          "max_relative_denominator_floor_1e-4": 1.1748539005435816,
+          "fraction_outside_element_tolerance": 0.0
+        },
+        "bitwise": true
+      }
+    },
+    {
+      "e": 128,
+      "t": 1,
+      "enabled": false,
+      "grouped": false,
+      "ids": [
+        [
+          82,
+          103,
+          33,
+          119,
+          54,
+          89,
+          73,
+          105
+        ]
+      ],
+      "comparator_bitwise": true,
+      "check": {
+        "passed": true,
+        "native": {
+          "passed": true,
+          "finite": true,
+          "nonfinite_actual": 0,
+          "nonfinite_reference": 0,
+          "atol": 0.02,
+          "rtol": 0.03,
+          "relative_l2_limit": 0.01,
+          "max_abs": 0.0,
+          "mean_abs": 0.0,
+          "rmse": 0.0,
+          "relative_l2": 0.0,
+          "cosine_similarity": 1.0,
+          "max_relative_denominator_floor_1e-4": 0.0,
+          "fraction_outside_element_tolerance": 0.0
+        },
+        "fp32": {
+          "passed": true,
+          "finite": true,
+          "nonfinite_actual": 0,
+          "nonfinite_reference": 0,
+          "atol": 0.02,
+          "rtol": 0.03,
+          "relative_l2_limit": 0.01,
+          "max_abs": 0.0004340261220932007,
+          "mean_abs": 8.072632149946912e-05,
+          "rmse": 0.00010213398402672094,
+          "relative_l2": 0.004127622971989772,
+          "cosine_similarity": 0.9999915139730882,
+          "max_relative_denominator_floor_1e-4": 1.2898119166493416,
+          "fraction_outside_element_tolerance": 0.0
+        },
+        "bitwise": true
+      }
+    },
+    {
+      "e": 128,
+      "t": 1,
+      "enabled": false,
+      "grouped": false,
+      "ids": [
+        [
+          0,
+          123,
+          62,
+          49,
+          52,
+          126,
+          41,
+          114
+        ]
+      ],
+      "comparator_bitwise": true,
+      "check": {
+        "passed": true,
+        "native": {
+          "passed": true,
+          "finite": true,
+          "nonfinite_actual": 0,
+          "nonfinite_reference": 0,
+          "atol": 0.02,
+          "rtol": 0.03,
+          "relative_l2_limit": 0.01,
+          "max_abs": 0.0,
+          "mean_abs": 0.0,
+          "rmse": 0.0,
+          "relative_l2": 0.0,
+          "cosine_similarity": 1.0,
+          "max_relative_denominator_floor_1e-4": 0.0,
+          "fraction_outside_element_tolerance": 0.0
+        },
+        "fp32": {
+          "passed": true,
+          "finite": true,
+          "nonfinite_actual": 0,
+          "nonfinite_reference": 0,
+          "atol": 0.02,
+          "rtol": 0.03,
+          "relative_l2_limit": 0.01,
+          "max_abs": 0.000344887375831604,
+          "mean_abs": 8.103784540480774e-05,
+          "rmse": 0.00010183969957664383,
+          "relative_l2": 0.004038898180625299,
+          "cosine_similarity": 0.9999918585088025,
+          "max_relative_denominator_floor_1e-4": 2.1847314201295376,
+          "fraction_outside_element_tolerance": 0.0
+        },
+        "bitwise": true
+      }
+    },
+    {
+      "e": 128,
+      "t": 2,
+      "enabled": false,
+      "grouped": false,
+      "ids": [
+        [
+          107,
+          92,
+          51,
+          116,
+          6,
+          35,
+          21,
+          63
+        ],
+        [
+          6,
+          35,
+          63,
+          107,
+          21,
+          92,
+          51,
+          116
+        ]
+      ],
+      "comparator_bitwise": true,
+      "check": {
+        "passed": true,
+        "native": {
+          "passed": true,
+          "finite": true,
+          "nonfinite_actual": 0,
+          "nonfinite_reference": 0,
+          "atol": 0.02,
+          "rtol": 0.03,
+          "relative_l2_limit": 0.01,
+          "max_abs": 0.0,
+          "mean_abs": 0.0,
+          "rmse": 0.0,
+          "relative_l2": 0.0,
+          "cosine_similarity": 1.0,
+          "max_relative_denominator_floor_1e-4": 0.0,
+          "fraction_outside_element_tolerance": 0.0
+        },
+        "fp32": {
+          "passed": true,
+          "finite": true,
+          "nonfinite_actual": 0,
+          "nonfinite_reference": 0,
+          "atol": 0.02,
+          "rtol": 0.03,
+          "relative_l2_limit": 0.01,
+          "max_abs": 0.0003655683249235153,
+          "mean_abs": 7.813847643944882e-05,
+          "rmse": 9.863703425999656e-05,
+          "relative_l2": 0.0041466926546485025,
+          "cosine_similarity": 0.9999914154201032,
+          "max_relative_denominator_floor_1e-4": 1.8230994335665214,
+          "fraction_outside_element_tolerance": 0.0
+        },
+        "bitwise": true
+      }
+    },
+    {
+      "e": 128,
+      "t": 2,
+      "enabled": false,
+      "grouped": false,
+      "ids": [
+        [
+          43,
+          16,
+          75,
+          125,
+          76,
+          7,
+          87,
+          121
+        ],
+        [
+          5,
+          68,
+          71,
+          84,
+          94,
+          6,
+          65,
+          104
+        ]
+      ],
+      "comparator_bitwise": true,
+      "check": {
+        "passed": true,
+        "native": {
+          "passed": true,
+          "finite": true,
+          "nonfinite_actual": 0,
+          "nonfinite_reference": 0,
+          "atol": 0.02,
+          "rtol": 0.03,
+          "relative_l2_limit": 0.01,
+          "max_abs": 0.0,
+          "mean_abs": 0.0,
+          "rmse": 0.0,
+          "relative_l2": 0.0,
+          "cosine_similarity": 1.0,
+          "max_relative_denominator_floor_1e-4": 0.0,
+          "fraction_outside_element_tolerance": 0.0
+        },
+        "fp32": {
+          "passed": true,
+          "finite": true,
+          "nonfinite_actual": 0,
+          "nonfinite_reference": 0,
+          "atol": 0.02,
+          "rtol": 0.03,
+          "relative_l2_limit": 0.01,
+          "max_abs": 0.0005037486553192139,
+          "mean_abs": 8.285897889948046e-05,
+          "rmse": 0.00010485127619019601,
+          "relative_l2": 0.004246409035351853,
+          "cosine_similarity": 0.9999909845143757,
+          "max_relative_denominator_floor_1e-4": 2.3094424977898598,
+          "fraction_outside_element_tolerance": 0.0
+        },
+        "bitwise": true
+      }
+    },
+    {
+      "e": 128,
+      "t": 4,
+      "enabled": true,
+      "grouped": true,
+      "ids": [
+        [
+          91,
+          112,
+          95,
+          74,
+          87,
+          86,
+          115,
+          24
+        ],
+        [
+          86,
+          91,
+          87,
+          24,
+          74,
+          112,
+          115,
+          95
+        ],
+        [
+          87,
+          112,
+          24,
+          115,
+          86,
+          74,
+          91,
+          95
+        ],
+        [
+          86,
+          87,
+          115,
+          74,
+          24,
+          112,
+          91,
+          95
+        ]
+      ],
+      "comparator_bitwise": true,
+      "check": {
+        "passed": true,
+        "native": {
+          "passed": true,
+          "finite": true,
+          "nonfinite_actual": 0,
+          "nonfinite_reference": 0,
+          "atol": 0.02,
+          "rtol": 0.03,
+          "relative_l2_limit": 0.01,
+          "max_abs": 0.0,
+          "mean_abs": 0.0,
+          "rmse": 0.0,
+          "relative_l2": 0.0,
+          "cosine_similarity": 0.9999999999999998,
+          "max_relative_denominator_floor_1e-4": 0.0,
+          "fraction_outside_element_tolerance": 0.0
+        },
+        "fp32": {
+          "passed": true,
+          "finite": true,
+          "nonfinite_actual": 0,
+          "nonfinite_reference": 0,
+          "atol": 0.02,
+          "rtol": 0.03,
+          "relative_l2_limit": 0.01,
+          "max_abs": 0.0004211515188217163,
+          "mean_abs": 7.947582527023656e-05,
+          "rmse": 0.00010028279486319173,
+          "relative_l2": 0.004059574681584879,
+          "cosine_similarity": 0.999991808528724,
+          "max_relative_denominator_floor_1e-4": 2.3296731524169445,
+          "fraction_outside_element_tolerance": 0.0
+        },
+        "bitwise": true
+      }
+    },
+    {
+      "e": 128,
+      "t": 4,
+      "enabled": true,
+      "grouped": true,
+      "ids": [
+        [
+          46,
+          12,
+          123,
+          126,
+          112,
+          107,
+          65,
+          50
+        ],
+        [
+          82,
+          72,
+          116,
+          117,
+          75,
+          127,
+          42,
+          25
+        ],
+        [
+          73,
+          47,
+          2,
+          29,
+          21,
+          58,
+          111,
+          49
+        ],
+        [
+          33,
+          85,
+          61,
+          10,
+          91,
+          114,
+          4,
+          45
+        ]
+      ],
+      "comparator_bitwise": true,
+      "check": {
+        "passed": true,
+        "native": {
+          "passed": true,
+          "finite": true,
+          "nonfinite_actual": 0,
+          "nonfinite_reference": 0,
+          "atol": 0.02,
+          "rtol": 0.03,
+          "relative_l2_limit": 0.01,
+          "max_abs": 0.0,
+          "mean_abs": 0.0,
+          "rmse": 0.0,
+          "relative_l2": 0.0,
+          "cosine_similarity": 1.0,
+          "max_relative_denominator_floor_1e-4": 0.0,
+          "fraction_outside_element_tolerance": 0.0
+        },
+        "fp32": {
+          "passed": true,
+          "finite": true,
+          "nonfinite_actual": 0,
+          "nonfinite_reference": 0,
+          "atol": 0.02,
+          "rtol": 0.03,
+          "relative_l2_limit": 0.01,
+          "max_abs": 0.000453069806098938,
+          "mean_abs": 8.051521559337971e-05,
+          "rmse": 0.00010200300500800282,
+          "relative_l2": 0.004257228396683034,
+          "cosine_similarity": 0.9999909446790023,
+          "max_relative_denominator_floor_1e-4": 2.529025077819824,
+          "fraction_outside_element_tolerance": 0.0
+        },
+        "bitwise": true
+      }
+    },
+    {
+      "e": 128,
+      "t": 8,
+      "enabled": false,
+      "grouped": true,
+      "ids": [
+        [
+          60,
+          32,
+          98,
+          117,
+          70,
+          84,
+          121,
+          64
+        ],
+        [
+          70,
+          32,
+          98,
+          121,
+          84,
+          60,
+          64,
+          117
+        ],
+        [
+          117,
+          98,
+          121,
+          64,
+          32,
+          60,
+          70,
+          84
+        ],
+        [
+          70,
+          64,
+          60,
+          98,
+          117,
+          32,
+          121,
+          84
+        ],
+        [
+          32,
+          84,
+          98,
+          60,
+          117,
+          64,
+          121,
+          70
+        ],
+        [
+          121,
+          117,
+          84,
+          70,
+          64,
+          98,
+          32,
+          60
+        ],
+        [
+          121,
+          60,
+          84,
+          98,
+          70,
+          32,
+          117,
+          64
+        ],
+        [
+          32,
+          60,
+          121,
+          117,
+          98,
+          64,
+          70,
+          84
+        ]
+      ],
+      "comparator_bitwise": true,
+      "check": {
+        "passed": true,
+        "native": {
+          "passed": true,
+          "finite": true,
+          "nonfinite_actual": 0,
+          "nonfinite_reference": 0,
+          "atol": 0.02,
+          "rtol": 0.03,
+          "relative_l2_limit": 0.01,
+          "max_abs": 0.0,
+          "mean_abs": 0.0,
+          "rmse": 0.0,
+          "relative_l2": 0.0,
+          "cosine_similarity": 1.0,
+          "max_relative_denominator_floor_1e-4": 0.0,
+          "fraction_outside_element_tolerance": 0.0
+        },
+        "fp32": {
+          "passed": true,
+          "finite": true,
+          "nonfinite_actual": 0,
+          "nonfinite_reference": 0,
+          "atol": 0.02,
+          "rtol": 0.03,
+          "relative_l2_limit": 0.01,
+          "max_abs": 0.000508040189743042,
+          "mean_abs": 7.64929577430351e-05,
+          "rmse": 9.69181384828719e-05,
+          "relative_l2": 0.004341684452522807,
+          "cosine_similarity": 0.999990610391152,
+          "max_relative_denominator_floor_1e-4": 2.6302970945835114,
+          "fraction_outside_element_tolerance": 0.0
+        },
+        "bitwise": true
+      }
+    },
+    {
+      "e": 128,
+      "t": 8,
+      "enabled": false,
+      "grouped": true,
+      "ids": [
+        [
+          36,
+          56,
+          39,
+          43,
+          30,
+          115,
+          58,
+          21
+        ],
+        [
+          127,
+          57,
+          20,
+          24,
+          0,
+          112,
+          121,
+          66
+        ],
+        [
+          75,
+          37,
+          4,
+          116,
+          42,
+          119,
+          45,
+          27
+        ],
+        [
+          50,
+          34,
+          60,
+          96,
+          32,
+          67,
+          18,
+          79
+        ],
+        [
+          85,
+          120,
+          68,
+          107,
+          122,
+          8,
+          10,
+          14
+        ],
+        [
+          63,
+          101,
+          92,
+          59,
+          28,
+          31,
+          100,
+          94
+        ],
+        [
+          77,
+          111,
+          80,
+          74,
+          15,
+          29,
+          83,
+          13
+        ],
+        [
+          7,
+          114,
+          1,
+          73,
+          87,
+          5,
+          84,
+          11
+        ]
+      ],
+      "comparator_bitwise": true,
+      "check": {
+        "passed": true,
+        "native": {
+          "passed": true,
+          "finite": true,
+          "nonfinite_actual": 0,
+          "nonfinite_reference": 0,
+          "atol": 0.02,
+          "rtol": 0.03,
+          "relative_l2_limit": 0.01,
+          "max_abs": 0.0,
+          "mean_abs": 0.0,
+          "rmse": 0.0,
+          "relative_l2": 0.0,
+          "cosine_similarity": 0.9999999999999999,
+          "max_relative_denominator_floor_1e-4": 0.0,
+          "fraction_outside_element_tolerance": 0.0
+        },
+        "fp32": {
+          "passed": true,
+          "finite": true,
+          "nonfinite_actual": 0,
+          "nonfinite_reference": 0,
+          "atol": 0.02,
+          "rtol": 0.03,
+          "relative_l2_limit": 0.01,
+          "max_abs": 0.0004379972815513611,
+          "mean_abs": 7.910406372424461e-05,
+          "rmse": 9.971407338850091e-05,
+          "relative_l2": 0.004290666043068241,
+          "cosine_similarity": 0.9999908195873246,
+          "max_relative_denominator_floor_1e-4": 1.8694321624934673,
+          "fraction_outside_element_tolerance": 0.0
+        },
+        "bitwise": true
+      }
+    },
+    {
+      "e": 128,
+      "t": 16,
+      "enabled": false,
+      "grouped": true,
+      "ids": [
+        [
+          58,
+          5,
+          108,
+          45,
+          2,
+          23,
+          86,
+          25
+        ],
+        [
+          5,
+          2,
+          23,
+          25,
+          58,
+          45,
+          86,
+          108
+        ],
+        [
+          23,
+          25,
+          86,
+          45,
+          5,
+          58,
+          2,
+          108
+        ],
+        [
+          23,
+          25,
+          45,
+          58,
+          108,
+          2,
+          86,
+          5
+        ],
+        [
+          23,
+          45,
+          25,
+          2,
+          86,
+          58,
+          5,
+          108
+        ],
+        [
+          86,
+          25,
+          108,
+          45,
+          58,
+          23,
+          5,
+          2
+        ],
+        [
+          45,
+          25,
+          58,
+          5,
+          2,
+          23,
+          86,
+          108
+        ],
+        [
+          5,
+          86,
+          58,
+          45,
+          2,
+          23,
+          108,
+          25
+        ],
+        [
+          45,
+          108,
+          23,
+          5,
+          25,
+          2,
+          86,
+          58
+        ],
+        [
+          86,
+          45,
+          23,
+          58,
+          5,
+          108,
+          2,
+          25
+        ],
+        [
+          58,
+          23,
+          45,
+          25,
+          2,
+          86,
+          108,
+          5
+        ],
+        [
+          58,
+          45,
+          5,
+          23,
+          108,
+          86,
+          2,
+          25
+        ],
+        [
+          25,
+          5,
+          108,
+          45,
+          86,
+          23,
+          58,
+          2
+        ],
+        [
+          58,
+          5,
+          45,
+          108,
+          23,
+          2,
+          86,
+          25
+        ],
+        [
+          86,
+          23,
+          108,
+          58,
+          2,
+          25,
+          45,
+          5
+        ],
+        [
+          2,
+          45,
+          58,
+          25,
+          108,
+          86,
+          23,
+          5
+        ]
+      ],
+      "comparator_bitwise": true,
+      "check": {
+        "passed": true,
+        "native": {
+          "passed": true,
+          "finite": true,
+          "nonfinite_actual": 0,
+          "nonfinite_reference": 0,
+          "atol": 0.02,
+          "rtol": 0.03,
+          "relative_l2_limit": 0.01,
+          "max_abs": 0.0,
+          "mean_abs": 0.0,
+          "rmse": 0.0,
+          "relative_l2": 0.0,
+          "cosine_similarity": 0.9999999999999999,
+          "max_relative_denominator_floor_1e-4": 0.0,
+          "fraction_outside_element_tolerance": 0.0
+        },
+        "fp32": {
+          "passed": true,
+          "finite": true,
+          "nonfinite_actual": 0,
+          "nonfinite_reference": 0,
+          "atol": 0.02,
+          "rtol": 0.03,
+          "relative_l2_limit": 0.01,
+          "max_abs": 0.0005176886916160583,
+          "mean_abs": 7.824921750021474e-05,
+          "rmse": 9.891947839820336e-05,
+          "relative_l2": 0.004144158324295484,
+          "cosine_similarity": 0.9999914185990061,
+          "max_relative_denominator_floor_1e-4": 2.6849471032619476,
+          "fraction_outside_element_tolerance": 0.0
+        },
+        "bitwise": true
+      }
+    },
+    {
+      "e": 128,
+      "t": 16,
+      "enabled": false,
+      "grouped": true,
+      "ids": [
+        [
+          44,
+          65,
+          83,
+          45,
+          29,
+          4,
+          41,
+          116
+        ],
+        [
+          59,
+          104,
+          80,
+          119,
+          54,
+          30,
+          120,
+          106
+        ],
+        [
+          73,
+          11,
+          38,
+          82,
+          62,
+          2,
+          53,
+          118
+        ],
+        [
+          126,
+          3,
+          122,
+          47,
+          55,
+          68,
+          77,
+          61
+        ],
+        [
+          17,
+          75,
+          37,
+          102,
+          103,
+          127,
+          18,
+          86
+        ],
+        [
+          26,
+          101,
+          92,
+          32,
+          6,
+          42,
+          93,
+          107
+        ],
+        [
+          36,
+          46,
+          98,
+          95,
+          21,
+          89,
+          15,
+          60
+        ],
+        [
+          28,
+          85,
+          109,
+          27,
+          34,
+          121,
+          7,
+          69
+        ],
+        [
+          100,
+          16,
+          5,
+          111,
+          74,
+          50,
+          113,
+          79
+        ],
+        [
+          1,
+          67,
+          115,
+          124,
+          25,
+          49,
+          0,
+          12
+        ],
+        [
+          33,
+          70,
+          63,
+          84,
+          9,
+          96,
+          57,
+          71
+        ],
+        [
+          20,
+          123,
+          117,
+          19,
+          43,
+          40,
+          13,
+          56
+        ],
+        [
+          8,
+          23,
+          58,
+          64,
+          78,
+          91,
+          66,
+          99
+        ],
+        [
+          35,
+          51,
+          88,
+          22,
+          72,
+          24,
+          110,
+          94
+        ],
+        [
+          39,
+          125,
+          81,
+          108,
+          90,
+          97,
+          48,
+          76
+        ],
+        [
+          105,
+          10,
+          31,
+          52,
+          14,
+          112,
+          114,
+          87
+        ]
+      ],
+      "comparator_bitwise": true,
+      "check": {
+        "passed": true,
+        "native": {
+          "passed": true,
+          "finite": true,
+          "nonfinite_actual": 0,
+          "nonfinite_reference": 0,
+          "atol": 0.02,
+          "rtol": 0.03,
+          "relative_l2_limit": 0.01,
+          "max_abs": 0.0,
+          "mean_abs": 0.0,
+          "rmse": 0.0,
+          "relative_l2": 0.0,
+          "cosine_similarity": 1.0,
+          "max_relative_denominator_floor_1e-4": 0.0,
+          "fraction_outside_element_tolerance": 0.0
+        },
+        "fp32": {
+          "passed": true,
+          "finite": true,
+          "nonfinite_actual": 0,
+          "nonfinite_reference": 0,
+          "atol": 0.02,
+          "rtol": 0.03,
+          "relative_l2_limit": 0.01,
+          "max_abs": 0.00046106427907943726,
+          "mean_abs": 8.013322407851575e-05,
+          "rmse": 0.00010124513060947301,
+          "relative_l2": 0.004203000653657531,
+          "cosine_similarity": 0.9999911717174672,
+          "max_relative_denominator_floor_1e-4": 2.7267728000879288,
+          "fraction_outside_element_tolerance": 0.0
+        },
+        "bitwise": true
+      }
+    },
+    {
+      "e": 256,
+      "t": 1,
+      "enabled": false,
+      "grouped": false,
+      "ids": [
+        [
+          23,
+          233,
+          131,
+          170,
+          105,
+          130,
+          62,
+          42
+        ]
+      ],
+      "comparator_bitwise": true,
+      "check": {
+        "passed": true,
+        "native": {
+          "passed": true,
+          "finite": true,
+          "nonfinite_actual": 0,
+          "nonfinite_reference": 0,
+          "atol": 0.02,
+          "rtol": 0.03,
+          "relative_l2_limit": 0.01,
+          "max_abs": 0.0,
+          "mean_abs": 0.0,
+          "rmse": 0.0,
+          "relative_l2": 0.0,
+          "cosine_similarity": 1.0,
+          "max_relative_denominator_floor_1e-4": 0.0,
+          "fraction_outside_element_tolerance": 0.0
+        },
+        "fp32": {
+          "passed": true,
+          "finite": true,
+          "nonfinite_actual": 0,
+          "nonfinite_reference": 0,
+          "atol": 0.02,
+          "rtol": 0.03,
+          "relative_l2_limit": 0.01,
+          "max_abs": 0.0008136406540870667,
+          "mean_abs": 0.00016518789735187056,
+          "rmse": 0.0002073584103188325,
+          "relative_l2": 0.004575564550436671,
+          "cosine_similarity": 0.999989549246866,
+          "max_relative_denominator_floor_1e-4": 1.97304351183352,
+          "fraction_outside_element_tolerance": 0.0
+        },
+        "bitwise": true
+      }
+    },
+    {
+      "e": 256,
+      "t": 1,
+      "enabled": false,
+      "grouped": false,
+      "ids": [
+        [
+          242,
+          223,
+          76,
+          180,
+          121,
+          2,
+          195,
+          220
+        ]
+      ],
+      "comparator_bitwise": true,
+      "check": {
+        "passed": true,
+        "native": {
+          "passed": true,
+          "finite": true,
+          "nonfinite_actual": 0,
+          "nonfinite_reference": 0,
+          "atol": 0.02,
+          "rtol": 0.03,
+          "relative_l2_limit": 0.01,
+          "max_abs": 0.0,
+          "mean_abs": 0.0,
+          "rmse": 0.0,
+          "relative_l2": 0.0,
+          "cosine_similarity": 1.0,
+          "max_relative_denominator_floor_1e-4": 0.0,
+          "fraction_outside_element_tolerance": 0.0
+        },
+        "fp32": {
+          "passed": true,
+          "finite": true,
+          "nonfinite_actual": 0,
+          "nonfinite_reference": 0,
+          "atol": 0.02,
+          "rtol": 0.03,
+          "relative_l2_limit": 0.01,
+          "max_abs": 0.0007025748491287231,
+          "mean_abs": 0.00015556290333051948,
+          "rmse": 0.0001958464474444853,
+          "relative_l2": 0.004203516690317288,
+          "cosine_similarity": 0.9999911658411106,
+          "max_relative_denominator_floor_1e-4": 3.691387828439474,
+          "fraction_outside_element_tolerance": 0.0
+        },
+        "bitwise": true
+      }
+    },
+    {
+      "e": 256,
+      "t": 2,
+      "enabled": false,
+      "grouped": false,
+      "ids": [
+        [
+          80,
+          65,
+          156,
+          93,
+          218,
+          164,
+          62,
+          91
+        ],
+        [
+          62,
+          93,
+          80,
+          156,
+          164,
+          65,
+          218,
+          91
+        ]
+      ],
+      "comparator_bitwise": true,
+      "check": {
+        "passed": true,
+        "native": {
+          "passed": true,
+          "finite": true,
+          "nonfinite_actual": 0,
+          "nonfinite_reference": 0,
+          "atol": 0.02,
+          "rtol": 0.03,
+          "relative_l2_limit": 0.01,
+          "max_abs": 0.0,
+          "mean_abs": 0.0,
+          "rmse": 0.0,
+          "relative_l2": 0.0,
+          "cosine_similarity": 1.0,
+          "max_relative_denominator_floor_1e-4": 0.0,
+          "fraction_outside_element_tolerance": 0.0
+        },
+        "fp32": {
+          "passed": true,
+          "finite": true,
+          "nonfinite_actual": 0,
+          "nonfinite_reference": 0,
+          "atol": 0.02,
+          "rtol": 0.03,
+          "relative_l2_limit": 0.01,
+          "max_abs": 0.000887647271156311,
+          "mean_abs": 0.00015352942634194733,
+          "rmse": 0.00019308242366159107,
+          "relative_l2": 0.004416514767871883,
+          "cosine_similarity": 0.9999902674162687,
+          "max_relative_denominator_floor_1e-4": 2.8247199952602386,
+          "fraction_outside_element_tolerance": 0.0
+        },
+        "bitwise": true
+      }
+    },
+    {
+      "e": 256,
+      "t": 2,
+      "enabled": false,
+      "grouped": false,
+      "ids": [
+        [
+          34,
+          83,
+          246,
+          41,
+          113,
+          86,
+          175,
+          6
+        ],
+        [
+          218,
+          25,
+          80,
+          250,
+          40,
+          129,
+          160,
+          61
+        ]
+      ],
+      "comparator_bitwise": true,
+      "check": {
+        "passed": true,
+        "native": {
+          "passed": true,
+          "finite": true,
+          "nonfinite_actual": 0,
+          "nonfinite_reference": 0,
+          "atol": 0.02,
+          "rtol": 0.03,
+          "relative_l2_limit": 0.01,
+          "max_abs": 0.0,
+          "mean_abs": 0.0,
+          "rmse": 0.0,
+          "relative_l2": 0.0,
+          "cosine_similarity": 1.0,
+          "max_relative_denominator_floor_1e-4": 0.0,
+          "fraction_outside_element_tolerance": 0.0
+        },
+        "fp32": {
+          "passed": true,
+          "finite": true,
+          "nonfinite_actual": 0,
+          "nonfinite_reference": 0,
+          "atol": 0.02,
+          "rtol": 0.03,
+          "relative_l2_limit": 0.01,
+          "max_abs": 0.0008119791746139526,
+          "mean_abs": 0.00016228820695118884,
+          "rmse": 0.0002034869978785009,
+          "relative_l2": 0.004473356036543199,
+          "cosine_similarity": 0.9999900093522943,
+          "max_relative_denominator_floor_1e-4": 2.921968698501587,
+          "fraction_outside_element_tolerance": 0.0
+        },
+        "bitwise": true
+      }
+    },
+    {
+      "e": 256,
+      "t": 4,
+      "enabled": false,
+      "grouped": false,
+      "ids": [
+        [
+          218,
+          80,
+          132,
+          181,
+          72,
+          84,
+          110,
+          113
+        ],
+        [
+          72,
+          80,
+          181,
+          132,
+          218,
+          113,
+          84,
+          110
+        ],
+        [
+          132,
+          218,
+          110,
+          113,
+          80,
+          181,
+          72,
+          84
+        ],
+        [
+          181,
+          72,
+          110,
+          113,
+          80,
+          218,
+          84,
+          132
+        ]
+      ],
+      "comparator_bitwise": true,
+      "check": {
+        "passed": true,
+        "native": {
+          "passed": true,
+          "finite": true,
+          "nonfinite_actual": 0,
+          "nonfinite_reference": 0,
+          "atol": 0.02,
+          "rtol": 0.03,
+          "relative_l2_limit": 0.01,
+          "max_abs": 0.0,
+          "mean_abs": 0.0,
+          "rmse": 0.0,
+          "relative_l2": 0.0,
+          "cosine_similarity": 1.0000000000000002,
+          "max_relative_denominator_floor_1e-4": 0.0,
+          "fraction_outside_element_tolerance": 0.0
+        },
+        "fp32": {
+          "passed": true,
+          "finite": true,
+          "nonfinite_actual": 0,
+          "nonfinite_reference": 0,
+          "atol": 0.02,
+          "rtol": 0.03,
+          "relative_l2_limit": 0.01,
+          "max_abs": 0.0008955448865890503,
+          "mean_abs": 0.00015887309145057316,
+          "rmse": 0.00020065149819026648,
+          "relative_l2": 0.004386445625732468,
+          "cosine_similarity": 0.9999904118886154,
+          "max_relative_denominator_floor_1e-4": 3.2642530277371407,
+          "fraction_outside_element_tolerance": 0.0
+        },
+        "bitwise": true
+      }
+    },
+    {
+      "e": 256,
+      "t": 4,
+      "enabled": false,
+      "grouped": false,
+      "ids": [
+        [
+          82,
+          156,
+          236,
+          50,
+          161,
+          64,
+          95,
+          74
+        ],
+        [
+          214,
+          126,
+          146,
+          61,
+          239,
+          11,
+          45,
+          29
+        ],
+        [
+          237,
+          80,
+          246,
+          234,
+          59,
+          21,
+          179,
+          73
+        ],
+        [
+          153,
+          165,
+          203,
+          189,
+          68,
+          124,
+          103,
+          225
+        ]
+      ],
+      "comparator_bitwise": true,
+      "check": {
+        "passed": true,
+        "native": {
+          "passed": true,
+          "finite": true,
+          "nonfinite_actual": 0,
+          "nonfinite_reference": 0,
+          "atol": 0.02,
+          "rtol": 0.03,
+          "relative_l2_limit": 0.01,
+          "max_abs": 0.0,
+          "mean_abs": 0.0,
+          "rmse": 0.0,
+          "relative_l2": 0.0,
+          "cosine_similarity": 1.0,
+          "max_relative_denominator_floor_1e-4": 0.0,
+          "fraction_outside_element_tolerance": 0.0
+        },
+        "fp32": {
+          "passed": true,
+          "finite": true,
+          "nonfinite_actual": 0,
+          "nonfinite_reference": 0,
+          "atol": 0.02,
+          "rtol": 0.03,
+          "relative_l2_limit": 0.01,
+          "max_abs": 0.0008673965930938721,
+          "mean_abs": 0.000158000745049236,
+          "rmse": 0.00019940073720898192,
+          "relative_l2": 0.004154999433976847,
+          "cosine_similarity": 0.9999913737283543,
+          "max_relative_denominator_floor_1e-4": 4.198029637336731,
+          "fraction_outside_element_tolerance": 0.0
+        },
+        "bitwise": true
+      }
+    },
+    {
+      "e": 256,
+      "t": 8,
+      "enabled": true,
+      "grouped": true,
+      "ids": [
+        [
+          69,
+          221,
+          81,
+          205,
+          92,
+          137,
+          2,
+          148
+        ],
+        [
+          221,
+          2,
+          148,
+          92,
+          69,
+          137,
+          205,
+          81
+        ],
+        [
+          205,
+          81,
+          148,
+          2,
+          221,
+          69,
+          137,
+          92
+        ],
+        [
+          221,
+          205,
+          69,
+          137,
+          2,
+          92,
+          148,
+          81
+        ],
+        [
+          2,
+          81,
+          221,
+          148,
+          137,
+          69,
+          205,
+          92
+        ],
+        [
+          221,
+          137,
+          81,
+          92,
+          148,
+          69,
+          205,
+          2
+        ],
+        [
+          69,
+          148,
+          2,
+          205,
+          81,
+          137,
+          92,
+          221
+        ],
+        [
+          69,
+          92,
+          205,
+          2,
+          81,
+          137,
+          221,
+          148
+        ]
+      ],
+      "comparator_bitwise": true,
+      "check": {
+        "passed": true,
+        "native": {
+          "passed": true,
+          "finite": true,
+          "nonfinite_actual": 0,
+          "nonfinite_reference": 0,
+          "atol": 0.02,
+          "rtol": 0.03,
+          "relative_l2_limit": 0.01,
+          "max_abs": 0.0,
+          "mean_abs": 0.0,
+          "rmse": 0.0,
+          "relative_l2": 0.0,
+          "cosine_similarity": 1.0,
+          "max_relative_denominator_floor_1e-4": 0.0,
+          "fraction_outside_element_tolerance": 0.0
+        },
+        "fp32": {
+          "passed": true,
+          "finite": true,
+          "nonfinite_actual": 0,
+          "nonfinite_reference": 0,
+          "atol": 0.02,
+          "rtol": 0.03,
+          "relative_l2_limit": 0.01,
+          "max_abs": 0.0008482933044433594,
+          "mean_abs": 0.00016644206180416177,
+          "rmse": 0.00020915672423628724,
+          "relative_l2": 0.004210473820192154,
+          "cosine_similarity": 0.9999911375461432,
+          "max_relative_denominator_floor_1e-4": 4.745516926050186,
+          "fraction_outside_element_tolerance": 0.0
+        },
+        "bitwise": true
+      }
+    },
+    {
+      "e": 256,
+      "t": 8,
+      "enabled": true,
+      "grouped": true,
+      "ids": [
+        [
+          232,
+          5,
+          100,
+          40,
+          196,
+          51,
+          56,
+          206
+        ],
+        [
+          236,
+          158,
+          27,
+          66,
+          67,
+          200,
+          44,
+          64
+        ],
+        [
+          202,
+          192,
+          214,
+          181,
+          231,
+          198,
+          209,
+          121
+        ],
+        [
+          82,
+          188,
+          172,
+          74,
+          155,
+          38,
+          244,
+          104
+        ],
+        [
+          175,
+          221,
+          129,
+          154,
+          39,
+          21,
+          112,
+          12
+        ],
+        [
+          143,
+          111,
+          142,
+          45,
+          146,
+          167,
+          103,
+          4
+        ],
+        [
+          174,
+          83,
+          230,
+          216,
+          107,
+          6,
+          78,
+          59
+        ],
+        [
+          30,
+          165,
+          29,
+          169,
+          151,
+          215,
+          164,
+          62
+        ]
+      ],
+      "comparator_bitwise": true,
+      "check": {
+        "passed": true,
+        "native": {
+          "passed": true,
+          "finite": true,
+          "nonfinite_actual": 0,
+          "nonfinite_reference": 0,
+          "atol": 0.02,
+          "rtol": 0.03,
+          "relative_l2_limit": 0.01,
+          "max_abs": 0.0,
+          "mean_abs": 0.0,
+          "rmse": 0.0,
+          "relative_l2": 0.0,
+          "cosine_similarity": 1.0,
+          "max_relative_denominator_floor_1e-4": 0.0,
+          "fraction_outside_element_tolerance": 0.0
+        },
+        "fp32": {
+          "passed": true,
+          "finite": true,
+          "nonfinite_actual": 0,
+          "nonfinite_reference": 0,
+          "atol": 0.02,
+          "rtol": 0.03,
+          "relative_l2_limit": 0.01,
+          "max_abs": 0.0009104162454605103,
+          "mean_abs": 0.00015868125816709266,
+          "rmse": 0.00020102542435048885,
+          "relative_l2": 0.00430825224360138,
+          "cosine_similarity": 0.9999907263746589,
+          "max_relative_denominator_floor_1e-4": 4.923529922962189,
+          "fraction_outside_element_tolerance": 0.0
+        },
+        "bitwise": true
+      }
+    },
+    {
+      "e": 256,
+      "t": 16,
+      "enabled": false,
+      "grouped": true,
+      "ids": [
+        [
+          122,
+          241,
+          128,
+          2,
+          226,
+          138,
+          57,
+          99
+        ],
+        [
+          226,
+          128,
+          241,
+          99,
+          138,
+          2,
+          122,
+          57
+        ],
+        [
+          128,
+          2,
+          122,
+          226,
+          99,
+          241,
+          138,
+          57
+        ],
+        [
+          138,
+          2,
+          241,
+          226,
+          99,
+          57,
+          128,
+          122
+        ],
+        [
+          128,
+          122,
+          138,
+          99,
+          57,
+          226,
+          2,
+          241
+        ],
+        [
+          226,
+          2,
+          128,
+          99,
+          122,
+          138,
+          57,
+          241
+        ],
+        [
+          2,
+          226,
+          57,
+          99,
+          128,
+          138,
+          241,
+          122
+        ],
+        [
+          138,
+          57,
+          2,
+          226,
+          122,
+          241,
+          128,
+          99
+        ],
+        [
+          2,
+          57,
+          99,
+          226,
+          128,
+          241,
+          122,
+          138
+        ],
+        [
+          57,
+          138,
+          2,
+          128,
+          226,
+          241,
+          99,
+          122
+        ],
+        [
+          138,
+          57,
+          226,
+          128,
+          241,
+          99,
+          2,
+          122
+        ],
+        [
+          2,
+          57,
+          226,
+          241,
+          99,
+          138,
+          122,
+          128
+        ],
+        [
+          2,
+          128,
+          241,
+          57,
+          122,
+          226,
+          99,
+          138
+        ],
+        [
+          138,
+          57,
+          128,
+          2,
+          99,
+          122,
+          241,
+          226
+        ],
+        [
+          138,
+          226,
+          99,
+          2,
+          241,
+          128,
+          122,
+          57
+        ],
+        [
+          2,
+          138,
+          57,
+          128,
+          226,
+          241,
+          99,
+          122
+        ]
+      ],
+      "comparator_bitwise": true,
+      "check": {
+        "passed": true,
+        "native": {
+          "passed": true,
+          "finite": true,
+          "nonfinite_actual": 0,
+          "nonfinite_reference": 0,
+          "atol": 0.02,
+          "rtol": 0.03,
+          "relative_l2_limit": 0.01,
+          "max_abs": 0.0,
+          "mean_abs": 0.0,
+          "rmse": 0.0,
+          "relative_l2": 0.0,
+          "cosine_similarity": 1.0,
+          "max_relative_denominator_floor_1e-4": 0.0,
+          "fraction_outside_element_tolerance": 0.0
+        },
+        "fp32": {
+          "passed": true,
+          "finite": true,
+          "nonfinite_actual": 0,
+          "nonfinite_reference": 0,
+          "atol": 0.02,
+          "rtol": 0.03,
+          "relative_l2_limit": 0.01,
+          "max_abs": 0.0009639710187911987,
+          "mean_abs": 0.0001602006798382405,
+          "rmse": 0.0002026339312325098,
+          "relative_l2": 0.004234481065789859,
+          "cosine_similarity": 0.9999910415873701,
+          "max_relative_denominator_floor_1e-4": 5.307283595306619,
+          "fraction_outside_element_tolerance": 0.0
+        },
+        "bitwise": true
+      }
+    },
+    {
+      "e": 256,
+      "t": 16,
+      "enabled": false,
+      "grouped": true,
+      "ids": [
+        [
+          1,
+          94,
+          46,
+          229,
+          64,
+          149,
+          127,
+          239
+        ],
+        [
+          200,
+          44,
+          184,
+          41,
+          51,
+          247,
+          8,
+          91
+        ],
+        [
+          194,
+          130,
+          246,
+          122,
+          156,
+          202,
+          176,
+          38
+        ],
+        [
+          190,
+          4,
+          61,
+          35,
+          151,
+          228,
+          34,
+          166
+        ],
+        [
+          114,
+          72,
+          17,
+          58,
+          135,
+          82,
+          178,
+          245
+        ],
+        [
+          136,
+          12,
+          113,
+          191,
+          79,
+          138,
+          63,
+          11
+        ],
+        [
+          102,
+          238,
+          212,
+          83,
+          117,
+          221,
+          204,
+          107
+        ],
+        [
+          252,
+          226,
+          121,
+          14,
+          16,
+          76,
+          98,
+          40
+        ],
+        [
+          240,
+          15,
+          60,
+          133,
+          129,
+          73,
+          248,
+          118
+        ],
+        [
+          70,
+          162,
+          103,
+          223,
+          174,
+          42,
+          45,
+          142
+        ],
+        [
+          208,
+          18,
+          233,
+          232,
+          81,
+          205,
+          105,
+          78
+        ],
+        [
+          100,
+          188,
+          3,
+          90,
+          88,
+          199,
+          177,
+          147
+        ],
+        [
+          155,
+          28,
+          186,
+          124,
+          158,
+          207,
+          196,
+          251
+        ],
+        [
+          7,
+          225,
+          254,
+          87,
+          157,
+          123,
+          143,
+          62
+        ],
+        [
+          168,
+          210,
+          24,
+          126,
+          112,
+          71,
+          253,
+          140
+        ],
+        [
+          10,
+          164,
+          119,
+          132,
+          203,
+          66,
+          92,
+          23
+        ]
+      ],
+      "comparator_bitwise": true,
+      "check": {
+        "passed": true,
+        "native": {
+          "passed": true,
+          "finite": true,
+          "nonfinite_actual": 0,
+          "nonfinite_reference": 0,
+          "atol": 0.02,
+          "rtol": 0.03,
+          "relative_l2_limit": 0.01,
+          "max_abs": 0.0,
+          "mean_abs": 0.0,
+          "rmse": 0.0,
+          "relative_l2": 0.0,
+          "cosine_similarity": 0.9999999999999999,
+          "max_relative_denominator_floor_1e-4": 0.0,
+          "fraction_outside_element_tolerance": 0.0
+        },
+        "fp32": {
+          "passed": true,
+          "finite": true,
+          "nonfinite_actual": 0,
+          "nonfinite_reference": 0,
+          "atol": 0.02,
+          "rtol": 0.03,
+          "relative_l2_limit": 0.01,
+          "max_abs": 0.0009204596281051636,
+          "mean_abs": 0.00015291170219011718,
+          "rmse": 0.0001933715992081975,
+          "relative_l2": 0.0042272161733994075,
+          "cosine_similarity": 0.9999910734675019,
+          "max_relative_denominator_floor_1e-4": 4.250220954418182,
+          "fraction_outside_element_tolerance": 0.0
+        },
+        "bitwise": true
+      }
+    }
+  ]
+}

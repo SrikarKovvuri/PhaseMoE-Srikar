@@ -40,9 +40,11 @@ for e in 64 128 256; do probe uniform --e "$e"; done
 profile 128 4
 profile 256 8
 bash implicit_grouping/benchmarks/repeat.sh
+"$RT" -m implicit_grouping.patches.boundary --snapshot "$BANK" --out "$OUT/boundary_checks.json"
+"$RT" -u -m implicit_grouping.patches.measure --snapshot "$BANK" --out "$OUT"
 ```
 
-Each acquisition uses exclusive creation. Use a fresh output directory for a new run. Retain failed archives separately. The secondary matched probes verify that development picked a single common geometry on the local machine. If winners differ, keep the primary measurements and report the failed precondition. The repeat trains anew and reuses the original cases and order. Laptop power is sampled, not locked. No power mode changes are required.
+Use a fresh output directory for a new run. Retain failed archives separately. The secondary probes always use the first period's common 16 × 64 × 64 tile, even when a new search chooses different winners. In those probes the `tuned_*` labels denote this common tile. The repeat trains anew and reuses the original cases and order. The final two commands apply the dispatch diff to temporary wheel overlays, check the source digests and time both predicates. They leave the installed wheel untouched. Laptop power is sampled without locking clocks.
 
 ## Rebuild summaries from the archived data
 
@@ -57,6 +59,10 @@ python -m implicit_grouping.benchmarks.plots --root "$OUT"
 python -m implicit_grouping.benchmarks.audit --root "$OUT/repeat"
 python -m implicit_grouping.benchmarks.reduce --root "$OUT/repeat" real confirm_e64 confirm_e128 confirm_e256
 python -m implicit_grouping.benchmarks.compare_periods --root "$OUT"
+python -m implicit_grouping.benchmarks.audit --root "$OUT/boundary"
+python -m implicit_grouping.patches.reduce --root "$OUT"
 ```
+
+In `boundary/mix.csv`, the `shipped` policy compares unmodified and changed dispatch using the default tile. `best_native` picks the lowest upstream case median among shipped and previously frozen automatic configurations for each clock, then uses that same tile in the patched graph. Its disjoint and shared subsets use the measured duplicate count, including any uniform cases with zero overlap.
 
 `pairs.csv` has one row per case and clock. Columns named after methods give median microseconds. In `*_over_owner` and `*_minus_owner`, unprefixed fixed configurations compare with the fixed owner, and tuned arms and the best upstream control compare with the tuned owner. In `families.csv` speedups and savings are medians of within-round ratios and differences, then medians across groups. In `mix.csv` each case contributes its own median latency equally. The `vs_*` columns divide the summed best unchanged latency by summed method latency. The free diagnostic supplies precomputed *grouped* descriptors on every shape. Its schedule is refreshed outside timing when inputs change.

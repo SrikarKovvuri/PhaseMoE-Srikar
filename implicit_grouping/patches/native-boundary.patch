@@ -1,0 +1,38 @@
+--- a/vllm/model_executor/layers/fused_moe/fused_moe.py
++++ b/vllm/model_executor/layers/fused_moe/fused_moe.py
+@@ -1771,6 +1771,7 @@
+     block_shape: list[int] | None = None,
+     ignore_invalid_experts: bool = False,
+     weights_host_resident: bool = False,
++    prefer_grouped: bool = False,
+ ) -> tuple[torch.Tensor | None, torch.Tensor, torch.Tensor]:
+     """Prepare expert assignments for the aligned and low-latency Triton paths."""
+     # SPARSITY_FACTOR is a heuristic margin ensuring tokens_in_chunk * top_k
+@@ -1786,6 +1787,7 @@
+     device_idx = topk_ids.device.index if topk_ids.device.index is not None else 0
+     naive_block_assignment = (
+         expert_map is None
++        and not prefer_grouped
+         and not weights_host_resident
+         and (num_tokens == 1 or not current_platform.is_integrated_gpu(device_idx))
+         and num_tokens * top_k_num * 4 <= global_num_experts
+--- a/vllm/model_executor/layers/fused_moe/experts/triton_moe.py
++++ b/vllm/model_executor/layers/fused_moe/experts/triton_moe.py
+@@ -446,5 +446,17 @@
+                 block_shape=self.block_shape,
+                 ignore_invalid_experts=skip_invalid,
+                 weights_host_resident=_weights_host_resident(w1, w2),
++                prefer_grouped=(
++                    num_tokens in (2, 4, 8)
++                    and top_k_num == 8
++                    and num_align_experts == 4 * num_tokens * top_k_num
++                    and w1.shape[1:] == (2048, 2048)
++                    and w2.shape[1:] == (2048, 1024)
++                    and hidden_states.dtype == w1.dtype == w2.dtype == torch.bfloat16
++                    and self.quant_dtype is None
++                    and self._lora_context is None
++                    and current_platform.is_cuda()
++                    and current_platform.is_device_capability(89)
++                ),
+             )
+         )

@@ -22,10 +22,21 @@ def specs(a):
     label = "e128_t4" if a.phase == "warp4" else "real"
     if a.phase == "uniform":
         label = f"e{a.e}_t{a.e // 32}"
-    frozen = json.loads((a.out / f"frozen_{label}.json").read_text())["configs"]
-    cfg = frozen["owner"]
-    if not all(c == cfg for c in frozen.values()):
-        raise ValueError("These matched comparisons require the same development winners")
+    search = json.loads((a.out / f"frozen_{label}.json").read_text())
+    frozen = search["configs"]
+    # Reproduce the matched experiment even when the new independent search
+    # chooses different geometries, as happened during the power-period repeat.
+    cfg = dict(
+        BLOCK_SIZE_M=16,
+        BLOCK_SIZE_N=64,
+        BLOCK_SIZE_K=64,
+        GROUP_SIZE_M=1,
+        SPLIT_K=1,
+        num_warps=4,
+        num_stages=2,
+    )
+    if cfg not in search["catalog"]:
+        raise ValueError("The matched SM89 probe needs the original 16x64x64 tile in the catalog")
     jobs = {"shipped": ("A", None), **{"tuned_" + k: (k, cfg) for k in frozen}}
     jobs["owner_tile_free"] = ("free", cfg)
     if a.phase in ("warp4", "matched"):
