@@ -1,0 +1,22 @@
+{
+  "uniform": {
+    "cases": 25,
+    "rounds": 1250,
+    "calls": 11250
+  },
+  "disjoint": {
+    "cases": 5,
+    "rounds": 250,
+    "calls": 2250
+  },
+  "moderate": {
+    "cases": 5,
+    "rounds": 250,
+    "calls": 2250
+  },
+  "identical": {
+    "cases": 5,
+    "rounds": 250,
+    "calls": 2250
+  }
+}

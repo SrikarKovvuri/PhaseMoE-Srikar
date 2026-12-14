@@ -1,0 +1,60 @@
+{
+  "automatic": {
+    "gate": "vllm.model_executor.layers.fused_moe.router.gate_linear.GateLinear",
+    "router": "vllm.model_executor.layers.fused_moe.router.fused_topk_router.FusedTopKRouter",
+    "router_dtype": "None",
+    "renormalize": false,
+    "experts": "vllm.model_executor.models.transformers.moe.TransformersRoutedExperts",
+    "backend": "FlashInfer CuTeDSL",
+    "expert_kernel": "vllm.model_executor.layers.fused_moe.modular_kernel.FusedMoEKernel",
+    "compute": "vllm.model_executor.layers.fused_moe.experts.flashinfer_cutedsl_sm90_moe.FlashInferCuteDSLSm90Experts",
+    "prepare_finalize": "vllm.model_executor.layers.fused_moe.prepare_finalize.no_dp_ep.MoEPrepareAndFinalizeNoDPEPModular",
+    "routed_block": "transformers.models.olmoe.modeling_olmoe.OlmoeSparseMoeBlock",
+    "parallel_world_size": 1
+  },
+  "controlled": {
+    "gate": "vllm.model_executor.layers.fused_moe.router.gate_linear.GateLinear",
+    "router": "vllm.model_executor.layers.fused_moe.router.fused_topk_router.FusedTopKRouter",
+    "router_dtype": "None",
+    "renormalize": false,
+    "experts": "vllm.model_executor.models.transformers.moe.TransformersRoutedExperts",
+    "backend": "TRITON",
+    "expert_kernel": "vllm.model_executor.layers.fused_moe.modular_kernel.FusedMoEKernel",
+    "compute": "vllm.model_executor.layers.fused_moe.experts.triton_moe.TritonExperts",
+    "prepare_finalize": "vllm.model_executor.layers.fused_moe.prepare_finalize.no_dp_ep.MoEPrepareAndFinalizeNoDPEPModular",
+    "routed_block": "transformers.models.olmoe.modeling_olmoe.OlmoeSparseMoeBlock",
+    "parallel_world_size": 1
+  },
+  "autotune_shapes": [
+    8
+  ],
+  "flashinfer_tactics": {
+    "8": [
+      {
+        "op": "CuteDslFusedMoE::run_moe_sm90::Swiglu",
+        "selected": "(64, ((64, 64), 1), ((64, 64), (1, 2), False))",
+        "tactic": [
+          64,
+          [
+            [
+              64,
+              64
+            ],
+            1
+          ],
+          [
+            [
+              64,
+              64
+            ],
+            [
+              1,
+              2
+            ],
+            false
+          ]
+        ]
+      }
+    ]
+  }
+}
