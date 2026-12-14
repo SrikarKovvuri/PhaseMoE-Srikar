@@ -31,3 +31,11 @@ The local experiment used a new venv for the wheel, a read-only dependency path 
 The measured shell used `CUDA_HOME=/tmp/phasemoe-audit-toolkit` and prepended `/usr/lib/wsl/lib:/tmp/phasemoe-audit-toolkit/bin:/tmp/phasemoe-prod-runtime/bin` to PATH. Set CUDA_HOME and PATH to your local toolkit, ninja, nvcc and nvidia-smi; LD_LIBRARY_PATH may be needed on your system. Run benchmarks from the PhaseMoE root. Launching from the upstream repository root would shadow the installed package.
 
 Apply the saved Python production patch to the upstream branch, then use `"$RT" vllm_main_integration/environment/overlay.py "$RUN/vllm" "$RUN/candidate"` to expose just the changed branch files over the stock wheel package. Running with `PYTHONPATH="$RUN/candidate:."` selects that candidate. An ordinary stock process should omit the overlay. The paired schedule probe loads the stock entry point by absolute installed-wheel filename and the candidate through the production import path. The historical writer has its own allocation-matched device call.
+
+The later sensitivity runs also sampled Windows AC status and battery percentage every 15 seconds. In a PowerShell window on the benchmark host, run the following before the final clock and matrix probes; the monitor exits when the chosen result file appears.
+
+```powershell
+.\vllm_main_integration\environment\host_power.ps1 -OutputCsv "$raw\windows_power.csv" -StopAfterFile "$raw\matrices.json.gz"
+```
+
+Use a fresh result directory for `$raw`. Align these timestamped host observations with the GPU clock, power and utilization telemetry in each raw archive. [First observed charging status](windows_power_observation.json) · [Windows sampler](host_power.ps1).

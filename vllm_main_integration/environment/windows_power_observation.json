@@ -1,0 +1,9 @@
+{
+  "observed_at": "2026-12-13T20:32:01-05:00",
+  "source": "System.Windows.Forms.SystemInformation.PowerStatus",
+  "power_line_status": "Online",
+  "battery_charge_status": "Low, Charging",
+  "battery_percent": 8,
+  "corresponding_run": "group_t2_control",
+  "scope": "One observation during the default-off source-patch probe. Historical AC/battery state was not sampled."
+}

@@ -76,5 +76,6 @@ def run(a, data):
                     sample["timing"] = paired(
                         jobs, 4739 + c["seed"] * 257 + t * 17 + c["level"], a.rounds
                     )
+                    print("timed matrix", t, c["seed"], c["case"], c["level"], flush=True)
                 data["rows"].append(sample)
             print("replayed historical matrices", t, flush=True)
