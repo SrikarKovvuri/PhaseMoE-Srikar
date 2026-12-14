@@ -1,0 +1,18 @@
+Allocated NVIDIA H100 80GB HBM3, GPU-c4b1c28d-2458-18ab-327f-81f3889e387b, 81089 MiB
+(EngineCore pid=59) WARNING 12-14 21:08:55 [utils.py:344] Attempted to load weight layers.0.linear_attn.norm.weight with dtype torch.float32 into parameter with dtype torch.bfloat16
+(EngineCore pid=59) INFO 12-14 21:08:56 [default_loader.py:581] Loading weights took 42.74 seconds
+(EngineCore pid=59) INFO 12-14 21:08:56 [utils.py:414]   attention |    30 | GDN_ATTN                     | language_model.model.layers.[0-38 (30)].linear_attn
+(EngineCore pid=59) INFO 12-14 21:08:56 [utils.py:414]   attention |    10 | FLASH_ATTN                   | language_model.model.layers.[3-39 (10)].self_attn.attn
+(EngineCore pid=59) INFO 12-14 21:08:56 [utils.py:414]   moe       |    40 | FlashInferCuteDSLSm90Experts | language_model.model.layers.[0-39].mlp.experts.routed_experts
+(EngineCore pid=59) INFO 12-14 21:08:56 [model_runner.py:468] Model loading took 64.61 GiB memory and 45.047445 seconds
+(EngineCore pid=59) INFO 12-14 21:09:33 [gpu_worker.py:888] Available KV cache memory: 10.03 GiB
+(EngineCore pid=59) INFO 12-14 21:10:35 [kv_cache_utils.py:1218] GPU KV cache size: 186,368 tokens, Maximum concurrency for 2,048 tokens per request: 91.00x
+(EngineCore pid=59) INFO 12-14 21:10:35 [core.py:454] init engine (profile, create kv cache, warmup model) took 99.28 s
+captured dev_g0 160 {'FlashInferCuteDSLSm90Experts': 5160}
+captured dev_g1 160 {'FlashInferCuteDSLSm90Experts': 5160}
+captured heldout_g0 160 {'FlashInferCuteDSLSm90Experts': 5160}
+captured heldout_g1 160 {'FlashInferCuteDSLSm90Experts': 5160}
+captured heldout_g2 160 {'FlashInferCuteDSLSm90Experts': 5160}
+captured heldout_g3 160 {'FlashInferCuteDSLSm90Experts': 5160}
+captured heldout_g4 160 {'FlashInferCuteDSLSm90Experts': 5160}
+verified layer snapshots 1120

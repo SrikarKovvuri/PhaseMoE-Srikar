@@ -8,6 +8,8 @@ python -m qwen35_validation.workloads.prepare \
 python -m qwen35_validation.benchmarks.serving.run --stage screen
 python -m qwen35_validation.benchmarks.serving.run --stage confirm
 python -m qwen35_validation.benchmarks.serving.reduce --root /out/serving/confirm
+python -m qwen35_validation.benchmarks.serving.plots \
+    --root qwen35_validation/results/serving --out qwen35_validation/results/comparison
 python -m pytest -q qwen35_validation/benchmarks/serving
 ```
 
