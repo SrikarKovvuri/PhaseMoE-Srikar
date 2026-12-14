@@ -116,7 +116,9 @@ def summarize(rows):
         for row in cases:
             by_group[row["group"]].append(row)
         passes = sum(
-            len(pair) == 2 and all(r.get("best_native_over_owner", 0) >= 1.05 for r in pair)
+            len(pair) == 2
+            and {r["clock"] for r in pair} == {"event", "wall"}
+            and all(r.get("best_native_over_owner", 0) >= 1.05 for r in pair)
             for pair in by_group.values()
         )
         for clk, sub in split(cases, ["clock"]):
@@ -127,7 +129,7 @@ def summarize(rows):
                 path=sub[0]["path"],
                 mean_active=mean(r["active"] for r in sub),
                 both_passes=passes,
-                confirmed=passes == len(sub) == 5
+                confirmed=passes == len(sub) == len(by_group) == 5
                 and all(r["rounds"] >= 50 and "tuned_owner" in r and "tuned_A" in r for r in sub),
             )
             for field in sub[0]:

@@ -1,0 +1,9 @@
+run,arm,observations,wall_below_event,median_wall_minus_event_us
+boundary,A_shipped/graph,7500,3611,3.219489498138387
+boundary,boundary_shipped/graph,7500,2645,23.520014001846334
+boundary,A_initial/graph,7500,1885,37.99399495124817
+boundary,boundary_initial/graph,7500,1110,48.64997517585755
+boundary,A_repeat/graph,7500,2469,24.04552005004888
+boundary,boundary_repeat/graph,7500,1597,39.388962354660066
+boundary,A_prior/graph,3000,131,55.632498849868796
+boundary,boundary_prior/graph,3000,101,57.09350994300837
