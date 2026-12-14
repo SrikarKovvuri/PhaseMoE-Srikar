@@ -6,6 +6,7 @@ import hashlib
 import importlib
 import tempfile
 from pathlib import Path
+from statistics import median
 
 from retest_vllm.baseline import report as t8_report
 
@@ -53,10 +54,20 @@ def t2(replay, out):
         trials.extend(dict(run=version, **r) for r in items)
         cells.extend(dict(run=version, **r) for r in T2.summaries(items))
         totals.extend(dict(run=version, **r) for r in T2.aggregates(items))
-        counts.append(dict(run=version, groups=len(rows), output_failures=",".join(sorted(invalid)),
-                           router_failures=",".join(sorted(bad_routes))))
-    for name, records in (("t2_checks", counts), ("t2_cells", cells),
-                          ("t2_totals", totals), ("t2_trials", trials)):
+        counts.append(
+            dict(
+                run=version,
+                groups=len(rows),
+                output_failures=",".join(sorted(invalid)),
+                router_failures=",".join(sorted(bad_routes)),
+            )
+        )
+    for name, records in (
+        ("t2_checks", counts),
+        ("t2_cells", cells),
+        ("t2_totals", totals),
+        ("t2_trials", trials),
+    ):
         T2.write_records(out / (name + ".csv"), records)
 
 
@@ -81,11 +92,56 @@ def t8(replay, out):
     t8_report.write(out / "t8_trials.csv", trials)
 
 
+def versions(rawdir, out):
+    """Compare the shipped model-factory graphs on layer-zero inputs shared by both releases."""
+    main = t8_report.read(rawdir / "confirm.json.gz")
+    old = {}
+    for tokens, file in (
+        (2, "t2_v035.json.gz"),
+        (8, "replay_v035.json.gz"),
+        (8, "t8_prior_v035.json.gz"),
+    ):
+        for r in t8_report.read(rawdir / file)["rows"]:
+            if r["layer"] or r.get("live_t", tokens) != tokens:
+                continue
+            name = "prior_decode" if r["kind"] == "decode" else r["kind"]
+            old[tokens, name, r["group"]] = r
+    trials = []
+    for r in main["rows"]:
+        k = (r["live_t"], r["kind"], r["group"])
+        if r["layer"] or k not in old or k[1] in {"prefill", "decode"}:
+            continue
+        v035 = old[k]
+        assert all(c["passed"] for c in v035["checks"]["model_default"])
+        assert all(c["passed"] for c in r["checks"]["A_shipped"])
+        if k[0] == 2:
+            assert v035["routes"] == r["ids"]
+        else:
+            assert v035["x_hash"] == r["x_sha"] and v035["schedules"][0]["ids"] == r["ids"]
+        for mode in ("graph", "eager"):
+            for clock in ("event", "wall"):
+                before = median(v035["timing"]["samples_us"]["model_default/" + mode][clock])
+                after = median(r["timing"]["samples_us"]["A_shipped/" + mode][clock])
+                trials.append(
+                    dict(
+                        tokens=k[0],
+                        workload=k[1],
+                        group=k[2],
+                        mode=mode,
+                        clock=clock,
+                        v035_us=before,
+                        main_us=after,
+                    )
+                )
+    assert len(trials) == 120
+    t8_report.write(out / "matched_release_trials.csv", trials)
+
+
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("shape", choices=("t2", "t8"))
+    p.add_argument("shape", choices=("t2", "t8", "versions"))
     p.add_argument("replay", type=Path)
     p.add_argument("--out", type=Path, required=True)
     args = p.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
-    (t2 if args.shape == "t2" else t8)(args.replay, args.out)
+    {"t2": t2, "t8": t8, "versions": versions}[args.shape](args.replay, args.out)

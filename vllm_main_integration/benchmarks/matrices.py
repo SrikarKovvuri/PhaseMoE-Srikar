@@ -14,16 +14,8 @@ from .variants import Arm, guarded_default
 
 
 def timed_anchor(case):
-    family, level = case["family"], case["level"]
-    return (
-        family == "anchors"
-        or family in ("cliff", "singletons")
-        and level in (0, 16)
-        or family == "matched_overlap"
-        and level in (0, 6)
-        or family == "cliff_control"
-        and level in (0, 8)
-    )
+    maxima = {"singletons": 16, "cliff": 16, "matched_overlap": 6, "cliff_control": 8}
+    return case["family"] == "anchors" or case["level"] in (0, maxima[case["family"]])
 
 
 def run(a, data):

@@ -88,7 +88,7 @@ V035="$RUN/v035-env/bin/python"
 "$CAP" -m vllm_main_integration.baseline.v035_replay.compare t8 "$RAW/t8_prior_v035.json.gz" --out "$RUN/v035-replay"
 ```
 
-The two deeper-layer release replays read the original corpus under `retest_vllm/inputs` and its existing frozen configurations. The independent current-main study uses the newly captured states under `vllm_main_integration/baseline/inputs`. The comparisons check the old release's provenance and workload identity. For the old 4060 host, `CUDA_HOME=/tmp/phasemoe-audit-toolkit` and prepending `/usr/lib/wsl/lib:$CUDA_HOME/bin:/tmp/phasemoe-prod-runtime/bin` to `PATH` enables compiler and sensor collection on WSL.
+The two deeper-layer release replays read the original corpus under `retest_vllm/inputs` and its existing frozen configurations. The independent current-main study uses the newly captured states under `vllm_main_integration/baseline/inputs` and a subset of the historical inputs. The comparisons check the old release's provenance and workload identity. After generating `confirm.json.gz` below, build the same-input, unmodified model-factory comparison with `"$CAP" -m vllm_main_integration.baseline.v035_replay.compare versions "$RAW" --out "$RUN/v035-replay"`. For the old 4060 host, `CUDA_HOME=/tmp/phasemoe-audit-toolkit` and prepending `/usr/lib/wsl/lib:$CUDA_HOME/bin:/tmp/phasemoe-prod-runtime/bin` to `PATH` enables compiler and sensor collection on WSL.
 
 ## Stage and test the production patch
 
@@ -120,6 +120,8 @@ PYTHONPATH="$OVERLAY:$ROOT" compute-sanitizer --tool memcheck --error-exitcode 7
 ```
 
 ## Tune, freeze and evaluate current main
+
+The [default-off two-token grouping branch](03_two_token_grouping/BRANCH_CONTROL.md) is another upstream source experiment. Follow its separate recipe from a clean copy of the same pin. It has its own overlay and runs the switch off and on in real factory instances using the same weights. Keep the small-alignment and grouping patches in separate checkouts to reproduce the recorded comparisons.
 
 These commands use the **stock interpreter without a candidate PYTHONPATH**. The benchmark stages A through G inside the pinned factory, sharing the same native expert implementation. `G_native` loads exactly the saved branch diff under an alias so the two executions can be interleaved. Three warm-up calls per measured mode precede randomized paired rounds. `train` uses nine development rounds per tile and method; `select` interleaves the chosen tiles in 50 development rounds. `frozen.json` records tile choices. `selected.json` records the independent selection of strategies, including the best native-router strategy. `frozen_native_policy.json` is the earlier ablation based on tile-sweep scores. Preserve all three before confirmation.
 

@@ -16,6 +16,8 @@ The table isolates source of savings at the stock expert tile geometry on the fi
 | 8 | +5.1 | 0.0 | −5.1 |
 | 15 | +3.6 | +1.0 | −1.5 |
 
+The independently registered heterogeneous decode cohort gave standalone savings of 7.2, 5.6 and 7.7 µs at layers 0, 8 and 15. The corresponding savings from serial writer fusion were 0.0, 1.0 and −2.6 µs. For parallel projection they were −0.5, 0.0 and −3.1 µs. These are complete routed-block differences on the same expert geometry. [Heterogeneous trials](../results/raw/external.json.gz).
+
 Both routing designs can eliminate the separate writer launch. Only the serial version saved time in the median group at two of these three depths. The parallel implementation gave back up to 5.1 µs in the median group. A launch-count reduction alone therefore did not justify replacing the native routing contract. Conditioning the conclusion on measured input overlap, clocks and complete-block results matters, particularly where the net effect is a few microseconds. See the main report for the separately registered heterogeneous cohort and the equal-budget tile comparison. [Complete primary trials](../results/raw/confirm.json.gz) · [Profiler attribution](../profiling/README.md).
 
 Compare B/C for router replacement, C/D for incremental writer fusion, E/B for the standalone algorithm, and the strongest unchanged A against the development-selected complete variant. Dividing A by D also includes any direct-to-grouped change on two-token inputs. The original T1 failure reproduced to the same probability delta of 0.0000067800283 on current main. [Raw timings and frozen choices](../results/raw) · [Exact T1 reproduction and adversarial checks](../correctness/router.md).
