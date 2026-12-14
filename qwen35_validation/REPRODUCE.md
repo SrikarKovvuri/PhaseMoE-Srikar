@@ -37,6 +37,7 @@ python -X utf8 -u -m qwen35_validation.modal.launch prepare --seconds 860
 python -X utf8 -u -m qwen35_validation.modal.launch capture --seconds 600
 python -X utf8 -u -m qwen35_validation.modal.launch block --seconds 700
 python -X utf8 -u -m qwen35_validation.modal.launch all --seconds 2350 --local
+python -X utf8 -u -m qwen35_validation.modal.launch validation --seconds 1280 --local
 ```
 
 In PowerShell use `$env:PHASEMOE_REPLICATION = 'replica01'`. Keep that suffix on resume. The `all` command refers to **serving only**, running the screen and confirmation sequentially. The optional `--local` stages a single temporary model copy for the repeated engine loads on that worker. The other stages use the cached checkpoint directly. Use `screen` or `confirm` separately to resume after a fault. The numerical gate and manifest checks also apply on resume. A worker stops at its deadline. The controller can take longer to commit and download results. If a client disconnects, verify the app is stopped and reconcile any outstanding reservation before another launch. Use `python -X utf8 -m qwen35_validation.modal.launch pull` for artifact recovery without requesting a GPU.
