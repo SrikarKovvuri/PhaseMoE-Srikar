@@ -1,0 +1,93 @@
+Allocated NVIDIA H100 80GB HBM3, GPU-2bb5e016-049b-4f77-84d9-5691e4d616af, 81089 MiB
+serving screen 00_A time left 2256.1
+(EngineCore pid=53) INFO 12-14 21:27:13 [model_runner.py:468] Model loading took 64.61 GiB memory and 58.217958 seconds
+(EngineCore pid=53) INFO 12-14 21:28:31 [model_runner.py:1266] Graph capturing finished in 2 secs, took 0.13 GiB
+(EngineCore pid=53) INFO 12-14 21:28:32 [kv_cache_utils.py:1218] GPU KV cache size: 183,910 tokens, Maximum concurrency for 2,048 tokens per request: 89.80x
+engine 00_A startup 176.76 FULL_AND_PIECEWISE
+gate A A exact True admitted True
+(EngineCore pid=53) WARNING 12-14 21:28:39 [jit_monitor.py:143] Triton kernel JIT compilation during inference: _fused_gdn_gated_rms_norm_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
+serving screen 01_B time left 2032.5
+(EngineCore pid=203) INFO 12-14 21:30:45 [model_runner.py:468] Model loading took 64.61 GiB memory and 55.226433 seconds
+(EngineCore pid=203) INFO 12-14 21:31:19 [model_runner.py:1266] Graph capturing finished in 10 secs, took 0.13 GiB
+(EngineCore pid=203) INFO 12-14 21:31:20 [kv_cache_utils.py:1218] GPU KV cache size: 182,681 tokens, Maximum concurrency for 2,048 tokens per request: 89.20x
+engine 01_B startup 121.04 FULL_AND_PIECEWISE
+(EngineCore pid=203) WARNING 12-14 21:31:21 [jit_monitor.py:143] Triton kernel JIT compilation during inference: fused_moe_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
+gate B A exact False admitted True
+(EngineCore pid=203) WARNING 12-14 21:31:40 [jit_monitor.py:143] Triton kernel JIT compilation during inference: _fused_gdn_gated_rms_norm_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
+serving screen 02_C time left 1850.0
+(EngineCore pid=372) INFO 12-14 21:33:47 [model_runner.py:468] Model loading took 64.61 GiB memory and 56.633339 seconds
+(EngineCore pid=372) INFO 12-14 21:33:56 [model_runner.py:1266] Graph capturing finished in 4 secs, took 0.13 GiB
+(EngineCore pid=372) INFO 12-14 21:33:58 [kv_cache_utils.py:1218] GPU KV cache size: 182,681 tokens, Maximum concurrency for 2,048 tokens per request: 89.20x
+engine 02_C startup 96.05 FULL_AND_PIECEWISE
+(EngineCore pid=372) WARNING 12-14 21:33:58 [jit_monitor.py:143] Triton kernel JIT compilation during inference: fused_moe_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
+gate C A exact False admitted True
+(EngineCore pid=372) WARNING 12-14 21:34:04 [jit_monitor.py:143] Triton kernel JIT compilation during inference: _fused_gdn_gated_rms_norm_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
+serving screen 03_D time left 1707.6
+(EngineCore pid=521) INFO 12-14 21:36:09 [model_runner.py:468] Model loading took 64.61 GiB memory and 55.405659 seconds
+(EngineCore pid=521) INFO 12-14 21:36:16 [model_runner.py:1266] Graph capturing finished in 3 secs, took 0.13 GiB
+(EngineCore pid=521) INFO 12-14 21:36:18 [kv_cache_utils.py:1218] GPU KV cache size: 182,681 tokens, Maximum concurrency for 2,048 tokens per request: 89.20x
+engine 03_D startup 93.43 FULL_AND_PIECEWISE
+(EngineCore pid=521) WARNING 12-14 21:36:18 [jit_monitor.py:143] Triton kernel JIT compilation during inference: fused_moe_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
+gate D A exact False admitted True
+(EngineCore pid=521) WARNING 12-14 21:36:22 [jit_monitor.py:143] Triton kernel JIT compilation during inference: _fused_gdn_gated_rms_norm_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
+serving screen 04_E time left 1568.3
+(EngineCore pid=669) INFO 12-14 21:38:24 [model_runner.py:468] Model loading took 64.61 GiB memory and 52.377308 seconds
+(EngineCore pid=669) INFO 12-14 21:38:35 [model_runner.py:1266] Graph capturing finished in 7 secs, took 0.13 GiB
+(EngineCore pid=669) INFO 12-14 21:38:36 [kv_cache_utils.py:1218] GPU KV cache size: 182,681 tokens, Maximum concurrency for 2,048 tokens per request: 89.20x
+engine 04_E startup 92.78 FULL_AND_PIECEWISE
+(EngineCore pid=669) WARNING 12-14 21:38:36 [jit_monitor.py:143] Triton kernel JIT compilation during inference: fused_moe_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
+gate E A exact False admitted True
+(EngineCore pid=669) WARNING 12-14 21:38:42 [jit_monitor.py:143] Triton kernel JIT compilation during inference: _fused_gdn_gated_rms_norm_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
+serving screen 05_noise time left 1428.8
+(EngineCore pid=818) INFO 12-14 21:40:47 [model_runner.py:468] Model loading took 64.61 GiB memory and 55.472983 seconds
+(EngineCore pid=818) INFO 12-14 21:41:01 [model_runner.py:1266] Graph capturing finished in 2 secs, took 0.13 GiB
+(EngineCore pid=818) INFO 12-14 21:41:02 [kv_cache_utils.py:1218] GPU KV cache size: 183,910 tokens, Maximum concurrency for 2,048 tokens per request: 89.80x
+engine 05_noise startup 98.75 FULL_AND_PIECEWISE
+gate noise A exact True admitted True
+(EngineCore pid=818) WARNING 12-14 21:41:10 [jit_monitor.py:143] Triton kernel JIT compilation during inference: _fused_gdn_gated_rms_norm_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
+choice {'primary': 'D', 'secondary': 'E', 'development_scores': {'A': 1.0, 'B': 0.9765297036661603, 'C': 0.9794224894561269, 'D': 0.9953232667273475, 'E': 0.9958860169461261, 'noise': 0.9843538995256461}, 'evidence': 'edb07de62e527de08eb2d7a26a46d353f4423ab20065c8fa8348dbca48706571', 'stock_noise': 0.9843538995256461, 'exact': {'A': True, 'B': False, 'C': False, 'D': False, 'E': False, 'noise': True}}
+reduced /out/serving/screen 144 trials 0 missing
+serving confirm 00_A time left 1295.9
+(EngineCore pid=969) INFO 12-14 21:43:03 [model_runner.py:468] Model loading took 64.61 GiB memory and 55.670086 seconds
+(EngineCore pid=969) INFO 12-14 21:43:16 [model_runner.py:1266] Graph capturing finished in 2 secs, took 0.13 GiB
+(EngineCore pid=969) INFO 12-14 21:43:18 [kv_cache_utils.py:1218] GPU KV cache size: 183,910 tokens, Maximum concurrency for 2,048 tokens per request: 89.80x
+engine 00_A startup 101.77 FULL_AND_PIECEWISE
+gate A A exact True admitted True
+(EngineCore pid=969) WARNING 12-14 21:43:21 [jit_monitor.py:143] Triton kernel JIT compilation during inference: _fused_gdn_gated_rms_norm_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
+serving confirm 01_B time left 1167.6
+(EngineCore pid=1082) INFO 12-14 21:45:10 [model_runner.py:468] Model loading took 64.61 GiB memory and 55.850041 seconds
+(EngineCore pid=1082) INFO 12-14 21:45:17 [model_runner.py:1266] Graph capturing finished in 2 secs, took 0.13 GiB
+(EngineCore pid=1082) INFO 12-14 21:45:18 [kv_cache_utils.py:1218] GPU KV cache size: 182,681 tokens, Maximum concurrency for 2,048 tokens per request: 89.20x
+engine 01_B startup 94.36 FULL_AND_PIECEWISE
+(EngineCore pid=1082) WARNING 12-14 21:45:19 [jit_monitor.py:143] Triton kernel JIT compilation during inference: fused_moe_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
+gate B A exact False admitted True
+(EngineCore pid=1082) WARNING 12-14 21:45:22 [jit_monitor.py:143] Triton kernel JIT compilation during inference: _fused_gdn_gated_rms_norm_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
+serving confirm 02_D time left 1047.2
+(EngineCore pid=1196) INFO 12-14 21:47:04 [model_runner.py:468] Model loading took 64.61 GiB memory and 50.413078 seconds
+(EngineCore pid=1196) INFO 12-14 21:47:10 [model_runner.py:1266] Graph capturing finished in 2 secs, took 0.13 GiB
+(EngineCore pid=1196) INFO 12-14 21:47:12 [kv_cache_utils.py:1218] GPU KV cache size: 182,681 tokens, Maximum concurrency for 2,048 tokens per request: 89.20x
+engine 02_D startup 87.35 FULL_AND_PIECEWISE
+(EngineCore pid=1196) WARNING 12-14 21:47:12 [jit_monitor.py:143] Triton kernel JIT compilation during inference: fused_moe_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
+gate D A exact False admitted True
+(EngineCore pid=1196) WARNING 12-14 21:47:14 [jit_monitor.py:143] Triton kernel JIT compilation during inference: _fused_gdn_gated_rms_norm_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
+serving confirm 03_B time left 912.2
+(EngineCore pid=1326) INFO 12-14 21:49:22 [model_runner.py:468] Model loading took 64.61 GiB memory and 53.427984 seconds
+(EngineCore pid=1326) INFO 12-14 21:49:29 [model_runner.py:1266] Graph capturing finished in 2 secs, took 0.13 GiB
+(EngineCore pid=1326) INFO 12-14 21:49:30 [kv_cache_utils.py:1218] GPU KV cache size: 182,681 tokens, Maximum concurrency for 2,048 tokens per request: 89.20x
+engine 03_B startup 90.14 FULL_AND_PIECEWISE
+(EngineCore pid=1326) WARNING 12-14 21:49:30 [jit_monitor.py:143] Triton kernel JIT compilation during inference: fused_moe_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
+(EngineCore pid=1326) WARNING 12-14 21:49:32 [jit_monitor.py:143] Triton kernel JIT compilation during inference: _fused_gdn_gated_rms_norm_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
+serving confirm 04_A time left 791.6
+(EngineCore pid=1444) INFO 12-14 21:51:30 [model_runner.py:468] Model loading took 64.61 GiB memory and 60.375623 seconds
+(EngineCore pid=1444) INFO 12-14 21:51:43 [model_runner.py:1266] Graph capturing finished in 2 secs, took 0.13 GiB
+(EngineCore pid=1444) INFO 12-14 21:51:44 [kv_cache_utils.py:1218] GPU KV cache size: 183,910 tokens, Maximum concurrency for 2,048 tokens per request: 89.80x
+engine 04_A startup 104.18 FULL_AND_PIECEWISE
+(EngineCore pid=1444) WARNING 12-14 21:51:46 [jit_monitor.py:143] Triton kernel JIT compilation during inference: _fused_gdn_gated_rms_norm_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
+serving confirm operator_D time left 657.8
+(EngineCore pid=1563) INFO 12-14 21:53:38 [model_runner.py:468] Model loading took 64.61 GiB memory and 53.403984 seconds
+(EngineCore pid=1563) INFO 12-14 21:53:45 [model_runner.py:1266] Graph capturing finished in 2 secs, took 0.13 GiB
+(EngineCore pid=1563) INFO 12-14 21:53:46 [kv_cache_utils.py:1218] GPU KV cache size: 182,681 tokens, Maximum concurrency for 2,048 tokens per request: 89.20x
+engine operator_D startup 92.18 FULL_AND_PIECEWISE
+(EngineCore pid=1563) WARNING 12-14 21:53:46 [jit_monitor.py:143] Triton kernel JIT compilation during inference: fused_moe_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
+(EngineCore pid=1563) WARNING 12-14 21:53:48 [jit_monitor.py:143] Triton kernel JIT compilation during inference: _fused_gdn_gated_rms_norm_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
+reduced /out/serving/confirm 45 trials 0 missing

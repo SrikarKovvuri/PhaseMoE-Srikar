@@ -1,0 +1,8 @@
+{
+  "arm": "D",
+  "variant": "D",
+  "reps": [],
+  "diagnostic": true,
+  "probe": true,
+  "name": "operator_D"
+}
