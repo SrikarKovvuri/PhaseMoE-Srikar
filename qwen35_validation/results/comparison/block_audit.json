@@ -1,0 +1,12 @@
+{
+  "selection_sha256": "92224cbcb682ce2aaabbb0ace1f1fe03b9af4332e776a9faba77998181ebe9ef",
+  "independent_groups": 5,
+  "safety_checks": 68,
+  "heldout_cases": 257,
+  "checked_arm_cases": 2456,
+  "changed_inputs": 70,
+  "independent": 70,
+  "fc_pairs": 63,
+  "route_matches": 1400,
+  "replay_count": 85960
+}

@@ -1,0 +1,614 @@
+[
+  {
+    "t": 4,
+    "arm": "B",
+    "case": "shared",
+    "exact": true,
+    "inactive_zero": true,
+    "activated": true,
+    "passed": true
+  },
+  {
+    "t": 4,
+    "arm": "B",
+    "case": "disjoint",
+    "exact": true,
+    "inactive_zero": true,
+    "activated": true,
+    "passed": true
+  },
+  {
+    "t": 4,
+    "arm": "B",
+    "case": "partial",
+    "exact": true,
+    "inactive_zero": true,
+    "activated": true,
+    "passed": true
+  },
+  {
+    "t": 4,
+    "arm": "B",
+    "case": "empty",
+    "exact": true,
+    "inactive_zero": true,
+    "activated": true,
+    "passed": true
+  },
+  {
+    "t": 4,
+    "arm": "C",
+    "case": "shared",
+    "exact": true,
+    "inactive_zero": true,
+    "activated": true,
+    "passed": true
+  },
+  {
+    "t": 4,
+    "arm": "C",
+    "case": "disjoint",
+    "exact": true,
+    "inactive_zero": true,
+    "activated": true,
+    "passed": true
+  },
+  {
+    "t": 4,
+    "arm": "C",
+    "case": "partial",
+    "exact": true,
+    "inactive_zero": true,
+    "activated": true,
+    "passed": true
+  },
+  {
+    "t": 4,
+    "arm": "C",
+    "case": "empty",
+    "exact": true,
+    "inactive_zero": true,
+    "activated": true,
+    "passed": true
+  },
+  {
+    "t": 4,
+    "arm": "D",
+    "case": "shared",
+    "exact": true,
+    "inactive_zero": true,
+    "activated": true,
+    "passed": true
+  },
+  {
+    "t": 4,
+    "arm": "D",
+    "case": "disjoint",
+    "exact": true,
+    "inactive_zero": true,
+    "activated": true,
+    "passed": true
+  },
+  {
+    "t": 4,
+    "arm": "D",
+    "case": "partial",
+    "exact": true,
+    "inactive_zero": true,
+    "activated": true,
+    "passed": true
+  },
+  {
+    "t": 4,
+    "arm": "D",
+    "case": "empty",
+    "exact": true,
+    "inactive_zero": true,
+    "activated": true,
+    "passed": true
+  },
+  {
+    "t": 4,
+    "arm": "E",
+    "case": "shared",
+    "exact": true,
+    "inactive_zero": true,
+    "activated": true,
+    "passed": true
+  },
+  {
+    "t": 4,
+    "arm": "E",
+    "case": "disjoint",
+    "exact": true,
+    "inactive_zero": true,
+    "activated": true,
+    "passed": true
+  },
+  {
+    "t": 4,
+    "arm": "E",
+    "case": "partial",
+    "exact": true,
+    "inactive_zero": true,
+    "activated": true,
+    "passed": true
+  },
+  {
+    "t": 4,
+    "arm": "E",
+    "case": "empty",
+    "exact": true,
+    "inactive_zero": true,
+    "activated": true,
+    "passed": true
+  },
+  {
+    "t": 5,
+    "arm": "B",
+    "case": "shared",
+    "exact": true,
+    "inactive_zero": true,
+    "activated": true,
+    "passed": true
+  },
+  {
+    "t": 5,
+    "arm": "B",
+    "case": "disjoint",
+    "exact": true,
+    "inactive_zero": true,
+    "activated": true,
+    "passed": true
+  },
+  {
+    "t": 5,
+    "arm": "B",
+    "case": "partial",
+    "exact": true,
+    "inactive_zero": true,
+    "activated": true,
+    "passed": true
+  },
+  {
+    "t": 5,
+    "arm": "B",
+    "case": "empty",
+    "exact": true,
+    "inactive_zero": true,
+    "activated": true,
+    "passed": true
+  },
+  {
+    "t": 5,
+    "arm": "C",
+    "case": "shared",
+    "exact": true,
+    "inactive_zero": true,
+    "activated": true,
+    "passed": true
+  },
+  {
+    "t": 5,
+    "arm": "C",
+    "case": "disjoint",
+    "exact": true,
+    "inactive_zero": true,
+    "activated": true,
+    "passed": true
+  },
+  {
+    "t": 5,
+    "arm": "C",
+    "case": "partial",
+    "exact": true,
+    "inactive_zero": true,
+    "activated": true,
+    "passed": true
+  },
+  {
+    "t": 5,
+    "arm": "C",
+    "case": "empty",
+    "exact": true,
+    "inactive_zero": true,
+    "activated": true,
+    "passed": true
+  },
+  {
+    "t": 5,
+    "arm": "D",
+    "case": "shared",
+    "exact": true,
+    "inactive_zero": true,
+    "activated": true,
+    "passed": true
+  },
+  {
+    "t": 5,
+    "arm": "D",
+    "case": "disjoint",
+    "exact": true,
+    "inactive_zero": true,
+    "activated": true,
+    "passed": true
+  },
+  {
+    "t": 5,
+    "arm": "D",
+    "case": "partial",
+    "exact": true,
+    "inactive_zero": true,
+    "activated": true,
+    "passed": true
+  },
+  {
+    "t": 5,
+    "arm": "D",
+    "case": "empty",
+    "exact": true,
+    "inactive_zero": true,
+    "activated": true,
+    "passed": true
+  },
+  {
+    "t": 6,
+    "arm": "B",
+    "case": "shared",
+    "exact": true,
+    "inactive_zero": true,
+    "activated": true,
+    "passed": true
+  },
+  {
+    "t": 6,
+    "arm": "B",
+    "case": "disjoint",
+    "exact": true,
+    "inactive_zero": true,
+    "activated": true,
+    "passed": true
+  },
+  {
+    "t": 6,
+    "arm": "B",
+    "case": "partial",
+    "exact": true,
+    "inactive_zero": true,
+    "activated": true,
+    "passed": true
+  },
+  {
+    "t": 6,
+    "arm": "B",
+    "case": "empty",
+    "exact": true,
+    "inactive_zero": true,
+    "activated": true,
+    "passed": true
+  },
+  {
+    "t": 6,
+    "arm": "C",
+    "case": "shared",
+    "exact": true,
+    "inactive_zero": true,
+    "activated": true,
+    "passed": true
+  },
+  {
+    "t": 6,
+    "arm": "C",
+    "case": "disjoint",
+    "exact": true,
+    "inactive_zero": true,
+    "activated": true,
+    "passed": true
+  },
+  {
+    "t": 6,
+    "arm": "C",
+    "case": "partial",
+    "exact": true,
+    "inactive_zero": true,
+    "activated": true,
+    "passed": true
+  },
+  {
+    "t": 6,
+    "arm": "C",
+    "case": "empty",
+    "exact": true,
+    "inactive_zero": true,
+    "activated": true,
+    "passed": true
+  },
+  {
+    "t": 6,
+    "arm": "D",
+    "case": "shared",
+    "exact": true,
+    "inactive_zero": true,
+    "activated": true,
+    "passed": true
+  },
+  {
+    "t": 6,
+    "arm": "D",
+    "case": "disjoint",
+    "exact": true,
+    "inactive_zero": true,
+    "activated": true,
+    "passed": true
+  },
+  {
+    "t": 6,
+    "arm": "D",
+    "case": "partial",
+    "exact": true,
+    "inactive_zero": true,
+    "activated": true,
+    "passed": true
+  },
+  {
+    "t": 6,
+    "arm": "D",
+    "case": "empty",
+    "exact": true,
+    "inactive_zero": true,
+    "activated": true,
+    "passed": true
+  },
+  {
+    "t": 7,
+    "arm": "B",
+    "case": "shared",
+    "exact": true,
+    "inactive_zero": true,
+    "activated": true,
+    "passed": true
+  },
+  {
+    "t": 7,
+    "arm": "B",
+    "case": "disjoint",
+    "exact": true,
+    "inactive_zero": true,
+    "activated": true,
+    "passed": true
+  },
+  {
+    "t": 7,
+    "arm": "B",
+    "case": "partial",
+    "exact": true,
+    "inactive_zero": true,
+    "activated": true,
+    "passed": true
+  },
+  {
+    "t": 7,
+    "arm": "B",
+    "case": "empty",
+    "exact": true,
+    "inactive_zero": true,
+    "activated": true,
+    "passed": true
+  },
+  {
+    "t": 7,
+    "arm": "C",
+    "case": "shared",
+    "exact": true,
+    "inactive_zero": true,
+    "activated": true,
+    "passed": true
+  },
+  {
+    "t": 7,
+    "arm": "C",
+    "case": "disjoint",
+    "exact": true,
+    "inactive_zero": true,
+    "activated": true,
+    "passed": true
+  },
+  {
+    "t": 7,
+    "arm": "C",
+    "case": "partial",
+    "exact": true,
+    "inactive_zero": true,
+    "activated": true,
+    "passed": true
+  },
+  {
+    "t": 7,
+    "arm": "C",
+    "case": "empty",
+    "exact": true,
+    "inactive_zero": true,
+    "activated": true,
+    "passed": true
+  },
+  {
+    "t": 7,
+    "arm": "D",
+    "case": "shared",
+    "exact": true,
+    "inactive_zero": true,
+    "activated": true,
+    "passed": true
+  },
+  {
+    "t": 7,
+    "arm": "D",
+    "case": "disjoint",
+    "exact": true,
+    "inactive_zero": true,
+    "activated": true,
+    "passed": true
+  },
+  {
+    "t": 7,
+    "arm": "D",
+    "case": "partial",
+    "exact": true,
+    "inactive_zero": true,
+    "activated": true,
+    "passed": true
+  },
+  {
+    "t": 7,
+    "arm": "D",
+    "case": "empty",
+    "exact": true,
+    "inactive_zero": true,
+    "activated": true,
+    "passed": true
+  },
+  {
+    "t": 8,
+    "arm": "B",
+    "case": "shared",
+    "exact": true,
+    "inactive_zero": true,
+    "activated": true,
+    "passed": true
+  },
+  {
+    "t": 8,
+    "arm": "B",
+    "case": "disjoint",
+    "exact": true,
+    "inactive_zero": true,
+    "activated": true,
+    "passed": true
+  },
+  {
+    "t": 8,
+    "arm": "B",
+    "case": "partial",
+    "exact": true,
+    "inactive_zero": true,
+    "activated": true,
+    "passed": true
+  },
+  {
+    "t": 8,
+    "arm": "B",
+    "case": "empty",
+    "exact": true,
+    "inactive_zero": true,
+    "activated": true,
+    "passed": true
+  },
+  {
+    "t": 8,
+    "arm": "C",
+    "case": "shared",
+    "exact": true,
+    "inactive_zero": true,
+    "activated": true,
+    "passed": true
+  },
+  {
+    "t": 8,
+    "arm": "C",
+    "case": "disjoint",
+    "exact": true,
+    "inactive_zero": true,
+    "activated": true,
+    "passed": true
+  },
+  {
+    "t": 8,
+    "arm": "C",
+    "case": "partial",
+    "exact": true,
+    "inactive_zero": true,
+    "activated": true,
+    "passed": true
+  },
+  {
+    "t": 8,
+    "arm": "C",
+    "case": "empty",
+    "exact": true,
+    "inactive_zero": true,
+    "activated": true,
+    "passed": true
+  },
+  {
+    "t": 8,
+    "arm": "D",
+    "case": "shared",
+    "exact": true,
+    "inactive_zero": true,
+    "activated": true,
+    "passed": true
+  },
+  {
+    "t": 8,
+    "arm": "D",
+    "case": "disjoint",
+    "exact": true,
+    "inactive_zero": true,
+    "activated": true,
+    "passed": true
+  },
+  {
+    "t": 8,
+    "arm": "D",
+    "case": "partial",
+    "exact": true,
+    "inactive_zero": true,
+    "activated": true,
+    "passed": true
+  },
+  {
+    "t": 8,
+    "arm": "D",
+    "case": "empty",
+    "exact": true,
+    "inactive_zero": true,
+    "activated": true,
+    "passed": true
+  },
+  {
+    "t": 8,
+    "arm": "E",
+    "case": "shared",
+    "exact": true,
+    "inactive_zero": true,
+    "activated": true,
+    "passed": true
+  },
+  {
+    "t": 8,
+    "arm": "E",
+    "case": "disjoint",
+    "exact": true,
+    "inactive_zero": true,
+    "activated": true,
+    "passed": true
+  },
+  {
+    "t": 8,
+    "arm": "E",
+    "case": "partial",
+    "exact": true,
+    "inactive_zero": true,
+    "activated": true,
+    "passed": true
+  },
+  {
+    "t": 8,
+    "arm": "E",
+    "case": "empty",
+    "exact": true,
+    "inactive_zero": true,
+    "activated": true,
+    "passed": true
+  }
+]
