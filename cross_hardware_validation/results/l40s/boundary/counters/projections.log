@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/tmp/phase/cross_hardware_validation/profiling/counters.py", line 150, in <module>
+    diagnostic(a)
+  File "/tmp/phase/cross_hardware_validation/profiling/counters.py", line 33, in diagnostic
+    specs = frozen_specs(read(a.out / "selection.json"))
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/phase/cross_hardware_validation/benchmarks/kernel/design.py", line 21, in read
+    with gzip.open(path, "rt") if path.suffix == ".gz" else path.open() as f:
+                                                            ^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/out/l40s/boundary/selection.json'
+==ERROR== The application returned an error code (1).

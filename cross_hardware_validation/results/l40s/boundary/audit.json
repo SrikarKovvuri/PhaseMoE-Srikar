@@ -1,0 +1,520 @@
+{
+  "session_status": "complete",
+  "issues": [],
+  "gates": {
+    "stock": {
+      "passed": true,
+      "reproduced": true,
+      "cases": {
+        "check_c2": {
+          "tokens": 24,
+          "exact_tokens": true,
+          "comparable_logprobs": 24,
+          "max_abs_logprob": 0.0,
+          "first_differences": [],
+          "sampled_routes": {
+            "reference_samples": 33,
+            "tested_samples": 33,
+            "aligned": true,
+            "exact": 66,
+            "order_only": 0,
+            "membership": 0,
+            "comparable_rows": 66,
+            "first": {}
+          }
+        }
+      },
+      "captured_layers": [],
+      "tokens": 24,
+      "exact_tokens": true,
+      "sampled_routes": {
+        "comparable_rows": 66,
+        "exact": 66,
+        "order_only": 0,
+        "membership": 0
+      },
+      "c2_invocations": 1568,
+      "c2_activated": 0,
+      "c2_eligible": 1472,
+      "c2_fallback": 1568,
+      "locked": true
+    },
+    "minimal": {
+      "passed": true,
+      "reproduced": true,
+      "cases": {
+        "check_c1": {
+          "tokens": 12,
+          "exact_tokens": true,
+          "comparable_logprobs": 12,
+          "max_abs_logprob": 0.0,
+          "first_differences": [],
+          "sampled_routes": {
+            "reference_samples": 33,
+            "tested_samples": 33,
+            "aligned": true,
+            "exact": 33,
+            "order_only": 0,
+            "membership": 0,
+            "comparable_rows": 33,
+            "first": {}
+          }
+        },
+        "check_c2": {
+          "tokens": 24,
+          "exact_tokens": true,
+          "comparable_logprobs": 24,
+          "max_abs_logprob": 0.0,
+          "first_differences": [],
+          "sampled_routes": {
+            "reference_samples": 33,
+            "tested_samples": 33,
+            "aligned": true,
+            "exact": 66,
+            "order_only": 0,
+            "membership": 0,
+            "comparable_rows": 66,
+            "first": {}
+          }
+        },
+        "check_c4": {
+          "tokens": 48,
+          "exact_tokens": true,
+          "comparable_logprobs": 48,
+          "max_abs_logprob": 0.0,
+          "first_differences": [],
+          "sampled_routes": {
+            "reference_samples": 33,
+            "tested_samples": 33,
+            "aligned": true,
+            "exact": 132,
+            "order_only": 0,
+            "membership": 0,
+            "comparable_rows": 132,
+            "first": {}
+          }
+        },
+        "check_c8": {
+          "tokens": 96,
+          "exact_tokens": true,
+          "comparable_logprobs": 96,
+          "max_abs_logprob": 0.0,
+          "first_differences": [],
+          "sampled_routes": {
+            "reference_samples": 33,
+            "tested_samples": 33,
+            "aligned": true,
+            "exact": 264,
+            "order_only": 0,
+            "membership": 0,
+            "comparable_rows": 264,
+            "first": {}
+          }
+        }
+      },
+      "captured_layers": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "tokens": 180,
+      "exact_tokens": true,
+      "sampled_routes": {
+        "comparable_rows": 495,
+        "exact": 495,
+        "order_only": 0,
+        "membership": 0
+      },
+      "c2_invocations": 1568,
+      "c2_activated": 1472,
+      "c2_eligible": 1472,
+      "c2_fallback": 96,
+      "locked": true
+    },
+    "phase": {
+      "passed": true,
+      "reproduced": true,
+      "cases": {
+        "check_c1": {
+          "tokens": 12,
+          "exact_tokens": true,
+          "comparable_logprobs": 12,
+          "max_abs_logprob": 0.0,
+          "first_differences": [],
+          "sampled_routes": {
+            "reference_samples": 33,
+            "tested_samples": 33,
+            "aligned": true,
+            "exact": 33,
+            "order_only": 0,
+            "membership": 0,
+            "comparable_rows": 33,
+            "first": {}
+          }
+        },
+        "check_c2": {
+          "tokens": 24,
+          "exact_tokens": true,
+          "comparable_logprobs": 24,
+          "max_abs_logprob": 0.0717826783657074,
+          "first_differences": [],
+          "sampled_routes": {
+            "reference_samples": 33,
+            "tested_samples": 33,
+            "aligned": true,
+            "exact": 56,
+            "order_only": 6,
+            "membership": 4,
+            "comparable_rows": 66,
+            "first": {
+              "membership": {
+                "step": 5,
+                "layer": 15,
+                "row": 0,
+                "stock": [
+                  17,
+                  34,
+                  20,
+                  55,
+                  21,
+                  63,
+                  7,
+                  30
+                ],
+                "tested": [
+                  17,
+                  34,
+                  20,
+                  55,
+                  21,
+                  63,
+                  7,
+                  28
+                ]
+              },
+              "order_only": {
+                "step": 6,
+                "layer": 8,
+                "row": 1,
+                "stock": [
+                  44,
+                  51,
+                  3,
+                  25,
+                  54,
+                  61,
+                  14,
+                  52
+                ],
+                "tested": [
+                  44,
+                  51,
+                  3,
+                  25,
+                  54,
+                  14,
+                  61,
+                  52
+                ]
+              }
+            }
+          }
+        },
+        "check_c4": {
+          "tokens": 48,
+          "exact_tokens": true,
+          "comparable_logprobs": 48,
+          "max_abs_logprob": 0.0,
+          "first_differences": [],
+          "sampled_routes": {
+            "reference_samples": 33,
+            "tested_samples": 33,
+            "aligned": true,
+            "exact": 132,
+            "order_only": 0,
+            "membership": 0,
+            "comparable_rows": 132,
+            "first": {}
+          }
+        },
+        "check_c8": {
+          "tokens": 96,
+          "exact_tokens": true,
+          "comparable_logprobs": 96,
+          "max_abs_logprob": 0.0,
+          "first_differences": [],
+          "sampled_routes": {
+            "reference_samples": 33,
+            "tested_samples": 33,
+            "aligned": true,
+            "exact": 264,
+            "order_only": 0,
+            "membership": 0,
+            "comparable_rows": 264,
+            "first": {}
+          }
+        }
+      },
+      "captured_layers": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "tokens": 180,
+      "exact_tokens": true,
+      "sampled_routes": {
+        "comparable_rows": 495,
+        "exact": 485,
+        "order_only": 6,
+        "membership": 4
+      },
+      "c2_invocations": 1568,
+      "c2_activated": 1472,
+      "c2_eligible": 1472,
+      "c2_fallback": 96,
+      "locked": false
+    },
+    "D": {
+      "passed": true,
+      "reproduced": true,
+      "cases": {
+        "check_c1": {
+          "tokens": 12,
+          "exact_tokens": true,
+          "comparable_logprobs": 12,
+          "max_abs_logprob": 0.0,
+          "first_differences": [],
+          "sampled_routes": {
+            "reference_samples": 33,
+            "tested_samples": 33,
+            "aligned": true,
+            "exact": 33,
+            "order_only": 0,
+            "membership": 0,
+            "comparable_rows": 33,
+            "first": {}
+          }
+        },
+        "check_c2": {
+          "tokens": 24,
+          "exact_tokens": true,
+          "comparable_logprobs": 24,
+          "max_abs_logprob": 0.0,
+          "first_differences": [],
+          "sampled_routes": {
+            "reference_samples": 33,
+            "tested_samples": 33,
+            "aligned": true,
+            "exact": 66,
+            "order_only": 0,
+            "membership": 0,
+            "comparable_rows": 66,
+            "first": {}
+          }
+        },
+        "check_c4": {
+          "tokens": 48,
+          "exact_tokens": true,
+          "comparable_logprobs": 48,
+          "max_abs_logprob": 0.0,
+          "first_differences": [],
+          "sampled_routes": {
+            "reference_samples": 33,
+            "tested_samples": 33,
+            "aligned": true,
+            "exact": 132,
+            "order_only": 0,
+            "membership": 0,
+            "comparable_rows": 132,
+            "first": {}
+          }
+        },
+        "check_c8": {
+          "tokens": 96,
+          "exact_tokens": true,
+          "comparable_logprobs": 96,
+          "max_abs_logprob": 0.0,
+          "first_differences": [],
+          "sampled_routes": {
+            "reference_samples": 33,
+            "tested_samples": 33,
+            "aligned": true,
+            "exact": 264,
+            "order_only": 0,
+            "membership": 0,
+            "comparable_rows": 264,
+            "first": {}
+          }
+        }
+      },
+      "captured_layers": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "tokens": 180,
+      "exact_tokens": true,
+      "sampled_routes": {
+        "comparable_rows": 495,
+        "exact": 495,
+        "order_only": 0,
+        "membership": 0
+      },
+      "c2_invocations": 1552,
+      "c2_activated": 1488,
+      "c2_eligible": 1488,
+      "c2_fallback": 64,
+      "locked": true
+    }
+  },
+  "divergence": {
+    "minimal": {
+      "all": {
+        "requests": 80,
+        "changed": 3,
+        "changed_fraction": 0.0375,
+        "median_first_step": 39,
+        "earliest": {
+          "request": "decode-2-2-0",
+          "step": 39,
+          "stock": 7346,
+          "tested": 1269
+        },
+        "repeat_subset": {
+          "requests": 56,
+          "stock_changed": 18,
+          "tested_changed": 17,
+          "paired_changed": 1,
+          "paired_changed_with_stable_stock": 1,
+          "stock_fraction": 0.32142857142857145,
+          "tested_fraction": 0.30357142857142855,
+          "paired_fraction": 0.017857142857142856
+        }
+      },
+      "decode_c2": {
+        "requests": 80,
+        "changed": 3,
+        "changed_fraction": 0.0375,
+        "median_first_step": 39,
+        "earliest": {
+          "request": "decode-2-2-0",
+          "step": 39,
+          "stock": 7346,
+          "tested": 1269
+        },
+        "repeat_subset": {
+          "requests": 56,
+          "stock_changed": 18,
+          "tested_changed": 17,
+          "paired_changed": 1,
+          "paired_changed_with_stable_stock": 1,
+          "stock_fraction": 0.32142857142857145,
+          "tested_fraction": 0.30357142857142855,
+          "paired_fraction": 0.017857142857142856
+        }
+      }
+    },
+    "D": {
+      "all": {
+        "requests": 80,
+        "changed": 1,
+        "changed_fraction": 0.0125,
+        "median_first_step": 28,
+        "earliest": {
+          "request": "decode-2-3-0",
+          "step": 28,
+          "stock": 187,
+          "tested": 1737
+        },
+        "repeat_subset": {
+          "requests": 56,
+          "stock_changed": 18,
+          "tested_changed": 17,
+          "paired_changed": 1,
+          "paired_changed_with_stable_stock": 0,
+          "stock_fraction": 0.32142857142857145,
+          "tested_fraction": 0.30357142857142855,
+          "paired_fraction": 0.017857142857142856
+        }
+      },
+      "decode_c2": {
+        "requests": 80,
+        "changed": 1,
+        "changed_fraction": 0.0125,
+        "median_first_step": 28,
+        "earliest": {
+          "request": "decode-2-3-0",
+          "step": 28,
+          "stock": 187,
+          "tested": 1737
+        },
+        "repeat_subset": {
+          "requests": 56,
+          "stock_changed": 18,
+          "tested_changed": 17,
+          "paired_changed": 1,
+          "paired_changed_with_stable_stock": 0,
+          "stock_fraction": 0.32142857142857145,
+          "tested_fraction": 0.30357142857142855,
+          "paired_fraction": 0.017857142857142856
+        }
+      }
+    }
+  },
+  "incomplete_launches": [],
+  "failed_rechecks": [],
+  "interpretation": [
+    "Reproduced means the recorded decision agrees with saved evidence, even for failures.",
+    "Route units are live top-8 rows on sampled layers at aligned steps. Raw histograms check occupancy. Ordered identities are retained only in the summary.",
+    "A route difference after output divergence may reflect different input tokens. Successful untraced C2 rechecks retain pass flags only.",
+    "Changed means any token differs. Step indices start at zero. Each repeated request uses the earliest matched trial in its cell with identical prompt and output length.",
+    "Live batching can change greedy outputs. These descriptive rates do not establish equivalence or isolate a cause."
+  ],
+  "trials": {
+    "expected": 15,
+    "verified": 15,
+    "missing": [],
+    "unexpected": [],
+    "invalid": {}
+  },
+  "complete": true
+}

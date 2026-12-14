@@ -1,0 +1,83 @@
+{
+  "passed": false,
+  "pairs": [
+    {
+      "exact_tokens": true,
+      "tokens": 256,
+      "first_differences": [],
+      "comparable_logprobs": 256,
+      "max_abs_logprob": 0.08995354175567627
+    },
+    {
+      "exact_tokens": false,
+      "tokens": 256,
+      "first_differences": [
+        {
+          "id": "check-8-0-2",
+          "step": 12,
+          "stock": 33913,
+          "variant": 14691,
+          "stock_scores": {
+            "33913": -1.5215206146240234,
+            "14691": -1.5840206146240234,
+            "6107": -2.7090206146240234
+          },
+          "variant_scores": {
+            "14691": -1.5664222240447998,
+            "33913": -1.5664222240447998,
+            "6107": -2.6914222240448
+          }
+        },
+        {
+          "id": "check-8-0-3",
+          "step": 71,
+          "stock": 5340,
+          "variant": 12195,
+          "stock_scores": {
+            "5340": -1.419539451599121,
+            "12195": -1.419539451599121,
+            "1899": -2.544539451599121
+          },
+          "variant_scores": {
+            "12195": -1.3724428415298462,
+            "5340": -1.4349428415298462,
+            "1899": -2.5599427223205566
+          }
+        }
+      ],
+      "comparable_logprobs": 83,
+      "max_abs_logprob": 0.09604257345199585
+    },
+    {
+      "exact_tokens": true,
+      "tokens": 256,
+      "first_differences": [],
+      "comparable_logprobs": 256,
+      "max_abs_logprob": 0.07290279865264893
+    },
+    {
+      "exact_tokens": false,
+      "tokens": 256,
+      "first_differences": [
+        {
+          "id": "check-8-0-6",
+          "step": 4,
+          "stock": 575,
+          "variant": 367,
+          "stock_scores": {
+            "575": -2.9369874000549316,
+            "367": -2.9994874000549316,
+            "329": -3.1244874000549316
+          },
+          "variant_scores": {
+            "367": -3.0071682929992676,
+            "575": -3.0071682929992676,
+            "329": -3.1321682929992676
+          }
+        }
+      ],
+      "comparable_logprobs": 132,
+      "max_abs_logprob": 0.07728350162506104
+    }
+  ]
+}

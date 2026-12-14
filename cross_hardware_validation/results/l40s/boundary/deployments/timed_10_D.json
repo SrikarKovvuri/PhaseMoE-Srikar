@@ -1,0 +1,106 @@
+{
+  "args": {
+    "model": "/tmp/olmoe",
+    "dtype": "bfloat16",
+    "tensor_parallel_size": 1,
+    "max_num_seqs": 16,
+    "max_num_batched_tokens": 2048,
+    "max_model_len": 2048,
+    "gpu_memory_utilization": 0.8,
+    "enable_prefix_caching": false,
+    "enforce_eager": false,
+    "seed": 73,
+    "disable_log_stats": true,
+    "worker_extension_cls": "cross_hardware_validation.integrations.bridge.Worker",
+    "moe_backend": "auto"
+  },
+  "vllm": "0.35.0rc1.dev914+g349acd674",
+  "architecture": [
+    "OlmoeForCausalLM"
+  ],
+  "layers": 16,
+  "dtype": "torch.bfloat16",
+  "graph_mode": "FULL_AND_PIECEWISE",
+  "capture_sizes": [
+    1,
+    2,
+    4,
+    8,
+    16,
+    24,
+    32
+  ],
+  "compile_mode": "3",
+  "scheduler": "SchedulerConfig(runner_type='generate', max_num_batched_tokens=2048, max_num_scheduled_tokens=None, max_num_seqs=16, max_num_active_seqs=None, max_num_inflight_kv_loads=None, max_async_kv_loads_per_step=None, long_prefill_token_threshold=0, long_prefill_token_threshold_adaptive=False, pp_microbatch_min_tokens=4096, max_num_queued_reqs=None, max_num_queued_tokens=None, enable_chunked_prefill=True, is_multimodal_model=False, max_num_encoder_input_tokens=2048, encoder_cache_size=2048, policy='fcfs', disable_chunked_mm_input=False, scheduler_cls=None, disable_hybrid_kv_cache_manager=False, scheduler_reserve_full_isl=True, watermark=0.0, prefill_schedule_interval=1, enable_prefill_hold=False, prefill_hold_ttft_weight=1.0, prefill_hold_max_wait=1.0, cache_aware_admission_window=0, cache_aware_admission_threshold=0.5, async_scheduling=True, async_scheduling_depth=2, stream_interval=1)",
+  "cache": "CacheConfig(block_size=64, user_specified_block_size=False, kv_cache_layout=None, prefix_match_unit=None, gpu_memory_utilization=0.8, cache_dtype='auto', is_attention_free=False, num_gpu_blocks_override=None, sliding_window=None, enable_prefix_caching=False, prefix_caching_hash_algo='sha256', prefix_cache_retention_interval=0, kv_cache_dtype_skip_layers=[], mamba_page_size_padded=None, skip_page_size_padded=None, mamba_block_size=None, mamba_cache_dtype='auto', mamba_ssm_cache_dtype='auto', enable_mamba_shared_prefix_checkpoint=False, replayssm_buffer_len=16, use_replayssm=False, use_kda_recoverssm=False, num_gpu_blocks=2848, num_cpu_blocks=None, effective_attention_block_size=64, kv_cache_size_tokens=182272, kv_cache_max_concurrency=89.0, hash_block_size=None, cache_hit_alignment_tokens=None, kv_sharing_fast_prefill=False, swa_bounded_replay=True, kv_cache_memory_bytes=None, enable_extensible_kv_cache=True, kv_offloading_size=None, kv_offloading_backend='native', _block_size_resolved=True, _extensible_kv_cache_resolved=True)",
+  "kernel": "KernelConfig(ir_op_priority=IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'], rotary_embedding=['native'], rotary_embedding_query_only=['native']), enable_flashinfer_autotune=True, enable_flashinfer_mm_encoder_autotune=False, enable_rocm_segmented_attn_autotune=False, enable_rocm_aiter_gemm_warmup=False, enable_cutedsl_warmup=True, enable_jit_warmup=True, deepep_v2_do_expand=False, deepep_v2_do_cpu_sync=False, monokernel=False, amd_kernels=AmdKernelsConfig(enabled=True, serving_transient_gib=None, disabled_routes=[], indexer_max_ctx=0, prefill_warmup=True), moe_backend='auto', step5_attention_backend='native', sparse_indexer_topk_backend='auto', flashinfer_sparse_mla_kernel='auto', linear_backend='auto', linear_backend_per_quant=None, rdna_hybrid_w4a16_prefill_dequant='disable', b12x_moe_uncompressed_scales=False)",
+  "memory": {
+    "used_mib": 36765,
+    "total_mib": 46068
+  },
+  "startup_s": 31.888534101999994,
+  "variant": "D",
+  "diagnostic": false,
+  "same_tokens_without_tracing": true,
+  "status": [
+    {
+      "variant": "D",
+      "action": "D",
+      "tile": {
+        "BLOCK_SIZE_M": 16,
+        "BLOCK_SIZE_N": 64,
+        "BLOCK_SIZE_K": 128,
+        "GROUP_SIZE_M": 1,
+        "SPLIT_K": 1,
+        "num_warps": 4,
+        "num_stages": 4
+      },
+      "compatible": true,
+      "backends": [
+        "TritonExperts"
+      ],
+      "used_layers": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "capture_layers": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "diagnostic": false,
+      "sm": [
+        8,
+        9
+      ]
+    }
+  ],
+  "lifetime_s": 44.45172684399995
+}
