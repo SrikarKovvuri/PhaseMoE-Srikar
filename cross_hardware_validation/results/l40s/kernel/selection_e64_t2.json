@@ -1,0 +1,197 @@
+{
+  "stock": {
+    "BLOCK_SIZE_M": 16,
+    "BLOCK_SIZE_N": 64,
+    "BLOCK_SIZE_K": 128,
+    "GROUP_SIZE_M": 1,
+    "SPLIT_K": 1,
+    "num_warps": 4,
+    "num_stages": 4
+  },
+  "shipped": {
+    "BLOCK_SIZE_M": 16,
+    "BLOCK_SIZE_N": 64,
+    "BLOCK_SIZE_K": 128,
+    "GROUP_SIZE_M": 1,
+    "SPLIT_K": 1,
+    "num_warps": 4,
+    "num_stages": 4
+  },
+  "candidate": "E",
+  "tile": {
+    "BLOCK_SIZE_M": 16,
+    "BLOCK_SIZE_N": 64,
+    "BLOCK_SIZE_K": 128,
+    "GROUP_SIZE_M": 1,
+    "SPLIT_K": 1,
+    "num_warps": 4,
+    "num_stages": 4
+  },
+  "candidate_ranking": [
+    "E",
+    "D",
+    "C",
+    "B"
+  ],
+  "configs": {
+    "A": {
+      "BLOCK_SIZE_M": 16,
+      "BLOCK_SIZE_N": 64,
+      "BLOCK_SIZE_K": 128,
+      "GROUP_SIZE_M": 1,
+      "SPLIT_K": 1,
+      "num_warps": 4,
+      "num_stages": 4
+    },
+    "B": {
+      "BLOCK_SIZE_M": 16,
+      "BLOCK_SIZE_N": 64,
+      "BLOCK_SIZE_K": 128,
+      "GROUP_SIZE_M": 1,
+      "SPLIT_K": 1,
+      "num_warps": 4,
+      "num_stages": 4
+    },
+    "C": {
+      "BLOCK_SIZE_M": 16,
+      "BLOCK_SIZE_N": 64,
+      "BLOCK_SIZE_K": 128,
+      "GROUP_SIZE_M": 1,
+      "SPLIT_K": 1,
+      "num_warps": 4,
+      "num_stages": 4
+    },
+    "D": {
+      "BLOCK_SIZE_M": 16,
+      "BLOCK_SIZE_N": 64,
+      "BLOCK_SIZE_K": 128,
+      "GROUP_SIZE_M": 1,
+      "SPLIT_K": 1,
+      "num_warps": 4,
+      "num_stages": 4
+    },
+    "E": {
+      "BLOCK_SIZE_M": 16,
+      "BLOCK_SIZE_N": 64,
+      "BLOCK_SIZE_K": 128,
+      "GROUP_SIZE_M": 1,
+      "SPLIT_K": 1,
+      "num_warps": 4,
+      "num_stages": 4
+    }
+  },
+  "scores_us": {
+    "A": 293.1786725918452,
+    "B": 298.6453374226888,
+    "C": 292.82666246096295,
+    "D": 291.30133986473083,
+    "E": 287.2213274240494
+  },
+  "disjoint_ratio": {
+    "A": 1.0,
+    "B": 1.0233270067618996,
+    "C": 1.0043129281667178,
+    "D": 0.99976338936283,
+    "E": 0.9866396974462621
+  },
+  "invalid": [],
+  "selected": {
+    "A": "A_0",
+    "B": "B_0",
+    "C": "C_0",
+    "D": "D_0",
+    "E": "E_0"
+  },
+  "catalog": [
+    {
+      "BLOCK_SIZE_M": 16,
+      "BLOCK_SIZE_N": 64,
+      "BLOCK_SIZE_K": 128,
+      "GROUP_SIZE_M": 1,
+      "SPLIT_K": 1,
+      "num_warps": 4,
+      "num_stages": 4
+    },
+    {
+      "BLOCK_SIZE_M": 16,
+      "BLOCK_SIZE_N": 64,
+      "BLOCK_SIZE_K": 32,
+      "GROUP_SIZE_M": 1,
+      "SPLIT_K": 1,
+      "num_warps": 4,
+      "num_stages": 2
+    },
+    {
+      "BLOCK_SIZE_M": 16,
+      "BLOCK_SIZE_N": 64,
+      "BLOCK_SIZE_K": 64,
+      "GROUP_SIZE_M": 1,
+      "SPLIT_K": 1,
+      "num_warps": 4,
+      "num_stages": 2
+    },
+    {
+      "BLOCK_SIZE_M": 16,
+      "BLOCK_SIZE_N": 128,
+      "BLOCK_SIZE_K": 64,
+      "GROUP_SIZE_M": 1,
+      "SPLIT_K": 1,
+      "num_warps": 4,
+      "num_stages": 2
+    },
+    {
+      "BLOCK_SIZE_M": 32,
+      "BLOCK_SIZE_N": 64,
+      "BLOCK_SIZE_K": 32,
+      "GROUP_SIZE_M": 1,
+      "SPLIT_K": 1,
+      "num_warps": 4,
+      "num_stages": 2
+    },
+    {
+      "BLOCK_SIZE_M": 16,
+      "BLOCK_SIZE_N": 128,
+      "BLOCK_SIZE_K": 64,
+      "GROUP_SIZE_M": 1,
+      "SPLIT_K": 1,
+      "num_warps": 8,
+      "num_stages": 3
+    }
+  ],
+  "cost_us": {
+    "A_0": 293.1786725918452,
+    "B_0": 298.6453374226888,
+    "C_0": 292.82666246096295,
+    "D_0": 291.30133986473083,
+    "E_0": 287.2213274240494,
+    "A_1": 322.51733044783276,
+    "B_1": 328.70933413505554,
+    "C_1": 323.04000357786816,
+    "D_1": 322.57067163785297,
+    "E_1": 316.9013311465581,
+    "A_2": 322.05333809057873,
+    "B_2": 328.3146619796753,
+    "C_2": 322.4960019191106,
+    "D_2": 322.1866637468338,
+    "E_2": 316.5706694126129,
+    "A_3": 321.87200089295703,
+    "B_3": 328.5599946975708,
+    "C_3": 322.84266750017804,
+    "D_3": 322.05333312352496,
+    "E_3": 316.74666206041974,
+    "A_4": 322.5493331750234,
+    "B_4": 328.8266708453496,
+    "C_4": 323.0133354663849,
+    "D_4": 322.6453363895416,
+    "E_4": 317.1626627445221,
+    "A_5": 320.80533107121784,
+    "B_5": 326.5866736570994,
+    "C_5": 320.7893371582031,
+    "D_5": 320.7893371582031,
+    "E_5": 315.2320037285487
+  },
+  "supported": true,
+  "backend": "TRITON",
+  "controlled": false,
+  "smoke": false
+}

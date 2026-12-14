@@ -1,0 +1,15 @@
+{
+  "automatic": {
+    "gate": "vllm.model_executor.layers.fused_moe.router.gate_linear.GateLinear",
+    "router": "vllm.model_executor.layers.fused_moe.router.fused_topk_router.FusedTopKRouter",
+    "router_dtype": "None",
+    "renormalize": false,
+    "experts": "vllm.model_executor.models.transformers.moe.TransformersRoutedExperts",
+    "backend": "TRITON",
+    "expert_kernel": "vllm.model_executor.layers.fused_moe.modular_kernel.FusedMoEKernel",
+    "compute": "vllm.model_executor.layers.fused_moe.experts.triton_moe.TritonExperts",
+    "prepare_finalize": "vllm.model_executor.layers.fused_moe.prepare_finalize.no_dp_ep.MoEPrepareAndFinalizeNoDPEPModular",
+    "routed_block": "transformers.models.olmoe.modeling_olmoe.OlmoeSparseMoeBlock",
+    "parallel_world_size": 1
+  }
+}

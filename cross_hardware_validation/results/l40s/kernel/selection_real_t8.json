@@ -1,0 +1,191 @@
+{
+  "stock": {
+    "BLOCK_SIZE_M": 16,
+    "BLOCK_SIZE_N": 64,
+    "BLOCK_SIZE_K": 128,
+    "GROUP_SIZE_M": 1,
+    "SPLIT_K": 1,
+    "num_warps": 4,
+    "num_stages": 4
+  },
+  "shipped": {
+    "BLOCK_SIZE_M": 16,
+    "BLOCK_SIZE_N": 64,
+    "BLOCK_SIZE_K": 128,
+    "GROUP_SIZE_M": 1,
+    "SPLIT_K": 1,
+    "num_warps": 4,
+    "num_stages": 4
+  },
+  "candidate": "E",
+  "tile": {
+    "BLOCK_SIZE_M": 16,
+    "BLOCK_SIZE_N": 64,
+    "BLOCK_SIZE_K": 128,
+    "GROUP_SIZE_M": 1,
+    "SPLIT_K": 1,
+    "num_warps": 4,
+    "num_stages": 4
+  },
+  "candidate_ranking": [
+    "E",
+    "D",
+    "C",
+    "B"
+  ],
+  "configs": {
+    "A": {
+      "BLOCK_SIZE_M": 16,
+      "BLOCK_SIZE_N": 64,
+      "BLOCK_SIZE_K": 128,
+      "GROUP_SIZE_M": 1,
+      "SPLIT_K": 1,
+      "num_warps": 4,
+      "num_stages": 4
+    },
+    "B": {
+      "BLOCK_SIZE_M": 16,
+      "BLOCK_SIZE_N": 64,
+      "BLOCK_SIZE_K": 128,
+      "GROUP_SIZE_M": 1,
+      "SPLIT_K": 1,
+      "num_warps": 4,
+      "num_stages": 4
+    },
+    "C": {
+      "BLOCK_SIZE_M": 16,
+      "BLOCK_SIZE_N": 64,
+      "BLOCK_SIZE_K": 128,
+      "GROUP_SIZE_M": 1,
+      "SPLIT_K": 1,
+      "num_warps": 4,
+      "num_stages": 4
+    },
+    "D": {
+      "BLOCK_SIZE_M": 16,
+      "BLOCK_SIZE_N": 64,
+      "BLOCK_SIZE_K": 128,
+      "GROUP_SIZE_M": 1,
+      "SPLIT_K": 1,
+      "num_warps": 4,
+      "num_stages": 4
+    },
+    "E": {
+      "BLOCK_SIZE_M": 16,
+      "BLOCK_SIZE_N": 64,
+      "BLOCK_SIZE_K": 128,
+      "GROUP_SIZE_M": 1,
+      "SPLIT_K": 1,
+      "num_warps": 4,
+      "num_stages": 4
+    }
+  },
+  "scores_us": {
+    "A": 444.71200555562973,
+    "B": 444.2399963736534,
+    "C": 438.57599794864655,
+    "D": 437.5839978456497,
+    "E": 432.3360025882721
+  },
+  "disjoint_ratio": {},
+  "invalid": [],
+  "selected": {
+    "A": "A_0",
+    "B": "B_0",
+    "C": "C_0",
+    "D": "D_0",
+    "E": "E_0"
+  },
+  "catalog": [
+    {
+      "BLOCK_SIZE_M": 16,
+      "BLOCK_SIZE_N": 64,
+      "BLOCK_SIZE_K": 128,
+      "GROUP_SIZE_M": 1,
+      "SPLIT_K": 1,
+      "num_warps": 4,
+      "num_stages": 4
+    },
+    {
+      "BLOCK_SIZE_M": 16,
+      "BLOCK_SIZE_N": 64,
+      "BLOCK_SIZE_K": 32,
+      "GROUP_SIZE_M": 1,
+      "SPLIT_K": 1,
+      "num_warps": 4,
+      "num_stages": 2
+    },
+    {
+      "BLOCK_SIZE_M": 16,
+      "BLOCK_SIZE_N": 64,
+      "BLOCK_SIZE_K": 64,
+      "GROUP_SIZE_M": 1,
+      "SPLIT_K": 1,
+      "num_warps": 4,
+      "num_stages": 2
+    },
+    {
+      "BLOCK_SIZE_M": 16,
+      "BLOCK_SIZE_N": 128,
+      "BLOCK_SIZE_K": 64,
+      "GROUP_SIZE_M": 1,
+      "SPLIT_K": 1,
+      "num_warps": 4,
+      "num_stages": 2
+    },
+    {
+      "BLOCK_SIZE_M": 32,
+      "BLOCK_SIZE_N": 64,
+      "BLOCK_SIZE_K": 32,
+      "GROUP_SIZE_M": 1,
+      "SPLIT_K": 1,
+      "num_warps": 4,
+      "num_stages": 2
+    },
+    {
+      "BLOCK_SIZE_M": 16,
+      "BLOCK_SIZE_N": 128,
+      "BLOCK_SIZE_K": 64,
+      "GROUP_SIZE_M": 1,
+      "SPLIT_K": 1,
+      "num_warps": 8,
+      "num_stages": 3
+    }
+  ],
+  "cost_us": {
+    "A_0": 444.71200555562973,
+    "B_0": 444.2399963736534,
+    "C_0": 438.57599794864655,
+    "D_0": 437.5839978456497,
+    "E_0": 432.3360025882721,
+    "A_1": 485.02399027347565,
+    "B_1": 485.104002058506,
+    "C_1": 479.45600748062134,
+    "D_1": 480.1519960165024,
+    "E_1": 473.408006131649,
+    "A_2": 484.6719950437546,
+    "B_2": 484.70398783683777,
+    "C_2": 479.13601249456406,
+    "D_2": 478.90400141477585,
+    "E_2": 472.7279841899872,
+    "A_3": 485.6480062007904,
+    "B_3": 485.75999587774277,
+    "C_3": 479.95200008153915,
+    "D_3": 480.8719977736473,
+    "E_3": 473.6560061573982,
+    "A_4": 494.79199945926666,
+    "B_4": 494.79200690984726,
+    "C_4": 488.5279983282089,
+    "D_4": 489.0639930963516,
+    "E_4": 482.4640080332756,
+    "A_5": 484.3919947743416,
+    "B_5": 484.49600487947464,
+    "C_5": 478.67199033498764,
+    "D_5": 478.7840098142624,
+    "E_5": 472.20800817012787
+  },
+  "supported": true,
+  "backend": "TRITON",
+  "controlled": false,
+  "smoke": false
+}
