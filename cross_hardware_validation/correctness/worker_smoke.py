@@ -1,8 +1,10 @@
 """Local pinned-runtime smoke of the exact worker rewrites, including CUDA graph padding."""
 
+import argparse
 import json
 import tempfile
 from contextlib import ExitStack
+from importlib.metadata import version
 from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import patch
@@ -26,6 +28,12 @@ def run(out):
     basis = realizer(model.weights[2])
     cfg = catalog(64, 2)[2]
     originals = {}
+    evidence = dict(
+        device=torch.cuda.get_device_name(),
+        vllm=version("vllm"),
+        fixture="one synthetic BF16 OLMoE block",
+        strategies={},
+    )
     for action in ("stock", "A", "B", "C", "D", "E"):
         runtime = Runtime(dict(action=action, variant=action, tile=cfg, output=out), True, "cuda")
         trace = runtime.trace = Trace(runtime, 1, 16)
@@ -39,6 +47,7 @@ def run(out):
                 stack.enter_context(patch.object(cls, method, getattr(cls, method)))
             runtime.apply()
             trace.mark(action)
+            checks = []
             for t in (1, 2, 4):
                 states, expected = generated(64, t, "identical", 891, basis)
                 x = states[0].clone()
@@ -68,6 +77,21 @@ def run(out):
                         if action == "stock":
                             originals[key] = y[:live].clone()
                         torch.testing.assert_close(y[:live], originals[key], atol=0.02, rtol=0.03)
+                        err = (y[:live].float() - originals[key].float()).abs()
+                        rel = err.norm() / originals[key].float().norm().clamp_min(1e-8)
+                        assert rel <= 0.01
+                        checks.append(
+                            dict(
+                                t=t,
+                                live=live,
+                                state=i,
+                                exact_ids=True,
+                                finite=bool(y[:live].isfinite().all()),
+                                max_abs=err.max().item(),
+                                relative_l2=rel.item(),
+                                bitwise=torch.equal(y[:live], originals[key]),
+                            )
+                        )
                         if t != 2:
                             assert torch.equal(y[:live], originals[key])
             result = json.loads(Path(trace.mark(None)).read_text())
@@ -75,8 +99,22 @@ def run(out):
             assert result["eligible"] == 3
             assert result["activated"] == (3 if action in "BCDE" else 0)
             assert runtime.capture_layers == (set() if action == "stock" else {0})
+            evidence["strategies"][action] = dict(
+                status=runtime.status(),
+                paths=result["paths"],
+                activated=result["activated"],
+                checks=checks,
+            )
+    return evidence
 
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--out", type=Path)
+    output = parser.parse_args().out
     with tempfile.TemporaryDirectory(prefix="phase-smoke-") as d:
-        run(d)
+        evidence = run(d)
+        if output:
+            with output.open("x") as f:
+                json.dump(evidence, f, indent=2)
+                f.write("\n")

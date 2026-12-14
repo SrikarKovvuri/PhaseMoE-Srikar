@@ -146,6 +146,12 @@ async def measure(llm, a, rec):
     if not identical:
         write(a.out / "failures" / f"{a.name}.json", trial)
         raise ValueError("Generated tokens changed when disabling diagnostics")
+    status = await llm.collective_rpc("phasemoe_status")
+    rec["status"] = status
+    write(a.out / "deployments" / (a.name + ".json"), rec)
+    layers = {i for worker in status for i in worker["capture_layers"]}
+    if not status or (a.variant != "stock" and layers != set(range(16))):
+        raise RuntimeError("Missing T2 graph coverage in timing deployment")
     workload = read(a.out / "manifest.json")
     for rep in a.reps:
         for cell, task in workload["trials"][str(rep)].items():
@@ -158,7 +164,14 @@ async def measure(llm, a, rec):
             warm = await batch(llm, plan("warm", c, rep, c), "warm_" + key, params)
             require_ok(warm)
             result = await batch(llm, task, key, params)
-            result.update(variant=a.variant, deployment=a.name, memory=memory(), epoch=time.time())
+            result.update(
+                variant=a.variant,
+                deployment=a.name,
+                memory=memory(),
+                epoch=time.time(),
+                capture_status=status,
+                checked_without_tracing=identical,
+            )
             write(dst, result)
             print(
                 "trial",

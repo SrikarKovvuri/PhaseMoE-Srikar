@@ -24,6 +24,12 @@ def comparisons(samples):
     rng = random.Random(10037)
     result = {}
     for k in METRICS:
+        if any(a[k] <= 0 or b[k] <= 0 for a, b in samples):
+            # Zero token intervals can occur with a coalesced client stream.
+            # Withhold that ratio only, keeping both measured absolute values.
+            for suffix in ("", "_min", "_max", "_lo", "_hi"):
+                result[k + suffix] = None
+            continue
         values = [b[k] / a[k] if k in ("tok_s", "req_s") else a[k] / b[k] for a, b in samples]
         result[k] = median(values)
         result[k + "_min"] = min(values)
@@ -49,9 +55,13 @@ def load_trials(root, manifest):
         m = metrics(r)
         assert m == r["metrics"]
         engine = read(root / "deployments" / (r["deployment"] + ".json"))
-        evidence = engine.get("status", [])
+        evidence = r.get("capture_status", engine.get("status", []))
         layers = {idx for w in evidence for idx in w.get("capture_layers", [])}
-        full = bool(evidence) and (arm == "stock" or len(layers) == 16)
+        full = (
+            bool(evidence)
+            and (arm == "stock" or layers == set(range(16)))
+            and r.get("checked_without_tracing", engine.get("same_tokens_without_tracing", False))
+        )
         memory = (r.get("memory") or {}).get("used_mib")
         lengths = [req["input_tokens"] for req in r["requests"] if req["input_tokens"]]
         result = dict(
@@ -138,6 +148,38 @@ def differences(outputs):
                 )
 
 
+def repeated_prompts(outputs, manifest):
+    """Same prompt and generation length under reshuffled orders, within one arm."""
+    seen = {}
+    for (arm, family, c, rep), rows in sorted(outputs.items()):
+        task = manifest["trials"][str(rep)][f"{family}_c{c}"]
+        for req, spec in zip(rows, task["requests"], strict=True):
+            if req["error"]:
+                continue
+            key = arm, family, c, spec["text"], spec["n"]
+            if key in seen:
+                prev = seen[key]
+                first = next(
+                    (
+                        i
+                        for i, (x, y) in enumerate(zip(prev["tokens"], req["tokens"], strict=True))
+                        if x != y
+                    ),
+                    None,
+                )
+                yield dict(
+                    variant=arm,
+                    family=family,
+                    concurrency=c,
+                    original=prev["id"],
+                    repeat=req["id"],
+                    exact=first is None,
+                    first_difference=first,
+                )
+            else:
+                seen[key] = req
+
+
 def coverage(root):
     for folder in sorted((root / "trace").glob("*")):
         for family, c in PRIMARY + OTHER:
@@ -148,6 +190,8 @@ def coverage(root):
             t = read(path)
             raw = read(folder / (tag + ".raw.json.gz"))
             cohort = raw["rows"]
+            diagnostic = root / "diagnostics" / folder.name / (tag + ".json.gz")
+            seconds = read(diagnostic)["seconds"] if diagnostic.exists() else None
             assert sum(t["coverage"].values()) == len(cohort) == t["invocations"]
             assert sum(r["activated"] for r in cohort) == t["activated"]
             active = [r["active"] for r in cohort if r["executed"] == 2 and "active" in r]
@@ -160,6 +204,11 @@ def coverage(root):
                 t2=t["coverage"]["T2"],
                 t3_8=t["coverage"]["T3-8"],
                 larger=t["coverage"]["larger"],
+                non_moe_forward_us=t["model_us"] - t["moe_us"],
+                diagnostic_wall_us=seconds * 1e6 if seconds is not None else None,
+                diagnostic_residual_us=(seconds * 1e6 - t["model_us"])
+                if seconds is not None
+                else None,
                 live_t2=t["live_shapes"].get("2", 0),
                 padded=sum(r["executed"] != r["live"] for r in cohort),
                 shared_t2=mean(shared) if shared else None,
@@ -191,7 +240,8 @@ def transfer(root, ratios, coverage_rows):
     path = root.parent / "kernel" / "summary.csv"
     if not path.exists():
         return
-    sel = read(root / "session.json")["selection"]
+    session = read(root / "session.json")
+    sel = session["selection"]
     with path.open(newline="", encoding="utf8") as f:
         times = {
             r["arm"]: float(r["latency_us"])
@@ -204,6 +254,10 @@ def transfer(root, ratios, coverage_rows):
         if b not in ("stock", "tuned") or v not in ("phase", "minimal"):
             continue
         if (b, f, c) not in by or (b == "stock" and sel.get("controlled")):
+            continue
+        if v == "minimal" and session.get("minimal_geometry") == "shipped":
+            # A matched Bm measurement uses the independently tuned A tile.
+            # Do not borrow its speed for the shipped-tile numerical fallback.
             continue
         key = sel["candidate"] if v == "phase" else "Bm"
         base = "A" if b == "tuned" else "shipped"
@@ -246,6 +300,7 @@ def reduce(root):
     save(root / "coverage.csv", cov)
     save(root / "transfer.csv", transfer(root, ratios, cov))
     save(root / "generated.csv", differences(outputs))
+    save(root / "within_variant.csv", repeated_prompts(outputs, manifest))
 
 
 if __name__ == "__main__":

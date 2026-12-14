@@ -47,6 +47,7 @@ class Study:
             primary=None,
             status="diagnostics",
             controlled=self.selection.get("controlled", False),
+            minimal_geometry="tuned",
             deadline_s=a.seconds,
             selection=self.selection,
         )
@@ -55,6 +56,9 @@ class Study:
             if old["selection"] != self.selection:
                 raise ValueError("Cannot resume with a different frozen selection")
             self.session["launched"] = old["launched"]
+            if (self.out / "manifest.json").exists():
+                self.gates = read(self.out / "gates.json")
+                self.session["minimal_geometry"] = old["minimal_geometry"]
 
     def left(self):
         return self.end - time.monotonic()
@@ -75,7 +79,7 @@ class Study:
             "--out",
             str(self.out),
             "--selection",
-            str(self.a.selection),
+            str(self.out / "minimal_selection.json" if arm == "minimal" else self.a.selection),
             "--snapshot",
             str(self.a.snapshot),
             "--name",
@@ -103,6 +107,8 @@ class Study:
             self.save()
 
     def diagnostic(self, arm):
+        if arm in self.gates:
+            return self.gates[arm]["passed"]
         name = f"diag_{arm}"
         file = self.out / "deployments" / (name + ".json")
         if not file.exists() or "status" not in read(file):
@@ -140,11 +146,21 @@ class Study:
         if sel.get("controlled") or sel["stock"] != sel["shipped"]:
             if self.diagnostic("tuned"):
                 arms.append("tuned")
+            else:
+                # A changed unchanged-kernel tile can change the numerical trajectory.
+                # Preserve its failure and isolate B at the original shipped geometry.
+                self.session["minimal_geometry"] = "shipped"
+        use_shipped = self.session["minimal_geometry"] == "shipped"
+        minimal = dict(sel, stock=sel["shipped"] if use_shipped else sel["stock"])
+        minimal_path = self.out / "minimal_selection.json"
+        if minimal_path.exists() and read(minimal_path) != minimal:
+            raise ValueError("Minimal geometry changed on resume")
+        write(minimal_path, minimal)
         if sel.get("supported") and self.diagnostic("phase"):
             arms.append("phase")
             self.session["primary"] = "phase"
         b_available = "B" in sel.get("configs", {}) and (
-            sel.get("candidate") != "B" or sel.get("tile") != sel["stock"]
+            sel.get("candidate") != "B" or sel.get("tile") != minimal["stock"]
         )
         if not self.session["primary"]:
             if b_available and self.diagnostic("minimal"):
