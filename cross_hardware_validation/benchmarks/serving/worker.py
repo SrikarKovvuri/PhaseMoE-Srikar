@@ -132,11 +132,11 @@ async def diagnostics(llm, a):
 
         for i, task in enumerate(locked()):
             await probe(llm, a, f"locked_{i}", task)
-            if a.variant == "stock":
+            if a.variant in ("stock", "tuned"):
                 await probe(llm, a, f"repeated_{i}", task)
     # Scheduling remains live during these runs. Do not pause between arrivals.
     for family, c in PRIMARY + OTHER:
-        if a.variant != "tuned" or family == "decode":
+        if a.variant != "tuned" or family == "decode" or a.extended:
             task = plan(family, c, 0, max(4, 2 * c), diagnostic=True)
             await probe(llm, a, f"{family}_c{c}", task)
 

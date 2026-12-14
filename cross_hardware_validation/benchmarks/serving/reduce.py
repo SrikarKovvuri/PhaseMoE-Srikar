@@ -251,7 +251,7 @@ def transfer(root, ratios, coverage_rows):
     by = {(r["variant"], r["family"], r["concurrency"]): r for r in coverage_rows}
     for r in ratios:
         b, v, f, c = r["baseline"], r["variant"], r["family"], r["concurrency"]
-        if b not in ("stock", "tuned") or v not in ("phase", "minimal"):
+        if b not in ("stock", "tuned") or v not in ("phase", "minimal", "D"):
             continue
         if (b, f, c) not in by or (b == "stock" and sel.get("controlled")):
             continue
@@ -259,7 +259,7 @@ def transfer(root, ratios, coverage_rows):
             # A matched Bm measurement uses the independently tuned A tile.
             # Do not borrow its speed for the shipped-tile numerical fallback.
             continue
-        key = sel["candidate"] if v == "phase" else "Bm"
+        key = sel["candidate"] if v == "phase" else ("D" if v == "D" else "Bm")
         base = "A" if b == "tuned" else "shipped"
         if key not in times or base not in times:
             continue

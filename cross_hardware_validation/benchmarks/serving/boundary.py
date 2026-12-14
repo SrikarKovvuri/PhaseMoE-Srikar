@@ -13,13 +13,13 @@ def locked():
         yield dict(cases, concurrency=2, requests=rows)
 
 
-def long_checks(root, arm):
+def long_checks(root, arm, reference="stock"):
     checks = []
     for i, task in enumerate(locked()):
-        ref = outputs(root, "stock", f"locked_{i}")
+        ref = outputs(root, reference, f"locked_{i}")
         if ref["request_digest"] != digest(task):
             raise ValueError("Incorrect locked request")
-        other = f"repeated_{i}" if arm == "stock" else f"locked_{i}"
+        other = f"repeated_{i}" if arm == reference else f"locked_{i}"
         checks.append(compare(ref, outputs(root, arm, other)))
     return dict(passed=all(c["exact_tokens"] for c in checks), pairs=checks)
 

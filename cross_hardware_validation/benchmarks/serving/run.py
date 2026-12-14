@@ -88,7 +88,7 @@ class Study:
             arm,
         ]
         cmd += ["--diagnostic"] if reps is None else ["--reps", *map(str, reps)]
-        if reps is None and getattr(self.a, "boundary", False):
+        if reps is None and (getattr(self.a, "boundary", False) or self.session["controlled"]):
             cmd += ["--extended"]
         entry = dict(arm=arm, name=name, reps=reps, start=time.time(), state="running")
         self.session["launched"].append(entry)
@@ -257,5 +257,9 @@ if __name__ == "__main__":
         from .boundary import Boundary
 
         Boundary(args).run()
+    elif read(args.selection).get("controlled"):
+        from .matched import Matched
+
+        Matched(args).run()
     else:
         Study(args).run()

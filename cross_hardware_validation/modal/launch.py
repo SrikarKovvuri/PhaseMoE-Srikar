@@ -31,6 +31,7 @@ STAGES = {
     "h100_serving": 2500,
 }
 SUPPLEMENT = {"l40s_boundary": 1500, "h100_boundary": 1500}
+PROBES = {"l40s_counters": 180, "h100_counters": 180}
 
 
 def runtime():
@@ -165,7 +166,11 @@ def worker(stage, seconds, weights, outputs, cache):
                 "--out",
                 str(dest),
             ]
-            if phase in ("serving", "boundary"):
+            if phase == "counters":
+                args[0] = module + "profiling.counters"
+                if not (basedir / "kernel/selection.json").exists():
+                    raise RuntimeError("Need the original frozen choices")
+            elif phase in ("serving", "boundary"):
                 import shutil
 
                 # Reuse one local copy between engine restarts in this single-use container.
@@ -305,7 +310,7 @@ def main():
         sys.stdout.reconfigure(encoding="utf-8")
         sys.stderr.reconfigure(encoding="utf-8")
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("stage", choices=[*STAGES, *SUPPLEMENT, "all", "pull", "check"])
+    p.add_argument("stage", choices=[*STAGES, *SUPPLEMENT, *PROBES, "all", "pull", "check"])
     p.add_argument("--seconds", type=int)
     p.add_argument("--resume", action="store_true")
     args = p.parse_args()
@@ -342,7 +347,9 @@ def main():
                 raise RuntimeError("No completed kernel selection")
             if stage.endswith("boundary") and stage.replace("boundary", "serving") not in done:
                 raise RuntimeError("Complete the primary serving run before the supplement")
-            invoke(stage, args.seconds or (STAGES | SUPPLEMENT)[stage], archive, ledger)
+            if stage.endswith("counters") and stage.replace("counters", "kernel") not in done:
+                raise RuntimeError("Finish the corresponding block study before profiling")
+            invoke(stage, args.seconds or (STAGES | SUPPLEMENT | PROBES)[stage], archive, ledger)
             pull("environment" if stage == "prepare" else stage.replace("_", "/"))
 
 

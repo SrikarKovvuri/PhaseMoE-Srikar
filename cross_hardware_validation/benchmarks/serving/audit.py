@@ -309,7 +309,19 @@ def audit(root):
         report["trials"] = coverage
         for arm in m["arms"]:
             gate = report["gates"].get(arm, {})
-            if not (gate.get("passed") and gate.get("reproduced")):
+            ok = gate.get("passed")
+            if m.get("scope") == "controlled":
+                from .matched import validation
+
+                result = validation(root, arm)
+                flags = {ref: val["passed"] for ref, val in result.items()}
+                if result != read(root / f"validation_{arm}.json"):
+                    issues.append(f"Changed validation for {arm}")
+                if flags != session["accuracy"][arm]:
+                    issues.append(f"Changed control decision for {arm}")
+                gate["agreement"] = flags
+                ok = flags["stock" if arm == "stock" else "tuned"]
+            if not (ok and gate.get("reproduced")):
                 issues.append(f"Timed arm {arm} lacks a verified passing gate")
             if arm == "stock":
                 continue

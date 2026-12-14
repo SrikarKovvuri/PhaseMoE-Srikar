@@ -94,6 +94,13 @@ def checks(folder, session, audit, gates, label):
                 rejected.add(arm)
                 if changes:
                     extended += f", first at token {1 + min(d['step'] for d in changes)}"
+        if session.get("controlled") and arm in session.get("accuracy", {}):
+            flags = session["accuracy"][arm]
+            extended = " / ".join(
+                k + (" pass" if v else " fail") for k, v in flags.items()
+            )
+            if not flags["stock"] or not flags.get("tuned", True):
+                rejected.add(arm)
         if not gate["passed"] or g.get("reproduced") is False:
             rejected.add(arm)
         drift = audit.get("divergence", {}).get(arm, {}).get("all")
@@ -221,6 +228,12 @@ def section(folder):
             "**Numerical diagnostics only** for "
             + ", ".join(label(a) for a in sorted(rejected))
             + "."
+        )
+    if session.get("controlled"):
+        parts.append(
+            "Short compares with automatic stock. Longer C2 lists agreement with each "
+            "control across all fixed checks. For a path disagreeing with automatic stock, "
+            "only the within-Triton contrast is interpretable if it matched tuned A."
         )
     if audit.get("issues"):
         parts.append("Audit findings include " + " · ".join(audit["issues"]) + ".")

@@ -30,7 +30,10 @@ def diagnostic(a):
     from cross_hardware_validation.benchmarks.kernel.run import states
     from implicit_grouping.benchmarks.arms import Experiment
 
-    specs = frozen_specs(read(a.out / "selection.json"))
+    source = a.out / "selection.json"
+    if not source.is_file():
+        source = a.out.parent / "kernel" / "selection.json"
+    specs = frozen_specs(read(source))
     trace = a.out / "counters"
     with torch.inference_mode():
         bundle = Bundle(a.snapshot, 64, 0, trace / "factory.json")
@@ -39,7 +42,7 @@ def diagnostic(a):
             sequence = []
             for group in (2, 6):
                 x = states("templated", "decode", 2, group, 0)[0]
-                for arm in ("A", "D"):
+                for arm in ("A", "Bm", "Dm"):
                     if arm not in specs:
                         continue
                     tag, cfg = specs[arm]
@@ -47,7 +50,7 @@ def diagnostic(a):
                     with exp.active():
                         for _ in range(4):
                             exp.forward()
-                    if arm == "D" and not exp.use_owner:
+                    if arm == "Dm" and not exp.use_owner:
                         raise RuntimeError("Implicit grouping fell back")
                     _, _, ids = exp.native_route()
                     sequence.append((group, arm, ids.tolist(), exp))
@@ -85,7 +88,8 @@ def collect(a):
     output = a.out / "counters"
     output.mkdir(parents=True, exist_ok=True)
     ncu = shutil.which("ncu")
-    info = dict(ncu=ncu, metrics=METRICS, time_limit_s=26)
+    limit = 100 if a.out.name == "counters" else 26
+    info = dict(ncu=ncu, metrics=METRICS, time_limit_s=limit)
     try:
         if not ncu:
             return "ncu missing"
@@ -116,7 +120,7 @@ def collect(a):
             "--kernel-name",
             "regex:fused_moe_kernel",
             "--launch-count",
-            "8",
+            "12",
             sys.executable,
             "-m",
             "cross_hardware_validation.profiling.counters",
@@ -128,7 +132,7 @@ def collect(a):
         ]
         info["command"] = target
         path = output / "projections.log"
-        info["target_exit"] = invoke(target, 26 - (time.monotonic() - start), path)
+        info["target_exit"] = invoke(target, limit - (time.monotonic() - start), path)
         if info["target_exit"] or METRICS[0] not in path.read_text(errors="replace"):
             return "incomplete"
         return "inspect projections.log"

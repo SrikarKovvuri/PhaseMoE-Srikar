@@ -26,6 +26,7 @@ ARMS = {
     "tuned": ("Tuned control", "#DF9B40"),
     "minimal": ("B · Native grouping", "#7865A9"),
     "phase": ("Selected path", TEAL),
+    "D": ("D · Implicit grouping", "#377E65"),
 }
 SHAPES = {
     "t1": ("1 token", "#465D78"),
@@ -56,7 +57,11 @@ class Study:
         self.primary = info["primary"]
         self.controlled = info["selection"].get("controlled", False)
         code = "B" if self.primary == "minimal" else info["selection"]["candidate"]
+        if self.primary == "D":
+            code = "D"
         name = PATHS[code]
+        if self.gpu == "L40S" and code == "E":
+            name += " (failed long check)"
         if self.primary == "minimal":
             name = f"Grouped ({info['minimal_geometry']})"
         self.label = f"{self.gpu}   /   {code} · {name}"
