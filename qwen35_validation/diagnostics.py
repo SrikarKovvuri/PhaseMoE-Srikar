@@ -13,6 +13,7 @@ from safetensors import safe_open
 
 from .benchmarks.kernel.design import frozen_specs, read, save
 from .benchmarks.kernel.engine import Bank, load_cases
+from .benchmarks.kernel.run import specs_for
 from .rebatch import groups, similarity
 
 
@@ -64,6 +65,31 @@ def measure(bank, specs, data, seed, a, **metadata):
 def geometry(selection):
     # Hold expert geometry fixed across all Triton variants, both widths and all routes.
     return {k: (k, None if k == "A" else selection["configs"]["B"]) for k in "ABCDE"}
+
+
+def late_scaling(bank, cohort, dest, selection, a):
+    """Sensitivity to unusually high assignment reuse at the first decode step."""
+    layer = bank.layer
+    out = dest / f"late_l{layer}.json.gz"
+    if out.exists():
+        return
+    prompts, first = cohort(layer, 64)
+    tail, last = cohort(layer, 128)
+    dev = torch.cat([cohort(layer, i, "dev")[1]["x"] for i in (1, 16, 64, 128)])
+    assert len(dev) == 64 and len(prompts) == len(tail) == 40
+    x = torch.cat([first["x"], last["x"]])
+    cases = []
+    for t in (8, 4, 6, 7, 9, 1, 2, 3, 12, 16, 32, 64):
+        bank.warm(dev[:t])
+        for g in range(5 if t <= 9 else 1):
+            indices = [(8 * g + j) % 40 if j < 40 else j for j in range(t)]
+            sources = [[(prompts + tail)[j], 64 if j < 40 else 128] for j in indices]
+            row = bank.measure(
+                x[indices], specs_for(t, selection), 920000 + 10000 * layer + t * 10 + g, a.rounds
+            )
+            cases.append(dict(group=g, step=64, source=sources, **row))
+    save(out, cases)
+    print("Late sweep", layer, len(cases), flush=True)
 
 
 @torch.inference_mode()
@@ -120,6 +146,8 @@ def main(a):
     for layer in (19, 0, 39, 9, 29):
         bank = Bank(a.model, layer, dest)
         bank.warm(cohort(layer, 64, "dev")[1]["x"][:8])
+        if layer in (0, 19, 39):
+            late_scaling(bank, cohort, dest, choice, a)
         for step in (64, 16, 128, 1):
             path = dest / f"replay_l{layer}_s{step}.json.gz"
             if path.exists():

@@ -121,6 +121,9 @@ def results(root, out):
             src = all_cases if key == "layer" else primary
             rows.append(overview([r for r in src if r[key] == value], f"{key}_{value}"))
     pairs = report_pairs(primary, "heldout")
+    after_first = [r for r in primary if r["step"] != 1]
+    rows.append(overview(after_first, "excluding_first"))
+    pairs.extend(report_pairs(after_first, "excluding_first"))
     if (root / "unseen/status.json").exists():
         repeat, _ = natural(root / "unseen", "unseen", PRIMARY)
         rows.append(overview(repeat, "unseen"))
@@ -167,17 +170,27 @@ def results(root, out):
 def controls(root, out):
     rows = []
     partition = defaultdict(list)
+    later = defaultdict(list)
     for f in sorted((root / "controls").glob("*.json.gz")):
         if f.name.startswith("failed"):
             continue
         for r in read(f):
             verify(r)
+            if f.name.startswith("late_l"):
+                assert not r["routed_only"]
+                later[r["t"]].append(r)
+                continue
             assert r["routed_only"]
             rows.append(r)
             if r["family"] == "partition":
                 partition[r["layer"], r["step"]].append(r)
     if not rows:
         return
+    if later:
+        table(
+            out / "late_scaling.csv",
+            [overview(data, "step64") for _, data in sorted(later.items())],
+        )
     for cases in partition.values():
         by = {k: [r for r in cases if r["route"] == k] for k in METHODS}
 
