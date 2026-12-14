@@ -28,7 +28,7 @@ Scheduler probes temporarily wrap the outer model runner after timing and restor
 
 ## Rebuild the public routing analysis
 
-From the repository root, run the following with NumPy and Matplotlib installed. It needs only the public workload manifest and capture records. All outputs have the prefix `routing_` in [results/comparison](../results/comparison).
+From the repository root, run the following with NumPy and Matplotlib installed. It reads the public workload and model manifests and capture records. All outputs have the prefix `routing_` in [results/comparison](../results/comparison).
 
 ```bash
 python -m qwen35_validation.integrations.analyze
@@ -39,3 +39,5 @@ The [audit](analyze.py) validates membership in frozen groups, generated-token a
 For a uniformly sampled subset of *t* distinct rows from a captured batch of eight, an expert selected by *h* rows is present with probability `1 − C(8−h,t) / C(8,t)`. Summing across the histogram gives the exact expected unique count without sampling noise. The script checks this against every possible subset at steps 1, 16, 64 and 128. Smaller subsets estimate reuse under replay of the same routes. They cannot establish actual smaller-batch serving behavior. The independent uniform baseline gives each token eight distinct selections from 256 experts.
 
 The category table counts reuse within a category. A category with one token cannot have any such reuse. The separate category credit and summary tables include reuse across categories at the four sampled steps. Each token receives a fraction `1 − 1/h` for each of its selections, averaging across the eight slots. This shares credit equally across an expert's tokens and preserves total repeated assignments. Category comparisons are descriptive. Group ranges use complete prompt groups, without treating layers or decode steps as independent trials. In prefill an expert can occupy many tiles, so repeated assignments alone cannot measure tile savings.
+
+The [sensitivity table](../results/comparison/routing_sensitivity.csv) separates the four sampled steps from the full 128-step trajectory and repeats the analysis on the five primary layers. The distinct-input subset requires eight different current token IDs. The EOS subset retains only steps before any member of its original group consumed the end-of-sequence token specified by the model text config. This changes the relative weight of prompt groups and early positions. Neither filter simulates request replacement or natural stopping.

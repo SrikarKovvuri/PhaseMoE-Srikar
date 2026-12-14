@@ -1,0 +1,70 @@
+{
+  "input_sha256": "abbf205255d589916ce9657b263f25bf6955464508adac6cb47bafbb418e17a5",
+  "source_sha256": {
+    "manifest": "da6e17550933f8c73a064cf2b567ad07195b1acbfe3312dbafe590ce92d51b57",
+    "model_config": "43794fb330522d058bda1093c1f4ce1a6d7f13ea12bb1abfe4d10a428a564b2b",
+    "dev_g0.accepted.json": "980aee616d695ba7a23721d0ef33b4e064bd6c1670ed697b12d63cc0489a8df4",
+    "dev_g0.json": "7330f30200b034057e9f5792c7a259e823a5f89f141be70ba10716b473021291",
+    "dev_g0.raw.json.gz": "6299c4673c41690a1c280a71f84965e1861c0f771347cba6664522a9e2ea8dda",
+    "dev_g1.accepted.json": "df4067dc59dbd51ae1ca20cf89b2b3e68a4ac55a974dabb165ad9b09bc5fa479",
+    "dev_g1.json": "c00b9644228805316aceb251866ef4dcf39817aeec7e4c5ecced967665897ecf",
+    "dev_g1.raw.json.gz": "534d2e5b34fe3f038f3284b1f7edf3e5ab13b761bdeb28cbbe9b5f9bb2dbd834",
+    "heldout_g0.accepted.json": "3791b2384d6a9bc055de7210adaadc614d838c76351708aceb3c21e67c666006",
+    "heldout_g0.json": "805fee40c7ba4d7303445be214e98f5de979afe86b43a67a0a0483252265e725",
+    "heldout_g0.raw.json.gz": "a450fb8b1977fd4b80e95562a886afc2ad9a9a3ced87424858f60b87be20258b",
+    "heldout_g1.accepted.json": "3e5cc82818cc03b0be53925d88dd5f92ba6d4361f1fa761221ffdd2ea1fc5094",
+    "heldout_g1.json": "1f157b601f67c2a282201b62d0ac00761355ee3540e246cfbbfeb998bf9ea483",
+    "heldout_g1.raw.json.gz": "8724d4a16d57f32d963e33c32b4483beab4ca3f05663f92b8cb3ea6ea57c5793",
+    "heldout_g2.accepted.json": "156993d5218ea2d01d2bb3b4e83b741a154013cf34bdd8631a86dd41988f0457",
+    "heldout_g2.json": "d906c320fb8ad97531fb6f6787970fa600a9c1bb361d02284ee350729b1b803a",
+    "heldout_g2.raw.json.gz": "7305c3189c15f030e5e068f3b57aa6e5dc8bd7fd078490f45403155289c35da8",
+    "heldout_g3.accepted.json": "9aaf2fd370c25d56d8ba36df72788eadef20dc67cd0816ffd4d26c67679f1216",
+    "heldout_g3.json": "da8bd3a7c04a4765c2a5260eeb4adf17e752810e57c36d5787dcf241f5dcd9b5",
+    "heldout_g3.raw.json.gz": "984b9a590fd2db64b77a0921084f57e3074624d84612a9afe32d516c73b22daa",
+    "heldout_g4.accepted.json": "35758d3d317ff83f45e6a24ac012ac2f0b383230bcc23e8afbdeafaa1897306c",
+    "heldout_g4.json": "cb233ce4fafe8b8696a9ccd2909b35e00a976b35c7a97cf0ad42ac357a3b021c",
+    "heldout_g4.raw.json.gz": "553764641046d9770d7219df534abc8d3b1007067dae17a7210cccc6097f9c85",
+    "cases.jsonl": "2c1c238e93d4a6f8bdb6b133cd7dc037ce67a8cb1ca1c3d19ef5c19ffb58367d"
+  },
+  "frozen_groups": {
+    "dev": [
+      0,
+      1
+    ],
+    "heldout": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  "config_eos_token": 248044,
+  "prompts_producing_config_eos": {
+    "dev": 1,
+    "heldout": 6
+  },
+  "ordered_cases": 1120,
+  "verified_uniform_subset_cases": 1120,
+  "paths": {
+    "FlashInferCuteDSLSm90Experts": 36120
+  },
+  "checked_decode_layer_invocations": 35840,
+  "uniform_t8": 0.10279951896882267,
+  "heldout_mean_unique": 53.3942578125,
+  "heldout_repeat_fraction": 0.1657147216796875,
+  "heldout_group_fractions": [
+    0.1696075439453125,
+    0.1515716552734375,
+    0.1797271728515625,
+    0.1564208984375,
+    0.171246337890625
+  ],
+  "heldout_no_reuse_fraction": 0.0001171875,
+  "heldout_first16": 0.242275390625,
+  "heldout_last16": 0.14056640625,
+  "lowest_layer": 0,
+  "lowest_layer_mean": 0.12470703125,
+  "highest_layer": 39,
+  "highest_layer_mean": 0.20107421875
+}

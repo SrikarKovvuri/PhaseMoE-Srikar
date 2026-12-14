@@ -16,6 +16,7 @@ from .capture import read, verify
 
 RESULTS = Path(__file__).resolve().parents[1] / "results"
 SAMPLES = (1, 16, 64, 128)
+PRIMARY = (0, 9, 19, 29, 39)
 SPLITS = {"dev": 2, "heldout": 5, "unseen": 4}
 DRAW = np.array([[1 - comb(8 - h, t) / comb(8, t) for t in range(1, 9)] for h in range(9)])
 SETS = [np.array(list(combinations(range(8), t))) for t in range(1, 9)]
@@ -126,6 +127,12 @@ class Audit:
         self.hashes = {}
         self.manifest = read(manifest)
         self.hashes["manifest"] = digest(self.manifest)
+        self.eos = None
+        model_file = folder.parent / "environment" / "manifest.json"
+        if model_file.exists():
+            model = read(model_file)["model"]
+            self.hashes["model_config"] = digest(model)
+            self.eos = model["text_config"]["eos_token_id"]
         self.table = defaultdict(lambda: defaultdict(Cell))
         self.credit = defaultdict(list)
         self.groups = defaultdict(list)
@@ -134,6 +141,7 @@ class Audit:
         self.cases = []
         self.backends = Counter()
         self.validations = 0
+        self.eos_requests = Counter()
 
     def load(self, name):
         data = read(self.folder / name)
@@ -165,6 +173,8 @@ class Audit:
         mapping = {r["id"]: r for r in group}
         require([r["sha256"] for r in group] == receipt["signatures"], "Changed prompt manifest")
         outputs = receipt["token_ids"]
+        stops = [tokens.index(self.eos) + 1 for tokens in outputs.values() if self.eos in tokens]
+        self.eos_requests[split] += len(stops)
         require(all(len(o) == 129 for o in outputs.values()), "Expected 129 output tokens")
         verify(group, outputs, summary, raw)
         require(
@@ -204,6 +214,20 @@ class Audit:
                 "Changed request categories",
             )
             widths = Counter()
+            if d is not None:
+                windows = ["all_128"]
+                if d in SAMPLES:
+                    windows.extend(["sampled_four", f"step_{d}"])
+                    if d != 1:
+                        windows.append("sampled_last_three")
+                if d > 1:
+                    windows.append("exclude_first")
+                if len(set(step["input_ids"])) == 8:
+                    windows.append("eight_distinct_input_ids")
+                if d >= 113:
+                    windows.append("last_16")
+                if self.eos is not None and d < min(stops, default=130):
+                    windows.append("before_first_config_eos")
             for k, req in enumerate(names):
                 width = step["starts"][k + 1] - step["starts"][k]
                 require(width > 0, "Empty request row")
@@ -236,6 +260,10 @@ class Audit:
                     self.table["layers"][split, layer, label].add(g, row)
                     self.table["period"][split, label].add(g, row)
                 self.table["position"][split, d].add(g, row)
+                for window in windows:
+                    self.table["sensitivity"][split, "all_layers", window].add(g, row)
+                    if layer in PRIMARY:
+                        self.table["sensitivity"][split, "primary_five", window].add(g, row)
                 hist[d - 1, layer, : len(row["histogram"])] = row["histogram"]
                 if d in SAMPLES:
                     case = lookup[d, layer]
@@ -258,6 +286,7 @@ class Audit:
             position=("decode_step",),
             period=("period",),
             layers=("layer", "period"),
+            sensitivity=("layers", "window"),
         )
         for name, stats in self.table.items():
             keys = ("split", *headers[name])
@@ -369,7 +398,15 @@ def plot(audit, path):
     label(0.751, 0.866, "Layer means", 12, weight="bold")
     heat = fig.add_axes([0.055, 0.363, 0.651, 0.472])
     cmap = LinearSegmentedColormap.from_list(
-        "lagoon", ["#eef6f5", "#a4d8d2", "#359d9b", "#12617a", "#112750"]
+        "lagoon",
+        [
+            (0, "#f3f7f6"),
+            (0.12, "#bbe0de"),
+            (0.22, "#51ada8"),
+            (0.32, "#18768b"),
+            (0.55, "#16335d"),
+            (1, "#431b42"),
+        ],
     )
     cap = max(5, 5 * np.ceil(matrix.max() / 5))
     im = heat.imshow(
@@ -464,6 +501,8 @@ def run(folder, output, manifest=None):
         input_sha256=digest(audit.hashes),
         source_sha256=audit.hashes,
         frozen_groups=audit.groups,
+        config_eos_token=audit.eos,
+        prompts_producing_config_eos=audit.eos_requests,
         ordered_cases=len(audit.cases),
         verified_uniform_subset_cases=audit.validations,
         paths=audit.backends,
