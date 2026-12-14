@@ -1,0 +1,9 @@
+# Local evaluation protocol
+
+The timing boundary runs from BF16 hidden states to the combined OLMoE layer output, including preparation and dispatch. Compare identical activations, expert weights, selected probabilities, original slot order, launch stream, workspace policy and expert tiles. Hold T, layout and graph padding fixed for comparisons. Record live and executed T separately. Development groups 0–1 and confirmation groups 2–6 are disjoint by request. Success requires numerical eligibility and at least 1.05× against the strongest unchanged eligible baseline on both graph clocks in every confirmation group. Preserve subthreshold timings and regressions.
+
+Time randomized paired eager and graph calls with GPU events and synchronized wall time. Record 50 rounds per held-out group and report median paired speedups, signed microseconds, p95 latency, range across groups and intervals that respect the group sampling unit. Distinguish request groups, repeated greedy steps, layers and synthetic routing-label permutations. Fixed-mix aggregate speedups divide sums of case latencies.
+
+Use the original tolerance gates, exact ordered IDs, unrenormalized full-softmax probabilities, native output, staged numerical reference and independent FP32 output. A metadata-only path should match native deterministic output bitwise. Disqualify known custom T1. Check poisoned outputs, changed routes on replay, ties, invalid IDs, mixed precision/fallbacks and tile boundaries. Counterfactual free stages reuse the identical downstream computation. Required savings for target s are A × (1 − 1/s); the time left to implement a removed stage is A/s − free_latency.
+
+The full token-count screen covers 1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 16, 17, 24, 32, 64 and 128. Treat larger packed prefill and fallback shape probes separately from independent decode requests. Report workspace, graph, hardware and selection differences next to each affected result.
