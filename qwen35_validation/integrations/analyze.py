@@ -275,11 +275,29 @@ class Audit:
                 for (s, cat, g), v in sorted(self.credit.items())
             ],
         )
+        summary = []
+        for split, category in sorted({(s, c) for s, c, _ in self.credit}):
+            values = [v for (s, c, _), v in self.credit.items() if (s, c) == (split, category)]
+            means = [np.mean(v) for v in values]
+            summary.append(
+                dict(
+                    split=split,
+                    category=category,
+                    groups=len(means),
+                    token_rows=sum(map(len, values)),
+                    mean_credit=np.mean(np.concatenate(values)),
+                    uniform_fraction=uniform(8),
+                    group_min=min(means),
+                    group_max=max(means),
+                )
+            )
+        yield "category_summary", summary
         subsets = []
         for split, h in self.hist.items():
             means = h.mean(axis=(1, 2)) @ DRAW
             for t in range(1, 9):
                 f = 1 - means[:, t - 1] / (8 * t)
+                f[np.abs(f) < 1e-12] = 0
                 subsets.append(
                     dict(
                         split=split,

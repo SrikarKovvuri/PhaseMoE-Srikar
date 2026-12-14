@@ -4,6 +4,7 @@ import json
 import tempfile
 from collections import defaultdict
 from contextlib import contextmanager
+from copy import copy
 from pathlib import Path
 
 import torch
@@ -106,7 +107,10 @@ class Native:
         )
         if actual != ("qwen3_5_moe_text", 40, 2048, 256, 8, 512, 512):
             raise ValueError(actual)
-        hf.moe_intermediate_size = width
+        if width != 512:
+            # Keep the real checkpoint configuration pristine across factories.
+            self.cfg.model_config.hf_text_config = copy(hf)
+            self.cfg.model_config.hf_text_config.moe_intermediate_size = width
         with set_current_vllm_config(self.cfg), set_default_torch_dtype(torch.bfloat16):
             distributed()
             with torch.device("cuda"):

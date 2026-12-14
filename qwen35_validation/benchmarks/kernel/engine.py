@@ -118,12 +118,12 @@ class Bank:
 
                     original = AutoTuner.choose_one
 
-                    def choose(tuner, op, *args, **kwargs):
-                        result = original(tuner, op, *args, **kwargs)
+                    def choose(tuner, custom_op, *args, **kwargs):
+                        result = original(tuner, custom_op, *args, **kwargs)
                         winner = result[1]
                         diag.setdefault("tactics", []).append(
                             dict(
-                                op=str(op),
+                                op=str(custom_op),
                                 selected=repr(winner),
                                 tactic=DEFAULT_SM90_MOE_TACTIC
                                 if winner is None or winner == -1

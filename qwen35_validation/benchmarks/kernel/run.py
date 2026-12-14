@@ -192,7 +192,7 @@ class Study:
             name = f"l{layer}_g{group}_s{step}"
             if not grid:
                 # Shipped geometry first, before the independent per-arm sweep.
-                self.evaluate(
+                matched = self.evaluate(
                     name,
                     layer,
                     data["x"],
@@ -205,6 +205,8 @@ class Study:
                     full=True,
                     trace=True,
                 )
+                if not matched["passed"]:
+                    raise RuntimeError("Shipped configuration failed a detailed development check")
             grid.append(
                 self.evaluate(
                     name,
@@ -414,6 +416,8 @@ def main():
     args = parser.parse_args()
     import torch
 
+    torch.set_num_threads(1)
+    torch.set_float32_matmul_precision("highest")
     with torch.inference_mode():
         study = Study(args)
         selection = study.develop()

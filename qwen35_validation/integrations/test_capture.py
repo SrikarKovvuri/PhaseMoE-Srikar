@@ -7,6 +7,7 @@ from types import SimpleNamespace
 import numpy as np
 import pytest
 
+from .analyze import DRAW, Audit, inspect_case, subset_from_ids, uniform
 from .bridge import KEY, configure, remaining
 from .capture import read, rebuild, verify
 
@@ -43,6 +44,14 @@ def fake_batch(torch, d):
         positions=torch.arange(8, 16) + d - 1,
         input_ids=torch.arange(8) + 100 * d,
     )
+
+
+def test_uniform_subsets_include_disjoint_and_shared():
+    for groups in [1, 2, 4, 8]:
+        ids = np.arange(groups * 8).reshape(groups, 8)[np.arange(8) % groups]
+        hist = np.bincount(np.bincount(ids.ravel(), minlength=256), minlength=9)
+        np.testing.assert_allclose(subset_from_ids(ids), hist @ DRAW)
+    assert uniform(1) == 0 and abs(uniform(8) - 0.1028) < 1e-4
 
 
 def test_trace_inputs(tmp_path, monkeypatch):
@@ -87,6 +96,20 @@ def test_trace_inputs(tmp_path, monkeypatch):
     report = read(trace.mark(None))
     raw = read(out / "dev_g0.raw.json.gz")
     verify(list(req.values()), outputs, report, raw)
+    manifest = tmp_path / "manifest.json"
+    manifest.write_text(
+        json.dumps(
+            dict(dev=[dict(r, n=r["length"], sha256=str(i)) for i, r in enumerate(req.values())])
+        )
+    )
+    audit = Audit(out, manifest)
+    audit.group(
+        "dev", 0, report, raw, dict(signatures=[str(k) for k in range(8)], token_ids=outputs)
+    )
+    assert audit.validations == 160
+    corrupt = dict(report["cases"][0], ids=[[1] * 8] * 8)
+    with pytest.raises(ValueError, match="Duplicate route"):
+        inspect_case(corrupt, raw["rows"][0], raw["steps"][0])
     assert len(report["cases"]) == 160 and report["cases"][0]["active"] == 64
     assert raw["steps"][5]["request_ids"] == list(outputs)
     assert read(probe.write())["eligible"] == 40 * 128
