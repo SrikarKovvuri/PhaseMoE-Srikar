@@ -1,0 +1,63 @@
+Allocated NVIDIA H100 80GB HBM3, GPU-7a0baa44-fc62-6a73-a4ff-5ce071f8c3f3, 81089 MiB
+Starting integrations.capture --model /tmp/qwen-model --out /out/capture --states /states --split unseen
+(EngineCore pid=53) INFO 12-14 21:57:00 [model_runner.py:468] Model loading took 64.61 GiB memory and 47.272461 seconds
+(EngineCore pid=53) INFO 12-14 21:58:30 [kv_cache_utils.py:1218] GPU KV cache size: 186,368 tokens, Maximum concurrency for 2,048 tokens per request: 91.00x
+captured unseen_g0 160 {'FlashInferCuteDSLSm90Experts': 5160}
+captured unseen_g1 160 {'FlashInferCuteDSLSm90Experts': 5160}
+captured unseen_g2 160 {'FlashInferCuteDSLSm90Experts': 5160}
+captured unseen_g3 160 {'FlashInferCuteDSLSm90Experts': 5160}
+verified layer snapshots 1760
+Starting benchmarks.kernel.run --model /tmp/qwen-model --out /out/block --states /states --split unseen
+Starting diagnostics --model /tmp/qwen-model --out /out/block --states /states
+Width control 1024 5
+Width control 512 5
+Late sweep 19 44
+Replayed 19 64 35
+Replayed 19 16 25
+Replayed 19 128 25
+Replayed 19 1 25
+Late sweep 0 44
+Replayed 0 64 25
+Replayed 0 16 25
+Replayed 0 128 25
+Replayed 0 1 25
+Late sweep 39 44
+Replayed 39 64 25
+Replayed 39 16 25
+Replayed 39 128 25
+Replayed 39 1 25
+Replayed 9 64 25
+Replayed 9 16 25
+Replayed 9 128 25
+Replayed 9 1 25
+Replayed 29 64 25
+Replayed 29 16 25
+Replayed 29 128 25
+Replayed 29 1 25
+Starting benchmarks.serving.run --model /tmp/qwen-model --stage replicate --selection /out/block/selection.json --out /out/serving --secondary yes --diagnostics no
+serving replicate 00_A time left 539.2
+(EngineCore pid=267) INFO 12-14 22:07:09 [model_runner.py:468] Model loading took 64.61 GiB memory and 42.861197 seconds
+(EngineCore pid=267) INFO 12-14 22:07:31 [model_runner.py:1266] Graph capturing finished in 2 secs, took 0.13 GiB
+(EngineCore pid=267) INFO 12-14 22:07:32 [kv_cache_utils.py:1218] GPU KV cache size: 183,910 tokens, Maximum concurrency for 2,048 tokens per request: 89.80x
+engine 00_A startup 105.87 FULL_AND_PIECEWISE
+gate A A exact True admitted True
+(EngineCore pid=267) WARNING 12-14 22:07:38 [jit_monitor.py:143] Triton kernel JIT compilation during inference: _fused_gdn_gated_rms_norm_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
+serving replicate 01_B time left 378.8
+(EngineCore pid=399) INFO 12-14 22:09:48 [model_runner.py:468] Model loading took 64.61 GiB memory and 45.828955 seconds
+(EngineCore pid=399) INFO 12-14 22:10:02 [model_runner.py:1266] Graph capturing finished in 2 secs, took 0.13 GiB
+(EngineCore pid=399) INFO 12-14 22:10:03 [kv_cache_utils.py:1218] GPU KV cache size: 182,681 tokens, Maximum concurrency for 2,048 tokens per request: 89.20x
+engine 01_B startup 96.5 FULL_AND_PIECEWISE
+(EngineCore pid=399) WARNING 12-14 22:10:07 [jit_monitor.py:143] Triton kernel JIT compilation during inference: fused_moe_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
+gate B A exact False admitted True
+(EngineCore pid=399) WARNING 12-14 22:10:13 [jit_monitor.py:143] Triton kernel JIT compilation during inference: _fused_gdn_gated_rms_norm_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
+serving replicate 02_D time left 195.5
+(EngineCore pid=530) INFO 12-14 22:12:50 [model_runner.py:468] Model loading took 64.61 GiB memory and 45.218708 seconds
+(EngineCore pid=530) INFO 12-14 22:12:57 [model_runner.py:1266] Graph capturing finished in 2 secs, took 0.13 GiB
+(EngineCore pid=530) INFO 12-14 22:12:58 [kv_cache_utils.py:1218] GPU KV cache size: 182,681 tokens, Maximum concurrency for 2,048 tokens per request: 89.20x
+engine 02_D startup 88.25 FULL_AND_PIECEWISE
+(EngineCore pid=530) WARNING 12-14 22:12:59 [jit_monitor.py:143] Triton kernel JIT compilation during inference: fused_moe_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
+gate D A exact False admitted True
+(EngineCore pid=530) WARNING 12-14 22:13:01 [jit_monitor.py:143] Triton kernel JIT compilation during inference: _fused_gdn_gated_rms_norm_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
+serving replicate 03_E time left 53.1
+reduced /out/serving/replicate 45 trials 0 missing
+subprocess.TimeoutExpired: Command '['/usr/local/bin/python', '-u', '-m', 'qwen35_validation.benchmarks.serving.worker', '--folder', '/out/serving/replicate', '--model', '/tmp/qwen-model', '--inputs', '/weights/prompts/inputs.json', '--name', '03_E']' timed out after 53.10288944985609 seconds

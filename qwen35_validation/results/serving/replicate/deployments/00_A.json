@@ -1,0 +1,921 @@
+{
+  "job": {
+    "arm": "A",
+    "variant": "A",
+    "reps": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "diagnostic": false,
+    "probe": true,
+    "name": "00_A"
+  },
+  "startup_s": 105.86752548200002,
+  "options": {
+    "model": "/tmp/qwen-model",
+    "dtype": "bfloat16",
+    "tensor_parallel_size": 1,
+    "language_model_only": true,
+    "max_num_seqs": 16,
+    "max_num_batched_tokens": 2048,
+    "max_model_len": 2048,
+    "gpu_memory_utilization": 0.945,
+    "enable_prefix_caching": false,
+    "enforce_eager": false,
+    "seed": 73,
+    "disable_log_stats": true,
+    "worker_extension_cls": "qwen35_validation.integrations.bridge.Worker",
+    "moe_backend": "auto",
+    "cudagraph_capture_sizes": [
+      1,
+      2,
+      4,
+      6,
+      8,
+      16
+    ],
+    "model_loader_extra_config": {
+      "enable_multithread_load": true,
+      "num_threads": 4
+    }
+  },
+  "graph": "FULL_AND_PIECEWISE",
+  "sizes": [
+    1,
+    2,
+    4,
+    6,
+    8,
+    16
+  ],
+  "scheduler": "SchedulerConfig(runner_type='generate', max_num_batched_tokens=2048, max_num_scheduled_tokens=None, max_num_seqs=16, max_num_active_seqs=None, max_num_inflight_kv_loads=None, max_async_kv_loads_per_step=None, long_prefill_token_threshold=0, long_prefill_token_threshold_adaptive=False, pp_microbatch_min_tokens=4096, max_num_queued_reqs=None, max_num_queued_tokens=None, enable_chunked_prefill=True, is_multimodal_model=True, max_num_encoder_input_tokens=2048, encoder_cache_size=2048, policy='fcfs', disable_chunked_mm_input=False, scheduler_cls=None, disable_hybrid_kv_cache_manager=False, scheduler_reserve_full_isl=True, watermark=0.0, prefill_schedule_interval=1, enable_prefill_hold=False, prefill_hold_ttft_weight=1.0, prefill_hold_max_wait=1.0, cache_aware_admission_window=0, cache_aware_admission_threshold=0.5, async_scheduling=True, async_scheduling_depth=2, stream_interval=1)",
+  "cache": "CacheConfig(block_size=1088, user_specified_block_size=False, kv_cache_layout=None, prefix_match_unit=None, gpu_memory_utilization=0.945, cache_dtype='auto', is_attention_free=False, num_gpu_blocks_override=None, sliding_window=None, enable_prefix_caching=False, prefix_caching_hash_algo='sha256', prefix_cache_retention_interval=0, kv_cache_dtype_skip_layers=[], mamba_page_size_padded=None, skip_page_size_padded=None, mamba_block_size=2048, mamba_cache_dtype='auto', mamba_ssm_cache_dtype='float32', enable_mamba_shared_prefix_checkpoint=False, replayssm_buffer_len=16, use_replayssm=False, use_kda_recoverssm=False, num_gpu_blocks=449, num_cpu_blocks=None, effective_attention_block_size=1088, kv_cache_size_tokens=183910, kv_cache_max_concurrency=89.8, hash_block_size=None, cache_hit_alignment_tokens=None, kv_sharing_fast_prefill=False, swa_bounded_replay=True, kv_cache_memory_bytes=None, enable_extensible_kv_cache=True, kv_offloading_size=None, kv_offloading_backend='native', _block_size_resolved=True, _extensible_kv_cache_resolved=True)",
+  "memory": {
+    "used_mib": 76735,
+    "total_mib": 81559
+  },
+  "startup_status": {
+    "arm": "A",
+    "variant": "A",
+    "tile": null,
+    "diagnostic": false,
+    "backends": {
+      "0": "FlashInferCuteDSLSm90Experts",
+      "1": "FlashInferCuteDSLSm90Experts",
+      "2": "FlashInferCuteDSLSm90Experts",
+      "3": "FlashInferCuteDSLSm90Experts",
+      "4": "FlashInferCuteDSLSm90Experts",
+      "5": "FlashInferCuteDSLSm90Experts",
+      "6": "FlashInferCuteDSLSm90Experts",
+      "7": "FlashInferCuteDSLSm90Experts",
+      "8": "FlashInferCuteDSLSm90Experts",
+      "9": "FlashInferCuteDSLSm90Experts",
+      "10": "FlashInferCuteDSLSm90Experts",
+      "11": "FlashInferCuteDSLSm90Experts",
+      "12": "FlashInferCuteDSLSm90Experts",
+      "13": "FlashInferCuteDSLSm90Experts",
+      "14": "FlashInferCuteDSLSm90Experts",
+      "15": "FlashInferCuteDSLSm90Experts",
+      "16": "FlashInferCuteDSLSm90Experts",
+      "17": "FlashInferCuteDSLSm90Experts",
+      "18": "FlashInferCuteDSLSm90Experts",
+      "19": "FlashInferCuteDSLSm90Experts",
+      "20": "FlashInferCuteDSLSm90Experts",
+      "21": "FlashInferCuteDSLSm90Experts",
+      "22": "FlashInferCuteDSLSm90Experts",
+      "23": "FlashInferCuteDSLSm90Experts",
+      "24": "FlashInferCuteDSLSm90Experts",
+      "25": "FlashInferCuteDSLSm90Experts",
+      "26": "FlashInferCuteDSLSm90Experts",
+      "27": "FlashInferCuteDSLSm90Experts",
+      "28": "FlashInferCuteDSLSm90Experts",
+      "29": "FlashInferCuteDSLSm90Experts",
+      "30": "FlashInferCuteDSLSm90Experts",
+      "31": "FlashInferCuteDSLSm90Experts",
+      "32": "FlashInferCuteDSLSm90Experts",
+      "33": "FlashInferCuteDSLSm90Experts",
+      "34": "FlashInferCuteDSLSm90Experts",
+      "35": "FlashInferCuteDSLSm90Experts",
+      "36": "FlashInferCuteDSLSm90Experts",
+      "37": "FlashInferCuteDSLSm90Experts",
+      "38": "FlashInferCuteDSLSm90Experts",
+      "39": "FlashInferCuteDSLSm90Experts"
+    },
+    "routing": {
+      "0": {
+        "gate": "GateLinear",
+        "gate_dtype": "torch.bfloat16",
+        "router": "FusedTopKRouter",
+        "renormalize": true,
+        "scoring": "softmax",
+        "shared": "Qwen3MoeMLP",
+        "shared_gate": "ReplicatedLinear"
+      },
+      "1": {
+        "gate": "GateLinear",
+        "gate_dtype": "torch.bfloat16",
+        "router": "FusedTopKRouter",
+        "renormalize": true,
+        "scoring": "softmax",
+        "shared": "Qwen3MoeMLP",
+        "shared_gate": "ReplicatedLinear"
+      },
+      "2": {
+        "gate": "GateLinear",
+        "gate_dtype": "torch.bfloat16",
+        "router": "FusedTopKRouter",
+        "renormalize": true,
+        "scoring": "softmax",
+        "shared": "Qwen3MoeMLP",
+        "shared_gate": "ReplicatedLinear"
+      },
+      "3": {
+        "gate": "GateLinear",
+        "gate_dtype": "torch.bfloat16",
+        "router": "FusedTopKRouter",
+        "renormalize": true,
+        "scoring": "softmax",
+        "shared": "Qwen3MoeMLP",
+        "shared_gate": "ReplicatedLinear"
+      },
+      "4": {
+        "gate": "GateLinear",
+        "gate_dtype": "torch.bfloat16",
+        "router": "FusedTopKRouter",
+        "renormalize": true,
+        "scoring": "softmax",
+        "shared": "Qwen3MoeMLP",
+        "shared_gate": "ReplicatedLinear"
+      },
+      "5": {
+        "gate": "GateLinear",
+        "gate_dtype": "torch.bfloat16",
+        "router": "FusedTopKRouter",
+        "renormalize": true,
+        "scoring": "softmax",
+        "shared": "Qwen3MoeMLP",
+        "shared_gate": "ReplicatedLinear"
+      },
+      "6": {
+        "gate": "GateLinear",
+        "gate_dtype": "torch.bfloat16",
+        "router": "FusedTopKRouter",
+        "renormalize": true,
+        "scoring": "softmax",
+        "shared": "Qwen3MoeMLP",
+        "shared_gate": "ReplicatedLinear"
+      },
+      "7": {
+        "gate": "GateLinear",
+        "gate_dtype": "torch.bfloat16",
+        "router": "FusedTopKRouter",
+        "renormalize": true,
+        "scoring": "softmax",
+        "shared": "Qwen3MoeMLP",
+        "shared_gate": "ReplicatedLinear"
+      },
+      "8": {
+        "gate": "GateLinear",
+        "gate_dtype": "torch.bfloat16",
+        "router": "FusedTopKRouter",
+        "renormalize": true,
+        "scoring": "softmax",
+        "shared": "Qwen3MoeMLP",
+        "shared_gate": "ReplicatedLinear"
+      },
+      "9": {
+        "gate": "GateLinear",
+        "gate_dtype": "torch.bfloat16",
+        "router": "FusedTopKRouter",
+        "renormalize": true,
+        "scoring": "softmax",
+        "shared": "Qwen3MoeMLP",
+        "shared_gate": "ReplicatedLinear"
+      },
+      "10": {
+        "gate": "GateLinear",
+        "gate_dtype": "torch.bfloat16",
+        "router": "FusedTopKRouter",
+        "renormalize": true,
+        "scoring": "softmax",
+        "shared": "Qwen3MoeMLP",
+        "shared_gate": "ReplicatedLinear"
+      },
+      "11": {
+        "gate": "GateLinear",
+        "gate_dtype": "torch.bfloat16",
+        "router": "FusedTopKRouter",
+        "renormalize": true,
+        "scoring": "softmax",
+        "shared": "Qwen3MoeMLP",
+        "shared_gate": "ReplicatedLinear"
+      },
+      "12": {
+        "gate": "GateLinear",
+        "gate_dtype": "torch.bfloat16",
+        "router": "FusedTopKRouter",
+        "renormalize": true,
+        "scoring": "softmax",
+        "shared": "Qwen3MoeMLP",
+        "shared_gate": "ReplicatedLinear"
+      },
+      "13": {
+        "gate": "GateLinear",
+        "gate_dtype": "torch.bfloat16",
+        "router": "FusedTopKRouter",
+        "renormalize": true,
+        "scoring": "softmax",
+        "shared": "Qwen3MoeMLP",
+        "shared_gate": "ReplicatedLinear"
+      },
+      "14": {
+        "gate": "GateLinear",
+        "gate_dtype": "torch.bfloat16",
+        "router": "FusedTopKRouter",
+        "renormalize": true,
+        "scoring": "softmax",
+        "shared": "Qwen3MoeMLP",
+        "shared_gate": "ReplicatedLinear"
+      },
+      "15": {
+        "gate": "GateLinear",
+        "gate_dtype": "torch.bfloat16",
+        "router": "FusedTopKRouter",
+        "renormalize": true,
+        "scoring": "softmax",
+        "shared": "Qwen3MoeMLP",
+        "shared_gate": "ReplicatedLinear"
+      },
+      "16": {
+        "gate": "GateLinear",
+        "gate_dtype": "torch.bfloat16",
+        "router": "FusedTopKRouter",
+        "renormalize": true,
+        "scoring": "softmax",
+        "shared": "Qwen3MoeMLP",
+        "shared_gate": "ReplicatedLinear"
+      },
+      "17": {
+        "gate": "GateLinear",
+        "gate_dtype": "torch.bfloat16",
+        "router": "FusedTopKRouter",
+        "renormalize": true,
+        "scoring": "softmax",
+        "shared": "Qwen3MoeMLP",
+        "shared_gate": "ReplicatedLinear"
+      },
+      "18": {
+        "gate": "GateLinear",
+        "gate_dtype": "torch.bfloat16",
+        "router": "FusedTopKRouter",
+        "renormalize": true,
+        "scoring": "softmax",
+        "shared": "Qwen3MoeMLP",
+        "shared_gate": "ReplicatedLinear"
+      },
+      "19": {
+        "gate": "GateLinear",
+        "gate_dtype": "torch.bfloat16",
+        "router": "FusedTopKRouter",
+        "renormalize": true,
+        "scoring": "softmax",
+        "shared": "Qwen3MoeMLP",
+        "shared_gate": "ReplicatedLinear"
+      },
+      "20": {
+        "gate": "GateLinear",
+        "gate_dtype": "torch.bfloat16",
+        "router": "FusedTopKRouter",
+        "renormalize": true,
+        "scoring": "softmax",
+        "shared": "Qwen3MoeMLP",
+        "shared_gate": "ReplicatedLinear"
+      },
+      "21": {
+        "gate": "GateLinear",
+        "gate_dtype": "torch.bfloat16",
+        "router": "FusedTopKRouter",
+        "renormalize": true,
+        "scoring": "softmax",
+        "shared": "Qwen3MoeMLP",
+        "shared_gate": "ReplicatedLinear"
+      },
+      "22": {
+        "gate": "GateLinear",
+        "gate_dtype": "torch.bfloat16",
+        "router": "FusedTopKRouter",
+        "renormalize": true,
+        "scoring": "softmax",
+        "shared": "Qwen3MoeMLP",
+        "shared_gate": "ReplicatedLinear"
+      },
+      "23": {
+        "gate": "GateLinear",
+        "gate_dtype": "torch.bfloat16",
+        "router": "FusedTopKRouter",
+        "renormalize": true,
+        "scoring": "softmax",
+        "shared": "Qwen3MoeMLP",
+        "shared_gate": "ReplicatedLinear"
+      },
+      "24": {
+        "gate": "GateLinear",
+        "gate_dtype": "torch.bfloat16",
+        "router": "FusedTopKRouter",
+        "renormalize": true,
+        "scoring": "softmax",
+        "shared": "Qwen3MoeMLP",
+        "shared_gate": "ReplicatedLinear"
+      },
+      "25": {
+        "gate": "GateLinear",
+        "gate_dtype": "torch.bfloat16",
+        "router": "FusedTopKRouter",
+        "renormalize": true,
+        "scoring": "softmax",
+        "shared": "Qwen3MoeMLP",
+        "shared_gate": "ReplicatedLinear"
+      },
+      "26": {
+        "gate": "GateLinear",
+        "gate_dtype": "torch.bfloat16",
+        "router": "FusedTopKRouter",
+        "renormalize": true,
+        "scoring": "softmax",
+        "shared": "Qwen3MoeMLP",
+        "shared_gate": "ReplicatedLinear"
+      },
+      "27": {
+        "gate": "GateLinear",
+        "gate_dtype": "torch.bfloat16",
+        "router": "FusedTopKRouter",
+        "renormalize": true,
+        "scoring": "softmax",
+        "shared": "Qwen3MoeMLP",
+        "shared_gate": "ReplicatedLinear"
+      },
+      "28": {
+        "gate": "GateLinear",
+        "gate_dtype": "torch.bfloat16",
+        "router": "FusedTopKRouter",
+        "renormalize": true,
+        "scoring": "softmax",
+        "shared": "Qwen3MoeMLP",
+        "shared_gate": "ReplicatedLinear"
+      },
+      "29": {
+        "gate": "GateLinear",
+        "gate_dtype": "torch.bfloat16",
+        "router": "FusedTopKRouter",
+        "renormalize": true,
+        "scoring": "softmax",
+        "shared": "Qwen3MoeMLP",
+        "shared_gate": "ReplicatedLinear"
+      },
+      "30": {
+        "gate": "GateLinear",
+        "gate_dtype": "torch.bfloat16",
+        "router": "FusedTopKRouter",
+        "renormalize": true,
+        "scoring": "softmax",
+        "shared": "Qwen3MoeMLP",
+        "shared_gate": "ReplicatedLinear"
+      },
+      "31": {
+        "gate": "GateLinear",
+        "gate_dtype": "torch.bfloat16",
+        "router": "FusedTopKRouter",
+        "renormalize": true,
+        "scoring": "softmax",
+        "shared": "Qwen3MoeMLP",
+        "shared_gate": "ReplicatedLinear"
+      },
+      "32": {
+        "gate": "GateLinear",
+        "gate_dtype": "torch.bfloat16",
+        "router": "FusedTopKRouter",
+        "renormalize": true,
+        "scoring": "softmax",
+        "shared": "Qwen3MoeMLP",
+        "shared_gate": "ReplicatedLinear"
+      },
+      "33": {
+        "gate": "GateLinear",
+        "gate_dtype": "torch.bfloat16",
+        "router": "FusedTopKRouter",
+        "renormalize": true,
+        "scoring": "softmax",
+        "shared": "Qwen3MoeMLP",
+        "shared_gate": "ReplicatedLinear"
+      },
+      "34": {
+        "gate": "GateLinear",
+        "gate_dtype": "torch.bfloat16",
+        "router": "FusedTopKRouter",
+        "renormalize": true,
+        "scoring": "softmax",
+        "shared": "Qwen3MoeMLP",
+        "shared_gate": "ReplicatedLinear"
+      },
+      "35": {
+        "gate": "GateLinear",
+        "gate_dtype": "torch.bfloat16",
+        "router": "FusedTopKRouter",
+        "renormalize": true,
+        "scoring": "softmax",
+        "shared": "Qwen3MoeMLP",
+        "shared_gate": "ReplicatedLinear"
+      },
+      "36": {
+        "gate": "GateLinear",
+        "gate_dtype": "torch.bfloat16",
+        "router": "FusedTopKRouter",
+        "renormalize": true,
+        "scoring": "softmax",
+        "shared": "Qwen3MoeMLP",
+        "shared_gate": "ReplicatedLinear"
+      },
+      "37": {
+        "gate": "GateLinear",
+        "gate_dtype": "torch.bfloat16",
+        "router": "FusedTopKRouter",
+        "renormalize": true,
+        "scoring": "softmax",
+        "shared": "Qwen3MoeMLP",
+        "shared_gate": "ReplicatedLinear"
+      },
+      "38": {
+        "gate": "GateLinear",
+        "gate_dtype": "torch.bfloat16",
+        "router": "FusedTopKRouter",
+        "renormalize": true,
+        "scoring": "softmax",
+        "shared": "Qwen3MoeMLP",
+        "shared_gate": "ReplicatedLinear"
+      },
+      "39": {
+        "gate": "GateLinear",
+        "gate_dtype": "torch.bfloat16",
+        "router": "FusedTopKRouter",
+        "renormalize": true,
+        "scoring": "softmax",
+        "shared": "Qwen3MoeMLP",
+        "shared_gate": "ReplicatedLinear"
+      }
+    },
+    "triton_configs": {},
+    "capture_layers": [],
+    "captured_by_t": {},
+    "eligible_sizes": [
+      8
+    ],
+    "used_layers": [],
+    "sm": [
+      9,
+      0
+    ],
+    "gpu": "NVIDIA H100 80GB HBM3",
+    "allocated_bytes": 69506222592,
+    "reserved_bytes": 69587697664,
+    "peak_allocated_bytes": 69633449984,
+    "free_total_bytes": [
+      4543676416,
+      85031190528
+    ]
+  },
+  "complete": true,
+  "status": {
+    "arm": "A",
+    "variant": "A",
+    "tile": null,
+    "diagnostic": false,
+    "backends": {
+      "0": "FlashInferCuteDSLSm90Experts",
+      "1": "FlashInferCuteDSLSm90Experts",
+      "2": "FlashInferCuteDSLSm90Experts",
+      "3": "FlashInferCuteDSLSm90Experts",
+      "4": "FlashInferCuteDSLSm90Experts",
+      "5": "FlashInferCuteDSLSm90Experts",
+      "6": "FlashInferCuteDSLSm90Experts",
+      "7": "FlashInferCuteDSLSm90Experts",
+      "8": "FlashInferCuteDSLSm90Experts",
+      "9": "FlashInferCuteDSLSm90Experts",
+      "10": "FlashInferCuteDSLSm90Experts",
+      "11": "FlashInferCuteDSLSm90Experts",
+      "12": "FlashInferCuteDSLSm90Experts",
+      "13": "FlashInferCuteDSLSm90Experts",
+      "14": "FlashInferCuteDSLSm90Experts",
+      "15": "FlashInferCuteDSLSm90Experts",
+      "16": "FlashInferCuteDSLSm90Experts",
+      "17": "FlashInferCuteDSLSm90Experts",
+      "18": "FlashInferCuteDSLSm90Experts",
+      "19": "FlashInferCuteDSLSm90Experts",
+      "20": "FlashInferCuteDSLSm90Experts",
+      "21": "FlashInferCuteDSLSm90Experts",
+      "22": "FlashInferCuteDSLSm90Experts",
+      "23": "FlashInferCuteDSLSm90Experts",
+      "24": "FlashInferCuteDSLSm90Experts",
+      "25": "FlashInferCuteDSLSm90Experts",
+      "26": "FlashInferCuteDSLSm90Experts",
+      "27": "FlashInferCuteDSLSm90Experts",
+      "28": "FlashInferCuteDSLSm90Experts",
+      "29": "FlashInferCuteDSLSm90Experts",
+      "30": "FlashInferCuteDSLSm90Experts",
+      "31": "FlashInferCuteDSLSm90Experts",
+      "32": "FlashInferCuteDSLSm90Experts",
+      "33": "FlashInferCuteDSLSm90Experts",
+      "34": "FlashInferCuteDSLSm90Experts",
+      "35": "FlashInferCuteDSLSm90Experts",
+      "36": "FlashInferCuteDSLSm90Experts",
+      "37": "FlashInferCuteDSLSm90Experts",
+      "38": "FlashInferCuteDSLSm90Experts",
+      "39": "FlashInferCuteDSLSm90Experts"
+    },
+    "routing": {
+      "0": {
+        "gate": "GateLinear",
+        "gate_dtype": "torch.bfloat16",
+        "router": "FusedTopKRouter",
+        "renormalize": true,
+        "scoring": "softmax",
+        "shared": "Qwen3MoeMLP",
+        "shared_gate": "ReplicatedLinear"
+      },
+      "1": {
+        "gate": "GateLinear",
+        "gate_dtype": "torch.bfloat16",
+        "router": "FusedTopKRouter",
+        "renormalize": true,
+        "scoring": "softmax",
+        "shared": "Qwen3MoeMLP",
+        "shared_gate": "ReplicatedLinear"
+      },
+      "2": {
+        "gate": "GateLinear",
+        "gate_dtype": "torch.bfloat16",
+        "router": "FusedTopKRouter",
+        "renormalize": true,
+        "scoring": "softmax",
+        "shared": "Qwen3MoeMLP",
+        "shared_gate": "ReplicatedLinear"
+      },
+      "3": {
+        "gate": "GateLinear",
+        "gate_dtype": "torch.bfloat16",
+        "router": "FusedTopKRouter",
+        "renormalize": true,
+        "scoring": "softmax",
+        "shared": "Qwen3MoeMLP",
+        "shared_gate": "ReplicatedLinear"
+      },
+      "4": {
+        "gate": "GateLinear",
+        "gate_dtype": "torch.bfloat16",
+        "router": "FusedTopKRouter",
+        "renormalize": true,
+        "scoring": "softmax",
+        "shared": "Qwen3MoeMLP",
+        "shared_gate": "ReplicatedLinear"
+      },
+      "5": {
+        "gate": "GateLinear",
+        "gate_dtype": "torch.bfloat16",
+        "router": "FusedTopKRouter",
+        "renormalize": true,
+        "scoring": "softmax",
+        "shared": "Qwen3MoeMLP",
+        "shared_gate": "ReplicatedLinear"
+      },
+      "6": {
+        "gate": "GateLinear",
+        "gate_dtype": "torch.bfloat16",
+        "router": "FusedTopKRouter",
+        "renormalize": true,
+        "scoring": "softmax",
+        "shared": "Qwen3MoeMLP",
+        "shared_gate": "ReplicatedLinear"
+      },
+      "7": {
+        "gate": "GateLinear",
+        "gate_dtype": "torch.bfloat16",
+        "router": "FusedTopKRouter",
+        "renormalize": true,
+        "scoring": "softmax",
+        "shared": "Qwen3MoeMLP",
+        "shared_gate": "ReplicatedLinear"
+      },
+      "8": {
+        "gate": "GateLinear",
+        "gate_dtype": "torch.bfloat16",
+        "router": "FusedTopKRouter",
+        "renormalize": true,
+        "scoring": "softmax",
+        "shared": "Qwen3MoeMLP",
+        "shared_gate": "ReplicatedLinear"
+      },
+      "9": {
+        "gate": "GateLinear",
+        "gate_dtype": "torch.bfloat16",
+        "router": "FusedTopKRouter",
+        "renormalize": true,
+        "scoring": "softmax",
+        "shared": "Qwen3MoeMLP",
+        "shared_gate": "ReplicatedLinear"
+      },
+      "10": {
+        "gate": "GateLinear",
+        "gate_dtype": "torch.bfloat16",
+        "router": "FusedTopKRouter",
+        "renormalize": true,
+        "scoring": "softmax",
+        "shared": "Qwen3MoeMLP",
+        "shared_gate": "ReplicatedLinear"
+      },
+      "11": {
+        "gate": "GateLinear",
+        "gate_dtype": "torch.bfloat16",
+        "router": "FusedTopKRouter",
+        "renormalize": true,
+        "scoring": "softmax",
+        "shared": "Qwen3MoeMLP",
+        "shared_gate": "ReplicatedLinear"
+      },
+      "12": {
+        "gate": "GateLinear",
+        "gate_dtype": "torch.bfloat16",
+        "router": "FusedTopKRouter",
+        "renormalize": true,
+        "scoring": "softmax",
+        "shared": "Qwen3MoeMLP",
+        "shared_gate": "ReplicatedLinear"
+      },
+      "13": {
+        "gate": "GateLinear",
+        "gate_dtype": "torch.bfloat16",
+        "router": "FusedTopKRouter",
+        "renormalize": true,
+        "scoring": "softmax",
+        "shared": "Qwen3MoeMLP",
+        "shared_gate": "ReplicatedLinear"
+      },
+      "14": {
+        "gate": "GateLinear",
+        "gate_dtype": "torch.bfloat16",
+        "router": "FusedTopKRouter",
+        "renormalize": true,
+        "scoring": "softmax",
+        "shared": "Qwen3MoeMLP",
+        "shared_gate": "ReplicatedLinear"
+      },
+      "15": {
+        "gate": "GateLinear",
+        "gate_dtype": "torch.bfloat16",
+        "router": "FusedTopKRouter",
+        "renormalize": true,
+        "scoring": "softmax",
+        "shared": "Qwen3MoeMLP",
+        "shared_gate": "ReplicatedLinear"
+      },
+      "16": {
+        "gate": "GateLinear",
+        "gate_dtype": "torch.bfloat16",
+        "router": "FusedTopKRouter",
+        "renormalize": true,
+        "scoring": "softmax",
+        "shared": "Qwen3MoeMLP",
+        "shared_gate": "ReplicatedLinear"
+      },
+      "17": {
+        "gate": "GateLinear",
+        "gate_dtype": "torch.bfloat16",
+        "router": "FusedTopKRouter",
+        "renormalize": true,
+        "scoring": "softmax",
+        "shared": "Qwen3MoeMLP",
+        "shared_gate": "ReplicatedLinear"
+      },
+      "18": {
+        "gate": "GateLinear",
+        "gate_dtype": "torch.bfloat16",
+        "router": "FusedTopKRouter",
+        "renormalize": true,
+        "scoring": "softmax",
+        "shared": "Qwen3MoeMLP",
+        "shared_gate": "ReplicatedLinear"
+      },
+      "19": {
+        "gate": "GateLinear",
+        "gate_dtype": "torch.bfloat16",
+        "router": "FusedTopKRouter",
+        "renormalize": true,
+        "scoring": "softmax",
+        "shared": "Qwen3MoeMLP",
+        "shared_gate": "ReplicatedLinear"
+      },
+      "20": {
+        "gate": "GateLinear",
+        "gate_dtype": "torch.bfloat16",
+        "router": "FusedTopKRouter",
+        "renormalize": true,
+        "scoring": "softmax",
+        "shared": "Qwen3MoeMLP",
+        "shared_gate": "ReplicatedLinear"
+      },
+      "21": {
+        "gate": "GateLinear",
+        "gate_dtype": "torch.bfloat16",
+        "router": "FusedTopKRouter",
+        "renormalize": true,
+        "scoring": "softmax",
+        "shared": "Qwen3MoeMLP",
+        "shared_gate": "ReplicatedLinear"
+      },
+      "22": {
+        "gate": "GateLinear",
+        "gate_dtype": "torch.bfloat16",
+        "router": "FusedTopKRouter",
+        "renormalize": true,
+        "scoring": "softmax",
+        "shared": "Qwen3MoeMLP",
+        "shared_gate": "ReplicatedLinear"
+      },
+      "23": {
+        "gate": "GateLinear",
+        "gate_dtype": "torch.bfloat16",
+        "router": "FusedTopKRouter",
+        "renormalize": true,
+        "scoring": "softmax",
+        "shared": "Qwen3MoeMLP",
+        "shared_gate": "ReplicatedLinear"
+      },
+      "24": {
+        "gate": "GateLinear",
+        "gate_dtype": "torch.bfloat16",
+        "router": "FusedTopKRouter",
+        "renormalize": true,
+        "scoring": "softmax",
+        "shared": "Qwen3MoeMLP",
+        "shared_gate": "ReplicatedLinear"
+      },
+      "25": {
+        "gate": "GateLinear",
+        "gate_dtype": "torch.bfloat16",
+        "router": "FusedTopKRouter",
+        "renormalize": true,
+        "scoring": "softmax",
+        "shared": "Qwen3MoeMLP",
+        "shared_gate": "ReplicatedLinear"
+      },
+      "26": {
+        "gate": "GateLinear",
+        "gate_dtype": "torch.bfloat16",
+        "router": "FusedTopKRouter",
+        "renormalize": true,
+        "scoring": "softmax",
+        "shared": "Qwen3MoeMLP",
+        "shared_gate": "ReplicatedLinear"
+      },
+      "27": {
+        "gate": "GateLinear",
+        "gate_dtype": "torch.bfloat16",
+        "router": "FusedTopKRouter",
+        "renormalize": true,
+        "scoring": "softmax",
+        "shared": "Qwen3MoeMLP",
+        "shared_gate": "ReplicatedLinear"
+      },
+      "28": {
+        "gate": "GateLinear",
+        "gate_dtype": "torch.bfloat16",
+        "router": "FusedTopKRouter",
+        "renormalize": true,
+        "scoring": "softmax",
+        "shared": "Qwen3MoeMLP",
+        "shared_gate": "ReplicatedLinear"
+      },
+      "29": {
+        "gate": "GateLinear",
+        "gate_dtype": "torch.bfloat16",
+        "router": "FusedTopKRouter",
+        "renormalize": true,
+        "scoring": "softmax",
+        "shared": "Qwen3MoeMLP",
+        "shared_gate": "ReplicatedLinear"
+      },
+      "30": {
+        "gate": "GateLinear",
+        "gate_dtype": "torch.bfloat16",
+        "router": "FusedTopKRouter",
+        "renormalize": true,
+        "scoring": "softmax",
+        "shared": "Qwen3MoeMLP",
+        "shared_gate": "ReplicatedLinear"
+      },
+      "31": {
+        "gate": "GateLinear",
+        "gate_dtype": "torch.bfloat16",
+        "router": "FusedTopKRouter",
+        "renormalize": true,
+        "scoring": "softmax",
+        "shared": "Qwen3MoeMLP",
+        "shared_gate": "ReplicatedLinear"
+      },
+      "32": {
+        "gate": "GateLinear",
+        "gate_dtype": "torch.bfloat16",
+        "router": "FusedTopKRouter",
+        "renormalize": true,
+        "scoring": "softmax",
+        "shared": "Qwen3MoeMLP",
+        "shared_gate": "ReplicatedLinear"
+      },
+      "33": {
+        "gate": "GateLinear",
+        "gate_dtype": "torch.bfloat16",
+        "router": "FusedTopKRouter",
+        "renormalize": true,
+        "scoring": "softmax",
+        "shared": "Qwen3MoeMLP",
+        "shared_gate": "ReplicatedLinear"
+      },
+      "34": {
+        "gate": "GateLinear",
+        "gate_dtype": "torch.bfloat16",
+        "router": "FusedTopKRouter",
+        "renormalize": true,
+        "scoring": "softmax",
+        "shared": "Qwen3MoeMLP",
+        "shared_gate": "ReplicatedLinear"
+      },
+      "35": {
+        "gate": "GateLinear",
+        "gate_dtype": "torch.bfloat16",
+        "router": "FusedTopKRouter",
+        "renormalize": true,
+        "scoring": "softmax",
+        "shared": "Qwen3MoeMLP",
+        "shared_gate": "ReplicatedLinear"
+      },
+      "36": {
+        "gate": "GateLinear",
+        "gate_dtype": "torch.bfloat16",
+        "router": "FusedTopKRouter",
+        "renormalize": true,
+        "scoring": "softmax",
+        "shared": "Qwen3MoeMLP",
+        "shared_gate": "ReplicatedLinear"
+      },
+      "37": {
+        "gate": "GateLinear",
+        "gate_dtype": "torch.bfloat16",
+        "router": "FusedTopKRouter",
+        "renormalize": true,
+        "scoring": "softmax",
+        "shared": "Qwen3MoeMLP",
+        "shared_gate": "ReplicatedLinear"
+      },
+      "38": {
+        "gate": "GateLinear",
+        "gate_dtype": "torch.bfloat16",
+        "router": "FusedTopKRouter",
+        "renormalize": true,
+        "scoring": "softmax",
+        "shared": "Qwen3MoeMLP",
+        "shared_gate": "ReplicatedLinear"
+      },
+      "39": {
+        "gate": "GateLinear",
+        "gate_dtype": "torch.bfloat16",
+        "router": "FusedTopKRouter",
+        "renormalize": true,
+        "scoring": "softmax",
+        "shared": "Qwen3MoeMLP",
+        "shared_gate": "ReplicatedLinear"
+      }
+    },
+    "triton_configs": {},
+    "capture_layers": [],
+    "captured_by_t": {},
+    "eligible_sizes": [
+      8
+    ],
+    "used_layers": [],
+    "sm": [
+      9,
+      0
+    ],
+    "gpu": "NVIDIA H100 80GB HBM3",
+    "allocated_bytes": 69506222592,
+    "reserved_bytes": 69717721088,
+    "peak_allocated_bytes": 69633449984,
+    "free_total_bytes": [
+      4411555840,
+      85031190528
+    ]
+  },
+  "admitted": true,
+  "lifetime_s": 153.722543437
+}
