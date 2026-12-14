@@ -33,8 +33,12 @@ def main():
     env = verify_wheel()
     print("Wheel verified, downloading pinned checkpoint")
     snapshot_download(
-        SPEC["repo"], revision=SPEC["revision"], local_dir=root,
-        allow_patterns=list(SPEC["files"]), max_workers=4, token=False,
+        SPEC["repo"],
+        revision=SPEC["revision"],
+        local_dir=root,
+        allow_patterns=list(SPEC["files"]),
+        max_workers=4,
+        token=False,
     )
     info = json.loads((root / "model.safetensors.index.json").read_text())
     entries = info["weight_map"]
@@ -57,13 +61,26 @@ def main():
     assert actual == info["metadata"]["total_size"] == 71903655008
     model = json.loads((root / "config.json").read_text())
     cfg = model["text_config"]
-    assert [cfg[k] for k in (
-        "num_hidden_layers", "hidden_size", "num_experts", "num_experts_per_tok",
-        "moe_intermediate_size", "shared_expert_intermediate_size"
-    )] == [40, 2048, 256, 8, 512, 512]
+    assert [
+        cfg[k]
+        for k in (
+            "num_hidden_layers",
+            "hidden_size",
+            "num_experts",
+            "num_experts_per_tok",
+            "moe_intermediate_size",
+            "shared_expert_intermediate_size",
+        )
+    ] == [40, 2048, 256, 8, 512, 512]
     assert len(cfg["layer_types"]) == 40
-    env.update(revision=SPEC["revision"], model=model, tensors=len(entries),
-               elements=sizes, tensor_bytes=actual, disk_bytes=disk)
+    env.update(
+        revision=SPEC["revision"],
+        model=model,
+        tensors=len(entries),
+        elements=sizes,
+        tensor_bytes=actual,
+        disk_bytes=disk,
+    )
     data = json.dumps(env, indent=2, sort_keys=True) + "\n"
     (out / "manifest.json").write_text(data)
     (root.parent / "ready.json").write_text(data)
