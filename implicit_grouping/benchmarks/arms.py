@@ -91,6 +91,13 @@ class Experiment(Arm):
     """All interventions run only on the local BF16, unquantized OLMoE factory."""
 
     def __init__(self, model, x, tag, cfg):
+        self.reader_tag = tag.removeprefix("parallel_")
+        if tag.startswith("parallel_"):
+            # C_parallel emits only logits, probabilities and IDs. Its ordinary
+            # builder is bypassed by prepare() for both direct and owner readers.
+            if model.weights[0].shape[0] != 64 or len(x) != 2:
+                raise ValueError("The custom router comparison is limited to E64/T2")
+            tag = "C_parallel"
         super().__init__(model, x, tag, cfg)
         self.e = model.weights[0].shape[0]
         self.use_owner = False
@@ -114,10 +121,16 @@ class Experiment(Arm):
             return grouped(ids, config, experts)
         if self.tag == "builder":
             return builder(ids, config, experts)
-        if self.tag == "owner":
+        if self.reader_tag == "direct":
+            return direct(ids, config)
+        if self.reader_tag in ("owner", "warp"):
             self.use_owner = owner.supported(
                 ids, config, experts, expert_map, native_unique=True, **kw
             )
+            if self.tag == "warp":
+                self.use_owner &= ids.numel() <= 32 and torch.cuda.get_device_capability(
+                    ids.device
+                ) == (8, 9)
             if self.use_owner:
                 return direct(ids, config)
             return NATIVE_PREP(ids, config, num_tokens, top_k, experts, expert_map, **kw)
@@ -133,12 +146,12 @@ class Experiment(Arm):
             or kw.get("C_is_sorted")
         ):
             raise RuntimeError("Unsupported owner projection")
-        return owner.reader(len(self.x))(*args, **kw)
+        return owner.reader(len(self.x), self.tag == "warp")(*args, **kw)
 
     @contextmanager
     def active(self, **kwargs):
         with super().active(**kwargs) as fn, ExitStack() as stack:
-            if self.tag == "owner":
+            if self.reader_tag in ("owner", "warp"):
                 replace(stack, EXPERTS, "invoke_fused_moe_triton_kernel", self.invoke)
             yield fn
 

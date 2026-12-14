@@ -1,8 +1,10 @@
 """Untimed instrumentation of the actual row-address prefix, for both expert GEMMs."""
 
 import argparse
+import hashlib
 import json
 import random
+import re
 from contextlib import ExitStack
 from pathlib import Path
 
@@ -109,19 +111,50 @@ def fallback(model, e):
     return dict(rejected=list(examples), native_bitwise_tokens=[1, 3, 16])
 
 
+def audit_warps(reader, t):
+    """Inspect this reader's compiled FC1/FC2 instances, including the timed tile."""
+    records = []
+    for binary in reader.__globals__["fused_moe_kernel"].device_caches[0][0].values():
+        ptx = binary.asm["ptx"]
+        lines = [s.strip() for s in ptx.splitlines() if not s.lstrip().startswith(".loc")]
+        match = next(i for i, line in enumerate(lines) if "match.any.sync.b32" in line)
+        prior = [s for s in lines[:match] if re.search(r"^(?:@!?%\w+\s+)?(?:bra|ret|exit)\b", s)]
+        if prior or not lines[match].startswith("match.any.sync.b32"):
+            raise AssertionError(("Divergence before warp match", prior))
+        if not lines[match + 1].startswith("shfl.sync.idx"):
+            raise AssertionError("Unexpected broadcast")
+        if not all("0xffffffff" in s for s in lines[match : match + 2]):
+            raise AssertionError("Unexpected lane mask")
+        records.append(
+            dict(
+                t=t,
+                sha256=hashlib.sha256(ptx.encode()).hexdigest(),
+                registers=binary.n_regs,
+                shared_bytes=binary.metadata.shared,
+                prior_branches=prior,
+                instructions=lines[match - 8 : match + 6],
+            )
+        )
+    if len(records) < 2:
+        raise AssertionError("Expected both FC1 and FC2")
+    return records
+
+
 @torch.inference_mode()
 def main(a):
     model = synthetic_model(a.e)
     basis = realizer(model.weights[2])
     results = dict(fallback=fallback(model, a.e), checks=[])
     for t in a.tokens:
-        reader = owner.reader(t)
+        reader = owner.reader(t, a.warp)
         probe = owner.build_owner(op=OPS, row_addressing=reader.row_addressing + COUNT_ROWS)
         with model.context(t):
             for cfg in (catalog(a.e, t)[0], catalog(a.e, t)[-1]):
                 for name, ids in cases(a.e, t):
                     row = instrumented(model, cfg, ids, basis, probe)
                     results["checks"].append(dict(t=t, config=cfg, name=name, **row))
+        if a.warp:
+            results.setdefault("ptx", []).extend(audit_warps(probe, t))
         print("Verified all ownership claims", a.e, t, flush=True)
     with a.out.open("x") as f:
         json.dump(results, f, indent=2)
@@ -132,4 +165,5 @@ if __name__ == "__main__":
     p.add_argument("--e", required=True, type=int)
     p.add_argument("--tokens", type=int, nargs="+", required=True)
     p.add_argument("--out", required=True, type=Path)
+    p.add_argument("--warp", action="store_true")
     main(p.parse_args())

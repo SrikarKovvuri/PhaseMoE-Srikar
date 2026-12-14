@@ -11,7 +11,10 @@ build_owner = import_module("retest_vllm.01_direct_grouped.owner").build_owner
 
 
 @cache
-def reader(t):
+def reader(t, warp=False):
+    if warp:
+        prefix = import_module("implicit_grouping.04_warp_matching.reader").prefix
+        return build_owner(op=OPS, row_addressing=prefix(t))
     if t == 2:
         return build_owner(op=OPS)
     prefix = import_module("implicit_grouping.03_generalized_owner.reader").prefix

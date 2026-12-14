@@ -90,21 +90,22 @@ def measure(model, states, specs, seed, rounds, expected=None):
             ck["exact_ids"] = torch.equal(chosen, slots)
             ck["exact_probs"] = torch.equal(p, probs)
             ck["passed"] &= ck["replay_bitwise"] and ck["exact_ids"] and ck["historical"]["passed"]
-            if tag in CUSTOM:
+            if arm.tag in CUSTOM:
                 ck.update(route_check(arm, (logits, p, slots)))
                 ck["passed"] &= ck["route_pass"] and torch.allclose(p, probs, rtol=2e-5, atol=2e-6)
             else:
                 ck["passed"] &= ck["exact_probs"]
-            if tag in ("owner", "builder", "free"):
-                key = (index, tuple(sorted(arm.cfg.items())))
+            if tag in ("owner", "warp", "builder", "free", "parallel_owner"):
+                comparator = "C_parallel" if tag == "parallel_owner" else "grouped"
+                key = (index, comparator, tuple(sorted(arm.cfg.items())))
                 if key not in matches:
-                    native = Experiment(model, x, "grouped", arm.cfg)
+                    native = Experiment(model, x, comparator, arm.cfg)
                     matches[key] = inspect_call(native, native.active)
                 gold, _, native_proj = matches[key]
                 ck["projection_bitwise"] = [torch.equal(a, b) for a, b in zip(proj, native_proj)]
                 ck["grouped_bitwise"] = torch.equal(gold, job.output)
                 ck["passed"] &= all(ck["projection_bitwise"]) and ck["grouped_bitwise"]
-                if tag == "owner" and not arm.use_owner:
+                if tag in ("owner", "warp", "parallel_owner") and not arm.use_owner:
                     raise AssertionError("Owner silently fell back")
             if not ck["passed"]:
                 print("FAILED", name, index, ck, flush=True)

@@ -1,0 +1,125 @@
+--- a/vllm/model_executor/layers/fused_moe/fused_moe.py
++++ b/vllm/model_executor/layers/fused_moe/fused_moe.py
+@@ -392,6 +392,7 @@
+     USE_TMA_B: tl.constexpr = False,
+     USE_TMA_A: tl.constexpr = False,
+     C_IS_SORTED: tl.constexpr = False,
++    PHASE_T: tl.constexpr = 0,
+ ):
+     """Implements the fused computation for a Mixture of Experts (MOE) using
+     token and expert matrices.
+@@ -441,25 +442,52 @@
+     # `a_ptrs` is a block of [BLOCK_SIZE_M, BLOCK_SIZE_K] pointers
+     # `b_ptrs` is a block of [BLOCK_SIZE_K, BLOCK_SIZE_N] pointers
+     offs = tl.arange(0, BLOCK_SIZE_M).to(tl.int64)
+-    num_tokens_post_padded = tl.load(num_tokens_post_padded_ptr)
+-    if pid_m * BLOCK_SIZE_M >= num_tokens_post_padded:
+-        return
+-    if not naive_block_assignment:
++    if PHASE_T == 2:
++        tl.static_assert(naive_block_assignment)
++        tl.static_assert(not C_IS_SORTED)
++        off_experts = tl.load(expert_ids_ptr + pid_m).to(tl.int64)
++        peer_slots = (1 - pid_m // 8) * 8 + tl.arange(0, 8)
++        same = tl.load(expert_ids_ptr + peer_slots) == off_experts
++        peer = tl.min(tl.where(same, peer_slots, 16), 0)
++        if (pid_m >= 8) & (peer < 16):
++            return
++        offs_token = tl.where(offs == 0, pid_m, tl.where(offs == 1, peer, 16)).to(tl.int64)
+         offs_token_id = pid_m * BLOCK_SIZE_M + offs
+-        offs_token = tl.load(sorted_token_ids_ptr + offs_token_id)
++        token_mask = offs_token < 16
++    elif PHASE_T == 4 or PHASE_T == 8:
++        tl.static_assert(naive_block_assignment)
++        tl.static_assert(not C_IS_SORTED)
++        tl.static_assert(BLOCK_SIZE_M >= PHASE_T)
++        off_experts = tl.load(expert_ids_ptr + pid_m).to(tl.int64)
++        slots = tl.arange(0, PHASE_T)[:, None] * 8 + tl.arange(0, 8)[None, :]
++        same = tl.load(expert_ids_ptr + slots) == off_experts
++        by_token = tl.min(tl.where(same, slots, (PHASE_T * 8)), 1)
++        if pid_m != tl.min(by_token, 0):
++            return
++        address = tl.gather(by_token, (offs % PHASE_T).to(tl.int32), 0)
++        offs_token = tl.where(offs < PHASE_T, address, (PHASE_T * 8)).to(tl.int64)
++        offs_token_id = pid_m * BLOCK_SIZE_M + offs
++        token_mask = offs_token < (PHASE_T * 8)
+     else:
+-        offs_token = tl.where(
+-            offs == 0,
+-            pid_m,  # first element = pid_m
+-            num_valid_tokens,  # remaining elements = constant
+-        )
+-    # Cast to int64 to prevent overflow in stride*offset products
+-    # (e.g. stride_cm * offs_token can exceed int32 for large token counts)
+-    offs_token = offs_token.to(tl.int64)
+-
+-    token_mask = offs_token < num_valid_tokens
+-
+-    off_experts = tl.load(expert_ids_ptr + pid_m).to(tl.int64)
++        num_tokens_post_padded = tl.load(num_tokens_post_padded_ptr)
++        if pid_m * BLOCK_SIZE_M >= num_tokens_post_padded:
++            return
++        if not naive_block_assignment:
++            offs_token_id = pid_m * BLOCK_SIZE_M + offs
++            offs_token = tl.load(sorted_token_ids_ptr + offs_token_id)
++        else:
++            offs_token = tl.where(
++                offs == 0,
++                pid_m,  # first element = pid_m
++                num_valid_tokens,  # remaining elements = constant
++            )
++        # Cast to int64 to prevent overflow in stride*offset products
++        # (e.g. stride_cm * offs_token can exceed int32 for large token counts)
++        offs_token = offs_token.to(tl.int64)
++
++        token_mask = offs_token < num_valid_tokens
++
++        off_experts = tl.load(expert_ids_ptr + pid_m).to(tl.int64)
+     if off_experts == -1:
+         # -----------------------------------------------------------
+         # Write back zeros to the output when the expert is not
+@@ -898,6 +926,7 @@
+     per_out_ch_quant: bool | None = None,
+     A_is_sorted: bool = False,
+     C_is_sorted: bool = False,
++    phase_unique_top8: bool = False,
+ ):
+     assert topk_weights is not None or not mul_routed_weight
+     if topk_weights is not None and not topk_weights.is_contiguous():
+@@ -1025,6 +1054,28 @@
+     # loads tensor-wise activation scales through a pointer.
+     if A_scale is not None and A_scale.ndim == 0:
+         A_scale = A_scale.reshape(1)
++
++    # Opt in only for raw, global, in-range, distinct softmax top-8 IDs on
++    # both projections. The caller must guarantee these semantics and exclude EP.
++    phase_t = 0
++    if (
++        phase_unique_top8
++        and sorted_token_ids is None
++        and not (A_is_sorted or C_is_sorted or is_quantized or HAS_BIAS)
++        and A.dtype == B.dtype == C.dtype == torch.bfloat16
++        and B.shape[0] in (64, 128, 256)
++        and B.shape[1:] == (2048, 2048 if top_k == 8 else 1024)
++        and C.shape == (num_tokens // 8, 8, 2048)
++        and not _weights_host_resident(B)
++        and expert_ids.dtype == torch.int32 and expert_ids.is_contiguous()
++        and expert_ids.numel() == num_tokens
++        and num_tokens in (16, 32, 64) and top_k in (1, 8)
++        and config["BLOCK_SIZE_M"] in (16, 32)
++        and num_tokens // 8 <= config["BLOCK_SIZE_M"]
++        and torch.version.hip is None and A.is_cuda
++        and torch.cuda.get_device_capability(A.device) == (8, 9)
++    ):
++        phase_t = num_tokens // 8
+
+     fused_moe_kernel[grid](
+         A,
+@@ -1070,6 +1121,7 @@
+         per_channel_quant=per_channel_quant,
+         per_out_ch_quant=per_out_ch_quant,
+         naive_block_assignment=(sorted_token_ids is None),
++        PHASE_T=phase_t,
+         HAS_BIAS=HAS_BIAS,
+         BLOCK_SIZE_K=BLOCK_SIZE_K,
+         SWAP_AB=SWAP_AB,

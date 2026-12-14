@@ -1,0 +1,497 @@
+[
+  {
+    "t": 1,
+    "family": "disjoint",
+    "tag": "A",
+    "enabled": false,
+    "projection_paths": [
+      0,
+      0
+    ],
+    "bitwise": true
+  },
+  {
+    "t": 1,
+    "family": "disjoint",
+    "tag": "A",
+    "enabled": true,
+    "projection_paths": [
+      0,
+      0
+    ],
+    "bitwise": true
+  },
+  {
+    "t": 1,
+    "family": "disjoint",
+    "tag": "grouped",
+    "enabled": true,
+    "projection_paths": [
+      0,
+      0
+    ],
+    "bitwise": true
+  },
+  {
+    "t": 1,
+    "family": "identical",
+    "tag": "A",
+    "enabled": false,
+    "projection_paths": [
+      0,
+      0
+    ],
+    "bitwise": true
+  },
+  {
+    "t": 1,
+    "family": "identical",
+    "tag": "A",
+    "enabled": true,
+    "projection_paths": [
+      0,
+      0
+    ],
+    "bitwise": true
+  },
+  {
+    "t": 1,
+    "family": "identical",
+    "tag": "grouped",
+    "enabled": true,
+    "projection_paths": [
+      0,
+      0
+    ],
+    "bitwise": true
+  },
+  {
+    "t": 1,
+    "family": "skewed",
+    "tag": "A",
+    "enabled": false,
+    "projection_paths": [
+      0,
+      0
+    ],
+    "bitwise": true
+  },
+  {
+    "t": 1,
+    "family": "skewed",
+    "tag": "A",
+    "enabled": true,
+    "projection_paths": [
+      0,
+      0
+    ],
+    "bitwise": true
+  },
+  {
+    "t": 1,
+    "family": "skewed",
+    "tag": "grouped",
+    "enabled": true,
+    "projection_paths": [
+      0,
+      0
+    ],
+    "bitwise": true
+  },
+  {
+    "t": 2,
+    "family": "disjoint",
+    "tag": "A",
+    "enabled": false,
+    "projection_paths": [
+      0,
+      0
+    ],
+    "bitwise": true
+  },
+  {
+    "t": 2,
+    "family": "disjoint",
+    "tag": "A",
+    "enabled": true,
+    "projection_paths": [
+      2,
+      2
+    ],
+    "bitwise": true
+  },
+  {
+    "t": 2,
+    "family": "disjoint",
+    "tag": "grouped",
+    "enabled": true,
+    "projection_paths": [
+      0,
+      0
+    ],
+    "bitwise": true
+  },
+  {
+    "t": 2,
+    "family": "identical",
+    "tag": "A",
+    "enabled": false,
+    "projection_paths": [
+      0,
+      0
+    ],
+    "bitwise": true
+  },
+  {
+    "t": 2,
+    "family": "identical",
+    "tag": "A",
+    "enabled": true,
+    "projection_paths": [
+      2,
+      2
+    ],
+    "bitwise": true
+  },
+  {
+    "t": 2,
+    "family": "identical",
+    "tag": "grouped",
+    "enabled": true,
+    "projection_paths": [
+      0,
+      0
+    ],
+    "bitwise": true
+  },
+  {
+    "t": 2,
+    "family": "skewed",
+    "tag": "A",
+    "enabled": false,
+    "projection_paths": [
+      0,
+      0
+    ],
+    "bitwise": true
+  },
+  {
+    "t": 2,
+    "family": "skewed",
+    "tag": "A",
+    "enabled": true,
+    "projection_paths": [
+      2,
+      2
+    ],
+    "bitwise": true
+  },
+  {
+    "t": 2,
+    "family": "skewed",
+    "tag": "grouped",
+    "enabled": true,
+    "projection_paths": [
+      0,
+      0
+    ],
+    "bitwise": true
+  },
+  {
+    "t": 4,
+    "family": "disjoint",
+    "tag": "A",
+    "enabled": false,
+    "projection_paths": [
+      0,
+      0
+    ],
+    "bitwise": true
+  },
+  {
+    "t": 4,
+    "family": "disjoint",
+    "tag": "A",
+    "enabled": true,
+    "projection_paths": [
+      4,
+      4
+    ],
+    "bitwise": true
+  },
+  {
+    "t": 4,
+    "family": "disjoint",
+    "tag": "grouped",
+    "enabled": true,
+    "projection_paths": [
+      0,
+      0
+    ],
+    "bitwise": true
+  },
+  {
+    "t": 4,
+    "family": "identical",
+    "tag": "A",
+    "enabled": false,
+    "projection_paths": [
+      0,
+      0
+    ],
+    "bitwise": true
+  },
+  {
+    "t": 4,
+    "family": "identical",
+    "tag": "A",
+    "enabled": true,
+    "projection_paths": [
+      4,
+      4
+    ],
+    "bitwise": true
+  },
+  {
+    "t": 4,
+    "family": "identical",
+    "tag": "grouped",
+    "enabled": true,
+    "projection_paths": [
+      0,
+      0
+    ],
+    "bitwise": true
+  },
+  {
+    "t": 4,
+    "family": "skewed",
+    "tag": "A",
+    "enabled": false,
+    "projection_paths": [
+      0,
+      0
+    ],
+    "bitwise": true
+  },
+  {
+    "t": 4,
+    "family": "skewed",
+    "tag": "A",
+    "enabled": true,
+    "projection_paths": [
+      4,
+      4
+    ],
+    "bitwise": true
+  },
+  {
+    "t": 4,
+    "family": "skewed",
+    "tag": "grouped",
+    "enabled": true,
+    "projection_paths": [
+      0,
+      0
+    ],
+    "bitwise": true
+  },
+  {
+    "t": 8,
+    "family": "disjoint",
+    "tag": "A",
+    "enabled": false,
+    "projection_paths": [
+      0,
+      0
+    ],
+    "bitwise": true
+  },
+  {
+    "t": 8,
+    "family": "disjoint",
+    "tag": "A",
+    "enabled": true,
+    "projection_paths": [
+      8,
+      8
+    ],
+    "bitwise": true
+  },
+  {
+    "t": 8,
+    "family": "disjoint",
+    "tag": "grouped",
+    "enabled": true,
+    "projection_paths": [
+      0,
+      0
+    ],
+    "bitwise": true
+  },
+  {
+    "t": 8,
+    "family": "identical",
+    "tag": "A",
+    "enabled": false,
+    "projection_paths": [
+      0,
+      0
+    ],
+    "bitwise": true
+  },
+  {
+    "t": 8,
+    "family": "identical",
+    "tag": "A",
+    "enabled": true,
+    "projection_paths": [
+      8,
+      8
+    ],
+    "bitwise": true
+  },
+  {
+    "t": 8,
+    "family": "identical",
+    "tag": "grouped",
+    "enabled": true,
+    "projection_paths": [
+      0,
+      0
+    ],
+    "bitwise": true
+  },
+  {
+    "t": 8,
+    "family": "skewed",
+    "tag": "A",
+    "enabled": false,
+    "projection_paths": [
+      0,
+      0
+    ],
+    "bitwise": true
+  },
+  {
+    "t": 8,
+    "family": "skewed",
+    "tag": "A",
+    "enabled": true,
+    "projection_paths": [
+      8,
+      8
+    ],
+    "bitwise": true
+  },
+  {
+    "t": 8,
+    "family": "skewed",
+    "tag": "grouped",
+    "enabled": true,
+    "projection_paths": [
+      0,
+      0
+    ],
+    "bitwise": true
+  },
+  {
+    "t": 16,
+    "family": "disjoint",
+    "tag": "A",
+    "enabled": false,
+    "projection_paths": [
+      0,
+      0
+    ],
+    "bitwise": true
+  },
+  {
+    "t": 16,
+    "family": "disjoint",
+    "tag": "A",
+    "enabled": true,
+    "projection_paths": [
+      0,
+      0
+    ],
+    "bitwise": true
+  },
+  {
+    "t": 16,
+    "family": "disjoint",
+    "tag": "grouped",
+    "enabled": true,
+    "projection_paths": [
+      0,
+      0
+    ],
+    "bitwise": true
+  },
+  {
+    "t": 16,
+    "family": "identical",
+    "tag": "A",
+    "enabled": false,
+    "projection_paths": [
+      0,
+      0
+    ],
+    "bitwise": true
+  },
+  {
+    "t": 16,
+    "family": "identical",
+    "tag": "A",
+    "enabled": true,
+    "projection_paths": [
+      0,
+      0
+    ],
+    "bitwise": true
+  },
+  {
+    "t": 16,
+    "family": "identical",
+    "tag": "grouped",
+    "enabled": true,
+    "projection_paths": [
+      0,
+      0
+    ],
+    "bitwise": true
+  },
+  {
+    "t": 16,
+    "family": "skewed",
+    "tag": "A",
+    "enabled": false,
+    "projection_paths": [
+      0,
+      0
+    ],
+    "bitwise": true
+  },
+  {
+    "t": 16,
+    "family": "skewed",
+    "tag": "A",
+    "enabled": true,
+    "projection_paths": [
+      0,
+      0
+    ],
+    "bitwise": true
+  },
+  {
+    "t": 16,
+    "family": "skewed",
+    "tag": "grouped",
+    "enabled": true,
+    "projection_paths": [
+      0,
+      0
+    ],
+    "bitwise": true
+  }
+]
