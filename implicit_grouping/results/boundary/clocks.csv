@@ -1,0 +1,2 @@
+run,timed_samples,degC_min,degC_median,degC_max,W_min,W_median,W_max,MHz_min,MHz_median,MHz_max,mem_MHz_min,mem_MHz_median,mem_MHz_max
+boundary,85,50.2,55.6,59.4,14.54,26.63,35.75,630.0,1485.0,1890.0,6001.0,8001.0,8001.0
