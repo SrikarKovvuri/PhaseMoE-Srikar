@@ -30,7 +30,9 @@ def run(a):
     choice = read(a.out.parent / "kernel/selection_e256_t8.json")
     runtime = manifest()
     reference = read(a.out.parent / "kernel/runtime.json")
-    assert all(reference[k] == runtime[k] for k in ("device", "packages", "capability"))
+    # JSON deserializes torch's (major, minor) capability tuple as a list.
+    assert tuple(reference["capability"]) == tuple(runtime["capability"])
+    assert all(reference[k] == runtime[k] for k in ("device", "packages", "fused_moe_sha256"))
     torch.set_num_threads(1)
     torch.set_float32_matmul_precision("highest")
     with torch.inference_mode(), TelemetryLog(a.out / "telemetry.csv"):
