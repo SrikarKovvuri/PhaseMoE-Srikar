@@ -78,6 +78,8 @@ def decide(args, stage, selection):
         arms.append("B")
     arms.append(primary)
     if stage == "replicate":
+        if args.secondary == "yes" and choice["secondary"]:
+            arms.append(choice["secondary"])
         return arms
     secondary = choice["secondary"]
     if secondary and len(arms) == 2 and args.secondary != "no":

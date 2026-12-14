@@ -61,6 +61,10 @@ def deployments(stage, arms):
         return [dict(arm=a, variant=a, reps=[0]) for a in arms] + [
             dict(arm="A", variant="noise", reps=[0])
         ]
+    if stage == "replicate":
+        # The independent allocation is a separate deployment-order sensitivity
+        # check. Five paired request orders share one warm deployment per arm.
+        return [dict(arm=a, variant=a, reps=list(range(5))) for a in arms]
     jobs = []
     for order, reps in [(arms, [0, 1]), (list(reversed(arms)), [2, 3, 4])]:
         for a in order:

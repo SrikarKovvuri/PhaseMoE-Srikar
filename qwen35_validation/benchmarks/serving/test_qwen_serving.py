@@ -48,6 +48,9 @@ def test_manifests_and_arms(tmp_path):
         r["id"].startswith("NEW") for r in plans(cache, "replicate")["0"]["decode_c8"]["requests"]
     )
     jobs = deployments("confirm", ["A", "C", "E"])
+    replica = deployments("replicate", ["A", "B", "D", "E"])
+    assert [r["arm"] for r in replica] == list("ABDE")
+    assert all(r["reps"] == list(range(5)) for r in replica)
     assert [j["arm"] for j in jobs] == list("ACECA")
     for arm in "ACE":
         assert [r for j in jobs if j["arm"] == arm for r in j["reps"]] == list(range(5))
