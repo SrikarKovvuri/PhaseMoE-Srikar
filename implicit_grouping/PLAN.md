@@ -9,4 +9,10 @@ Use the stock checkout at `349acd674cd14ca3e41774ebf9e6b134bb35bd07`, matching i
 5. Randomize methods within paired CUDA Graph rounds. Use five groups × 50 observations for finalists. Require 1.05× on both event and synchronized wall time in every group against the fastest eligible unchanged control, with no material regressions for a strong recommendation. Report synthetic and real populations separately. Keep failures, raw samples, checks and sensor logs.
 6. Validate against native computation, FP32 and PhaseMoE's staged reference. Poison buffers and change activations and routes during replay. Check FC1 and FC2 slots independently. Document guarded scope, failure modes and a future L40S/H100 protocol.
 
+## Follow-up choices
+
+The five-group uniform comparisons showed substantial variation in shared experts. Recheck uniform routing on 25 additional, consecutive seeds (301–325) for each boundary, 50 rounds each, with the original choices frozen. Show these separately to retain the initial decision. For the six adjacent T2/T4/T8 shapes transfer the common development tile (16 × 64 × 64) and evaluate the rule “owner on supported native-direct shapes, otherwise native grouped”. Compare direct, grouped and owner under identical geometry. The per-case oracle sees each group's median for free.
+
+At the tuned two-token geometry, repeat the nine overlap levels and test a warp reader. Compare warp matching at T4 on the same six synthetic families. Check the parallel router separately on the two Phase 1 prompt cohorts once the native-router comparisons finish.
+
 The pinned dispatch in [fused_moe.py](https://github.com/vllm-project/vllm/blob/349acd674cd14ca3e41774ebf9e6b134bb35bd07/vllm/model_executor/layers/fused_moe/fused_moe.py#L1761-L1818) uses direct addressing at 4TK ≤ E with no expert map or host-resident weights, on discrete GPUs or T=1, excluding W8A16/W4A16 with a positive K block size. The free diagnostic explicitly builds a grouped schedule even when this predicate selects direct. Only preparation is free.

@@ -1,0 +1,129 @@
+{
+  "confirm_e128.json.gz": {
+    "status": "complete",
+    "timing_blocks": 30,
+    "paired_rounds": 1500,
+    "timed_calls": 22500,
+    "sha256": "2039af661a910e5028676ec1dc304696ae4218581494b679f196c85950f82796",
+    "input_method_checks": 900
+  },
+  "confirm_e256.json.gz": {
+    "status": "complete",
+    "timing_blocks": 30,
+    "paired_rounds": 1500,
+    "timed_calls": 22500,
+    "sha256": "f5737038021ab42e536883359c573d1327449e2c90be4af19d76ed6d258220ce",
+    "input_method_checks": 900
+  },
+  "confirm_e64.json.gz": {
+    "status": "complete",
+    "timing_blocks": 30,
+    "paired_rounds": 1500,
+    "timed_calls": 22500,
+    "sha256": "3f6f989d3efdb29dc94eec617283828365527afaff80b34df64c79383262fe5c",
+    "input_method_checks": 900
+  },
+  "neighbors_e128.json.gz": {
+    "status": "complete",
+    "timing_blocks": 60,
+    "paired_rounds": 3000,
+    "timed_calls": 21000,
+    "sha256": "9323205f072c73cfd0f7ad8ebe3273af10eac2a06f1659928c8143f8cdb694a5",
+    "input_method_checks": 840
+  },
+  "neighbors_e256.json.gz": {
+    "status": "complete",
+    "timing_blocks": 60,
+    "paired_rounds": 3000,
+    "timed_calls": 21000,
+    "sha256": "3d84ac8bf6e4e637a12deb1339ffc93bddf113ed78c6adace5af8840def3d604",
+    "input_method_checks": 840
+  },
+  "neighbors_e64.json.gz": {
+    "status": "complete",
+    "timing_blocks": 60,
+    "paired_rounds": 3000,
+    "timed_calls": 21000,
+    "sha256": "82913e131b04382595e4abc9836d87bada80aaba55edd278af5b1e1bfd8bf274",
+    "input_method_checks": 840
+  },
+  "overlap.json.gz": {
+    "status": "complete",
+    "timing_blocks": 45,
+    "paired_rounds": 2250,
+    "timed_calls": 18000,
+    "sha256": "f4a542f28b507a7c5a0a3ccf4b5ea0a8cc4c017137d934db47a54033caf80932",
+    "input_method_checks": 720
+  },
+  "profile_e64_t2.json.gz": {
+    "status": "complete",
+    "timing_blocks": 0,
+    "paired_rounds": 0,
+    "timed_calls": 0,
+    "sha256": "f849a04780db8a9c39fba2c4d9802c3d636011d88b1d68c4f8c866715e3b8e3c"
+  },
+  "real.json.gz": {
+    "status": "complete",
+    "timing_blocks": 100,
+    "paired_rounds": 5000,
+    "timed_calls": 85000,
+    "sha256": "b9ae2d5da32b62f82e14b4e7d4626eb0306df30b20cca07414776bd50e4d79a8",
+    "input_method_checks": 3400
+  },
+  "screen_e128.json.gz": {
+    "status": "complete",
+    "timing_blocks": 20,
+    "paired_rounds": 180,
+    "timed_calls": 900,
+    "sha256": "bcbfe7055385c9643b932bf5086cd3d0b74ada25eb20ea81861a35a23dfbead9",
+    "input_method_checks": 200
+  },
+  "screen_e256.json.gz": {
+    "status": "complete",
+    "timing_blocks": 20,
+    "paired_rounds": 180,
+    "timed_calls": 900,
+    "sha256": "e18049332d9295abdc186279d1cf3ab04d99dcd8a53f78a6a729b67427f98794",
+    "input_method_checks": 200
+  },
+  "screen_e64.json.gz": {
+    "status": "complete",
+    "timing_blocks": 20,
+    "paired_rounds": 180,
+    "timed_calls": 1062,
+    "sha256": "ca4c07bcbe9111314ea0f2777774a999c98fc1066f003b9b8907e16b737b4db2",
+    "input_method_checks": 236
+  },
+  "train_e128.json.gz": {
+    "status": "complete",
+    "timing_blocks": 13,
+    "paired_rounds": 189,
+    "timed_calls": 4563,
+    "sha256": "9f304dbeaa8f261509cb2b9c183f13e2181320c685bb8bf325cbdf3605d54217",
+    "input_method_checks": 614
+  },
+  "train_e256.json.gz": {
+    "status": "complete",
+    "timing_blocks": 13,
+    "paired_rounds": 189,
+    "timed_calls": 4563,
+    "sha256": "af0eb965e78fa2859a7a372b174a52c8d007e0e60a8a046c9072fde52c5d812c",
+    "input_method_checks": 614
+  },
+  "train_e64.json.gz": {
+    "status": "complete",
+    "timing_blocks": 13,
+    "paired_rounds": 189,
+    "timed_calls": 4563,
+    "sha256": "e0418ccb171a7dc99ddd0aced93b83651b148cd482a5353a8eec53bcdf9ce735",
+    "input_method_checks": 614
+  },
+  "train_real.json.gz": {
+    "status": "complete",
+    "timing_blocks": 3,
+    "paired_rounds": 27,
+    "timed_calls": 612,
+    "sha256": "a8d333e1b8d6adbf743a2bf85de3502b64b7e0fdb1257fb0686eea1918d34216",
+    "input_method_checks": 136
+  }
+}

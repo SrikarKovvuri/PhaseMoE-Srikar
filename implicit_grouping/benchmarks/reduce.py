@@ -63,7 +63,7 @@ def compare(row, clock, static):
         for name, control in result.items():
             # At shared geometry, isolate addressing from tile selection.
             fixed = name in ("A", "direct", "grouped", "builder", "D_parallel", "free", "owner")
-            times = samples["owner" if fixed else methods["owner"]]
+            times = samples["owner" if fixed and "owner" in samples else methods["owner"]]
             row_stats[name + "_over_owner"] = median(a / b for a, b in zip(control, times))
             row_stats[name + "_minus_owner"] = median(a - b for a, b in zip(control, times))
     return dict(
@@ -80,7 +80,7 @@ def compare(row, clock, static):
 def group_rows(root, path):
     for row in load(path):
         e, t = row["experts"], row["tokens"]
-        label = "real" if path.name.startswith("real.") else f"e{e}_t{t}"
+        label = "real" if path.name.startswith(("real.", "router.", "matched.")) else f"e{e}_t{t}"
         freeze = root / f"frozen_{label}.json"
         static = json.loads(freeze.read_text())["static"] if "tuned_A" in row["specs"] else None
         if path.name.startswith("neighbors_"):
@@ -144,7 +144,7 @@ def summarize(rows):
 def fixed_mix(rows):
     # Equal weight per request group, layer and (for synthetic) route family.
     for row in rows:
-        row["population"] = row["family"] if row["run"] == "real" else "all"
+        row["population"] = row["family"] if row["run"] in ("real", "router") else "all"
     for key, cases in split(rows, ["run", "experts", "tokens", "population", "clock"]):
         out = dict(
             **key,
