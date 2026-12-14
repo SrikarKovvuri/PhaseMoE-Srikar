@@ -88,6 +88,7 @@ def worker(stage, outputs, weights, states, cache, extra, local):
             )
             model = Path("/weights/model")
             if local:
+                env["QWEN_LOAD_THREADS"] = "4"
                 temp = Path("/tmp/qwen-model")
                 print("Staging", shutil.disk_usage(temp.parent), flush=True)
                 temp.mkdir()

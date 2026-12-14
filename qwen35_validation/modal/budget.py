@@ -18,7 +18,7 @@ from cross_hardware_validation.modal.budget import (
 BASE = Path(__file__).resolve().parents[1]
 COST = BASE / "results/cost.json"
 TARGET = 6.0
-SERVING = {"screen", "confirm", "replicate", "diagnose"}
+SERVING = {"screen", "confirm", "replicate", "diagnose", "all"}
 
 
 def reconcile(previous, runs, current, stage, seconds, gpu):
