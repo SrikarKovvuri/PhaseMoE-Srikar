@@ -1,0 +1,46 @@
+[
+  {
+    "stage": "blocks",
+    "status": "complete",
+    "before": 14.32164867,
+    "cap": 18.0,
+    "maximum_rate_per_hour": 5.0524000000000004,
+    "seconds_limit": 310,
+    "reservation": 0.5543605555555556,
+    "package_sha256": "9117f6925580f117946209c9248f288611a98f881b129bf33234f1b3a7100bfd",
+    "exit": 0,
+    "elapsed": 132.22588729858398,
+    "estimate": 0.2697783536076016,
+    "provider_report": 0.15761893
+  },
+  {
+    "stage": "serve",
+    "status": "complete",
+    "before": 14.61164883,
+    "cap": 18.0,
+    "maximum_rate_per_hour": 5.0524000000000004,
+    "seconds_limit": 955,
+    "reservation": 1.4595822222222223,
+    "package_sha256": "2258a9af96d478f4b3fe08cb9f5e11df79d66f146cfd8541b8e645c7255dc144",
+    "host_including_sleep": 39628.44785904884,
+    "discarded_host_estimate": 55.700531656405104,
+    "server_execution": 919.271671,
+    "exit": 0,
+    "provider_report": 1.14632355,
+    "estimate": 1.4595822222222223,
+    "recovery": "Original call returned code 0 and 3151760 archive bytes. Use full reservation for future admission after host suspend."
+  },
+  {
+    "stage": "repeat",
+    "status": "complete",
+    "before": 15.90483324,
+    "cap": 18.0,
+    "maximum_rate_per_hour": 5.0524000000000004,
+    "seconds_limit": 760,
+    "reservation": 1.1859105555555556,
+    "package_sha256": "b969d451cf05f98eb5c261a67215778333fb3d980c7645f1ede4e01311df3b0c",
+    "exit": 0,
+    "elapsed": 522.5286734104156,
+    "estimate": 0.81754663042744
+  }
+]

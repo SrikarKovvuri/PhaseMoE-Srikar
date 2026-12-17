@@ -1,0 +1,43 @@
+{
+  "quality": {
+    "Y_repeat": {
+      "exact_tokens": true,
+      "tokens": 1024,
+      "first_differences": [],
+      "comparable_logprobs": 1024,
+      "max_abs_logprob": 0.0,
+      "identical_responses": 8,
+      "responses": 8
+    },
+    "A_repeat": {
+      "exact_tokens": true,
+      "tokens": 1024,
+      "first_differences": [],
+      "comparable_logprobs": 1024,
+      "max_abs_logprob": 0.0,
+      "identical_responses": 8,
+      "responses": 8
+    },
+    "A_Y_0": {
+      "exact_tokens": true,
+      "tokens": 1024,
+      "first_differences": [],
+      "comparable_logprobs": 1024,
+      "max_abs_logprob": 0.0,
+      "identical_responses": 8,
+      "responses": 8
+    },
+    "A_Y_1": {
+      "exact_tokens": true,
+      "tokens": 1024,
+      "first_differences": [],
+      "comparable_logprobs": 1024,
+      "max_abs_logprob": 0.0,
+      "identical_responses": 8,
+      "responses": 8
+    }
+  },
+  "fixed": [],
+  "diagnostic_errors": [],
+  "source_sha256": "b2be6fc1cc63b7b89b253cf4bd65ebf2af2f083fe6f617d21b9ddda2531b68a8"
+}

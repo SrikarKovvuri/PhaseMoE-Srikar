@@ -1,0 +1,7 @@
+left,right,left_split,right_split,distinct_positions,exact,conflicting,disjoint
+A,A,1,4,32,16,0,16
+A,Y,1,1,40,40,0,0
+A,Y,1,2,40,28,0,12
+A,Y,4,1,32,16,0,16
+A,Y,4,2,32,17,0,15
+Y,Y,1,2,40,28,0,12

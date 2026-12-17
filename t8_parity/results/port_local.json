@@ -1,0 +1,1 @@
+{"device": "NVIDIA GeForce RTX 4060 Laptop GPU", "torch": "2.9.0+cu128", "triton": "3.5.0", "config": [8, 1, "fma", 128, 4], "seed": 42096, "exact_replays": 64, "output_elements": 1048576, "import_shim": true}

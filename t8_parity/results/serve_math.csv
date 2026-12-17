@@ -1,0 +1,2 @@
+stage,label,left_correct,right_correct,gains,losses,mcnemar_two_sided,total,identical,left_truncated,right_truncated,left_unparsed,right_unparsed,left_errors,right_errors
+serve,A_Y,81,81,0,0,1.0,128,128,2,2,0,0,0,0
