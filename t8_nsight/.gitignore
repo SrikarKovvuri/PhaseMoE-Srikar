@@ -1,0 +1,5 @@
+.private/
+*.nsys-rep
+*.ncu-rep
+*.sqlite
+cup.json
