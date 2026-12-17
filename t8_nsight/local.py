@@ -108,6 +108,11 @@ def collect(ncu, dest, reverse=False):
 
 
 def reduce_csv(dest,reverse=False):
+    write(dest/"local_counters.csv", parse_csv(dest, reverse))
+    print(dest/"local_counters.csv")
+
+
+def parse_csv(dest,reverse=False):
     with (dest/"raw.csv").open(encoding="utf-8-sig",newline="") as f:
         reader = csv.DictReader(f)
         units = next(reader)
@@ -126,8 +131,7 @@ def reduce_csv(dest,reverse=False):
                     check(("_direct" if arm=="D" else "_expert") in name, "wrong projection")
                 check(data["read_B"] is not None, "missing DRAM measurement")
                 table.append(dict(active=int(case["name"]),arm=arm,stage=label,**data))
-    write(dest/"local_counters.csv", table)
-    print(dest/"local_counters.csv")
+    return table
 
 
 if __name__ == "__main__":
