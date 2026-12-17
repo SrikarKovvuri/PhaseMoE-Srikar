@@ -46,7 +46,7 @@ Proceed only if the last command returned a numeric byte count.
 metrics=$(python -c "from t8_nsight.analyze import METRICS;print(','.join(METRICS.values()))")
 ncu --profile-from-start off --nvtx --clock-control none --cache-control none \
   --metrics "$metrics" -o out/hardware python -m t8_nsight.target compute
-ncu --import out/hardware.ncu-rep --page raw --csv --units base > out/hardware.csv
+ncu --import out/hardware.ncu-rep --page raw --csv --print-units base > out/hardware.csv
 python -m zipfile -c out/compute.zip out/compute.jsonl out/hardware.csv
 python t8_nsight/analyze.py out/compute.zip
 ```

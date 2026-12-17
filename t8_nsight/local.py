@@ -24,7 +24,7 @@ def cases():
     return rows
 
 
-def target():
+def target(reverse=False, timing=None):
     import torch
     import triton
     from t8_nsight.direct import _direct
@@ -45,7 +45,12 @@ def target():
     packed = interleave(w1)
     p = torch.rand((8, 8), device="cuda").softmax(-1)
     owner = fused._expert
-    for row in cases():
+    rows = cases()
+    arms = [("Y",owner), ("D",_direct)]
+    if reverse:
+        rows.reverse()
+        arms.reverse()
+    for row in rows:
         ids = torch.tensor(row["ids"], device="cuda", dtype=torch.int32)
         # Accumulate the independent reference in FP32 with TF32 disabled.
         ref = torch.empty_like(x, dtype=torch.float32)
@@ -55,7 +60,7 @@ def target():
             d = torch.bmm(w2[ids[i]].float(), mid.unsqueeze(-1)).squeeze(-1).bfloat16()
             ref[i] = (d.float()*p[i, :, None]).sum(0)
         outputs = {}
-        for arm, kernel in (("Y",owner), ("D",_direct)):
+        for arm, kernel in arms:
             out = torch.empty_like(x)
             with patch.object(fused,"_expert",kernel):
                 for _ in range(4):
@@ -72,10 +77,12 @@ def target():
                                   ids_sha256=row["ids_sha256"])),flush=True)
         check(torch.equal(outputs["Y"].view(torch.int16), outputs["D"].view(torch.int16)),
               "grouped vs direct bit mismatch")
+        if timing is not None:
+            timing(x,packed,w2,p,ids,outputs,cfg,arms,int(row["name"]))
     print("All six local comparisons passed",flush=True)
 
 
-def collect(ncu, dest):
+def collect(ncu, dest, reverse=False):
     dest.mkdir(parents=True, exist_ok=False)
     common = [ncu,"--clock-control","none","--cache-control","none"]
     probe = common + ["--csv","--metrics","dram__bytes_read.sum","--launch-count","1",
@@ -89,16 +96,18 @@ def collect(ncu, dest):
     report = dest/"local.ncu-rep"
     cmd = common + ["--profile-from-start","off","--metrics",",".join(METRICS.values()),
                     "-o",str(report),sys.executable,"-m","t8_nsight.local","--check"]
+    if reverse:
+        cmd.append("--reverse")
     with (dest/"target.log").open("w") as f:
         subprocess.run(cmd,stdout=f,stderr=subprocess.STDOUT,check=True)
     check("All six local comparisons passed" in (dest/"target.log").read_text(),"incomplete run")
-    export = [ncu,"--import",str(report),"--csv","--page","raw","--units","base"]
+    export = [ncu,"--import",str(report),"--csv","--page","raw","--print-units","base"]
     with (dest/"raw.csv").open("w") as f:
         subprocess.run(export, stdout=f, check=True)
-    reduce_csv(dest)
+    reduce_csv(dest,reverse)
 
 
-def reduce_csv(dest):
+def reduce_csv(dest,reverse=False):
     with (dest/"raw.csv").open(encoding="utf-8-sig",newline="") as f:
         reader = csv.DictReader(f)
         units = next(reader)
@@ -106,8 +115,8 @@ def reduce_csv(dest):
     check(len(rows)==18, "expected exactly 18 launches")
     check(all(units[METRICS[k]]=="byte" for k in ("read_B","write_B")), "bad byte units")
     table = []
-    for case in cases():
-        for arm in ("Y","D"):
+    for case in (reversed(cases()) if reverse else cases()):
+        for arm in (("D","Y") if reverse else ("Y","D")):
             for label in ("fc1","fc2","combine"):
                 r = rows.pop(0)
                 data = {k:num(r.get(v)) for k,v in METRICS.items()}
@@ -126,10 +135,11 @@ if __name__ == "__main__":
     p.add_argument("--ncu", default=shutil.which("ncu"))
     p.add_argument("--check", action="store_true", help="Check both implementations without starting ncu")
     p.add_argument("--out", type=Path)
+    p.add_argument("--reverse",action="store_true",help="Reverse case order and run direct first")
     args = p.parse_args()
     if args.check:
-        target()
+        target(args.reverse)
     elif args.ncu and args.out:
-        collect(args.ncu, args.out.resolve())
+        collect(args.ncu, args.out.resolve(),args.reverse)
     else:
         p.error("Provide --ncu and a new --out directory, or --check")

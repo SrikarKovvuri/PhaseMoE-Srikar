@@ -205,9 +205,9 @@ int main(){
                  "-f","-o","out/hardware",*target,"compute"],190)
         if (dest/"hardware.ncu-rep").exists():
             command("export_compute",[ncu,"--import","out/hardware.ncu-rep","--page","raw",
-                    "--csv","--units","base"],30,"hardware.csv")
+                    "--csv","--print-units","base"],30,"hardware.csv")
             command("export_counter_details",[ncu,"--import","out/hardware.ncu-rep","--page","details",
-                    "--csv","--units","base","--print-nvtx-rename","kernel"],18,"details.csv")
+                    "--csv","--print-units","base","--print-nvtx-rename","kernel"],18,"details.csv")
     for err in Path("/tmp").glob("nsight-compute-*.log"):
         if err.is_file():
             shutil.copyfile(err,dest/err.name)
