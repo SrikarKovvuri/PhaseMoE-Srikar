@@ -12,6 +12,18 @@ from t8_nsight.local import cases, reduce_csv
 
 
 class Profiling(unittest.TestCase):
+    def test_4060_counters_and_graph_trials(self):
+        from t8_nsight.local_results import ROOT, summarize
+        tables = summarize()
+        for name, rows in zip(("kernels.csv","trials.csv","summary.csv"), tables):
+            with (ROOT/name).open(newline="") as f:
+                actual = list(csv.DictReader(f))
+            self.assertEqual(actual, [{k:str(v) for k,v in row.items()} for row in rows])
+        for r in tables[2]:
+            expected_mb = r["active"] * 6 * 2**20 / 1e6
+            self.assertLess(abs(r["Y_read_MB"]/expected_mb-1),.001)
+            self.assertEqual(r["event_speedup_min"]>1.05,r["active"]!=62)
+
     def test_failed_probes_stop_before_the_benchmark(self):
         path=OUT/"compute"
         records=json.loads((path/"probes.json").read_text())
