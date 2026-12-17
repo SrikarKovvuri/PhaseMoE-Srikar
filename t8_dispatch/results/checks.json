@@ -1,0 +1,67 @@
+[
+  {
+    "device": "h100",
+    "package_sha256": "5fe7444a025dd45f912ee3264210d884f139b3d7ffc50d632fd6f24c5aa18e0c",
+    "stage": "h100",
+    "utc": 1797484253,
+    "before_metered": 13.1615989,
+    "hourly_upper": 4.957800000000001,
+    "reservation": 0.5646383333333335,
+    "status": "complete",
+    "limit_seconds": 320,
+    "seconds": 200.10180044174194,
+    "estimate_upper": 0.3582035295083523
+  },
+  {
+    "device": "l40s",
+    "package_sha256": "863b6bc72b6ee1a13d566d0fc1ce08e487794c0bfee29af303ea1cea0f9771b7",
+    "stage": "l40s",
+    "utc": 1797484491,
+    "before_metered": 13.49159898,
+    "hourly_upper": 2.6578,
+    "reservation": 0.3026938888888889,
+    "status": "complete",
+    "limit_seconds": 320,
+    "seconds": 95.49861073493958,
+    "estimate_upper": 0.11480116878092289
+  },
+  {
+    "device": "h100",
+    "package_sha256": "ad681256de75ed07787d54b2332d90187ff2b2172b25a3cda916d58a95da5e97",
+    "stage": "h100_repeat",
+    "utc": 1797484615,
+    "before_metered": 13.66159906,
+    "hourly_upper": 4.957800000000001,
+    "reservation": 0.3993783333333334,
+    "status": "complete",
+    "limit_seconds": 200,
+    "seconds": 117.7410740852356,
+    "estimate_upper": 0.244779082527717
+  },
+  {
+    "device": "l40s",
+    "package_sha256": "a7e3ad59e07d8ed0559b6fcfbe379fd3bd9aa5a5b460448aa44d4881e01fcc32",
+    "stage": "l40s_local_reference",
+    "utc": 1797484754,
+    "before_metered": 13.7715993,
+    "hourly_upper": 2.6578,
+    "reservation": 0.20671777777777778,
+    "status": "failed",
+    "limit_seconds": 190,
+    "seconds": 186.64365935325623,
+    "estimate_upper": 0.1820915327303012
+  },
+  {
+    "device": "l40s",
+    "package_sha256": "13278ef5a63253618bf2ae594fb528143d865c9cb74c0a88ae39bb3ab3f4391e",
+    "stage": "l40s_frozen",
+    "utc": 1797485007,
+    "before_metered": 13.8415993,
+    "hourly_upper": 2.6578,
+    "reservation": 0.25470583333333335,
+    "status": "complete",
+    "limit_seconds": 255,
+    "seconds": 104.85625076293945,
+    "estimate_upper": 0.12170970646603901
+  }
+]

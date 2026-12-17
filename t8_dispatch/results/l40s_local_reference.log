@@ -1,0 +1,26 @@
+Starting ['dev', 'heldout', 'unseen'] unseen
+(MainProcess pid=28) INFO 12-17 05:19:40 [model.py:800] Resolved architecture: Qwen3_5MoeForConditionalGeneration
+(MainProcess pid=28) INFO 12-17 05:19:40 [model.py:2474] Using max model len 2048
+(MainProcess pid=28) INFO 12-17 05:19:40 [model.py:1060] All limits of multimodal modalities supported by the model are set to 0, running in text-only mode.
+(MainProcess pid=28) INFO 12-17 05:19:40 [model.py:1117] Disabled mm_prefix attention mode because multimodal inputs are configuration-disabled. Attention backends without mm_prefix support may now be selected.
+(MainProcess pid=28) INFO 12-17 05:19:40 [scheduler.py:422] Chunked prefill is enabled with max_num_batched_tokens=2048.
+(MainProcess pid=28) INFO 12-17 05:19:40 [vllm.py:978] Auto-enabling VLLM_USE_BREAKABLE_CUDAGRAPH=1. Set VLLM_USE_BREAKABLE_CUDAGRAPH=0 to opt out.
+(MainProcess pid=28) INFO 12-17 05:19:40 [kernel.py:703] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['vllm_c', 'native'], fused_add_rms_norm=['vllm_c', 'native'], gelu_and_mul_sparse=['triton', 'native'], rotary_embedding=['vllm_c', 'native'], rotary_embedding_query_only=['vllm_c', 'native'])
+(MainProcess pid=28) INFO 12-17 05:19:40 [compilation.py:427] Enabled custom fusions: norm_quant, act_quant
+(MainProcess pid=28) INFO 12-17 05:19:40 [parallel_state.py:1978] world_size=1 rank=0 local_rank=0 distributed_init_method=file:///tmp/qwen-local-rank-onwilzs0/single-rank-init backend=nccl
+(MainProcess pid=28) INFO 12-17 05:19:40 [parallel_state.py:2466] rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 0, ETP rank 0, EP rank 0, EPLB rank N/A
+(MainProcess pid=28) INFO 12-17 05:19:40 [base.py:396] Using MoEPrepareAndFinalizeNoDPEPModular
+(MainProcess pid=28) INFO 12-17 05:19:40 [model.py:800] Resolved architecture: Qwen3_5MoeForConditionalGeneration
+(MainProcess pid=28) INFO 12-17 05:19:40 [model.py:2474] Using max model len 2048
+(MainProcess pid=28) INFO 12-17 05:19:40 [kernel.py:703] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['vllm_c', 'native'], fused_add_rms_norm=['vllm_c', 'native'], gelu_and_mul_sparse=['triton', 'native'], rotary_embedding=['vllm_c', 'native'], rotary_embedding_query_only=['vllm_c', 'native'])
+(MainProcess pid=28) WARNING 12-17 05:19:40 [fused_moe.py:1350] Using default MoE config. Performance might be sub-optimal! Config file not found at /usr/local/lib/python3.12/site-packages/vllm/model_executor/layers/fused_moe/configs/E=256,N=512,device_name=NVIDIA_L40S.json
+layer 19 stock {'BLOCK_SIZE_M': 16, 'BLOCK_SIZE_N': 64, 'BLOCK_SIZE_K': 128, 'GROUP_SIZE_M': 1, 'SPLIT_K': 1, 'num_warps': 4, 'num_stages': 4}
+dev 0
+dev 1
+dev 2
+dev 3
+dev 4
+dev 5
+dev 6
+
+Timeout
