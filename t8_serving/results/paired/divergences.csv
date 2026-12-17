@@ -1,0 +1,5 @@
+pair,prompt,position,left_token,right_token,left_margin,right_margin
+A0_vs_X0,CHK02,21,1347,15589,0.0,0.125
+A0_vs_X0,CHK06,17,1536,8583,0.125,0.125
+A1_vs_X1,CHK02,21,1347,15589,0.0,0.125
+A1_vs_X1,CHK06,17,1536,8583,0.125,0.125

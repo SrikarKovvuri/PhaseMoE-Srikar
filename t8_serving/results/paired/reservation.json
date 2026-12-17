@@ -1,0 +1,11 @@
+{
+  "status": "complete",
+  "before": 13.9115993,
+  "cap": 15.0,
+  "maximum_rate_per_hour": 5.0524000000000004,
+  "seconds_limit": 530,
+  "reservation": 0.8631183333333333,
+  "package_sha256": "214d59ec143e583b98c0effa6fb8317f8f8a7c3a7a6f06803287fb0b7f7e747a",
+  "exit": 0,
+  "elapsed_seconds": 396.081463098526
+}

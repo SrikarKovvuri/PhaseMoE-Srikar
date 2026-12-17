@@ -1,0 +1,11 @@
+{
+  "status": "failed",
+  "before": 13.8415993,
+  "cap": 15.0,
+  "maximum_rate_per_hour": 5.0524000000000004,
+  "seconds_limit": 555,
+  "reservation": 0.8982044444444445,
+  "package_sha256": "628071f4c337cc3cbd1541da09d24d8e558123d943af79de1d193c899cad72f6",
+  "exit": 1,
+  "elapsed_seconds": 67.10474252700806
+}
