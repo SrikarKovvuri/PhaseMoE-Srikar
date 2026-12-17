@@ -1,0 +1,65 @@
+[
+  {
+    "label": "matched",
+    "modes": [
+      "events",
+      "systems",
+      "compute"
+    ],
+    "seconds": 425,
+    "before": 16.54488393,
+    "rate": 5.0524000000000004,
+    "reservation": 0.7157566666666667,
+    "state": "returned",
+    "package_sha256": "a675981278fdb2ed7df12b7980ea884e3c457c7016596fcfdd3ed9d72cfd7643",
+    "estimate": 0.23620802295332488,
+    "archive_sha256": "0e2438e72475ced9bac93cbc20ad2becde861419c3935fe6004768f877738274"
+  },
+  {
+    "label": "frozen",
+    "modes": [
+      "events",
+      "systems",
+      "compute"
+    ],
+    "seconds": 380,
+    "before": 16.77488424,
+    "rate": 5.0524000000000004,
+    "reservation": 0.6526016666666666,
+    "state": "returned",
+    "package_sha256": "40149446eb0b629955409c41c5d74cfd304ace79a76e811ca17fb5dabe9a547b",
+    "estimate": 0.28945061334403355,
+    "archive_sha256": "2428ec5a7dc10aa6bfc8bd04f92d249198954a393fe2d303edef5b640b902669"
+  },
+  {
+    "label": "instruments",
+    "modes": [
+      "compute",
+      "systems"
+    ],
+    "seconds": 345,
+    "before": 17.02489813,
+    "rate": 5.0524000000000004,
+    "reservation": 0.6034811111111111,
+    "state": "returned",
+    "package_sha256": "40149446eb0b629955409c41c5d74cfd304ace79a76e811ca17fb5dabe9a547b",
+    "estimate": 0.12413764754756293,
+    "archive_sha256": "a7b7ccefb90a87c1755dc8822f0cc2b10c99338fc7f4128a7e70ec7fd30e30bf"
+  },
+  {
+    "label": "east",
+    "modes": [
+      "systems",
+      "compute"
+    ],
+    "seconds": 135,
+    "before": 16.9949517,
+    "rate": 8.841700000000001,
+    "reservation": 0.5403261111111112,
+    "state": "returned",
+    "package_sha256": "686fe1ac43c9000a8abe2ba2fb764c62bba18fb806698ec43e0a3e5aa423c722",
+    "estimate": 0.30739614643839336,
+    "archive_sha256": "923ac35cc26b088b4d5965797a0cbf76aea51c0b1d7abcec46712294feb73064",
+    "private_capture_sha256": "f7e39669a1cbfb5e8d18b7d08f3fb5b6bacab8834e50036e62899cd7fa585de3"
+  }
+]
