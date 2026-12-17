@@ -1,0 +1,47 @@
+[
+  {
+    "label": "native",
+    "modes": [
+      "compute"
+    ],
+    "seconds": 92,
+    "before": 17.0549517,
+    "rate": 5.0524000000000004,
+    "reservation": 0.24840966666666667,
+    "state": "returned",
+    "package_sha256": "5d842d40fd5d08413b8043161c91d809eaf6e96fec5caeca5f7f2515f4103a24",
+    "estimate": 0.10823707616109318,
+    "archive_sha256": "4a18f8bfbbe7eae7ca7b54d5f7626d7af7c93fb2b327964920537118c0f7fdf8"
+  },
+  {
+    "label": "pin2025",
+    "modes": [
+      "compute"
+    ],
+    "seconds": 168,
+    "before": 17.0649517,
+    "rate": 5.0524000000000004,
+    "legacy": true,
+    "reservation": 0.35507144444444444,
+    "state": "returned",
+    "package_sha256": "5d842d40fd5d08413b8043161c91d809eaf6e96fec5caeca5f7f2515f4103a24",
+    "estimate": 0.11829436233592033,
+    "archive_sha256": "c191a260066763117a585089aaed21a6fdddc672cf8f567c7ea1539326ca5da9"
+  },
+  {
+    "label": "capability",
+    "modes": [
+      "compute"
+    ],
+    "seconds": 152,
+    "before": 17.09499634,
+    "rate": 5.0524000000000004,
+    "legacy": false,
+    "request_profiling": true,
+    "reservation": 0.33261633333333335,
+    "state": "returned",
+    "package_sha256": "5d842d40fd5d08413b8043161c91d809eaf6e96fec5caeca5f7f2515f4103a24",
+    "estimate": 0.1115800858040386,
+    "archive_sha256": "aa4685498c273670c6b300f74e38d506101a884992c7e4fe02608b8bda20b666"
+  }
+]

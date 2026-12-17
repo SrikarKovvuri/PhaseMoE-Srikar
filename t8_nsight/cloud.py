@@ -40,7 +40,7 @@ def profile(deadline, modes):
     dest=root/"out"
     dest.mkdir()
     cache="/compile/h100"
-    env=dict(os.environ,PYTHONPATH=str(root),HF_HUB_OFFLINE="1",TRANSFORMERS_OFFLINE="1",
+    env=dict(os.environ,PYTHONPATH=str(root)+":"+os.getenv("PYTHONPATH",""),HF_HUB_OFFLINE="1",TRANSFORMERS_OFFLINE="1",
         XDG_CACHE_HOME=cache,VLLM_CACHE_ROOT=cache+"/vllm",TRITON_CACHE_DIR=cache+"/triton",
         TORCHINDUCTOR_CACHE_DIR=cache+"/inductor",FLASHINFER_WORKSPACE_BASE=cache+"/flashinfer",
         CUDA_CACHE_PATH=cache+"/cuda",PHASE_DEADLINE=str(int(deadline-25)),
@@ -54,7 +54,7 @@ def profile(deadline, modes):
     print(meta["device"],flush=True)
     def command(step,args,limit,output=None):
         start=time.time()
-        left=min(limit,deadline-start-20)
+        left=min(limit,deadline-start-(7 if requested==['compute'] else 20))
         if left<3:
             return 124
         print("start",step,round(left),"s available",flush=True)
@@ -72,38 +72,113 @@ def profile(deadline, modes):
         if code:
             print(log.read_text(errors="replace")[-1100:],flush=True)
         return code
-    command("tools",[nsys,"--version"],12)
-    command("tools_compute",[ncu,"--version"],12)
     target=[sys.executable,"-u","-m","t8_nsight.target"]
-    import glob
-    arch=sorted(glob.glob("/opt/nvidia/nsight-systems/*/bin/nsys")+glob.glob("/opt/nvidia/nsight-systems/*/target-linux-x64/nsys"))
-    arch+=sorted(glob.glob("/opt/nvidia/nsight-systems-*/bin/nsys"))
-    chips=sorted(glob.glob("/opt/nvidia/nsight-compute/*/ncu")+glob.glob("/opt/nvidia/nsight-compute-*/ncu"))
-    meta["tools"]=dict(systems=arch,compute=chips,region=os.getenv("MODAL_REGION"),provider=os.getenv("MODAL_CLOUD_PROVIDER"))
-    print(meta["tools"],flush=True)
-    probe=[sys.executable,"-c","import torch; t=torch.ones(2048,device='cuda'); torch.cuda.synchronize(); torch.cuda.cudart().cudaProfilerStart(); t.add_(3); torch.cuda.synchronize(); torch.cuda.cudart().cudaProfilerStop()"]
-    def order(found,fallback):
-        pool=[p for p in found if '2026.1' not in p and '2026.01' not in p and 'target-linux' not in p]
-        return list(dict.fromkeys(pool[::-1]+[fallback]))
-    for i,tool in enumerate(order(chips,ncu)[:1]):
-        command("cversion"+str(i),[tool,"--version"],7)
-        code=command("cprobe"+str(i),[tool,"--clock-control","none","--cache-control","none",
-            "--metrics","dram__bytes_read.sum","--launch-count","1","--csv",*probe],24)
-        if not code and "dram__bytes_read.sum" in (dest/("cprobe"+str(i)+".log")).read_text(errors="replace"):
-            ncu=tool
-            break
+    if modes==["compute"]:
+        # Reproduce the working Phase 2 permission probe in the pristine CUDA image.
+        # Use the same loader and GPU for both the probe and the actual capture.
+        import glob
+        ncu=env.get("PHASE_NCU","/usr/local/cuda/bin/ncu")
+        meta["profiler"]=os.path.realpath(ncu)
+        meta["requested_driver_caps"]=env.get("NVIDIA_DRIVER_CAPABILITIES")
+        command("tools_compute",[ncu,"--version"],8)
+        probe=[ncu,"--clock-control","none","--cache-control","none","--csv",
+               "--metrics","dram__bytes_read.sum","--launch-count","1",sys.executable,
+               "-c","import torch; torch.ones(1024,device='cuda'); torch.cuda.synchronize()"]
+        def can_collect(step):
+            code=command(step,probe,14)
+            if code:
+                return False
+            import csv
+            with (dest/(step+".log")).open(errors="replace") as f:
+                for row in csv.reader(f):
+                    if "dram__bytes_read.sum" in row and "byte" in row:
+                        try:
+                            return float(row[-1].replace(",",""))>=0
+                        except ValueError:
+                            continue
+            return False
+        if not can_collect("permission"):
+            check_device = r"""
+#include <cuda.h>
+#include <cupti_profiler_target.h>
+#include <cstdio>
+int main(){
+    int driver=0;
+    auto cu=cuInit(0);
+    cuDriverGetVersion(&driver);
+    printf("cuInit=%d driver=%d\n", int(cu), driver);
+    CUpti_Profiler_Initialize_Params init={CUpti_Profiler_Initialize_Params_STRUCT_SIZE};
+    auto init_status=cuptiProfilerInitialize(&init);
+    const char *detail=nullptr;
+    cuptiGetResultString(init_status, &detail);
+    printf("cuptiProfilerInitialize=%d %s\n",int(init_status),detail ? detail : "");
+    CUpti_Profiler_DeviceSupported_Params p={CUpti_Profiler_DeviceSupported_Params_STRUCT_SIZE};
+    p.cuDevice=0;
+    auto support=cuptiProfilerDeviceSupported(&p);
+    cuptiGetResultString(support,&detail);
+    printf("support=%d %s device=%d architecture=%d sli=%d vgpu=%d confidential=%d cmp=%d\n",
+           int(support),detail?detail:"",p.isSupported,p.architecture,p.sli,p.vGpu,p.confidentialCompute,p.cmp);
+}
+"""
+            (root/"support.cpp").write_text(check_device)
+            build=["g++","-I/usr/local/cuda/include","-I/usr/local/cuda/extras/CUPTI/include",
+                   "-L/usr/local/cuda/lib64","-L/usr/local/cuda/extras/CUPTI/lib64","support.cpp",
+                   "-lcuda","-lcupti","-o","support"]
+            if command("support_build",build,10)==0:
+                command("support",["./support"],10)
+            # Inspect actual driver resolution when the counter library failed.
+            env["LD_DEBUG"]="libs"
+            env["LD_DEBUG_OUTPUT"]=str(root/"link")
+            command("loader",probe,12)
+            env.pop("LD_DEBUG")
+            env.pop("LD_DEBUG_OUTPUT")
+            libs=set()
+            for path in root.glob("link.*"):
+                for line in path.read_text(errors="replace").splitlines():
+                    if any(w in line for w in ("libcuda.","libnvperf","libnvidia-","libcupti","libnvJitLink")):
+                        if "calling init:" in line or "find library=" in line or "error:" in line:
+                            libs.add(line.split(":",1)[-1].strip())
+            meta["loaded"]=sorted(libs)[:100]
+            paths=glob.glob("/usr/local/nvidia/lib*/libcuda.so.1")+glob.glob("/usr/lib/*/libcuda.so.1")
+            # On a compatible host, prefer its driver over any toolkit compat library.
+            native=[str(Path(p).parent) for p in paths if "compat" not in os.path.realpath(p)]
+            meta["native_dirs"]=native
+            if native:
+                env["LD_LIBRARY_PATH"]=":".join(native+[env.get("LD_LIBRARY_PATH","")])
+            if not native or not can_collect("native"):
+                modes=[]
     else:
-        modes=[m for m in modes if m!="compute"]
-    for i,tool in enumerate(order(arch,nsys)[:1]):
-        command("sversion"+str(i),[tool,"--version"],7)
-        f=dest/("probe"+str(i))
-        code=command("sprobe"+str(i),[tool,"profile","-t","cuda,nvtx","-s","none","--cpuctxsw=none",
-             "--cuda-graph-trace=node","--capture-range=cudaProfilerApi","--capture-range-end=stop","-f","true","-o",str(f),*probe],28)
-        if not code and f.with_suffix(".nsys-rep").exists():
-            nsys=tool
-            break
-    else:
-        modes=[m for m in modes if m!="systems"]
+        command("tools",[nsys,"--version"],12)
+        command("tools_compute",[ncu,"--version"],12)
+        import glob
+        arch=sorted(glob.glob("/opt/nvidia/nsight-systems/*/bin/nsys")+glob.glob("/opt/nvidia/nsight-systems/*/target-linux-x64/nsys"))
+        arch+=sorted(glob.glob("/opt/nvidia/nsight-systems-*/bin/nsys"))
+        chips=sorted(glob.glob("/opt/nvidia/nsight-compute/*/ncu")+glob.glob("/opt/nvidia/nsight-compute-*/ncu"))
+        meta["tools"]=dict(systems=arch,compute=chips,region=os.getenv("MODAL_REGION"),provider=os.getenv("MODAL_CLOUD_PROVIDER"))
+        print(meta["tools"],flush=True)
+        probe=[sys.executable,"-c","import torch; t=torch.ones(2048,device='cuda'); torch.cuda.synchronize(); torch.cuda.cudart().cudaProfilerStart(); t.add_(3); torch.cuda.synchronize(); torch.cuda.cudart().cudaProfilerStop()"]
+        def order(found,fallback):
+            pool=[p for p in found if '2026.1' not in p and '2026.01' not in p and 'target-linux' not in p]
+            return list(dict.fromkeys(pool[::-1]+[fallback]))
+        for i,tool in enumerate(order(chips,ncu)[:1]):
+            command("cversion"+str(i),[tool,"--version"],7)
+            code=command("cprobe"+str(i),[tool,"--clock-control","none","--cache-control","none",
+                "--metrics","dram__bytes_read.sum","--launch-count","1","--csv",*probe],24)
+            if not code and "dram__bytes_read.sum" in (dest/("cprobe"+str(i)+".log")).read_text(errors="replace"):
+                ncu=tool
+                break
+        else:
+            modes=[m for m in modes if m!="compute"]
+        for i,tool in enumerate(order(arch,nsys)[:1]):
+            command("sversion"+str(i),[tool,"--version"],7)
+            f=dest/("probe"+str(i))
+            code=command("sprobe"+str(i),[tool,"profile","-t","cuda,nvtx","-s","none","--cpuctxsw=none",
+                 "--cuda-graph-trace=node","--capture-range=cudaProfilerApi","--capture-range-end=stop","-f","true","-o",str(f),*probe],28)
+            if not code and f.with_suffix(".nsys-rep").exists():
+                nsys=tool
+                break
+        else:
+            modes=[m for m in modes if m!="systems"]
     if "events" in modes:
         status=command("events",[*target,"events"],165)
         if status:
@@ -154,11 +229,15 @@ def profile(deadline, modes):
     return blob.getvalue()
 
 
-def launch(path,label,seconds,modes):
+def launch(path,label,seconds,modes,legacy=False,request_profiling=False):
     OUT.mkdir(exist_ok=True)
     ledger=OUT/"ledger.json"
     prior=json.loads(ledger.read_text()) if ledger.exists() else []
     historical=json.loads((HERE/"results"/"ledger.json").read_text())
+    published=json.loads((HERE/"results/compute/probes.json").read_text())
+    # A private ledger and the published probe summary may refer to the same job.
+    historical.extend(r for r in published if r["archive_sha256"] not in
+                      {job.get("archive_sha256") for job in prior})
     if any(r["state"]=="open" or r["label"]==label for r in historical+prior) or (OUT/(label+".zip")).exists():
         raise ValueError("Review pending work or choose a new label")
     w=modal.Workspace.from_context()
@@ -169,11 +248,27 @@ def launch(path,label,seconds,modes):
     if label=="east":
         hourly*=1.75
     reserve=hourly*(seconds+85)/3600
-    before=max(usd,16.64+sum(r["estimate"] for r in historical+prior))
+    # The four original runs have settled. Unsettled jobs retain their estimates.
+    settled=json.loads((HERE/"results"/"settled.json").read_text())["usd"]
+    before=max(usd,16.64+sum(settled.get(r["label"],r["estimate"]) for r in historical+prior))
     print("Billed",usd,"floor",before,"reserve",reserve,"guard",before+reserve+.15,flush=True)
     if before+reserve+.15>CAP:
         raise RuntimeError("Cumulative cap")
-    image=runtime().run_commands(INSTALL,EXTRA).add_local_file(path,"/opt/pm.zip")
+    image=runtime()
+    if legacy:
+        if modes!=["compute"]:
+            raise ValueError("The separate profiler pin is compute-only")
+        image=image.apt_install("nsight-compute-2025.2.1").env(
+            {"PHASE_NCU":"/opt/nvidia/nsight-compute/2025.2.1/ncu"})
+    elif modes!=["compute"]:
+        image=image.run_commands(INSTALL,EXTRA)
+    if request_profiling:
+        if modes!=["compute"]:
+            raise ValueError("Only request profiling for compute mode")
+        # Request the GPU profiler through the image spec. The provider decides
+        # whether to grant it. No change to the host allowlist or host driver.
+        image=image.env({"NVIDIA_DRIVER_CAPABILITIES":"compute,utility,profiling"})
+    image=image.add_local_file(path,"/opt/pm.zip")
     volumes={"/weights":modal.Volume.from_name("phasemoe-3-qwen-2508b24-weights").read_only(),
              "/states":modal.Volume.from_name("phasemoe-3-qwen-2508b24-states").read_only(),
              "/compile":modal.Volume.from_name("phasemoe-2-349acd6-compile")}
@@ -181,7 +276,7 @@ def launch(path,label,seconds,modes):
     runner=app.function(name="profile",serialized=True,image=image,volumes=volumes,
         gpu="H100!",region="us-east" if label=="east" else None,cpu=(2,8),memory=(8192,49152),max_containers=1,retries=0,
         timeout=seconds,startup_timeout=70,scaledown_window=2,single_use_containers=True)(profile)
-    row=dict(label=label,modes=modes,seconds=seconds,before=usd,rate=hourly,
+    row=dict(label=label,modes=modes,seconds=seconds,before=usd,rate=hourly,legacy=legacy,request_profiling=request_profiling,
              reservation=reserve,state="open",package_sha256=hashlib.sha256(path.read_bytes()).hexdigest())
     prior.append(row)
     def save():
@@ -209,6 +304,8 @@ def launch(path,label,seconds,modes):
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--run",action="store_true")
+    p.add_argument("--legacy",action="store_true",help="Use Nsight Compute 2025.2.1")
+    p.add_argument("--request-profiling",action="store_true",help="Request the profiling capability in the image spec")
     p.add_argument("--label",default="matched")
     p.add_argument("--seconds",type=int,default=425)
     p.add_argument("--modes",nargs="+",choices=["events","systems","compute"],default=["events","systems","compute"])
@@ -222,4 +319,4 @@ if __name__=="__main__":
                 z.write(HERE.parent/name,name)
         print("pack",path.stat().st_size)
         if a.run:
-            launch(path,a.label,a.seconds,a.modes)
+            launch(path,a.label,a.seconds,a.modes,a.legacy,a.request_profiling)
