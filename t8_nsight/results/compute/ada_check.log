@@ -1,0 +1,8 @@
+{"device": "NVIDIA GeForce RTX 4060 Laptop GPU", "torch": "2.9.0+cu128", "triton": "3.5.0", "config": [8, 1, "fma", 128, 4], "seed": 987}
+{"arm": "Y", "active": 62, "rel_l2": 0.0017350023845210671, "ids_sha256": "6af730c435c57cc92f3818f008d90ee83587209c6bbfdb6d9211c9e7a080c35a"}
+{"arm": "D", "active": 62, "rel_l2": 0.0017350023845210671, "ids_sha256": "6af730c435c57cc92f3818f008d90ee83587209c6bbfdb6d9211c9e7a080c35a"}
+{"arm": "Y", "active": 54, "rel_l2": 0.0017497279914095998, "ids_sha256": "ea9124d50d7517aa49ec6328deeb5d8e0541d8bc37984eb1983a7da405582a36"}
+{"arm": "D", "active": 54, "rel_l2": 0.0017497279914095998, "ids_sha256": "ea9124d50d7517aa49ec6328deeb5d8e0541d8bc37984eb1983a7da405582a36"}
+{"arm": "Y", "active": 19, "rel_l2": 0.001731475698761642, "ids_sha256": "d8d4382f8a136fe1aebe0888f84631db83da6cdf5be53a3057e0730dcf9e3366"}
+{"arm": "D", "active": 19, "rel_l2": 0.001731475698761642, "ids_sha256": "d8d4382f8a136fe1aebe0888f84631db83da6cdf5be53a3057e0730dcf9e3366"}
+All six local comparisons passed
