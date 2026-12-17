@@ -1,0 +1,19 @@
+{"device": "NVIDIA GeForce RTX 4060 Laptop GPU", "torch": "2.9.0+cu128"}
+{"config": [32, 128, 4], "regs": 54, "shared": 55296, "barrier": 6}
+{"config": [8, 128, 4], "regs": 52, "shared": 55296, "barrier": 6}
+{"config": [1, 128, 4], "regs": 56, "shared": 55296, "barrier": 6}
+{"config": [16, 128, 4], "regs": 54, "shared": 55296, "barrier": 6}
+{"config": [8, 64, 3], "regs": 48, "shared": 18432, "barrier": 5}
+{"config": [8, 128, 3], "regs": 52, "shared": 36864, "barrier": 5}
+{"case": 0, "live": 64, "relative_l2": 0.001763458363711834, "exact_layouts": 6}
+{"case": 1, "live": 64, "relative_l2": 0.0016839847667142749, "exact_layouts": 6}
+{"case": 2, "live": 0, "relative_l2": 0.0, "exact_layouts": 6}
+{"case": 3, "live": 8, "relative_l2": 0.0016033195424824953, "exact_layouts": 6}
+{"case": 4, "live": 16, "relative_l2": 0.0016943131340667605, "exact_layouts": 6}
+{"case": 5, "live": 24, "relative_l2": 0.0017804184462875128, "exact_layouts": 6}
+{"case": 6, "live": 32, "relative_l2": 0.0016920065972954035, "exact_layouts": 6}
+{"case": 7, "live": 40, "relative_l2": 0.0018387058516964316, "exact_layouts": 6}
+{"case": 8, "live": 48, "relative_l2": 0.0017192031955346465, "exact_layouts": 6}
+{"case": 9, "live": 56, "relative_l2": 0.001863177283667028, "exact_layouts": 6}
+{"case": 10, "live": 64, "relative_l2": 0.0017021003877744079, "exact_layouts": 6}
+{"case": 11, "live": 48, "relative_l2": 0.0018262005178257823, "exact_layouts": 6}
