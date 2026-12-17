@@ -1,5 +1,23 @@
 # PhaseMoE: midpoint baseline and experiments
 
+## H100 decode experiments
+
+The [Qwen3.5 serving study](t8_parity/README.md) measured **7.91% and 5.17%
+higher throughput** than automatic vLLM at concurrency eight on two H100
+allocations. First-token latency varied and some generated responses differed.
+The [GPU timeline and controls](t8_nsight/README.md) show where the time went
+on three captured inputs. With 62 distinct experts, most of the 15.0 µs block
+saving remained after giving FlashInfer a free route map and the same reduction.
+With 19 distinct experts, turning off grouping inside PhaseMoE cost 52.0 µs.
+
+[Offline replay viewer](t8_nsight/results/explore.html) ·
+[Competitive baselines](execution_study/README.md) ·
+[Eight-row dispatch](t8_dispatch/README.md) ·
+[Initial serving results](t8_serving/README.md) ·
+[Opt-in patch draft](t8_parity/upstream/README.md)
+
+## Original midpoint and experiment history
+
 The root project preserves the conservative midpoint checkpoint, which establishes
 and characterizes an OLMoE-shaped MoE baseline.
 The team's second-half research is to independently design, implement and evaluate
