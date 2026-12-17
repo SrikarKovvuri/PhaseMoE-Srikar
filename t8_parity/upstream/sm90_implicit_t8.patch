@@ -1,0 +1,364 @@
+diff --git a/tests/kernels/moe/test_flashinfer_cutedsl_sm90_moe.py b/tests/kernels/moe/test_flashinfer_cutedsl_sm90_moe.py
+index e3a2c95..db416a4 100644
+--- a/tests/kernels/moe/test_flashinfer_cutedsl_sm90_moe.py
++++ b/tests/kernels/moe/test_flashinfer_cutedsl_sm90_moe.py
+@@ -365,3 +365,85 @@ def test_flashinfer_cutedsl_sm90_requires_linear_expert_placement(strategy: str)
+     else:
+         with pytest.raises(ValueError, match="linear expert placement"):
+             experts.process_weights_after_loading(layer)
++
++
++@torch.inference_mode()
++def test_implicit_t8_graph_replay(monkeypatch):
++    """Use the same packed weights in the stock and specialized paths."""
++    from vllm.model_executor.layers.fused_moe.experts import sm90_implicit_t8
++
++    set_random_seed(14)
++    cfg = _make_moe_config(256, 8, 2048, 512)
++    experts = FlashInferCuteDSLSm90Experts(cfg, FusedMoEQuantConfig.make())
++    x, w1, w2, p, ids = _random_moe_inputs(8, 512, 2048, 256, 8, cfg.activation)
++    w1, w2 = convert_to_unquantized_kernel_format(
++        UnquantizedMoeBackend.FLASHINFER_CUTEDSL, cfg, w1, w2
++    )
++    out = torch.empty_like(x)
++    calls = []
++    original = sm90_implicit_t8.implicit_t8
++
++    def record(*args):
++        calls.append(args[4].dtype)
++        return original(*args)
++
++    monkeypatch.setattr(sm90_implicit_t8, "implicit_t8", record)
++
++    def run(y, routes):
++        n = len(y)
++        experts.apply(
++            output=y,
++            hidden_states=x[:n],
++            w1=w1,
++            w2=w2,
++            topk_weights=p[:n],
++            topk_ids=routes,
++            activation=cfg.activation,
++            global_num_experts=256,
++            expert_map=None,
++            a1q_scale=None,
++            a2_scale=None,
++            workspace13=None,
++            workspace2=None,
++            expert_tokens_meta=None,
++            apply_router_weight_on_input=False,
++        )
++
++    run(out, ids)
++    cfg.use_sm90_implicit_t8 = True
++    run(out[:7], ids[:7])
++    run(out, ids.T.contiguous().T)
++    assert not calls
++    run(out, ids.long())
++    assert calls == [torch.int32]
++    stream = torch.cuda.Stream()
++    stream.wait_stream(torch.cuda.current_stream())
++    with torch.cuda.stream(stream):
++        run(out, ids)
++        graph = torch.cuda.CUDAGraph()
++        with torch.cuda.graph(graph, stream=stream):
++            run(out, ids)
++    torch.cuda.current_stream().wait_stream(stream)
++    assert len(calls) == 3
++
++    # The graph was captured with eight live rows. Change IDs, occupancy,
++    # masked slots and input data without changing its tensor addresses.
++    cfg.use_sm90_implicit_t8 = False
++    scores = p.clone()
++    for live, shared in ((8, False), (7, True), (1, True), (0, True), (8, True)):
++        x.normal_(std=0.03)
++        ids.copy_(torch.arange(64, device="cuda").reshape(8, 8))
++        if shared:
++            ids.remainder_(8)
++        ids[live:] = -1
++        p.copy_(scores)
++        p[live:] = float("nan")
++        expected = torch.zeros_like(out)
++        if live:
++            run(expected[:live], ids[:live])
++        out.fill_(float("nan"))
++        graph.replay()
++        assert torch.isfinite(out).all()
++        assert not out[live:].count_nonzero()
++        torch.testing.assert_close(out, expected, atol=2e-2, rtol=2e-2)
++    assert len(calls) == 3
+diff --git a/vllm/envs.py b/vllm/envs.py
+index 22e2a50..9c3f6f7 100644
+--- a/vllm/envs.py
++++ b/vllm/envs.py
+@@ -232,6 +232,7 @@ if TYPE_CHECKING:
+     ] = "relax"
+     VLLM_USE_FUSED_MOE_GROUPED_TOPK: bool = True
+     VLLM_MOE_SKIP_PADDING: bool = True
++    VLLM_USE_SM90_IMPLICIT_T8: bool = False
+     VLLM_DSV41_EXPERT_COUNTS: str = ""
+     VLLM_STEP5_SHARD_SP_SHARED_EXPERT: bool = False
+     VLLM_KIMI_K3_SHARD_SP_SHARED_EXPERT: bool = False
+@@ -1822,6 +1823,10 @@ environment_variables: dict[str, Callable[[], Any]] = {
+     # Under DP, TRT-LLM block-FP8/MXFP8 monolithic MoE then takes vLLM's
+     # routing instead of routing from logits; 0 restores the kernel's routing.
+     "VLLM_MOE_SKIP_PADDING": lambda: bool(int(os.getenv("VLLM_MOE_SKIP_PADDING", "1"))),
++    # Experimental eight-row BF16 specialization of the auto SM90 CuTeDSL path.
++    "VLLM_USE_SM90_IMPLICIT_T8": lambda: bool(
++        int(os.getenv("VLLM_USE_SM90_IMPLICIT_T8", "0"))
++    ),
+     # DeepSeek-V4.1 on ROCm with the AITER MegaMoE experts: a directory to write
+     # each DP rank's routed-expert load into (`expert_counts_dp<rank>.npz`,
+     # rewritten every 60 s and at exit), the input of the expert placement
+diff --git a/vllm/model_executor/layers/fused_moe/config.py b/vllm/model_executor/layers/fused_moe/config.py
+index 9d951dd..7186915 100644
+--- a/vllm/model_executor/layers/fused_moe/config.py
++++ b/vllm/model_executor/layers/fused_moe/config.py
+@@ -1397,6 +1397,8 @@ class FusedMoEConfig:
+     # Requested through `defer_moe_finalize()`, read through
+     # `should_defer_moe_finalize()`.
+     _defer_moe_finalize: bool = field(default=False, init=False)
++    # Only the layer factory knows whether routes come from FusedTopKRouter.
++    use_sm90_implicit_t8: bool = field(default=False, init=False)
+     # Most tokens a deferred call covers: the consumer's capacity, lowered by
+     # experts that would split a larger call across kernel launches. Negative
+     # means unbounded.
+diff --git a/vllm/model_executor/layers/fused_moe/experts/flashinfer_cutedsl_sm90_moe.py b/vllm/model_executor/layers/fused_moe/experts/flashinfer_cutedsl_sm90_moe.py
+index 6e01f32..129de6a 100644
+--- a/vllm/model_executor/layers/fused_moe/experts/flashinfer_cutedsl_sm90_moe.py
++++ b/vllm/model_executor/layers/fused_moe/experts/flashinfer_cutedsl_sm90_moe.py
+@@ -224,6 +224,40 @@ class FlashInferCuteDSLSm90Experts(mk.FusedMoEExpertsModular):
+         from flashinfer.fused_moe.core import ActivationType
+ 
+         assert a1q_scale is None and a2_scale is None
++        if (
++            self.moe_config.use_sm90_implicit_t8
++            and hidden_states.shape == output.shape == (8, 2048)
++            and type(self) is FlashInferCuteDSLSm90Experts
++            and self.topk == 8
++            and self.local_num_experts == global_num_experts == 256
++            and self.local_expert_offset == 0
++            and expert_map is None
++            and a1q_scale is None
++            and a2_scale is None
++            and not apply_router_weight_on_input
++            and self.post_gemm2_hook is None
++            and activation == MoEActivation.SILU
++            and self.activation_config.clamp_limit is None
++            and w1.shape == (256, 1024, 2048)
++            and w2.shape == (256, 2048, 512)
++            and topk_ids.shape == topk_weights.shape == (8, 8)
++            and topk_ids.dtype in (torch.int32, torch.int64)
++            and topk_weights.dtype == torch.float32
++            and hidden_states.dtype == output.dtype == w1.dtype == w2.dtype
++            and hidden_states.dtype == torch.bfloat16
++            and hidden_states.is_cuda
++            and all(
++                t.device == hidden_states.device and t.is_contiguous()
++                for t in (hidden_states, output, w1, w2, topk_ids, topk_weights)
++            )
++        ):
++            from .sm90_implicit_t8 import implicit_t8
++
++            implicit_t8(
++                hidden_states, w1, w2, topk_weights, topk_ids.to(torch.int32), output
++            )
++            return
++
+         if apply_router_weight_on_input:
+             # The weights are already applied to the input.
+             token_final_scales = torch.ones_like(topk_weights, dtype=torch.float32)
+diff --git a/vllm/model_executor/layers/fused_moe/experts/sm90_implicit_t8.py b/vllm/model_executor/layers/fused_moe/experts/sm90_implicit_t8.py
+new file mode 100644
+index 0000000..e3be9d4
+--- /dev/null
++++ b/vllm/model_executor/layers/fused_moe/experts/sm90_implicit_t8.py
+@@ -0,0 +1,136 @@
++# SPDX-License-Identifier: Apache-2.0
++# SPDX-FileCopyrightText: Copyright contributors to the vLLM project
++"""Eight rows, eight distinct routes per live row, packed SM90 CuTeDSL weights."""
++
++import torch
++
++from vllm.triton_utils import tl, triton
++
++
++@triton.jit
++def _votes(ids, expert):
++    # All lanes in each warp vote before any ownership-dependent return.
++    return tl.inline_asm_elementwise(
++        asm="""
++        {
++            .reg .b32 lane, a, b, lo, hi, first;
++            .reg .b64 addr;
++            .reg .pred p, q, empty;
++            mov.u32 lane, %laneid;
++            mul.wide.u32 addr, lane, 4;
++            add.u64 addr, addr, $3;
++            ld.global.u32 a, [addr];
++            ld.global.u32 b, [addr+128];
++            setp.eq.u32 p, a, $4;
++            setp.eq.u32 q, b, $4;
++            vote.sync.ballot.b32 lo, p, 0xffffffff;
++            vote.sync.ballot.b32 hi, q, 0xffffffff;
++            setp.eq.u32 empty, lo, 0;
++            selp.b32 first, hi, lo, empty;
++            brev.b32 first, first;
++            clz.b32 first, first;
++            @empty add.u32 first, first, 32;
++            mov.b32 $0, lo;
++            mov.b32 $1, hi;
++            mov.b32 $2, first;
++        }
++        """,
++        constraints="=r,=r,=r,l,r",
++        args=[ids.to(tl.uint64), expert.to(tl.uint32)],
++        dtype=(tl.uint32, tl.uint32, tl.int32),
++        is_pure=False,
++        pack=1,
++    )
++
++
++@triton.jit
++def _project(X, W, Y, Ids, DOWN: tl.constexpr):
++    pid = tl.program_id(0)
++    tiles: tl.constexpr = 32 if DOWN else 16
++    K: tl.constexpr = 512 if DOWN else 2048
++    N: tl.constexpr = 2048 if DOWN else 1024
++    width: tl.constexpr = 64 if DOWN else 32
++    stride: tl.constexpr = 2048 if DOWN else 512
++    task = pid // tiles
++    tile = pid % tiles
++    dest_col = tile * width + tl.arange(0, width)
++    e = tl.load(Ids + task)
++    if (e < 0) | (e >= 256):
++        # CUDA graph padding can change on replay. Never read a masked weight.
++        tl.store(Y + task * stride + dest_col, tl.full((width,), 0.0, tl.bfloat16))
++        return
++    lo, hi, first = _votes(Ids, e)
++    if task != first:
++        return
++
++    # One byte per input token, with at most one set bit for this expert.
++    r = tl.arange(0, 8)
++    byte = (tl.where(r < 4, lo, hi) >> ((r % 4) * 8).to(tl.uint32)) & 255
++    index = tl.inline_asm_elementwise(
++        asm="{ .reg .b32 b; brev.b32 b, $1; clz.b32 $0, b; }",
++        constraints="=r,r",
++        args=[byte],
++        dtype=tl.int32,
++        is_pure=True,
++        pack=1,
++    )
++    live = byte != 0
++    dest = tl.where(live, r * 8 + index, 0)
++    src = dest if DOWN else r
++    j = tl.arange(0, 64)
++    if DOWN:
++        physical = j
++    else:
++        # Group each up8/gate8 pair from a physical [up32, gate32] tile.
++        physical = (j // 16) * 8 + j % 8 + ((j // 8) % 2) * 32
++    weights = W + e.to(tl.int64) * (K * N)
++    cols = tile * 64 + physical
++    ks = tl.arange(0, 128)
++    acc = tl.full((64, 8), 0.0, tl.float32)
++    for k in range(0, K // 128):
++        ix = k * 128 + ks
++        w = tl.load(weights + cols[:, None] * K + ix[None, :])
++        x = tl.load(X + src[:, None] * K + ix[None, :])
++        acc = tl.dot(w, tl.trans(x), acc=acc)
++    if DOWN:
++        result = acc
++    else:
++        pair = tl.reshape(acc, (4, 2, 8, 8))
++        up, gate = tl.split(tl.permute(pair, (0, 2, 3, 1)))
++        result = tl.reshape((gate / (1.0 + tl.exp(-gate))) * up, (32, 8))
++    tl.store(
++        Y + dest[:, None] * stride + dest_col[None, :],
++        tl.trans(result).to(tl.bfloat16),
++        mask=live[:, None],
++    )
++
++
++@triton.jit
++def _combine(X, P, Ids, Out):
++    task = tl.program_id(0)
++    tok = task // 16
++    col = task % 16 * 128 + tl.arange(0, 128)
++    total = tl.full((128,), 0.0, tl.float32)
++    for i in tl.static_range(8):
++        slot = tok * 8 + i
++        expert = tl.load(Ids + slot)
++        weight = tl.where((expert >= 0) & (expert < 256), tl.load(P + slot), 0.0)
++        value = tl.load(X + slot * 2048 + col).to(tl.float32)
++        total = tl.fma(weight, value, total)
++    tl.store(Out + tok * 2048 + col, total.to(tl.bfloat16))
++
++
++def implicit_t8(
++    x: torch.Tensor,
++    w1: torch.Tensor,
++    w2: torch.Tensor,
++    weights: torch.Tensor,
++    ids: torch.Tensor,
++    output: torch.Tensor,
++) -> None:
++    """Only called for the verified local router and shape in SM90 apply."""
++    mid = x.new_empty((64, 512))
++    down = x.new_empty((64, 2048))
++    _project[(64 * 16,)](x, w1, mid, ids, False, num_warps=4, num_stages=4)
++    _project[(64 * 32,)](mid, w2, down, ids, True, num_warps=4, num_stages=4)
++    _combine[(128,)](down, weights, ids, output, num_warps=1)
+diff --git a/vllm/model_executor/layers/fused_moe/layer.py b/vllm/model_executor/layers/fused_moe/layer.py
+index d201eee..a92b7c7 100644
+--- a/vllm/model_executor/layers/fused_moe/layer.py
++++ b/vllm/model_executor/layers/fused_moe/layer.py
+@@ -6,6 +6,7 @@ from typing import Any
+ 
+ import torch
+ 
++from vllm import envs
+ from vllm._aiter_ops import rocm_aiter_ops
+ from vllm.config import ParallelConfig, get_current_vllm_config
+ from vllm.distributed import (
+@@ -33,6 +34,9 @@ from vllm.model_executor.layers.fused_moe.routed_experts import RoutedExperts
+ from vllm.model_executor.layers.fused_moe.router.fused_moe_router import (
+     FusedMoERouter,
+ )
++from vllm.model_executor.layers.fused_moe.router.fused_topk_router import (
++    FusedTopKRouter,
++)
+ from vllm.model_executor.layers.fused_moe.router.router_factory import (
+     create_fused_moe_router,
+ )
+@@ -429,6 +433,28 @@ def FusedMoEFactory(
+         skip_final_all_reduce=skip_final_all_reduce,
+     )
+ 
++    # The implicit reader requires distinct live IDs within a token. A routing
++    # method enum alone does not prove this for arbitrary user-supplied routers.
++    moe_config.use_sm90_implicit_t8 = (
++        envs.VLLM_USE_SM90_IMPLICIT_T8
++        and type(router) is FusedTopKRouter
++        and router.eplb_state is None
++        and runner_cls is None
++        and routed_experts_cls is None
++        and expert_substitution is None
++        and not num_fused_shared_experts
++        and quant_config is None
++        and lora_config is None
++        and not has_bias
++        and vllm_config.speculative_config is None
++        and vllm_config.parallel_config.world_size == 1
++        and not moe_parallel_config.enable_eplb
++        and not moe_parallel_config.use_ep
++        and moe_parallel_config.ep_size == 1
++        and moe_parallel_config.sp_size == moe_parallel_config.pcp_size == 1
++        and moe_parallel_config.dp_size == moe_parallel_config.tp_size == 1
++        and moe_config.moe_backend == "auto"
++    )
+     logger.debug("FusedMoEConfig = %s", moe_config)
+ 
+     # Create RoutedExperts instance BEFORE create_weights()
