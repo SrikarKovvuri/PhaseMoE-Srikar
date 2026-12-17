@@ -1,0 +1,51 @@
+{
+  "repo": "vllm-project/vllm",
+  "revision": "6b5f9435bee7b3a2ec187fb79251f28711980432",
+  "compared_with": "349acd674cd14ca3e41774ebf9e6b134bb35bd07",
+  "file_hashes": {
+    "csrc/moe/moe_align_sum_kernels.cu": "25bc4b95922a1f710eda3ff8ee657d0b555dae3f386053c5c47e838d1fa71280",
+    "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "tests/kernels/moe/test_moe.py": "41736757bf8cbb6f1482b774d28a2157b655697f5733d5c58759dee4dfa7f9c9",
+    "tests/kernels/moe/test_moe_align_block_size.py": "5206f812107216cc64b821710108414232625155741f9a411ddb5b363949399f",
+    "tests/kernels/moe/test_moe_kernel_oracle.py": "1b3e70a757fba55dfac568538768f22624f383fc5ce7c4a05878773182e05f72",
+    "tests/kernels/moe/test_unquantized_backend_selection.py": "7326e19fab53c4ffab929aeb89c699460aaac050ca9f9e6b7cd329c4396251bc",
+    "vllm/model_executor/layers/fused_moe/config.py": "702a12b8e2e99c3c7e9058e57295ec2201a5d42812fa460dfbb7d592cdb19300",
+    "vllm/model_executor/layers/fused_moe/configs/E=256,N=512,device_name=NVIDIA_H100_80GB_HBM3.json": "97ccbad3a1933385e777d0817618edecbb80ff528b412e353c89c728d7d90193",
+    "vllm/model_executor/layers/fused_moe/experts/flashinfer_cutedsl_sm90_moe.py": "6e77e69d8a1b5f5ccd543196b6a6afd91f4021456ba9e5665c74e6325b765a5f",
+    "vllm/model_executor/layers/fused_moe/experts/flashinfer_cutlass_moe.py": "b4b1b06f17b9c41864d214cee9233dbce42ebeed42a8c5c6a0cdab85e96efd92",
+    "vllm/model_executor/layers/fused_moe/experts/triton_moe.py": "e16252daeb17ec1e8503bd4548622c1cdab9827f2b38003cc7d9ca2bd4064c20",
+    "vllm/model_executor/layers/fused_moe/experts/trtllm_bf16_moe.py": "73f0900351ed64bf6d07763018eb2b6dba7631ba0242c26016f1a910b9c2f68b",
+    "vllm/model_executor/layers/fused_moe/fused_moe.py": "db2ccc479c660d7c1f2448e4763359b2acf047928c756cddaba962475f93738e",
+    "vllm/model_executor/layers/fused_moe/modular_kernel.py": "043474444976f1cdc8a0ad74505ae1a2649b549218a329f269e1873044d27e57",
+    "vllm/model_executor/layers/fused_moe/moe_align_block_size.py": "2addb33632b611b4c0df21f2b874dc1124d2fc867785f19f05d4ce33d4b872c6",
+    "vllm/model_executor/layers/fused_moe/oracle/unquantized.py": "6bb3e6a56e614acc185ba5fcd3cbb6f6502eccec27955d39605436d2b266e465",
+    "vllm/platforms/cuda.py": "df28aabfb712c6868e8461b133d08510e538b5dd92c1f50f1568697b665cc573",
+    "vllm/utils/platform_utils.py": "19ddb21f8c7e21b07a23a55cc7aaf2dab87ee903671d050ae18d1de35c8ca1a3"
+  },
+  "function_ast_changes": {
+    "vllm/model_executor/layers/fused_moe/experts/flashinfer_cutedsl_sm90_moe.py": [
+      "FlashInferCuteDSLSm90Experts.is_supported_config"
+    ],
+    "vllm/model_executor/layers/fused_moe/experts/flashinfer_cutlass_moe.py": [
+      "FlashInferExperts._supports_expert_bias",
+      "FlashInferExperts.is_supported_config"
+    ],
+    "vllm/model_executor/layers/fused_moe/experts/triton_moe.py": [
+      "TritonExperts._supports_expert_bias",
+      "TritonWNA16Experts._supports_expert_bias"
+    ],
+    "vllm/model_executor/layers/fused_moe/experts/trtllm_bf16_moe.py": [],
+    "vllm/model_executor/layers/fused_moe/fused_moe.py": [
+      "fused_moe_kernel_gptq_awq",
+      "invoke_fused_moe_kernel_hybrid_triton"
+    ],
+    "vllm/model_executor/layers/fused_moe/modular_kernel.py": [
+      "FusedMoEExperts._supports_expert_bias",
+      "FusedMoEExperts.is_supported_config"
+    ],
+    "vllm/model_executor/layers/fused_moe/moe_align_block_size.py": [],
+    "vllm/model_executor/layers/fused_moe/oracle/unquantized.py": [
+      "select_unquantized_moe_backend"
+    ]
+  }
+}

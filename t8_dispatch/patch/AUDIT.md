@@ -1,0 +1,29 @@
+# vLLM dispatch audit · 2026-12-17
+
+Source inspection at [6b5f9435bee7b3a2ec187fb79251f28711980432](https://github.com/vllm-project/vllm/tree/6b5f9435bee7b3a2ec187fb79251f28711980432). The accompanying [manifest](upstream_manifest.json) lists hashes for the source subset and differences in function syntax trees against 349acd674. The ordinary BF16 Triton kernels and assignment helper are unchanged. The CUDA align source is byte-identical. The changes in the experts file concern bias capability declaration. No GPU tests were run for this source audit.
+
+## Applicable path
+
+- [Automatic backend priority](https://github.com/vllm-project/vllm/blob/6b5f9435bee7b3a2ec187fb79251f28711980432/vllm/model_executor/layers/fused_moe/oracle/unquantized.py#L72-L99) puts FlashInfer CuTeDSL first on SM90. On SM89 the preceding [TRTLLM](https://github.com/vllm-project/vllm/blob/6b5f9435bee7b3a2ec187fb79251f28711980432/vllm/model_executor/layers/fused_moe/experts/trtllm_bf16_moe.py#L123-L130) and [CUTLASS](https://github.com/vllm-project/vllm/blob/6b5f9435bee7b3a2ec187fb79251f28711980432/vllm/model_executor/layers/fused_moe/experts/flashinfer_cutlass_moe.py#L248-L259) candidates reject SM89. Verify actual selection on every engine and run.
+- [The assignment rule](https://github.com/vllm-project/vllm/blob/6b5f9435bee7b3a2ec187fb79251f28711980432/vllm/model_executor/layers/fused_moe/fused_moe.py#L1903-L1960) goes direct through 4 × T × K ≤ E for resident unquantized weights on a discrete GPU with no expert map. Thus E256/K8 takes direct at T8 and groups from T9. The [modular caller](https://github.com/vllm-project/vllm/blob/6b5f9435bee7b3a2ec187fb79251f28711980432/vllm/model_executor/layers/fused_moe/experts/triton_moe.py#L414-L454) uses the physical weight expert count when no expert map is present. Fused shared rows can change this count.
+- [The default BF16 T8 tile](https://github.com/vllm-project/vllm/blob/6b5f9435bee7b3a2ec187fb79251f28711980432/vllm/model_executor/layers/fused_moe/fused_moe.py#L1695-L1742) uses M16 N64 K128 G1, four warps and four stages on CUDA without an override. [H100 80GB HBM3 E256 I512](https://github.com/vllm-project/vllm/blob/6b5f9435bee7b3a2ec187fb79251f28711980432/vllm/model_executor/layers/fused_moe/configs/E%3D256%2CN%3D512%2Cdevice_name%3DNVIDIA_H100_80GB_HBM3.json#L26-L33) uses M16 N128 K128 G1, eight warps and three stages. Standalone tile sweeps and production-default comparisons should be reported separately.
+- Guard any BF16-specific change in the modular caller or thread a scoped flag through the helper. The helper also serves quantized and legacy paths. With no expert map the ordinary [final reduction](https://github.com/vllm-project/vllm/blob/6b5f9435bee7b3a2ec187fb79251f28711980432/vllm/model_executor/layers/fused_moe/experts/triton_moe.py#L825-L837) adds all slots. A replacement producer must ensure every output is defined including masked routes. Preserve or exclude unsupported EP, LoRA, host-resident, deferred and quantized cases.
+
+## Overlap with pull requests
+
+A GitHub search across 15 expressions returned 387 distinct pull requests before relevance filtering. No inspected patch contained the exact proposed E256/K8 selective grouped change on discrete GPUs. This is a bounded search and gives no guarantee that an equivalent change is absent.
+
+| PR | Status observed | Relevance |
+|---|---|---|
+| [29354](https://github.com/vllm-project/vllm/pull/29354) and [39016](https://github.com/vllm-project/vllm/pull/39016) | Merged | Introduced and restored the low-latency direct path. Preserve disjoint and singleton controls. |
+| [62054](https://github.com/vllm-project/vllm/pull/62054) | Merged | Forces sorted execution for offloaded experts. |
+| [64912](https://github.com/vllm-project/vllm/pull/64912) / [64163](https://github.com/vllm-project/vllm/pull/64163) | Closed unmerged / merged | The broad proposal kept direct only for T1. Upstream instead narrowed that change to integrated GPUs in response to [issue 63943](https://github.com/vllm-project/vllm/issues/63943). |
+| [64978](https://github.com/vllm-project/vllm/pull/64978) | Open | Removes the fill launch and count load from the direct route. A cached count alone is an imperfect surrogate. |
+| [61290](https://github.com/vllm-project/vllm/pull/61290) | Open | Hopper BF16/SiLU alternate implementation for Granite E32 T1/T2. Different operating point. |
+| [72289](https://github.com/vllm-project/vllm/pull/72289) | Open | Bank-conflict fix for E≤64 alignment. Ordinary E256 alignment takes a different two-launch path. |
+| [64846](https://github.com/vllm-project/vllm/pull/64846) | Open | SM90+ programmatic dependent launch for several kernels including Triton MoE. |
+| [34920](https://github.com/vllm-project/vllm/pull/34920) / [55225](https://github.com/vllm-project/vllm/pull/55225) | Closed unmerged | LoRA tuning control and separate fine-grained tile/dispatch proposal. |
+
+## Test coverage
+
+In [test_moe.py](https://github.com/vllm-project/vllm/blob/6b5f9435bee7b3a2ec187fb79251f28711980432/tests/kernels/moe/test_moe.py#L641-L910), reuse test_fused_shared_expert_alignment, test_host_resident_weights_take_sorted_path, test_integrated_gpu_expert_assignment and test_naive_block_assignment_moe. The latter covers E256 at K1 and K2. Add explicit BF16 E256 K8 tests spanning T6–9 with disjoint and repeated assignments, verifying the chosen path and outputs. Also test masked or negative IDs, padding, host weights, expert maps, graph replay with changed IDs, and any shape/dtype fallbacks. [Alignment checks](https://github.com/vllm-project/vllm/blob/6b5f9435bee7b3a2ec187fb79251f28711980432/tests/kernels/moe/test_moe_align_block_size.py) and [backend selection tests](https://github.com/vllm-project/vllm/blob/6b5f9435bee7b3a2ec187fb79251f28711980432/tests/kernels/moe/test_unquantized_backend_selection.py) cover adjacent integration points.
