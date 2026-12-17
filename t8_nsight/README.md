@@ -51,8 +51,10 @@ The first and second CUDA captures each contain 3,456 kernels in 432 tagged repl
 - **NVIDIA CUPTI** via PyTorch Profiler recorded the GPU nodes in both captures. The reducer matches the second capture to the Nsight intervals by unique tag and order. It never subtracts timestamps across clock domains. [First launches](results/cupti_kernels.csv) · [Second launches](results/east_kernels.csv).
 - **Nsight Compute** failed driver initialization with `LibraryNotLoaded`, including with Compute 2026.4.1. There are no valid HBM, occupancy or stall counters for these runs. [Tool probes](results/instruments.zip) and failed attempts are retained. A counter-enabled H100 host would be needed to distinguish memory traffic from instruction and scheduling effects.
 
-The [counter access investigation](COMPUTE.md) includes the standalone H100 profiler
-initialization test, the WSL2 permission check and reproduction commands for both GPUs.
+The [RTX 4060 Nsight Compute follow-up](COMPUTE.md) captured 54 launches with
+the original routing IDs and synthetic tensors. Grouping reduced projection DRAM
+reads by 53.4% with 19 experts and 2.1% with 62, compared with the direct
+PhaseMoE control. H100 hardware counters remain unavailable.
 
 ## Reproduction
 
