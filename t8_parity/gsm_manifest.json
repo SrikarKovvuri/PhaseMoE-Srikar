@@ -1,0 +1,777 @@
+{
+  "source": "https://raw.githubusercontent.com/openai/grade-school-math/3101c7d5072418e28b9008a6636bde82a006892c/grade_school_math/data/test.jsonl",
+  "revision": "3101c7d5072418e28b9008a6636bde82a006892c",
+  "source_sha256": "3730d312f6e3440559ace48831e51066acaca737f6eabec99bccb9e4b3c39d14",
+  "split": "test",
+  "selection": "First 128 ascending SHA256 of UTF-8 'phasemoe-t8-gsm-v1:<zero-based index>'",
+  "samples": [
+    {
+      "id": "gsm8k-test-0435",
+      "index": 435,
+      "question_sha256": "6859eab0476776dd23c3878f91e412c5ea062a7b6c380d62ffe9da49c1a35923",
+      "gold": "5"
+    },
+    {
+      "id": "gsm8k-test-0642",
+      "index": 642,
+      "question_sha256": "820f9fab14df057237e5de943bf40095454d80a1f0e5edeb6736b386953a9da5",
+      "gold": "10800"
+    },
+    {
+      "id": "gsm8k-test-0834",
+      "index": 834,
+      "question_sha256": "06c1abfe55fcc87a2559500d01e1db0ffee09ccde3373bfd33ea7853c4da946b",
+      "gold": "80"
+    },
+    {
+      "id": "gsm8k-test-0109",
+      "index": 109,
+      "question_sha256": "5e198a31e9e946144656627ff5b15393c675b7698a4c85a1262eb65926019d8f",
+      "gold": "28"
+    },
+    {
+      "id": "gsm8k-test-0084",
+      "index": 84,
+      "question_sha256": "44dd3e215ad9081a9fcfdf41640715dc730d53730f3ac451f3f5b2954f6988bb",
+      "gold": "15"
+    },
+    {
+      "id": "gsm8k-test-0572",
+      "index": 572,
+      "question_sha256": "08583e67384e90c9f4719350825f76e606a0a913c44aa8afa13d44a5dc1379df",
+      "gold": "100"
+    },
+    {
+      "id": "gsm8k-test-1154",
+      "index": 1154,
+      "question_sha256": "3e47400d8c4840ef695dc2566b9ee9f35eda011542bcb5fa7fffbb7328db63e7",
+      "gold": "30"
+    },
+    {
+      "id": "gsm8k-test-0963",
+      "index": 963,
+      "question_sha256": "81558eb793680dd456e566a7cc88614703828d2b0c2969e14ce36bcd6313ddfe",
+      "gold": "147"
+    },
+    {
+      "id": "gsm8k-test-0447",
+      "index": 447,
+      "question_sha256": "edb62873d5a6b883d4d0393935af98e1e9e331b38af4090812341ea509b651c2",
+      "gold": "5"
+    },
+    {
+      "id": "gsm8k-test-0835",
+      "index": 835,
+      "question_sha256": "c4de7ed44de7a40cfffbf89ae426303a03b55a927f0444af45774c9e65f098c7",
+      "gold": "48"
+    },
+    {
+      "id": "gsm8k-test-1222",
+      "index": 1222,
+      "question_sha256": "5093c4828b637d67011d0a7fa3afafeacd2587842353a5f89e015f587dc53f50",
+      "gold": "350"
+    },
+    {
+      "id": "gsm8k-test-0429",
+      "index": 429,
+      "question_sha256": "e0191327ea7a8219d262f7af1befe50403ed9a4346bff2e72c3bd72784bdf259",
+      "gold": "13"
+    },
+    {
+      "id": "gsm8k-test-0430",
+      "index": 430,
+      "question_sha256": "ef01fcbd1d0c2062bb0508049de00c8459909734d0afebb45eed49e4df0d3eeb",
+      "gold": "132"
+    },
+    {
+      "id": "gsm8k-test-0831",
+      "index": 831,
+      "question_sha256": "f23967bf69dffbbf5ed078b32b046a105d4e8e0e3cb873c18c2b58e96af11969",
+      "gold": "324"
+    },
+    {
+      "id": "gsm8k-test-0501",
+      "index": 501,
+      "question_sha256": "73dc5c4f78d5497304638113242612d9e7beef23ab500086a3bd47a2746fed5a",
+      "gold": "273"
+    },
+    {
+      "id": "gsm8k-test-0750",
+      "index": 750,
+      "question_sha256": "dc3dfb9c1ae7629c76f71152a18e37cf48353c3a017384f21ee38bb7b01d17a9",
+      "gold": "4000"
+    },
+    {
+      "id": "gsm8k-test-0795",
+      "index": 795,
+      "question_sha256": "a1e9556931ba596bbbb4f3f64e5a29ce780536dfc3f70206078f16d1ccadfa2a",
+      "gold": "20"
+    },
+    {
+      "id": "gsm8k-test-0693",
+      "index": 693,
+      "question_sha256": "b9161db392ca235c825c4b5ebd92f8fbfaae58bcccf1a120dd3cf549216e82ed",
+      "gold": "68"
+    },
+    {
+      "id": "gsm8k-test-0729",
+      "index": 729,
+      "question_sha256": "219de13bb67850bc46e6039bae22e16a56af8428cc404c6c992f8338f8405e2b",
+      "gold": "1000"
+    },
+    {
+      "id": "gsm8k-test-0830",
+      "index": 830,
+      "question_sha256": "0d3dc91f7dd0f0f28de95126e4bfb4f9f609d7ef3849078ef65658e73597f8af",
+      "gold": "1128"
+    },
+    {
+      "id": "gsm8k-test-1305",
+      "index": 1305,
+      "question_sha256": "fb7a39c564a466208fe4200cca3885303a99acc75c81b36cc30ae3265fda480a",
+      "gold": "2325"
+    },
+    {
+      "id": "gsm8k-test-0130",
+      "index": 130,
+      "question_sha256": "1c64800ffb2c7c83b5645657552e2a22c4cce32e533e2fa4f8248eb55492e0f9",
+      "gold": "30"
+    },
+    {
+      "id": "gsm8k-test-0881",
+      "index": 881,
+      "question_sha256": "95746fee7be3c2cca6b405a1ff8a65c18662f55fa695cc2a5280a8377b1f6408",
+      "gold": "16"
+    },
+    {
+      "id": "gsm8k-test-0471",
+      "index": 471,
+      "question_sha256": "0264a7faeb62e07f12a024bea6129f85d6dbd974c7bce73ac94d14ec229c4eda",
+      "gold": "80"
+    },
+    {
+      "id": "gsm8k-test-0641",
+      "index": 641,
+      "question_sha256": "599c11872d4e98d2144f21f87084579da3370dc942783d5fdd8d96951d0a34d8",
+      "gold": "262500"
+    },
+    {
+      "id": "gsm8k-test-0324",
+      "index": 324,
+      "question_sha256": "8e7f2ec3fb7834955d093e7b875e6cf5253f268055337b676cf4c20fd059d4bc",
+      "gold": "14"
+    },
+    {
+      "id": "gsm8k-test-0681",
+      "index": 681,
+      "question_sha256": "04c9fdeb308af985a5e7170f21377ef14a0b58a80ac62242f32ab7e4dc678894",
+      "gold": "298"
+    },
+    {
+      "id": "gsm8k-test-0466",
+      "index": 466,
+      "question_sha256": "a864c1e8618c4219ea3e5e3ec05f1359a6e63c2b61b0bb89b6475418e350155b",
+      "gold": "1"
+    },
+    {
+      "id": "gsm8k-test-0988",
+      "index": 988,
+      "question_sha256": "6e00747ded27132e42c26c6e70f444ac333e4a64d544b6efdab9f266b4f98e92",
+      "gold": "6"
+    },
+    {
+      "id": "gsm8k-test-0179",
+      "index": 179,
+      "question_sha256": "fb405227a6c4379195ef2cec314434cb65c172dc6cac8aa07694266d16e87852",
+      "gold": "130"
+    },
+    {
+      "id": "gsm8k-test-0855",
+      "index": 855,
+      "question_sha256": "4b4052802bfb783f728a7869d6847d31b3a0e5faa7daf496781ffc87e424083b",
+      "gold": "13"
+    },
+    {
+      "id": "gsm8k-test-0998",
+      "index": 998,
+      "question_sha256": "0a2730fdc05ef2edb6c988513ccfaa1db0792771f0fc93fb25e365f11a44f2d6",
+      "gold": "50"
+    },
+    {
+      "id": "gsm8k-test-0691",
+      "index": 691,
+      "question_sha256": "3a31132f5fea2b42e7add63d98fa5445ee7b5cc65de28ff6c5968a669c6c17c8",
+      "gold": "25"
+    },
+    {
+      "id": "gsm8k-test-1143",
+      "index": 1143,
+      "question_sha256": "8f8aee5f7ffafad8d49d30445276bd8eea505bbce92df087648aef8c99e4c078",
+      "gold": "300"
+    },
+    {
+      "id": "gsm8k-test-0784",
+      "index": 784,
+      "question_sha256": "ecfd91c7448beb4b1b570b640cdd94df3e068cbd42010e266c603145be4e1520",
+      "gold": "15"
+    },
+    {
+      "id": "gsm8k-test-1240",
+      "index": 1240,
+      "question_sha256": "ffc98910f1fab3af61a727b3cf6eccc3c3c750b0a7ecdf537175315bc9947717",
+      "gold": "2"
+    },
+    {
+      "id": "gsm8k-test-0604",
+      "index": 604,
+      "question_sha256": "c76345b74b20d746672b63966f72f7da115062263878548cae65f0df5550cd5e",
+      "gold": "12"
+    },
+    {
+      "id": "gsm8k-test-1217",
+      "index": 1217,
+      "question_sha256": "8449de11d68a10fbf378f8b97378cd55f298ec0fa29d0a251ccff0a31e0dd5dd",
+      "gold": "75"
+    },
+    {
+      "id": "gsm8k-test-0472",
+      "index": 472,
+      "question_sha256": "5d7c49cf532f48c669561814e8bac85696fb5831522396e8ae4488906f69408a",
+      "gold": "6"
+    },
+    {
+      "id": "gsm8k-test-0705",
+      "index": 705,
+      "question_sha256": "32b8a253ab1e5371f0292f9b65aba6e2b2d4bbe52078daa24b5f016ad68152d7",
+      "gold": "120"
+    },
+    {
+      "id": "gsm8k-test-1285",
+      "index": 1285,
+      "question_sha256": "191ddec16cd4791adb2a2a2e00dd02d379169c4695fe3cfc8ade075958d7aeb4",
+      "gold": "1218"
+    },
+    {
+      "id": "gsm8k-test-0490",
+      "index": 490,
+      "question_sha256": "d6eca75c3b129592aa2255a3ed5fb76ff48556113006f07a0289603e2e6c447f",
+      "gold": "4"
+    },
+    {
+      "id": "gsm8k-test-0543",
+      "index": 543,
+      "question_sha256": "dd298e40caaedd1081e6a05ad3b4a6338f132b613c4da97170c859977f4e971d",
+      "gold": "6"
+    },
+    {
+      "id": "gsm8k-test-0361",
+      "index": 361,
+      "question_sha256": "de5d935c56ce69df276b4d84b4af6a6aeeea6521cbae8a75e66cc2b106be8550",
+      "gold": "20"
+    },
+    {
+      "id": "gsm8k-test-0685",
+      "index": 685,
+      "question_sha256": "390c280ec65799fa4938059f7f5fd3a9bdf0485655e55c97f1a93f0a1e5a5e71",
+      "gold": "14"
+    },
+    {
+      "id": "gsm8k-test-0703",
+      "index": 703,
+      "question_sha256": "5668a1743e6f426c3d7441964643fbe20b12826fb7bfc6293bf94688aad42ba4",
+      "gold": "50"
+    },
+    {
+      "id": "gsm8k-test-0853",
+      "index": 853,
+      "question_sha256": "ebbfda57ab251b5bf006f19fab247b6746b41e90020b1742963fe8f95b8b938a",
+      "gold": "15"
+    },
+    {
+      "id": "gsm8k-test-1102",
+      "index": 1102,
+      "question_sha256": "576263f75505e1012ddc54e3718771abbc197a9f2b822ba749ffcdc620465477",
+      "gold": "113"
+    },
+    {
+      "id": "gsm8k-test-0958",
+      "index": 958,
+      "question_sha256": "35521bc9f0441298cdf118206a651847f26fac4996864885fef62b0b1519e5b1",
+      "gold": "40"
+    },
+    {
+      "id": "gsm8k-test-0692",
+      "index": 692,
+      "question_sha256": "34f6c6b00d301ae5472546c4150b3dabdf2a1771300a2bab649ae2fe45417ab3",
+      "gold": "32"
+    },
+    {
+      "id": "gsm8k-test-1079",
+      "index": 1079,
+      "question_sha256": "53b2e43627a40e3e690d02d835bb17df4422d85eec3381e445d18849adfc20c2",
+      "gold": "10"
+    },
+    {
+      "id": "gsm8k-test-0250",
+      "index": 250,
+      "question_sha256": "545e9626d38336a62e0d259d6ae110468924a9c5edd4e3e2035e824b840f4945",
+      "gold": "17"
+    },
+    {
+      "id": "gsm8k-test-0385",
+      "index": 385,
+      "question_sha256": "2b2d708cc4d104fbc965b9d641591e3a8ae20b246046fcc213fde7ab810a8f94",
+      "gold": "16"
+    },
+    {
+      "id": "gsm8k-test-0450",
+      "index": 450,
+      "question_sha256": "6d51975d44cd4ecacf05e9dc597c730b43e4e9b1b0f43ab359f19ca28191425f",
+      "gold": "4"
+    },
+    {
+      "id": "gsm8k-test-0374",
+      "index": 374,
+      "question_sha256": "ea246ed4733776fcd35d6d10617f6cefbf19bfdc5aeebc5cddb21f2e3b797297",
+      "gold": "45"
+    },
+    {
+      "id": "gsm8k-test-0847",
+      "index": 847,
+      "question_sha256": "94aeb3ff33b434794340965e5b923330349c86e49f7fad52bc9426a87d7db2f5",
+      "gold": "975"
+    },
+    {
+      "id": "gsm8k-test-0704",
+      "index": 704,
+      "question_sha256": "5ee9f27035c723a422eb0b68abb6b61612bedd1a4be89b4d699d509a14f71a7c",
+      "gold": "50"
+    },
+    {
+      "id": "gsm8k-test-0351",
+      "index": 351,
+      "question_sha256": "afe82206647375684233f99cd8842927e55575a6a31547ef1ecc57bd7c3061cc",
+      "gold": "10"
+    },
+    {
+      "id": "gsm8k-test-0753",
+      "index": 753,
+      "question_sha256": "3e00706781486b06abdb228ce27a5b79bdaa1d2a367c91df018fe67001c025a7",
+      "gold": "128"
+    },
+    {
+      "id": "gsm8k-test-0065",
+      "index": 65,
+      "question_sha256": "78eb7e05b9b667acd8b52f673e2506b36ef073f7b26e85eb1a9ad2dae04df331",
+      "gold": "36"
+    },
+    {
+      "id": "gsm8k-test-0683",
+      "index": 683,
+      "question_sha256": "1f6b279966936dbf2737ee360212cc51b1ae949cc0ed24c61b531bd46c2c960a",
+      "gold": "50"
+    },
+    {
+      "id": "gsm8k-test-0712",
+      "index": 712,
+      "question_sha256": "00654999ca85285f19b8896f7ffaaf5981bf88701cf26a8e50650cf959fea3da",
+      "gold": "14"
+    },
+    {
+      "id": "gsm8k-test-0440",
+      "index": 440,
+      "question_sha256": "07cde4e475a98b4bfa2c6756218ad05c143f352779dfcd4b197bc0f2691bd79f",
+      "gold": "98"
+    },
+    {
+      "id": "gsm8k-test-0364",
+      "index": 364,
+      "question_sha256": "bc996f49c8d114e01fd98c01e0f635f2a30d4f957ef966f2f83e349cdd334ad3",
+      "gold": "49"
+    },
+    {
+      "id": "gsm8k-test-0927",
+      "index": 927,
+      "question_sha256": "925b9d06ba0b7dbd4e69a60b37e3ffe3047df408e4818e0d2e081f3f22fcdccf",
+      "gold": "85000"
+    },
+    {
+      "id": "gsm8k-test-0269",
+      "index": 269,
+      "question_sha256": "df3944682f8208a1773a05dcffe0b016195e7a0252ea2b44bb1d6d0b0c34cd6f",
+      "gold": "4"
+    },
+    {
+      "id": "gsm8k-test-1274",
+      "index": 1274,
+      "question_sha256": "1e1f15a4f98ff3cf54bcbbb5263f703deff6f0e7268b165b4efea0d986a207d0",
+      "gold": "38"
+    },
+    {
+      "id": "gsm8k-test-0329",
+      "index": 329,
+      "question_sha256": "ef88a9e1719ce4c54e6cceeb7ada89825c0f54ec2ca37dd0056cbd515b10835b",
+      "gold": "14"
+    },
+    {
+      "id": "gsm8k-test-0518",
+      "index": 518,
+      "question_sha256": "85653199a0dddf2375b6df953c7860f6d93e7074a2f35410fb71c69ae3bdafb3",
+      "gold": "32"
+    },
+    {
+      "id": "gsm8k-test-0868",
+      "index": 868,
+      "question_sha256": "51522c33248bb7e91745b44b814f263fb96044731539bf93124820d127637d54",
+      "gold": "15"
+    },
+    {
+      "id": "gsm8k-test-0207",
+      "index": 207,
+      "question_sha256": "2c1d56da9abd00d91ab6aab67ac42e928e649c32f6dd81966e0588aed4d76422",
+      "gold": "2600"
+    },
+    {
+      "id": "gsm8k-test-0363",
+      "index": 363,
+      "question_sha256": "fe7b9c1b3645d1e4475a7cc4533a8f1f4b52c006bc11a3dfb34006f4e53b4e27",
+      "gold": "6"
+    },
+    {
+      "id": "gsm8k-test-1172",
+      "index": 1172,
+      "question_sha256": "8946bef80dca27a607e682ab7218572f60dea9b170a1c154381f5a9e4f7d3336",
+      "gold": "93"
+    },
+    {
+      "id": "gsm8k-test-0531",
+      "index": 531,
+      "question_sha256": "e670ad8421572fd1f2f5140bb8194f41f3379ff895d354421e58579f9220ba35",
+      "gold": "66"
+    },
+    {
+      "id": "gsm8k-test-1227",
+      "index": 1227,
+      "question_sha256": "619fa2238b72108df351d667ddb22d1fa0c0ad2c8eeb48642bcaa0674429795f",
+      "gold": "66"
+    },
+    {
+      "id": "gsm8k-test-0010",
+      "index": 10,
+      "question_sha256": "e526372b2e960c6d1575e76cca4759a9c393a66949d1fd1a727a3ff239b13f03",
+      "gold": "366"
+    },
+    {
+      "id": "gsm8k-test-0274",
+      "index": 274,
+      "question_sha256": "2ecb025c817b5fc409a422f14beb6ffff60f5348ab6f6dc3dd7d71f47754994c",
+      "gold": "3200"
+    },
+    {
+      "id": "gsm8k-test-0986",
+      "index": 986,
+      "question_sha256": "d6936c86f16d6ab750b13cf3491fab90e93e8db46b8b35c1cecad3bbcd3988d3",
+      "gold": "70"
+    },
+    {
+      "id": "gsm8k-test-0279",
+      "index": 279,
+      "question_sha256": "213f499084704dd84b48649ab1d9d2f26727e6f04e33cf1fd14ca2909f52670c",
+      "gold": "6"
+    },
+    {
+      "id": "gsm8k-test-0419",
+      "index": 419,
+      "question_sha256": "68af7e6e9fa388ed91d0681cdfcc315fd668bd94614b9e5902bc7c44c76b474e",
+      "gold": "3000"
+    },
+    {
+      "id": "gsm8k-test-0814",
+      "index": 814,
+      "question_sha256": "adc4de6050d686985a5ac5426141199d1cef6eeffbab58175ec2b41a18b68b1c",
+      "gold": "11"
+    },
+    {
+      "id": "gsm8k-test-0453",
+      "index": 453,
+      "question_sha256": "15d709c6a1ea1a1311decd569cfe2da6c1cc298cdf1e18fca24fcaae4f25d922",
+      "gold": "6400"
+    },
+    {
+      "id": "gsm8k-test-0858",
+      "index": 858,
+      "question_sha256": "8e2bd529d5d8958f1c8418c2c9fd2fc59cbdaa4b785e69b5cffcd5a4252c1be9",
+      "gold": "3430"
+    },
+    {
+      "id": "gsm8k-test-0416",
+      "index": 416,
+      "question_sha256": "c03ea86ae4225406015d852d99c6860e7affd87f65938e6ec8a5f30ba866aafe",
+      "gold": "56"
+    },
+    {
+      "id": "gsm8k-test-1228",
+      "index": 1228,
+      "question_sha256": "3931b6363f3a060ca7cb0774662127e64007e9f34ce209edddca77425e20a479",
+      "gold": "31"
+    },
+    {
+      "id": "gsm8k-test-0644",
+      "index": 644,
+      "question_sha256": "4783e30761c87bde4f49b6e28196113c5566c9708aef88a3df37c50d0d0147b6",
+      "gold": "29"
+    },
+    {
+      "id": "gsm8k-test-1260",
+      "index": 1260,
+      "question_sha256": "dfd7ef9bd1177f6d8c337cec70214e8b6f9b0a7b78269d5e6bb4e6b5fdc1870f",
+      "gold": "5"
+    },
+    {
+      "id": "gsm8k-test-0356",
+      "index": 356,
+      "question_sha256": "f97777ac9ff610cd657ba524b9af1968702a5b5acd7e373021ce70aba5db1f9e",
+      "gold": "21"
+    },
+    {
+      "id": "gsm8k-test-1080",
+      "index": 1080,
+      "question_sha256": "63d42fb78ace96aaeebfc07bdbedb241eec135092c53b601b82edc7b173652fe",
+      "gold": "72000"
+    },
+    {
+      "id": "gsm8k-test-0751",
+      "index": 751,
+      "question_sha256": "314249fd39abeb1919bde620966c1737975a03a3c11d374dd61a9cdf19fabbec",
+      "gold": "43"
+    },
+    {
+      "id": "gsm8k-test-0039",
+      "index": 39,
+      "question_sha256": "abc4bc90358d1be1f98e123d11516dfd785dcdae0a91b01c83f9da924181666c",
+      "gold": "18"
+    },
+    {
+      "id": "gsm8k-test-1195",
+      "index": 1195,
+      "question_sha256": "1b204b20ed9ceb1eab09c6bafe39bebadd4c8be944d511c4960dc8fb0502aac6",
+      "gold": "320"
+    },
+    {
+      "id": "gsm8k-test-0651",
+      "index": 651,
+      "question_sha256": "8a4fdde087b05414ffbcdfca828e87a5edda76a9ed887492a035a6c5789d4936",
+      "gold": "2100"
+    },
+    {
+      "id": "gsm8k-test-0230",
+      "index": 230,
+      "question_sha256": "74b1d6c6c2f90f76f55b438e77da74c8329c2c7391798389cfe2a677e583ab56",
+      "gold": "276000"
+    },
+    {
+      "id": "gsm8k-test-0528",
+      "index": 528,
+      "question_sha256": "03f76a647338acaaeca5701b293c7268d8a6f38026a3b039e16ba58bd93931a7",
+      "gold": "172"
+    },
+    {
+      "id": "gsm8k-test-0551",
+      "index": 551,
+      "question_sha256": "95bd09e9bcce379b15e48e7b2d3e70c26e9f6fa7a6ea95e608efb97ea7580d24",
+      "gold": "17"
+    },
+    {
+      "id": "gsm8k-test-0759",
+      "index": 759,
+      "question_sha256": "607368c77c72ad3bd9aa7b2f6c31221dc784efed57f8d3dfd8bc46ca5ca82a52",
+      "gold": "60000"
+    },
+    {
+      "id": "gsm8k-test-0417",
+      "index": 417,
+      "question_sha256": "4d9219dc9407b37bf2e8ee4f6bd90d6f046787f7fedf8297c5d317c81bf884dc",
+      "gold": "3140"
+    },
+    {
+      "id": "gsm8k-test-0920",
+      "index": 920,
+      "question_sha256": "3ccfe3e67ea94384552e363edb484cd9954feb60d1ce5867b4d1c80abf6f8764",
+      "gold": "47"
+    },
+    {
+      "id": "gsm8k-test-0180",
+      "index": 180,
+      "question_sha256": "be2e53f5d8e20c08cbf4eb8ce747ae64b01428d19a7abed1529ef1042b238b12",
+      "gold": "20"
+    },
+    {
+      "id": "gsm8k-test-0188",
+      "index": 188,
+      "question_sha256": "56680f207e277d0832470931f3c467cb4a1021b3bbf3bb88e7e86e3c8eeeb2a1",
+      "gold": "50"
+    },
+    {
+      "id": "gsm8k-test-0680",
+      "index": 680,
+      "question_sha256": "4461a5da83bb4a9bc11febadbbae445ed85f3b56f53ce137064cec53178de4e6",
+      "gold": "20"
+    },
+    {
+      "id": "gsm8k-test-0700",
+      "index": 700,
+      "question_sha256": "93899a6c3fde211cea4406559ae73c03b3c04169848ef4ca9878d9a53ff465ff",
+      "gold": "135"
+    },
+    {
+      "id": "gsm8k-test-0240",
+      "index": 240,
+      "question_sha256": "344f259f27823e6e3ee93d41baf8ec2e754d060893eebc8fd3cdbac4e6e79788",
+      "gold": "21"
+    },
+    {
+      "id": "gsm8k-test-1074",
+      "index": 1074,
+      "question_sha256": "4ba473f00c2f4b5bdda815ab2ce0ec413985b2e5e73d87153b1b8ecd543c7689",
+      "gold": "750"
+    },
+    {
+      "id": "gsm8k-test-0805",
+      "index": 805,
+      "question_sha256": "67a3beb0f0915f8bca43784c3c43a9c8b0c3807d8ecb8675f340fcefb1fc5d87",
+      "gold": "1170"
+    },
+    {
+      "id": "gsm8k-test-0399",
+      "index": 399,
+      "question_sha256": "bfa0079a8897430238b73ceca009014d55719a9fa8e21000051ab05a8f3eee88",
+      "gold": "12"
+    },
+    {
+      "id": "gsm8k-test-0535",
+      "index": 535,
+      "question_sha256": "ed74c4c4caddf35835bc0665b7a5d24c0820f11d1fe6b25360f0c57c6f3ed6c8",
+      "gold": "16"
+    },
+    {
+      "id": "gsm8k-test-1133",
+      "index": 1133,
+      "question_sha256": "c26bef6514ff77603e39a2ffd1aa8cf31bde9b361ba6eb27b76d9a82396c525d",
+      "gold": "50"
+    },
+    {
+      "id": "gsm8k-test-1191",
+      "index": 1191,
+      "question_sha256": "1fbc3423c0dba9cb68e78fc7910579c19a88617f1b778f9363f34a2d777e7ab5",
+      "gold": "100"
+    },
+    {
+      "id": "gsm8k-test-0766",
+      "index": 766,
+      "question_sha256": "466d789af8bf082ed50f9569fae72c3337b96f5e55bb6c0156a86841851acec4",
+      "gold": "12"
+    },
+    {
+      "id": "gsm8k-test-0589",
+      "index": 589,
+      "question_sha256": "15e94c36279f5ef449d222b30bb3d5fcc769b8598be32965e08594bfe484e37c",
+      "gold": "15"
+    },
+    {
+      "id": "gsm8k-test-1282",
+      "index": 1282,
+      "question_sha256": "58b5e29a86f73c7cb3e059a4b909da427b82db3d6d3f8be833003f4f6b54db56",
+      "gold": "12"
+    },
+    {
+      "id": "gsm8k-test-0014",
+      "index": 14,
+      "question_sha256": "8aba72e5533aaf2c7e62b0a22bcef10ca8b597ce2b045683dd4489528d1d0d3d",
+      "gold": "60"
+    },
+    {
+      "id": "gsm8k-test-1209",
+      "index": 1209,
+      "question_sha256": "a7f615dad911a47af2d48a0c225f9e437f79d3043ad2969e3d981c31fcda8886",
+      "gold": "29"
+    },
+    {
+      "id": "gsm8k-test-0610",
+      "index": 610,
+      "question_sha256": "55528533cc93f490f454c714ecabfa4cbcfc236223461b4aa5d79d73bae9e313",
+      "gold": "65960"
+    },
+    {
+      "id": "gsm8k-test-1284",
+      "index": 1284,
+      "question_sha256": "36085227984ab44394a153f832c3ab90dfef32546946c63383e8c9bb61711db8",
+      "gold": "25"
+    },
+    {
+      "id": "gsm8k-test-0019",
+      "index": 19,
+      "question_sha256": "154c8df41aba1614e0af88f0bdbc3d2dc10e0e76789989a6c3c7c011bdb9309b",
+      "gold": "6"
+    },
+    {
+      "id": "gsm8k-test-1174",
+      "index": 1174,
+      "question_sha256": "f68cc08e4d7a196b4505d8d5ed48d362239e89f634bda0cfa47872940afb7475",
+      "gold": "240"
+    },
+    {
+      "id": "gsm8k-test-0612",
+      "index": 612,
+      "question_sha256": "f1bd272f017b9f6d33b5620ecf7239d52c001b3bbb96c9307c166e5da38fac25",
+      "gold": "30"
+    },
+    {
+      "id": "gsm8k-test-0647",
+      "index": 647,
+      "question_sha256": "d8f4ab94bc83cc562bd28ed52890c47ed1b28103efb53e85f1d635b443fc8350",
+      "gold": "10"
+    },
+    {
+      "id": "gsm8k-test-0040",
+      "index": 40,
+      "question_sha256": "80049d4dd366051c10907157ba009f9d72e7371edc9acf571937a84637d82b6e",
+      "gold": "8"
+    },
+    {
+      "id": "gsm8k-test-1033",
+      "index": 1033,
+      "question_sha256": "5f5e3f195f73cb39a1e41fa574464fc3864a9f972b122e99b46920d9545fa576",
+      "gold": "2"
+    },
+    {
+      "id": "gsm8k-test-0301",
+      "index": 301,
+      "question_sha256": "edbdd8ce45b0d49d57d357018eeb307f3eebd2b034f2b3ca65fae673f357d55e",
+      "gold": "8"
+    },
+    {
+      "id": "gsm8k-test-0439",
+      "index": 439,
+      "question_sha256": "c073d855602b7fe40bd1a0e461e708eed6cd6f9082c7300201b585943e8858b6",
+      "gold": "17"
+    },
+    {
+      "id": "gsm8k-test-0271",
+      "index": 271,
+      "question_sha256": "2baf04e31d4e975c6e5cc8bb9db3a54aae4edf283ee1b94aeb7e34968d3c4bfa",
+      "gold": "20"
+    },
+    {
+      "id": "gsm8k-test-0838",
+      "index": 838,
+      "question_sha256": "41b8dd72b8f3a90c8247b40332703e3c6f44f2888c4784514432584045b5d393",
+      "gold": "15"
+    },
+    {
+      "id": "gsm8k-test-1231",
+      "index": 1231,
+      "question_sha256": "f5af76ef772842970143c6dc61d34ec57c6c5f795ab648cad38c5750a8aa8b14",
+      "gold": "70"
+    }
+  ]
+}
