@@ -1,0 +1,12 @@
+{'experts': 256, 'hidden': 2048, 'width': 512, 'tokens': 8} selected {'direct': 2, 'native': 2, 'sg': 2, 'builder': 0, 'implicit': 0, 'ballot': 0, 'pairwise': 2}
+completed {'experts': 256, 'hidden': 2048, 'width': 512, 'tokens': 8} 0 2026/12/17 04:23:47.095, 1980, 2619, 35.47, 238.18, 700.00, 0, 2495
+completed {'experts': 256, 'hidden': 2048, 'width': 512, 'tokens': 8} 1 2026/12/17 04:23:47.790, 1980, 2619, 35.69, 287.17, 700.00, 87, 2495
+completed {'experts': 256, 'hidden': 2048, 'width': 512, 'tokens': 8} 2 2026/12/17 04:23:48.261, 1980, 2619, 37.53, 286.36, 700.00, 87, 2495
+completed {'experts': 256, 'hidden': 2048, 'width': 512, 'tokens': 8} 3 2026/12/17 04:23:48.656, 1980, 2619, 37.56, 334.11, 700.00, 89, 2495
+completed {'experts': 256, 'hidden': 2048, 'width': 512, 'tokens': 8} 4 2026/12/17 04:23:49.054, 1980, 2619, 37.75, 357.93, 700.00, 89, 2495
+{'experts': 256, 'hidden': 3072, 'width': 1024, 'tokens': 8} selected {'direct': 0, 'native': 4, 'sg': 4, 'builder': 4, 'implicit': 4, 'ballot': 4, 'pairwise': 4}
+completed {'experts': 256, 'hidden': 3072, 'width': 1024, 'tokens': 8} 0 2026/12/17 04:23:50.193, 1980, 2619, 39.44, 405.68, 700.00, 94, 5895
+completed {'experts': 256, 'hidden': 3072, 'width': 1024, 'tokens': 8} 1 2026/12/17 04:23:50.852, 1980, 2619, 39.56, 444.32, 700.00, 94, 5895
+completed {'experts': 256, 'hidden': 3072, 'width': 1024, 'tokens': 8} 2 2026/12/17 04:23:51.572, 1980, 2619, 39.59, 405.75, 700.00, 92, 5895
+completed {'experts': 256, 'hidden': 3072, 'width': 1024, 'tokens': 8} 3 2026/12/17 04:23:52.202, 1980, 2619, 39.97, 424.59, 700.00, 94, 5895
+completed {'experts': 256, 'hidden': 3072, 'width': 1024, 'tokens': 8} 4 2026/12/17 04:23:52.853, 1980, 2619, 40.16, 448.09, 700.00, 94, 5895

@@ -1,0 +1,26 @@
+[
+  {
+    "device": "h100",
+    "stage": "h100",
+    "utc": 1797481394,
+    "before_metered": 13.0915989,
+    "hourly_upper": 4.6712,
+    "reservation": 0.35682777777777774,
+    "status": "complete",
+    "limit_seconds": 185,
+    "seconds": 39.210349559783936,
+    "estimate_upper": 0.1287309402399063
+  },
+  {
+    "device": "l40s",
+    "stage": "l40s",
+    "utc": 1797481460,
+    "before_metered": 13.0915989,
+    "hourly_upper": 2.3712,
+    "reservation": 0.18113333333333334,
+    "status": "complete",
+    "limit_seconds": 185,
+    "seconds": 49.237602949142456,
+    "estimate_upper": 0.07195116780916849
+  }
+]
