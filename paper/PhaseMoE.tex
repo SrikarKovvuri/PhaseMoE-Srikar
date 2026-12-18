@@ -1,0 +1,514 @@
+\documentclass[conference,letterpaper]{IEEEtran}
+\usepackage[T1]{fontenc}
+\usepackage{times}
+\usepackage{amsmath,amssymb,booktabs,graphicx}
+\usepackage{algorithm,algpseudocode}
+\usepackage{xcolor}
+\definecolor{linkblue}{HTML}{125B88}
+\usepackage[colorlinks=true,urlcolor=linkblue,citecolor=linkblue,linkcolor=linkblue,
+  pdftitle={PhaseMoE: Exploiting Expert Reuse in Small-Batch Mixture-of-Experts Inference},
+  pdfauthor={PhaseMoE Project Team}]{hyperref}
+\graphicspath{{figures/}}
+\newcommand{\us}{\,\mu\mathrm{s}}
+\newcommand{\speed}[1]{\ensuremath{#1\times}}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\fig}[3]{\begin{figure}[H]\centering
+  \includegraphics[width=\linewidth]{#1}\caption{#2}\label{#3}\end{figure}}
+\makeatletter
+\newcommand{\widefig}[3]{\twocolumn[{\begin{minipage}{\textwidth}
+  \def\@captype{figure}\centering\includegraphics[width=\linewidth]{#1}
+  \caption{#2}\label{#3}\vspace{7pt}\end{minipage}}]}
+\makeatother
+\newcommand{\repo}{https://github.com/SrikarKovvuri/moe-kernel-inference}
+\newcommand{\src}[2]{\href{\repo/blob/a8c9537/#1}{#2}}
+\newcounter{researchq}
+\newcommand{\question}[1]{\stepcounter{researchq}\subsection{RQ\arabic{researchq}. #1}}
+\newcommand{\shead}[1]{\par\noindent\textit{#1.}\enspace}
+\newcommand{\panel}[1]{\noindent\textbf{#1}\enspace}
+\setlength{\intextsep}{7pt plus 1pt minus 1pt}
+\setlength{\textfloatsep}{8pt plus 1pt minus 1pt}
+\setlength{\abovecaptionskip}{4pt}
+\setlength{\emergencystretch}{1em}
+\renewcommand{\arraystretch}{1.14}
+\raggedbottom
+\pagestyle{plain}
+
+\begin{document}
+\title{PhaseMoE: Exploiting Expert Reuse in Small-Batch\\
+Mixture-of-Experts Inference}
+\author{\IEEEauthorblockN{PhaseMoE Project Team}
+\IEEEauthorblockA{Columbia University \quad High-Performance Machine Learning \quad Fall 2026}}
+\maketitle
+\thispagestyle{plain}
+
+\begin{abstract}
+Two decoding steps with eight tokens each can require radically different sets of expert weights. A direct mixture-of-experts implementation can issue work immediately but may load the same weights repeatedly. Explicit grouping shares those weights at the cost of constructing a schedule. We exploit a bound on the size of each group. When tokens choose distinct experts, no expert receives more rows than there are tokens. PhaseMoE uses this bound in two alternative paths. A standalone builder computes a padded schedule through two prefix sums. An implicit kernel elects one assignment per expert and output tile inside each projection. For eight rows and eight choices, two warp ballots encode membership. Transposed tiles, fused gated activation and ordered accumulation complete the implementation. On an NVIDIA H100 running pretrained Qwen3.5-35B-A3B in BF16, the mean of per-case median block latencies fell from 142.34 to 129.66 microseconds against vLLM's FlashInfer CuTeDSL backend. All 180 captured outputs matched bitwise, with a \speed{1.098} aggregate speedup. At eight concurrent requests, median throughput rose 5.17--7.91\% across two H100 allocations. First-token tail latency regressed on one allocation, and live completions sometimes differed.
+\end{abstract}
+
+\begin{IEEEkeywords}
+mixture of experts, GPU kernels, autoregressive decoding, inference serving
+\end{IEEEkeywords}
+
+\section{Introduction}
+A sparse mixture-of-experts (MoE) layer gives a model access to many feed-forward networks while selecting only a few for each input token \cite{shazeer,olmoe,qwen}. This arrangement separates the number of parameters stored from the number used to process one row. A serving system, however, must fetch weights for the union of the experts chosen by its active requests. In two eight-row captures of the same Qwen layer, that union contained 19 experts in one case and 62 in the other. Both issued exactly 64 assignments. The difference changes how much work a GPU can share.
+
+During ordinary decoding, a request contributes one new token per step. Waiting to collect a larger batch can increase reuse, but the people already generating text experience that wait directly. Processing a small batch immediately leaves many expert matrices with just one input row. A single multiply-add consumes a two-byte weight in BF16, giving roughly one floating-point operation per byte of weights at that occupancy. The next step may select an entirely different set of matrices. Both the addresses and the amount of useful work per expert depend on routing decisions that become available only at run time.
+
+There are two familiar ways to schedule the work. Direct execution assigns each token--expert pair its own output tiles. Every program knows where to find its input, but programs requesting the same expert may repeat the same weight loads. A grouped implementation first prepares lists of rows for each expert. One program can then multiply several rows by the same weight tile. Constructing these lists, padding them and launching another kernel all take time. When few experts repeat, there may be little opportunity to recover that time. We ask \emph{how much scheduling work is necessary to exploit expert reuse in a small batch?}
+
+The answer depends on a constraint imposed by the router. If each token selects distinct experts, any one expert can receive at most one assignment from each token. An expert therefore receives at most $T$ rows, even when all $T$ tokens agree on their first choice. Once $T$ fits within one row tile, a scheduler needs only one bit per expert to decide how many row tiles to allocate. It still needs to identify the rows and preserve their original assignment indices. The bound makes that second problem small enough to solve locally.
+
+PhaseMoE follows this observation in two directions. A standalone schedule builder supplies the buffers expected by existing grouped kernels. An alternative implementation locates matching rows inside the code that consumes them. For each tile, the first matching assignment owns the work and its peers exit. This second path pays for repeated membership checks. We specialize it for the 64 assignments produced by eight rows with eight choices each. Related work in FlashInfer's grouped Frost also discovers peers inside projections \cite{frost}. Our focus is the cost of a particular representation and its interaction with projection geometry and arithmetic.
+
+We make three implementation contributions and evaluate them at three different levels of the system.
+\begin{itemize}
+\item We construct a compatible schedule with scans over active experts and participating tokens. On a laptop GPU the builder speeds up schedule construction by \speed{1.956} and the complete OLMoE block by \speed{1.024}.
+\item We use a deterministic owner to gather matching rows without a separate schedule. Matched experiments expose the small difference between this method and a tuned explicit builder when they share a projection design.
+\item We map the fixed eight-row case to two warp ballots, an eight-wide product and a reduction that preserves slot order. Against automatic vLLM on H100, the resulting Qwen block is \speed{1.098} as fast with 180 bitwise matches. Two full-model deployments improve median throughput by 7.91\% and 5.17\% at concurrency eight.
+\end{itemize}
+
+
+\widefig{01-architecture}{One routed MoE layer. The router supplies expert identifiers and combination weights. An explicit schedule maps slots to padded rows. The implicit implementation resolves the same mapping within each projection. The shared expert in Qwen runs outside the illustrated path.}{fig:arch}
+\section{Background and Related Work}
+\subsection{From token rows to expert outputs}
+Let $X\in\mathbb{R}^{T\times H}$ hold the executed token rows. A router with weights $W_r\in\mathbb{R}^{H\times E}$ produces scores $R=XW_r$. For token $t$, let $e_{t,k}$ be the expert at rank $k$ among the top $K$ scores. The router supplies a coefficient $w_{t,k}$ under the model's own normalization rule. We use $w$ for probabilities throughout and reserve $p$ for a padded address. The routed contribution is
+\begin{equation}
+ Y_t=\sum_{k=0}^{K-1} w_{t,k}F_{e_{t,k}}(X_t).
+\end{equation}
+The expert uses a Swish-gated linear unit (SwiGLU) \cite{glu},
+\begin{equation}
+ F_e(x)=\big[\operatorname{SiLU}(xW_{g,e})\odot(xW_{u,e})\big]W_{d,e},
+\end{equation}
+where $\operatorname{SiLU}(z)=z/(1+\exp(-z))$. The first fully connected stage (FC1) projects from $H$ to the gate and up features, each of width $I$. The second (FC2) projects the gated features back to $H$. The two input matrices have shape $H\times I$ and the output matrix has shape $I\times H$. Implementations may store them transposed or packed together. Fig.~\ref{fig:arch} separates the input row, its expert assignment and the weight used after FC2.
+
+\begin{table}[H]\centering
+\caption{Notation for a single device and one routed layer.}\label{tab:notation}
+\begin{tabular}{@{}ll@{}}\toprule
+Symbol & Meaning\\ \midrule
+$T,E,K$ & Executed rows, routed experts, choices per row\\
+$H,I$ & Model width and intermediate expert width\\
+$A=TK$ & Number of routing slots, before invalid masking\\
+$s=tK+k$ & Original slot for token $t$ and choice $k$\\
+$m_e,U$ & Rows at expert $e$ and count of active experts\\
+$B_M,B_N,B_K$ & Row, column and reduction tile sizes\\
+$N,b$ & Projection output width and bytes per weight\\
+$D=A-U$ & Assignments beyond the first per active expert\\
+\bottomrule\end{tabular}
+\end{table}
+
+\subsection{The cost of a grouped matrix product}
+A general matrix multiplication (GEMM) kernel partitions its output into tiles and iterates over reduction tiles of depth $B_K$. A grouped GEMM handles a collection of matrices with different row counts. For one projection with output width $N$, the number of output tiles containing any useful work is
+\begin{equation}
+ N_{\rm tiles}=\sum_{e=0}^{E-1}
+ \left\lceil m_e/B_M \right\rceil
+ \left\lceil N/B_N \right\rceil .
+\end{equation}
+A fixed launch grid may start additional programs that return immediately. Within a useful tile, a kernel may execute arithmetic on padded rows. These are different sources of waste. For instance, one 16-row tile with three valid rows has thirteen unused positions but allows all three rows to share a weight tile. Three tiles with one live row each require three independent requests for the same tile. The cache can serve some repeat requests.
+
+\subsection{Where prior systems organize the work}
+\emph{Explicit schedules.} Sparse training systems such as MegaBlocks organize expert computation as block-sparse operations \cite{megablocks}. CUTLASS grouped schedulers distribute matrix tiles among persistent thread blocks \cite{cutlass}. DeepGEMM provides grouped kernels including a masked form for dynamic workloads \cite{deepgemm}. TensorRT-LLM supplies optimized inference implementations and a serving runtime \cite{trt}. These systems differ in how they prepare operands and describe variable row counts. A scheduler still needs a mapping from expert-local rows back to routing slots.
+
+\emph{Serving backends.} vLLM and SGLang support multiple execution paths \cite{vllm,sglang}. The vLLM Triton path examined here can directly index assignments or use a padded expert schedule \cite{vllmcode}. SGLang has both a single-block histogram and a pairwise alignment method. The latter already uses a first occurrence to construct offsets \cite{sgcode}. Comparisons to a source-derived alignment routine in this work concern that stage and its downstream reader. They do not measure a complete SGLang server. In the H100 tests, vLLM automatically chose the FlashInfer CuTeDSL backend \cite{flash,cutedsl}.
+
+\emph{Grouping during projection.} FlashInfer's grouped Frost finds matching routes from the live inputs and uses leaders to execute grouped projections \cite{frost,frostcode}. A leader can represent a capped group of peers. In PhaseMoE a single owner covers the entire expert for a column tile, and token identity fixes each position in an eight-column product. This eliminates packing inside a group at the expense of unused columns. The common ideas of in-kernel discovery, ballots and leader selection have prior art. The experiments below compare our fixed-shape implementation with the actual automatic backend. They provide no head-to-head measurement against Frost.
+
+\clearpage
+\section{Characterizing Small-Batch MoE Inference}
+\subsection{How much time is available to save?}
+We profiled stock BF16 OLMoE-1B-7B on an RTX 4060 Laptop GPU. Eight requests with 9--15 prompt tokens activated 29 of 64 experts at layer zero on their first decode step. Fig.~\ref{fig:profile} sums stage medians from five interleaved PyTorch Profiler graph replays after warm-up.
+
+\fig{02-profile}{Stock OLMoE, eight rows, BF16, RTX 4060 Laptop. Other stages include router projection, selection, scheduling, activation and reduction. Scheduling alone accounted for $37.3\us$.}{fig:profile}
+
+FC1 and FC2 together account for 95.3\% of the sum. If those two durations remain fixed, eliminating every other stage would yield the following conditional Amdahl bound \cite{amdahl},
+\begin{equation}
+ S_{\max} = \frac{2498.825}{1471.395+911.077}\simeq 1.049.
+\end{equation}
+Overlapping kernels can make the critical path shorter than this sum. We measure the H100 separately.
+
+\subsection{What early implementations taught us}
+\begin{table}[H]\centering
+\caption{Early BF16 tests on the laptop GPU. Each ratio uses the baseline in its own experiment. Below one means slower.}\label{tab:early}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llr@{}}\toprule
+Change & Target and scope & Speedup\\\midrule
+Matrix--vector FC2 & Singleton rows, $T=8$ & \speed{0.982}\\
+Matrix--vector FC2 & Balanced, $T=512$ & \speed{0.055}\\
+Fuse output sum & Intermediate traffic, $T=512$ & \speed{1.012}\\
+Bucket FC2 & Padding, $T=8$ & \speed{0.940}\\
+Persistent workers & Load balance, $T=8$ & \speed{1.005}\\
+\bottomrule\end{tabular}
+\end{table}
+Matrix--vector execution avoids padding but loses reuse. The eighteenfold slowdown occurred at 512 tokens, where grouped FC2 already had many rows per expert. At eight tokens the two kernels were close. The first three rows use synthetic balanced OLMoE shapes and eager timings.
+
+The last two rows time complete blocks. Bucketing lost even with free descriptors. Persistent workers with a tuned fused router reached \speed{1.005} against the strongest control. Keeping the native router fixed gave \speed{1.000} after rounding.
+
+\subsection{A dispatch boundary worth testing}
+In the pinned vLLM Triton implementation, with no expert map and the tested layout, direct indexing is eligible when
+\begin{equation}
+ 4TK\le E,\qquad T_{\max}=\left\lfloor E/(4K)\right\rfloor .
+\end{equation}
+At $K=8$, expert counts of 64, 128, 256 and 512 give boundaries of 2, 4, 8 and 16 rows. Moving from OLMoE to Qwen thus lets us test direct and grouped paths at 64 assignments instead of 16. This heuristic motivates an experiment. It neither predicts an optimal batch size nor governs FlashInfer.
+
+\subsection{A model of reuse opportunity}
+Suppose tokens independently choose uniformly random subsets of $K$ distinct experts. The chance an expert is absent from all rows is $(1-K/E)^T$. Summing presence indicators gives
+\begin{align}
+ \mathbb{E}[U]&=E\left[1-(1-K/E)^T\right],\\
+ \mathbb{E}[D]&=TK-\mathbb{E}[U],\qquad
+ \rho=1-\frac{\mathbb{E}[U]}{TK}.
+\end{align}
+The measured counterpart of $\rho$ is $D/A$. Neither includes runtime costs.
+
+\fig{03-reuse}{Uniform independent top-eight choices. Open circles mark the Triton boundaries. The diamond is the observed Qwen mean across 25,600 decode calls, distinct from the 180 timed block cases.}{fig:reuse}
+
+For $E=256,T=K=8$, the uniform prediction is 10.28\%. Five pretrained Qwen request groups across 40 layers and 128 positions average 16.57\%. The first position averages 53.45\% and position 128 averages 13.06\%. Four other groups average 16.56\% overall. Position therefore matters when constructing a benchmark even at fixed batch size.
+
+\subsection{Logical weight references}
+One SwiGLU expert has $3HI$ weight elements. Counting one pass per assignment or per active expert, respectively, gives
+\begin{align}
+ B_{\rm direct}&=TK(3HIb), \quad B_{\rm group}=U(3HIb),\\
+ \Delta B&=(TK-U)(3HIb).
+\end{align}
+For Qwen, $H=2048$, $I=512$ and $b=2$ give 6 MiB per expert. At $U=64,62,54,32,19,8$, grouping could avoid references to 0, 12, 60, 192, 270 and 336 MiB, respectively. Cache hits, tile reloads and other operands determine physical traffic. Our design must keep scheduling cheap, reuse weights when possible and remain efficient when $U$ approaches $A$.
+
+\widefig{04-strategies}{Four ways to execute the same eight slots. Each adjacent pair belongs to one token. Blue identifies matches for expert zero (E0) and orange identifies its implicit owner. The two lower rows are alternative paths. Only the standalone builder materializes an explicit schedule among those two.}{fig:strategies}
+\section{PhaseMoE Design}
+\subsection{One row tile per active expert}
+Consider tokens A, B, C and D selecting $(0,2)$, $(0,1)$, $(2,4)$ and $(0,4)$, respectively. We use two choices in this example to keep every routing slot visible. Both evaluated models use eight. The four strategies in Fig.~\ref{fig:strategies} preserve the same mapping from a token and choice to a result.
+
+\textbf{Lemma 1 (bounded occupancy).} If each token selects distinct experts, $0\le m_e\le T$ for every expert. Consequently, whenever $T\le B_M$,
+\begin{equation}
+ \left\lceil m_e/B_M\right\rceil=\ind[m_e>0].
+\end{equation}
+\emph{Proof.} Each of the $T$ tokens contributes either zero or one assignment to $e$. Summing those indicators gives the bound. A nonzero sum no larger than the tile height has ceiling quotient one, while a zero sum gives zero. \hfill$\square$
+
+This is a per-expert bound. There can still be up to $\min(E,A)$ active experts. At $T=8,B_M=16$, even an expert chosen by every token occupies at most half of its tile. At $T=17$, an expert chosen by all tokens would require two tiles and the single-bit allocation rule would fail.
+
+\subsection{A standalone schedule builder}
+Define membership $M_{t,e}=\ind[e\in\mathcal E_t]$, where $\mathcal E_t$ is token $t$'s set of experts. Record the matching choice rank as well. An exclusive scan of the active indicators gives the tile number, and an exclusive scan of each expert column gives the rank inside that tile,
+\begin{align}
+ m_e&=\sum_t M_{t,e}, & a_e&=\ind[m_e>0],\\
+ g_e&=\sum_{j<e} a_j, & r_{t,e}&=\sum_{i<t}M_{i,e},\\
+ p_{t,e}&= B_M g_e+r_{t,e} &&(M_{t,e}=1).
+\end{align}
+The two scans have different domains. The first skips entire empty experts. The second counts earlier tokens, so rows in a tile appear in token order. Both use zero-based offsets.
+
+\fig{05-membership}{The two scans for D's second choice. Three active experts precede E4. Only token C precedes D in the E4 column. The slot therefore lands at padded position $3\cdot16+1=49$.}{fig:membership}
+
+\begin{algorithm}[H]
+\caption{Bounded schedule construction}\label{alg:builder}
+\small
+\begin{algorithmic}[1]
+\Require Expert IDs $e_{t,k}$, $T\le B_M$, distinct valid choices
+\Ensure Slot array $S$, tile experts $J$, padded row count $P$
+\State $A\gets TK$, $C\gets\min(A,E)$
+\State Fill $S[0:C B_M]$ with $A$ and $J[0:C]$ with $-1$
+\ForAll{$(t,e)$ in parallel}
+  \State $L_{t,e}\gets \sum_{k=0}^{K-1}(k+1)\ind[e_{t,k}=e]$
+  \State $M_{t,e}\gets\ind[L_{t,e}>0]$
+\EndFor
+\State $a_e\gets\ind[\sum_t M_{t,e}>0]$ for all $e$
+\State $g\gets\Call{ExclusiveScan}{a}$ along experts
+\State $r_{\cdot,e}\gets\Call{ExclusiveScan}{M_{\cdot,e}}$ for all $e$
+\State Synchronize initialization before publishing entries
+\ForAll{active $e$ in parallel}
+  \State $J[g_e]\gets e$
+\EndFor
+\ForAll{$(t,e)$ with $M_{t,e}=1$ in parallel}
+  \State $S[B_Mg_e+r_{t,e}]\gets tK+L_{t,e}-1$
+\EndFor
+\State \Return $S,J,P=B_M\sum_e a_e$
+\end{algorithmic}
+\end{algorithm}
+
+For D, the original slot is $3\cdot2+1=7$. Algorithm~\ref{alg:builder} writes $S[49]=7$, $J[3]=4$ and $P=64$. A consumer reading position 49 can recover token 3 and its choice weight. A token index alone would lose the distinction between D's two assignments.
+
+The native buffers $S$, $J$ and $P$ are \code{sorted\_token\_ids}, \code{expert\_ids} and \code{num\_tokens\_post\_pad}, all 32-bit integers. A barrier protects valid entries from late sentinel stores. We keep the existing vLLM router and projection kernels unchanged.
+
+\clearpage
+\subsection{Implicit expert grouping}
+The builder answers two questions before any expert reads a row. Which experts have work, and where are their rows? A projection program can answer a narrower question. Given the expert selected by my slot, which other slots selected it too? The answer suffices to execute a single output tile. It also tells every candidate whether it should continue.
+
+Flatten the router output in token order. For valid slot $s=tK+k$, write $e_s=e_{t,k}$ and define
+\begin{equation}
+ \mathcal{S}_s=\{j: e_j=e_s\}, \qquad o_s=\min \mathcal{S}_s .
+\end{equation}
+For each output-column tile $c$, launch a candidate for every slot. Candidate $(s,c)$ proceeds to the matrix product precisely when $s=o_s$. No program waits for a leader to publish a decision. All candidates observe the same immutable router output and compute the same minimum.
+
+\fig{06-owner}{Top-two example, one output-column tile. For E0, slots 0, 2 and 6 see the same owner. The exits remove duplicate products without dropping the results for B or D. Other experts elect their own owners.}{fig:owner}
+
+\begin{algorithm}[H]
+\caption{Implicit grouping for one projection}\label{alg:owner}
+\small
+\begin{algorithmic}[1]
+\Require Slot IDs $e$, inputs $V$, weights $W$, stage $d\in\{1,2\}$
+\Ensure Per-slot output $Z$, with column tiles $c$
+\ForAll{$(s,c)$ in parallel}
+  \If{$e_s$ is invalid}
+    \State $Z[s,c]\gets 0$ and exit this candidate
+  \EndIf
+  \State $Q\gets\{j:0\le j<A,\ e_j=e_s\}$
+  \If{$s\ne\min Q$} \State Exit this candidate \EndIf
+  \ForAll{$j\in Q$}
+    \State $t\gets\lfloor j/K\rfloor$, \quad $\operatorname{slot}[t]\gets j$
+    \State $V'_t\gets V_t$ if $d=1$, otherwise $V_j$
+  \EndFor
+  \State Multiply selected rows by $W_{e_s}[:,c]$
+  \State For fused FC1, activate paired gate and up values
+  \ForAll{participating $t$}
+    \State Store the row result to $Z[\operatorname{slot}[t],c]$
+  \EndFor
+\EndFor
+\end{algorithmic}
+\end{algorithm}
+
+The two projections have different input domains. FC1 reads the original token, while FC2 reads the activation for an individual assignment. Redirecting FC2 to the token index would mix expert-specific intermediate values. Algorithm~\ref{alg:owner} preserves the slot across that boundary. Only after FC2 does the implementation combine the $K$ rows belonging to a token.
+
+\subsection{Why ownership preserves the routed computation}
+\shead{Unique ownership} Equality of valid expert IDs partitions the slots into nonempty, disjoint classes. Each class has a unique minimum because slot indices are totally ordered. For a given expert and column tile, exactly one candidate reaches the multiplication. Different column tiles of the same expert can execute independently.
+
+\shead{Complete coverage} Consider any valid destination $(j,c)$. Its class includes $j$. The owner of that class enumerates all its members, and the distinct-choice condition ensures that no other member has token index $\lfloor j/K\rfloor$. The per-token slot map is therefore unambiguous. The owner writes $(j,c)$ once. No other class can write it, and other column tiles have disjoint destinations. This also explains why duplicate valid choices within a token violate the implementation contract.
+
+\shead{Equivalence} For a fixed token and expert, multiplying a gathered row by the corresponding weight matrix gives the same row product as a direct execution in exact arithmetic. The gated activation acts elementwise, so the claim applies again to FC2. Scattering each result back to its original slot preserves the pairing with $w_{t,k}$ in (1). The same argument holds for the explicit builder because each active expert has a distinct tile and each participating token a distinct local rank. These arguments establish routing equivalence. Rounding points and summation order require separate numerical tests.
+
+\subsection{Work, storage and the cost of an exit}
+The dense builder compares each of $K$ choices against $E$ experts for each token, or $O(TKE)$ scalar comparisons. Reductions and work-efficient scans process $O(TE)$ entries. Temporary membership state is $O(TE)$, and initializing capacity for $C=\min(A,E)$ row tiles costs $O(CB_M)$. Valid data occupy $UB_M$ padded positions. The implementation uses a single four-warp program on the measured OLMoE shape. Its generalized wrapper covers $1\le T\le8$, $K=8$, $E\in\{64,128,256\}$ and $B_M\in\{16,32\}$. The lemma has wider applicability than this implementation.
+
+For a projection with $L=\lceil N/B_N\rceil$ column tiles, the implicit path starts $AL$ candidates. With valid inputs, $UL$ perform matrix products and $(A-U)L$ exit. A scalar scan of all slots by each candidate costs $O(A^2L)$ comparisons. Ballots parallelize that work but repeat it across warps, tiles and both projections. The implicit path dispenses with the padded schedule and retains the per-slot activation and result buffers.
+
+When $U$ is near $A$, most candidates continue and little weight reuse is possible. When $U$ is small, many candidates exit and the surviving programs have more useful rows. Live membership masks, addresses and accumulators still consume registers. These costs motivate a fixed-size representation and a geometry that remains efficient even when most rows in a tile are inactive.
+
+\clearpage
+\section{GPU Implementation}
+\subsection{Two warp ballots identify all 64 assignments}
+At $T=K=8$ and $E=256$, the router produces 64 contiguous 32-bit IDs (256 bytes). In each warp, lane $\ell$ compares its candidate's expert with slots $\ell$ and $\ell+32$. Two synchronized ballots produce masks $L$ and $H_m$. A match sets the corresponding lane bit.
+
+\fig{07-ballot}{Illustrative top-eight assignments for one expert. Bytes appear in token order, with the least significant bit on the right within each byte. Slots 0 and 18 set bits in the low word. Slot 42 sets bit 10 in the high word.}{fig:ballot}
+
+Let $\operatorname{ctz}$ count trailing zero bits in a nonzero word. The first matching slot is
+\begin{equation}
+ o_s=\begin{cases}
+ \operatorname{ctz}(L) & L\ne0,\\
+ 32+\operatorname{ctz}(H_m) & L=0.
+ \end{cases}
+\end{equation}
+Each valid slot matches itself. Bit reversal followed by a leading-zero count finds its first peer, including itself. Both votes precede any exit, and nonowners return before weight loads.
+
+\subsection{One byte per token}
+For token $t$, select $V_t=L$ if $t<4$ and $V_t=H_m$ otherwise. Extract
+\begin{equation}
+ q_t=\big(V_t \gg [8(t\bmod4)]\big)\ \mathbin{\&}\ 255.
+\end{equation}
+If $q_t=0$, the token does not participate. Otherwise the unique set bit gives $j=8t+\operatorname{ctz}(q_t)$. In Fig.~\ref{fig:ballot}, token F has $t=5$, $q_t=4$, and therefore $j=42$. The owner keeps each participating token in its original column. There is no compacted list to build or invert.
+
+FC2 uses a safe dummy address for absent sources and masks their stores. Invalid IDs yield zeros and their scores are ignored. We trust the router to supply distinct valid choices, avoiding a host synchronization to check IDs.
+
+\subsection{Transposing the projection}
+A conventional 16-row product has room for twice the largest group at this shape. Transposing the product puts the token dimension on the eight-wide axis. At each step along the reduction dimension the kernel computes
+\begin{equation}
+ W_{64\times128}X^\top_{128\times8}\ \longrightarrow\
+ C_{64\times8}.
+\end{equation}
+This product preserves the packed weights. Missing tokens still leave inactive columns.
+
+\fig{08-tiles}{Output tile geometry with eight participating tokens. Blue positions carry useful rows or columns. Gray marks the eight inactive rows in the conventional tile. The diagrams show axis orientation and occupancy.}{fig:tiles}
+
+With four warps and four stages, FC1 starts 1,024 candidates and FC2 starts 2,048. The H100 compiler reports 83 and 36 registers per thread, respectively, and 72 KiB of shared memory per block for both.
+
+\subsection{Fusing activation at the right precision}
+For each FC1 tile, the kernel reads 32 up rows and the corresponding 32 gate rows as four pairs of eight-row fragments. It accumulates in 32-bit floating point (FP32), evaluates $g/(1+\exp(-g))$ and multiplies by the up value before storing a BF16 activation. This removes one launch and avoids writing a separate $64\times1024$ BF16 projection buffer, a 128 KiB allocation. The earlier implementation rounded both projection outputs before applying SwiGLU.
+
+\subsection{Ordered weighted reduction}
+FC2 stores unweighted BF16 outputs. A one-warp program for each token and each 128-feature stripe visits slots in increasing rank order. With $z_{t,k}$ denoting the stored down value, the recurrence is
+\begin{equation}
+ a_0=0,\quad a_{k+1}=\operatorname{fma}_{32}(w_{t,k},z_{t,k},a_k).
+\end{equation}
+Only $a_8$ is rounded to BF16. Earlier scaling or a different reduction tree can perturb low bits.
+
+\subsection{Runtime integration}
+Before graph capture, a worker hook wraps FlashInfer's CuTeDSL expert method on SM90. It checks for eight executed rows, eight choices, 256 local experts, contiguous BF16 operands, FP32 probabilities, a fused top-$K$ router, an unclamped SiLU path and no expert map, scales or input weighting. The wrapper converts 64-bit indices to 32 bits as needed. Ineligible calls retain the original method. The router and shared expert are unchanged.
+
+Eligibility depends on rows the graph executes. A partially filled graph can satisfy the same shape checks as a full batch. The serving measurements cover this worker hook. The separate opt-in vLLM source patch remains unmeasured in full-model serving.
+
+\clearpage
+\section{Experimental Methodology}
+\subsection{Hardware, model weights and baselines}
+We evaluate inference only. We reuse published weights for OLMoE-1B-7B-0924 and Qwen3.5-35B-A3B \cite{olmoe,qwen}. Both select eight routed experts per token. OLMoE has $E=64$, $H=2048$ and $I=1024$. Qwen has $E=256$, $H=2048$, $I=512$ and a shared expert. The shared expert contributes to end-to-end timing but is excluded from $U$. Table~\ref{tab:env} separates the software configurations. Each measured engine runs on a single GPU without expert or tensor sharding.
+
+\begin{table}[H]\centering
+\caption{BF16 measurement environments. CUDA denotes the PyTorch build. Short revisions identify the archived sources.}\label{tab:env}
+\setlength{\tabcolsep}{2.3pt}
+\begin{tabular}{@{}llll@{}}\toprule
+ & Early tests & OLMoE & Qwen\\\midrule
+Device & RTX 4060$^*$ & RTX 4060$^*$ & H100 HBM3\\
+Architecture & Ada, SM89 & Ada, SM89 & Hopper, SM90\\
+Memory & 8 GB & 8 GB & 80 GB\\
+PyTorch & 2.9.0 & 2.14.0 & 2.14.0\\
+CUDA / Triton & 12.8 / 3.5 & 13.2 / 3.8 & 13.2 / 3.8\\
+vLLM & None & see below & 349acd674\\
+FlashInfer & Unused & Unused & 0.7.6.post1\\
+Weights & Synthetic & 6d84c485 & 2508b243\\
+\bottomrule\end{tabular}\par
+\smallskip\raggedright\footnotesize
+$^*$Laptop GPU under WSL2. The profile and overlap sweep use vLLM 349acd674. The standalone retest uses 0.35.0 at 4cc0dd4. H100 runs use Linux and automatic CuTeDSL SM90.
+\end{table}
+
+\subsection{Four workload families}
+\emph{Synthetic and controlled.} The first three entries in Table~\ref{tab:early} use three seeds (0, 11, 22), 20 warm-ups and 100 randomized eager rounds per seed. We take the median of per-seed time ratios. For the controlled sweep, we use the trained OLMoE layer-zero router and solve for hidden states that induce specified choices. Two tokens each choose eight experts, with $j=0,\ldots,8$ in common. Five expert-label permutations per point give 45 cases. Synthetic inputs have no prompt length.
+
+\emph{Small-batch OLMoE.} The standalone comparison uses 30 cases. We cross layers 0, 8 and 15 with five held-out groups for each of prefill and decode. Prefill contributes the last eight hidden states of a 10--11 token prompt. Decode groups contain eight requests with 9--16 input tokens and use steps 1, 2, 3, 4 and 1. Two development groups select projection tiles. Native routing and expert kernels remain fixed for the schedule comparison. The bucketing and persistent controls use the same workload mix.
+
+\emph{Pretrained Qwen blocks.} We select layers 0, 9, 19, 29 and 39 at decode positions 1, 16, 64 and 128. Five groups of eight prompts span 69--178 tokens, and four more span 66--250. This creates 100 and 80 cases. The timed region includes the gate, selection, normalization, routed experts, combination and shared expert. All variants consume the same hidden states and weights for a given case. The cohorts were previously used in the project. They are held out from the final configuration selection, but are familiar workloads.
+
+\emph{Full-model serving.} A separate test runs all 40 layers of the pretrained language model with a 2,048-token context limit. We measure asynchronous streaming and evaluate generated sequences with greedy decoding. Section~VII-E details warm-up, ordering and the distinct controls for response agreement.
+
+\subsection{Timing and aggregation}
+We distinguish the unchanged Triton reader, a tuned direct reader, native explicit grouping, our builder and the implicit kernels. Automatic H100 vLLM uses FlashInfer CuTeDSL. For graph timings, each arm is warmed, captured and checked, then replayed three times before randomized paired rounds. CUDA events time the GPU interval. Synchronized wall time additionally includes host costs. We never divide a profiled duration by an unprofiled timing.
+
+The overlap and OLMoE retests use 50 rounds per case. The first Qwen study uses 35, and the eight-wide generation uses 25 then 35. For the final kernel we screen ten configurations over three rounds, then run 17 rounds on four development cases. We freeze configuration f7 before 31 shuffled rounds on each of the 180 test cases, including a duplicate stock arm. We first compute each case's median, then divide the baseline mean of medians by the candidate mean. This estimand weights cases equally. We also report the distribution of individual case ratios. Repeated layers and positions share prompts, so the 180 cases are correlated.
+
+\section{Evaluation}
+\question{How does expert sharing affect execution?}
+\fig{09-overlap}{Controlled OLMoE sweep on the RTX 4060 Laptop. All paths use the same $16\times64\times64$ tile, four warps and two stages. At each sharing level we take the median paired graph-event ratio within each permutation, then the median across five permutations.}{fig:overlap}
+
+The two-token sweep holds assignment count fixed at 16, so the repeated fraction is $j/16$. With disjoint choices, the implicit path reaches \speed{0.999} versus tuned direct. At four shared experts it reaches \speed{1.226}. At eight it reaches \speed{1.534}, compared with \speed{1.531} for the builder and \speed{1.512} for native grouping. Comparing the builder directly with the implicit reader gives at most \speed{1.005} across the nine medians. The large gain in Fig.~\ref{fig:overlap} comes from sharing rows. Either method can find them effectively in this experiment.
+
+\clearpage
+\question{How effective are the scheduling strategies?}
+In the OLMoE retest, building the schedule takes 3.58\% of native block time. Nearly halving this cost yields only a \speed{1.024} overall speedup (Table~\ref{tab:schedule}).
+
+\begin{table}[H]\centering
+\caption{OLMoE standalone writer, $T=8$. Mean graph-event time in $\mu$s over the same 30 cases, with stock vLLM routing.}\label{tab:schedule}
+\begin{tabular}{@{}lrrr@{}}\toprule
+Timed region & Native & Builder & Speedup\\\midrule
+Schedule only & 69.05 & 35.29 & \speed{1.956}\\
+Complete block & 1,926.63 & 1,880.85 & \speed{1.024}\\
+\bottomrule\end{tabular}
+\end{table}
+
+Both grouped Triton variants beat automatic vLLM in the first H100 study (Table~\ref{tab:initial}). The implicit version gained 1.80\% and 2.34\% over FlashInfer, finishing within $1\us$ of the builder. This comparison includes tile tuning.
+
+\begin{table}[H]\centering
+\caption{First Qwen block study. Each column is a separate H100 comparison. Values are means of per-case GPU medians in $\mu$s.}\label{tab:initial}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrr@{}}\toprule
+Implementation & 100 cases & 80 cases\\\midrule
+Tuned direct Triton & 160.49 & 147.47\\
+Automatic FlashInfer CuTeDSL & 154.70 & 144.49\\
+Triton with standalone builder & 152.61 & 142.02\\
+Triton with implicit grouping & \textbf{151.96} & \textbf{141.18}\\
+\bottomrule\end{tabular}
+\end{table}
+
+\question{Does the specialized block beat automatic vLLM?}
+The eight-wide product reduced mean time from $138.37$ to $130.94\us$ over 80 cases and $140.62$ to $132.42\us$ over 100, or \speed{1.057} and \speed{1.062}. Each comparison uses its own stock baseline. Subtracting gains across runs would conflate inputs and timing conditions with implementation changes.
+
+\fig{10-distribution}{All 180 final H100 block comparisons, sorted independently for each clock. Each point divides two medians over 31 rounds. The dotted reference is \speed{1.05}. The two points at a given rank may represent different cases.}{fig:dist}
+
+For the final path, GPU latency fell from $142.34$ to $129.66\us$, saving $12.68\us$ on average. The ratio of means is \speed{1.098}, or 8.9\% less time. The median case ratio is \speed{1.096}. Wall time fell from $157.07$ to $144.33\us$ (\speed{1.088}). All cases cleared \speed{1.05} on both clocks. Minimum ratios were \speed{1.066} and \speed{1.054} (Fig.~\ref{fig:dist}). Excluding position one leaves 135 cases and a GPU ratio of \speed{1.0976}. The large first-position overlap does not drive the aggregate result.
+
+\shead{How much comes from grouping} We replay three actual layer-zero inputs on H100. The direct control uses identical $64\times8$ tile arithmetic with one live destination per assignment. It removes owner discovery and sharing together. The reference pins the previously selected FlashInfer tactic. Each arm receives three warm replays and 71 shuffled graph rounds. All outputs match bitwise.
+
+\begin{table}[H]\centering
+\caption{Grouping ablation, full-block H100 medians in $\mu$s. Saved time is off minus on within PhaseMoE. The three cases are illustrative inputs.}\label{tab:ablation}
+\begin{tabular}{@{}rrrrr@{}}\toprule
+$U$ & FlashInfer & Grouping off & Grouping on & Saved\\\midrule
+62 & 170.624 & 155.232 & 155.616 & $-0.384$\\
+54 & 153.024 & 155.040 & 140.992 & $+14.048$\\
+19 & 78.368 & 121.472 & 69.440 & $+52.032$\\
+\bottomrule\end{tabular}
+\end{table}
+
+At 62 active experts, the ungrouped path already beats stock. At 54, grouping changes the winner. At 19 it saves $52.032\us$ relative to the same arithmetic with grouping disabled. FlashInfer also groups rows, so the improvement over stock in that last case is only $8.928\us$. This distinction rules out attributing the full production gain to grouping. Three cases cannot locate a general crossover.
+
+\question{Does PhaseMoE preserve model behavior?}
+The earlier packed implementation averaged $133.65\us$ in the final comparison but produced zero bitwise matches across the 180 blocks. With the corrected rounding and weighting order, all 180 matched. A duplicate stock control also matched all 180. We tested intermediate arrays in 20 probes, then checked full responses and conditional scores separately.
+
+\begin{table}[H]\centering
+\caption{Agreement with stock under controlled inputs. Score checks compare the reported dictionaries at fixed prefixes.}\label{tab:quality}
+\begin{tabular}{@{}lr@{}}\toprule
+Test & Identical / compared\\\midrule
+Final block tensors & 180 / 180\\
+Intermediate BF16 elements & 3,604,480 / 3,604,480\\
+Controlled greedy responses & 8 / 8\\
+GSM8K generated sequences & 128 / 128\\
+Fixed-token score dictionaries & 1,024 / 1,024\\
+\bottomrule\end{tabular}
+\end{table}
+
+After one warm replay, we forced the same 1,024 tokens five times on the first allocation. All top-five and selected-token scores matched along those prefixes. On 128 GSM8K questions \cite{gsm}, both engines scored 81/128 with zero-shot prompts, thinking disabled, a 384-token limit and a 60-second timeout. Two outputs hit the length limit. Both deployments used the same questions. Live agreement was lower.
+
+\widefig{11-serving}{Qwen3.5-35B-A3B with eight concurrent requests. Each vertical segment joins the two engines for one prompt rotation. The same ten pairs appear in each panel. Higher throughput and lower latency favor PhaseMoE. Each allocation used one warmed process per engine.}{fig:serve}
+\question{Do kernel gains translate into serving gains?}
+We run vLLM's asynchronous engine without HTTP. We disable prefix caching, allow 16 concurrent sequences and capture graphs for 1, 2, 4, 6, 8 and 16 rows. Each engine performs two short warm passes, two 128-token control passes and an untimed full round per concurrency. Five timed rotations interleave concurrency levels 8, 6 and 7. We exclude three further drift checks at concurrency eight.
+
+At concurrency eight, each rotation contains 32 requests generating 128 tokens each, or 4,096 output tokens per round. The first allocation runs stock before PhaseMoE on a pool of 32 prompts with 66--250 input tokens. A fresh H100 reverses that order, uses 40 prompts with 69--178 input tokens and disables trace support. Each pair uses the same prompt rotation. We report the median of the five paired percentage changes per allocation.
+
+\begin{table}[H]\centering
+\caption{Full-model results at concurrency eight. Positive latency changes mean more waiting. P95 is the 95th percentile.}\label{tab:serving}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrr@{}}\toprule
+Metric & Stock first & PhaseMoE first\\\midrule
+Median stock tokens/s & 841.3 & 865.4\\
+Median PhaseMoE tokens/s & 908.2 & 908.8\\
+Paired throughput change & $+7.91\%$ & $+5.17\%$\\
+P95 inter-token latency & $-6.98\%$ & $-6.38\%$\\
+P95 request duration & $-7.14\%$ & $-4.73\%$\\
+P95 time to first token & $-8.73\%$ & $+14.68\%$\\
+Identical live completions & 113/160 & 125/160\\
+\bottomrule\end{tabular}
+\end{table}
+
+Throughput improved in all ten pairs (Fig.~\ref{fig:serve}). Eight cleared \speed{1.05}. P95 gaps between tokens and P95 completion times fell on both allocations. The first-token tail changed direction (Table~\ref{tab:serving}). The fresh allocation replicates the throughput improvement under changed conditions but cannot identify which change caused the first-token regression.
+
+\shead{When the kernel ran} Eight live requests need not produce eight executed rows. During a separate traced replay on the first allocation, 508 of 508 decode steps used eight rows, including four padded steps. At concurrency seven only 62 of 126 steps used eight rows, all padded. At concurrency six none did. Nevertheless, six-request throughput rose 3.12\% on the first allocation and fell 0.39\% on the second. This control shows that variation outside the accelerated path is large enough to matter.
+
+\shead{Why live responses require a separate test} A forced continuation holds the prefix fixed, whereas streaming changes which requests are ready at each step. The first live run had 47 differing completions. The repeated run had 35. Stock sometimes produced different text for the same prompt when its position in the request order changed. In a separate first-allocation replay, all 516 recorded scheduler entries and 32 responses matched. In the reversed replay the first groups differed and 23 of 32 responses matched. The primary timing runs lack corresponding per-step schedules. Batching could explain some differences, but the controls cannot exclude an implementation effect.
+
+\section{Discussion and Limitations}
+\subsection{Model architecture and expert width}
+The bound $m_e\le T$ depends on distinct selection within each token. It survives changes in expert width, but the potential saving per repeated expert scales with $HIb$. We tested this distinction on H100 with real Qwen route IDs from steps 64 and 128 and synthetic activations, probabilities and weights. At $H\times I=2048\times512$ and $3072\times1024$, implicit discovery saved $2.13\us$ and $0.96\us$, respectively, over a source-derived SGLang alignment \cite{artifact}. Both paths used the same downstream Triton kernel family. These comparisons vary matrix dimensions while holding routes fixed. Full-model results here cover one checkpoint.
+
+\subsection{Token count and overlap}
+At $T=1$ the router cannot select a valid expert twice, so $D=0$. At $T=2$ the controlled sweep spans disjoint through identical expert sets. At $T=8$ overlap varies by decode position. A useful next experiment would vary $T=1,\ldots,8$ and overlap independently, tune each path on a separate split and charge the dispatch cost. Padding every smaller workload to eight rows would confound grouping with wasted execution.
+
+\clearpage
+\subsection{Hardware portability and memory traffic}
+We could not collect usable H100 memory counters. To test the direction of the weight model, we replayed the three routing arrays from Table~\ref{tab:ablation} with generated BF16 weights and activations on the RTX 4060 Laptop. Across three Nsight Compute captures, projection reads from device memory fell by 2.11\%, 13.21\% and 53.38\% at $U=62,54,19$, respectively, versus the same tile with grouping disabled. At 19 experts the logical reduction is $45/64=70.31\%$. Cache reuse in direct execution and other traffic help explain why the counter gives a smaller number. These measurements describe a different GPU and synthetic tensors. They cannot quantify H100 traffic.
+
+\subsection{Deployment requirements}
+A production implementation would need dispatch guards for packing, local ownership and router semantics, fallback coverage for other shapes, and graph and numerical tests on each supported release. The eight-row guard can also accept padded or mixed calls. Speculative decoding could offer similar shapes, but its row dependencies and acceptance behavior need their own tests. A rollout would need to monitor first-token latency alongside throughput.
+
+\subsection{Threats to validity}
+The 180 block cases share just nine request groups. The five rotations within an allocation reuse processes, and there are only two independent serving allocations. The change in engine order is confounded with the prompt pool and tracing configuration. Quality testing covers one small math subset. We have no basis for claiming equivalent behavior on arbitrary prompts or speedups against grouped Frost. A more decisive serving study would counterbalance process order across restarts, include stock-versus-stock runs, and record scheduling and score changes through the first differing token.
+
+\section{Conclusion}
+Small-batch MoE execution faces a scheduling decision each time a router produces a new set of assignments. Distinct choices bound the number of rows at an expert by the number of tokens. We used this fact to construct a compatible padded schedule with two scans and to develop an alternative projection that discovers its own rows. At eight tokens and eight choices, two warp ballots identify the owner and encode a slot for each participating token. Transposed tiles, fused activation and ordered weighting make that representation practical on the tested H100.
+
+Against automatic vLLM with FlashInfer CuTeDSL, the corrected Qwen block achieved a \speed{1.098} speedup with bitwise agreement on all 180 captures. Median throughput rose by 7.91\% and 5.17\% at eight concurrent requests. The ablation shows why these results depend on more than grouping alone. The next decisions require matched measurements at smaller row counts and an explanation for first-token variability and differing live responses.
+
+\section*{Code and Data}
+The \href{\repo/tree/a8c95376f30d9c045d46ca72c422230d463f2347}{experiment archive} includes the paired observations, run configurations and analysis scripts \cite{artifact}. The repository README links the evidence for each experiment. The figures and numerical checks run offline without model weights or a GPU.
+
+\begin{thebibliography}{99}
+\bibitem{shazeer} N. Shazeer \emph{et al.}, ``Outrageously large neural networks: The sparsely-gated mixture-of-experts layer,'' in \emph{ICLR}, 2017. \href{https://arxiv.org/abs/1701.06538}{arXiv:1701.06538}.
+\bibitem{olmoe} N. Muennighoff \emph{et al.}, ``OLMoE: Open mixture-of-experts language models,'' 2024. \href{https://arxiv.org/abs/2409.02060}{arXiv:2409.02060}.
+\bibitem{qwen} Qwen Team, ``Qwen3.5-35B-A3B,'' model card and pretrained parameters, revision 2508b243. \href{https://huggingface.co/Qwen/Qwen3.5-35B-A3B/tree/2508b2437e382c605eb0fc52b83f5545960f6b4a}{Hugging Face model repository}.
+\bibitem{frost} FlashInfer contributors, ``Add grouped BF16 TC decode on Hopper and SM120,'' grouped Frost implementation and evaluation, \href{https://github.com/flashinfer-ai/flashinfer/pull/7194}{FlashInfer pull request 7194}, 2026.
+\bibitem{glu} N. Shazeer, ``GLU variants improve Transformer,'' 2020. \href{https://arxiv.org/abs/2002.05202}{arXiv:2002.05202}.
+\bibitem{megablocks} T. Gale, D. Narayanan, C. Young, and M. Zaharia, ``MegaBlocks: Efficient sparse training with mixture-of-experts,'' in \emph{MLSys}, 2023. \href{https://arxiv.org/abs/2211.15841}{arXiv:2211.15841}.
+\bibitem{cutlass} NVIDIA, ``Grouped kernel schedulers,'' \emph{CUTLASS documentation}. \href{https://docs.nvidia.com/cutlass/latest/media/docs/cpp/grouped_scheduler.html}{Scheduler algorithm and implementation}.
+\bibitem{deepgemm} DeepSeek-AI, ``DeepGEMM: Clean and efficient BLAS kernel library on GPU.'' \href{https://github.com/deepseek-ai/DeepGEMM}{Grouped GEMM interfaces}.
+\bibitem{trt} NVIDIA, ``TensorRT-LLM,'' \href{https://github.com/NVIDIA/TensorRT-LLM}{inference engine and kernel library}.
+\bibitem{vllm} W. Kwon \emph{et al.}, ``Efficient memory management for large language model serving with PagedAttention,'' in \emph{SOSP}, 2023. \href{https://arxiv.org/abs/2309.06180}{arXiv:2309.06180}.
+\bibitem{sglang} L. Zheng \emph{et al.}, ``SGLang: Efficient execution of structured language model programs,'' in \emph{NeurIPS}, 2024. \href{https://arxiv.org/abs/2312.07104}{arXiv:2312.07104}.
+\bibitem{vllmcode} vLLM contributors, \href{https://github.com/vllm-project/vllm/blob/349acd674cd14ca3e41774ebf9e6b134bb35bd07/vllm/model_executor/layers/fused_moe/fused_moe.py\#L1761-L1818}{``Triton fused MoE assignment preparation,''} vLLM revision 349acd674, lines 1761--1818.
+\bibitem{sgcode} SGLang contributors, \href{https://github.com/sgl-project/sglang/blob/76115e58bc1e0309133714fce838d078b4d93f0d/python/sglang/srt/layers/moe/moe_runner/triton_utils/moe_align_block_size.py}{``MoE alignment dispatch,''} revision 76115e58. See also the \src{execution_study/prior_art/PRIOR_ART.md}{source-derived comparison} for selection conditions.
+\bibitem{flash} Z. Ye \emph{et al.}, ``FlashInfer: Efficient and customizable attention engine for LLM inference serving,'' 2025. \href{https://arxiv.org/abs/2501.01005}{arXiv:2501.01005}.
+\bibitem{cutedsl} FlashInfer contributors, \href{https://github.com/flashinfer-ai/flashinfer/blob/v0.7.6.post1/flashinfer/fused_moe/cute_dsl/sm90_fused_moe.py}{``SM90 fused MoE,''} CuTeDSL projection and reduction sequence, version 0.7.6.post1.
+\bibitem{frostcode} FlashInfer contributors, \href{https://github.com/flashinfer-ai/flashinfer/blob/cc586412126e42b3a42fd7b2523a0d2f2c320363/flashinfer/fused_moe/backends/frost_low_latency/tc/route_members.py}{``Frost low-latency route membership,''} revision cc586412, lines 10--52.
+\bibitem{amdahl} G. M. Amdahl, \href{https://www.cs.cmu.edu/~18742/papers/Amdahl1967.pdf}{``Validity of the single processor approach to achieving large scale computing capabilities,''} in \emph{AFIPS Spring Joint Computer Conference}, 1967, pp. 483--485.
+\bibitem{gsm} K. Cobbe \emph{et al.}, ``Training verifiers to solve math word problems,'' 2021. \href{https://arxiv.org/abs/2110.14168}{arXiv:2110.14168}.
+\bibitem{artifact} PhaseMoE Project Team, \href{\repo/tree/a8c95376f30d9c045d46ca72c422230d463f2347}{``PhaseMoE kernel inference experiments,''} code, raw timings, routing diagnostics and numerical checks, commit a8c9537. See \src{execution_study/README.md}{matched readers}, \src{t8_parity/README.md}{block and serving records} and \src{t8_nsight/README.md}{ablation data}.
+\end{thebibliography}
+\end{document}

@@ -1,4 +1,34 @@
-# PhaseMoE: midpoint baseline and experiments
+# PhaseMoE: small-batch MoE inference
+
+## Paper
+
+[**PhaseMoE: Exploiting Expert Reuse in Small-Batch Mixture-of-Experts Inference**](output/pdf/PhaseMoE.pdf)
+([IEEE LaTeX source](paper/PhaseMoE.tex) · [vector figures](paper/figures/)).
+
+For Overleaf, upload `PhaseMoE.tex` and its sibling `figures/` directory together.
+The references are in the source. To compile locally from the repository root,
+run `tectonic --outdir output/pdf paper/PhaseMoE.tex` with Tectonic 0.17.
+The included figures are ready to use.
+
+To check the archived results or redraw the figures, run these commands from
+the repository root with Python 3.12. The checks use the standard library.
+The figure script uses NumPy 2.1.3 and Matplotlib 3.10.1. Neither step launches
+a benchmark or loads model weights.
+
+```sh
+python paper/check_results.py
+python paper/figures.py
+```
+
+The measurements come from [commit a8c9537](https://github.com/SrikarKovvuri/moe-kernel-inference/tree/a8c95376f30d9c045d46ca72c422230d463f2347).
+The linked studies document their hardware, dependencies and original commands.
+
+| Paper result | Archived data and protocol |
+| --- | --- |
+| Profile and early experiments | [Stage durations](vllm_main_integration/profiling/kernel_stages.csv), [profile setup](vllm_main_integration/REPRODUCE.md), [early controls](investigation/raw_results/controlled-ablations.json), [retests](retest_vllm/REPRODUCE.md) |
+| Routing and scheduling | [Overlap sweep](implicit_grouping/REPRODUCE.md), [standalone comparison](retest_vllm/05_metadata/fixed_mix.csv), [pretrained routes](qwen35_validation/REPRODUCE.md), [matched readers](execution_study/REPRODUCE.md) |
+| Block timing and correctness | [Eight-wide tiles](t8_dispatch/REPRODUCE.md), [180 cases](t8_parity/results/blocks.csv), [grouping ablation](t8_nsight/results/latency.csv), [laptop memory counters](t8_nsight/COMPUTE.md) |
+| Full-model serving | [Runtime and quality checks](t8_parity/REPRODUCE.md), [stock first](t8_parity/results/serve_pairs.csv), [PhaseMoE first](t8_parity/results/repeat_pairs.csv) |
 
 ## H100 decode experiments
 
